@@ -93,19 +93,36 @@
                             <p class="small text-dark mb-2">
                                 Includes full field manuals, diagnostic procedures, quizzes, and verifiable certification.
                             </p>
-                            <form method="post">
-                                {% csrf_token %}
-                                <input type="hidden" name="action" value="unlock_tier">
-                                <button type="submit" class="btn btn-dark btn-sm w-100 fw-semibold">
-                                    {% if request.user.is_authenticated %}Enroll &amp; Unlock Track{% else %}Sign In to Enroll{% endif %}
-                                </button>
-                            </form>
+                            {% if price_tier %}
+                                <div class="mb-2">
+                                    <strong class="text-dark">
+                                        {{ price_tier.price_amount }} {{ price_tier.currency }}
+                                    </strong>
+                                </div>
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="unlock_tier">
+                                    <button type="submit" class="btn btn-dark btn-sm w-100 fw-semibold">
+                                        {% if request.user.is_authenticated %}
+                                            Pay &amp; Unlock {{ course.get_tier_display }}
+                                        {% else %}
+                                            Sign In to Pay &amp; Unlock
+                                        {% endif %}
+                                    </button>
+                                </form>
+                            {% else %}
+                                <p class="small text-muted mb-0">
+                                    Pricing for {{ course.get_tier_display }} is not yet published.
+                                    Contact support to arrange access.
+                                </p>
+                            {% endif %}
                         </div>
                     {% else %}
                         <span class="badge bg-success-subtle text-success-emphasis border border-success px-3 py-2">
                             Active Access Enabled
                         </span>
                     {% endif %}
+					
                 </div>
             </div>
         </div>

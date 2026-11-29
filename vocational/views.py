@@ -8,9 +8,9 @@ from .models import TradeCategory, TradeCourse, TradeLesson
 
 def _user_has_course_access(request, course: TradeCourse) -> bool:
     """
-    Tier 1 (is_free_tier=True) is open to everyone as an appetite-building entry track.
-    Tier 2 and Tier 3 unlock for staff/instructors, corporate partners, enrolled learners
-    (UserProgress/Certificate), or session-unlocked preview codes.
+    Tier 1 (is_free_tier=True) is open to everyone.
+    Tier 2 / Tier 3 require an active Enrollment OR staff/partner override.
+    Session-based preview unlocks are still respected for previewing outline only.
     """
     if course.is_free_tier or course.tier == "tier_1":
         return True
@@ -19,13 +19,16 @@ def _user_has_course_access(request, course: TradeCourse) -> bool:
     if user and user.is_authenticated:
         if user.is_staff or user.is_superuser or getattr(user, "is_corporate_partner", False):
             return True
-        if UserProgress.objects.filter(
-            user=user, trade_course=course, is_active_student=True
-        ).exists():
-            return True
-        if Certificate.objects.filter(
-            user=user, trade_course=course, is_revoked=False
-        ).exists():
+
+        from commerce.models import Enrollment
+        active = Enrollment.objects.filter(
+            user=user,
+            trade_course=course,
+            tier=course.tier,
+            status="paid",
+            revoked_at__isnull=True,
+        ).first()
+        if active and active.is_active:
             return True
 
     unlocked_slugs = request.session.get("unlocked_trade_courses", [])
@@ -84,6 +87,9 @@ def course_detail_view(request, slug):
         slug=slug,
     )
 
+    # ------------------------------------------------------------------
+    # POST: unlock_tier handler
+    # ------------------------------------------------------------------
     if request.method == "POST" and request.POST.get("action") == "unlock_tier":
         if not request.user.is_authenticated:
             messages.info(
@@ -92,25 +98,85 @@ def course_detail_view(request, slug):
             )
             return redirect("vocational:course_detail", slug=course.slug)
 
+        # Tier 1 is free — enrollment is immediate, no payment.
+        if course.is_free_tier or course.tier == "tier_1":
+            UserProgress.objects.get_or_create(
+                user=request.user,
+                trade_course=course,
+                defaults={"is_active_student": True},
+            )
+            messages.success(
+                request,
+                f"Tier 1 access activated for {course.title}. Start learning now.",
+            )
+            return redirect("vocational:course_detail", slug=course.slug)
+
+        # Tier 2 / Tier 3: require an active Enrollment, OR staff/partner override.
+        from commerce.models import Enrollment, PriceTier
+
+        user = request.user
+        staff_override = (
+            user.is_staff
+            or user.is_superuser
+            or getattr(user, "is_corporate_partner", False)
+        )
+
+        active_enrollment = Enrollment.objects.filter(
+            user=user,
+            trade_course=course,
+            tier=course.tier,
+            status="paid",
+            revoked_at__isnull=True,
+        ).first()
+        active = bool(active_enrollment and active_enrollment.is_active)
+
+        if not active and not staff_override:
+            price = PriceTier.objects.filter(
+                trade_course=course, tier=course.tier, is_active=True
+            ).first()
+            if price and price.price_amount and price.price_amount > 0:
+                messages.info(
+                    request,
+                    f"Payment required to unlock {course.get_tier_display()}. "
+                    f"Price: {price.price_amount} {price.currency}. "
+                    "Checkout is coming soon — contact support to be enrolled.",
+                )
+            else:
+                messages.warning(
+                    request,
+                    f"This {course.get_tier_display()} track is not yet priced. "
+                    "Contact support to be enrolled.",
+                )
+            return redirect("vocational:course_detail", slug=course.slug)
+
+        # Grant access (either via active enrollment or staff override).
         UserProgress.objects.get_or_create(
             user=request.user,
             trade_course=course,
             defaults={"is_active_student": True},
         )
-        messages.success(
-            request,
-            f"Enrollment activated for {course.title}. Full field manuals and assessments are now unlocked.",
-        )
+        if staff_override and not active:
+            messages.success(
+                request,
+                f"Staff access granted for {course.title}. Full track is unlocked.",
+            )
+        else:
+            messages.success(
+                request,
+                f"Welcome to {course.title} ({course.get_tier_display()}). Full track is unlocked.",
+            )
         return redirect("vocational:course_detail", slug=course.slug)
 
+    # ------------------------------------------------------------------
+    # GET: compute context for the page render
+    # ------------------------------------------------------------------
     has_access = _user_has_course_access(request, course)
     sibling_courses = list(
         TradeCourse.objects.filter(category=course.category).order_by("tier", "title")
     )
     quizzes = Quiz.objects.filter(trade_course=course).order_by("tier", "id")
 
-    # [UPDATED] Feature 1: compute progress + certificate BEFORE building context,
-    # and include them in the context so the template can render them.
+    # Feature 1: progress + certificate for the current user (if logged in)
     progress = None
     certificate = None
     if request.user.is_authenticated:
@@ -125,13 +191,22 @@ def course_detail_view(request, slug):
             .first()
         )
 
+    # Price lookup for the tier card on non-free tiers
+    price_tier = None
+    if not (course.is_free_tier or course.tier == "tier_1"):
+        from commerce.models import PriceTier
+        price_tier = PriceTier.objects.filter(
+            trade_course=course, tier=course.tier, is_active=True
+        ).first()
+
     context = {
         "course": course,
         "has_access": has_access,
         "sibling_courses": sibling_courses,
         "quizzes": quizzes,
-        "progress": progress,        # [UPDATED]
-        "certificate": certificate,  # [UPDATED]
+        "progress": progress,
+        "certificate": certificate,
+        "price_tier": price_tier,
     }
     return render(request, "vocational/course_detail.html", context)
 
