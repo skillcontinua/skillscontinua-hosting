@@ -26,6 +26,15 @@ from vocational.models import TradeCourse
 
 class PriceTier(models.Model):
     """
+    NOTE (2026-11-29): This model is vocational-scoped (FK to TradeCourse).
+    It is scheduled to be generalized to a GenericForeignKey (content_type +
+    object_id) design in a follow-up session, so it can gate pedagogy,
+    andragogy, heutagogy, cybergogy, village, and assessments — not just
+    vocational courses.
+
+    Do not wire this model into any app other than vocational until the
+    generalization lands.
+
     Pricing for one (course, tier) pair.
 
     Example rows:
@@ -84,6 +93,15 @@ class PriceTier(models.Model):
 
 class Enrollment(models.Model):
     """
+    NOTE (2026-11-29): This model is vocational-scoped (FK to TradeCourse).
+    It is scheduled to be generalized to a GenericForeignKey (content_type +
+    object_id) design in a follow-up session, so it can gate pedagogy,
+    andragogy, heutagogy, cybergogy, village, and assessments — not just
+    vocational courses.
+
+    Do not wire this model into any app other than vocational until the
+    generalization lands.
+
     A user's paid (or manually granted) enrollment in a specific course+tier.
 
     status transitions:
