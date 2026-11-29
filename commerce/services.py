@@ -21,6 +21,7 @@ Amounts are always sent in the smallest currency unit — kobo for NGN
 import hashlib
 import hmac
 import logging
+import uuid
 from decimal import Decimal, ROUND_HALF_UP
 
 import requests
@@ -90,6 +91,18 @@ def ngn_to_kobo(amount_ngn) -> int:
     dec = Decimal(str(amount_ngn))
     kobo = (dec * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
     return int(kobo)
+
+
+def kobo_to_ngn(amount_kobo) -> Decimal:
+    """Convert kobo (integer) back to NGN (Decimal). Inverse of ngn_to_kobo.
+
+    Used by the callback and webhook views to store the exact amount paid
+    on the Enrollment row in NGN (₦) — matching the amount the user saw on
+    the checkout page.
+    """
+    return (Decimal(str(amount_kobo)) / 100).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
+    )
 
 
 def initialize_transaction(
@@ -208,8 +221,6 @@ def generate_reference(user_id: int, course_id: int, tier: str) -> str:
     there so we can trace a payment back to a user/course/tier from the
     Paystack dashboard alone.
     """
-    import uuid
-
     suffix = uuid.uuid4().hex[:8]
     tier_slug = tier.replace("tier_", "TIER").upper() if tier else "TIER"
     return f"SC-{user_id}-{course_id}-{tier_slug}-{suffix}"

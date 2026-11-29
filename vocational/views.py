@@ -135,12 +135,8 @@ def course_detail_view(request, slug):
                 trade_course=course, tier=course.tier, is_active=True
             ).first()
             if price and price.price_amount and price.price_amount > 0:
-                messages.info(
-                    request,
-                    f"Payment required to unlock {course.get_tier_display()}. "
-                    f"Price: {price.price_amount} {price.currency}. "
-                    "Checkout is coming soon — contact support to be enrolled.",
-                )
+                # Redirect to the checkout page instead of showing "coming soon".
+                return redirect("commerce:checkout", course_slug=course.slug)
             else:
                 messages.warning(
                     request,
@@ -148,24 +144,7 @@ def course_detail_view(request, slug):
                     "Contact support to be enrolled.",
                 )
             return redirect("vocational:course_detail", slug=course.slug)
-
-        # Grant access (either via active enrollment or staff override).
-        UserProgress.objects.get_or_create(
-            user=request.user,
-            trade_course=course,
-            defaults={"is_active_student": True},
-        )
-        if staff_override and not active:
-            messages.success(
-                request,
-                f"Staff access granted for {course.title}. Full track is unlocked.",
-            )
-        else:
-            messages.success(
-                request,
-                f"Welcome to {course.title} ({course.get_tier_display()}). Full track is unlocked.",
-            )
-        return redirect("vocational:course_detail", slug=course.slug)
+        
 
     # ------------------------------------------------------------------
     # GET: compute context for the page render
