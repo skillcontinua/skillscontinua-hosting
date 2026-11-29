@@ -1,5 +1,5 @@
 <!-- C:\hosting\skillscontinua_hosting\templates\vocational\lesson_detail.html -->
-{% load i18n %}
+{% load i18n video_embed %}
 {% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
@@ -113,15 +113,31 @@
                 {% endif %}
 
                 {% if lesson.video_url %}
+                    {% with embed_url=lesson.video_url|video_embed_url %}
                     <div class="card border-primary mb-4">
                         <div class="card-body">
                             <h2 class="h6 fw-bold text-uppercase text-primary mb-2">Video Walkthrough &amp; Field Briefing</h2>
-                            <p class="small text-muted mb-2">Watch the practical demonstration or open the video resource directly:</p>
-                            <a href="{{ lesson.video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                                Open Lesson Video Walkthrough
-                            </a>
+                            {% if embed_url %}
+                                <div class="ratio ratio-16x9 mb-2">
+                                    <iframe
+                                        src="{{ embed_url }}"
+                                        title="Lesson video walkthrough"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        allowfullscreen
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            {% else %}
+                                <p class="small text-muted mb-2">Watch the practical demonstration or open the video resource directly:</p>
+                                <a href="{{ lesson.video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    Open Lesson Video Walkthrough
+                                </a>
+                            {% endif %}
                         </div>
                     </div>
+                    {% endwith %}
                 {% endif %}
 
                 <h2 class="h5 fw-bold text-info">7. Real-Life Client &amp; Workplace Scenario</h2>
