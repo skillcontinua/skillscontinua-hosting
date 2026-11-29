@@ -21,3 +21,4 @@ desktop.ini
 *.sqlite3
 /staticfiles/
 run.cmd
+.env
