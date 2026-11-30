@@ -1,29 +1,16 @@
-# File path: C:\hosting\skillscontinua_hosting\vocational\templatetags\video_embed.py
-"""
-Template filters for turning video URLs into embeddable iframe sources.
-
-Supported:
-  - YouTube (watch?v=, youtu.be/, shorts/, embed/)
-  - Vimeo (vimeo.com/<id>)
-
-Unsupported URLs pass through unchanged; the template falls back to a
-plain "Open video" link so nothing breaks if the URL is unrecognised.
-"""
+import html
 import re
 
 from django import template
+from django.utils.safestring import mark_safe
 
 register = template.Library()
 
 
 _YOUTUBE_PATTERNS = [
-    # https://www.youtube.com/watch?v=VIDEO_ID
     re.compile(r"(?:youtube\.com/watch\?(?:.*&)?v=)([A-Za-z0-9_-]{11})"),
-    # https://youtu.be/VIDEO_ID
     re.compile(r"(?:youtu\.be/)([A-Za-z0-9_-]{11})"),
-    # https://www.youtube.com/shorts/VIDEO_ID
     re.compile(r"(?:youtube\.com/shorts/)([A-Za-z0-9_-]{11})"),
-    # https://www.youtube.com/embed/VIDEO_ID  (already embed form)
     re.compile(r"(?:youtube\.com/embed/)([A-Za-z0-9_-]{11})"),
 ]
 
@@ -47,12 +34,6 @@ def _vimeo_id(url: str) -> str:
 
 @register.filter
 def video_embed_url(url):
-    """
-    Turn a YouTube/Vimeo URL into an embed URL suitable for <iframe src>.
-
-    Returns "" if the URL is not recognised. The template uses this to decide
-    whether to render an <iframe> or a plain <a href> fallback.
-    """
     if not url:
         return ""
 
@@ -67,3 +48,72 @@ def video_embed_url(url):
         return f"https://player.vimeo.com/video/{vimeo}"
 
     return ""
+
+
+def _is_separator_row(line: str) -> bool:
+    stripped = line.strip().strip("|").strip()
+    if not stripped:
+        return False
+    parts = [p.strip() for p in stripped.split("|")]
+    return all(parts) and all(re.fullmatch(r"[-+=:]+", p) for p in parts)
+
+
+def _split_row(line: str) -> list[str]:
+    stripped = line.strip()
+    if stripped.startswith("|"):
+        stripped = stripped[1:]
+    if stripped.endswith("|"):
+        stripped = stripped[:-1]
+    return [cell.strip() for cell in stripped.split("|")]
+
+
+@register.filter
+def render_tech_content(text):
+    if not text:
+        return ""
+
+    lines = str(text).splitlines()
+    chunks = []
+    prose_buf = []
+    table_buf = []
+
+    def flush_prose():
+        if prose_buf:
+            escaped = html.escape("\n".join(prose_buf))
+            chunks.append(f'<div class="tech-prose-block mb-3">{escaped}</div>')
+            prose_buf.clear()
+
+    def flush_table():
+        if not table_buf:
+            return
+        rows = [_split_row(r) for r in table_buf if not _is_separator_row(r)]
+        table_buf.clear()
+        if not rows:
+            return
+        header = rows[0]
+        body = rows[1:] if len(rows) > 1 else []
+        th_html = "".join(f"<th>{html.escape(c)}</th>" for c in header)
+        tr_body = []
+        for r in body:
+            tds = "".join(f"<td>{html.escape(c)}</td>" for c in r)
+            tr_body.append(f"<tr>{tds}</tr>")
+        tbody_html = "".join(tr_body)
+        chunks.append(
+            '<div class="table-responsive my-3">'
+            '<table class="table table-bordered table-striped table-sm align-middle bg-white mb-0">'
+            f'<thead class="table-dark"><tr>{th_html}</tr></thead>'
+            f'<tbody>{tbody_html}</tbody>'
+            '</table></div>'
+        )
+
+    for line in lines:
+        if "|" in line and len(_split_row(line)) >= 2:
+            flush_prose()
+            table_buf.append(line)
+        else:
+            flush_table()
+            prose_buf.append(line)
+
+    flush_prose()
+    flush_table()
+    return mark_safe("".join(chunks))
