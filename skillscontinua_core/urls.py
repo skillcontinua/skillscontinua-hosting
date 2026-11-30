@@ -1,13 +1,25 @@
-from django.contrib import admin
-from django.urls import path, include
+# C:\hosting\skillscontinua_hosting\skillscontinua_core\urls.py
 from django.conf import settings
-from django.conf.urls.static import static
 from django.conf.urls.i18n import i18n_patterns
+from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import include, path
+from vocational.views import vocational_job_sheet_view
 
-# Non-translated global endpoints (Admin panel and language switcher selector)
+# Non-translated global endpoints (Admin panel, language switcher, and job sheet media)
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('i18n/', include('django.conf.urls.i18n')),
+    path(
+        'media/vocational/resources/<str:filename>/',
+        vocational_job_sheet_view,
+        name='vocational_media_job_sheet_slash',
+    ),
+    path(
+        'media/vocational/resources/<str:filename>',
+        vocational_job_sheet_view,
+        name='vocational_media_job_sheet',
+    ),
 ]
 
 # Localized/Translated URL patterns for your 7 languages

@@ -1,9 +1,34 @@
 # File path: C:\hosting\skillscontinua_hosting\vocational\views.py
+from pathlib import Path
+import re
+
+from django.conf import settings
 from django.contrib import messages
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import translation
+
 from assessments.models import Certificate, Quiz, UserProgress
 from .models import TradeCategory, TradeCourse, TradeLesson
+
+JOB_SHEET_FILENAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.html$")
+
+
+def vocational_job_sheet_view(request, filename: str):
+    """Serve generated HTML job sheets safely from MEDIA_ROOT/vocational/resources."""
+    if not JOB_SHEET_FILENAME_RE.fullmatch(filename):
+        raise Http404("Invalid job sheet filename.")
+
+    base_dir = (Path(settings.MEDIA_ROOT) / "vocational" / "resources").resolve()
+    target_path = (base_dir / filename).resolve()
+
+    if base_dir not in target_path.parents or not target_path.is_file():
+        raise Http404("Job sheet file not found.")
+
+    return FileResponse(
+        open(target_path, "rb"),
+        content_type="text/html; charset=utf-8",
+    )
 
 
 def _user_has_course_access(request, course: TradeCourse) -> bool:
@@ -144,7 +169,6 @@ def course_detail_view(request, slug):
                     "Contact support to be enrolled.",
                 )
             return redirect("vocational:course_detail", slug=course.slug)
-        
 
     # ------------------------------------------------------------------
     # GET: compute context for the page render
