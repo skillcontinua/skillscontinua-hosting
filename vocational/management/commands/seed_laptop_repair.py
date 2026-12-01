@@ -1,4 +1,5 @@
-# File path: C:\hosting\skillscontinua_hosting\vocational\management\commands\seed_laptop_repair.py
+# File path:
+# C:\hosting\skillscontinua_hosting\vocational\management\commands\seed_laptop_repair.py
 from django.core.management.base import BaseCommand
 from vocational.models import (
     TradeCategory,

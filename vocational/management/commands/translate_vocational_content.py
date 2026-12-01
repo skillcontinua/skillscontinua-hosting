@@ -1,3 +1,5 @@
+# C:\hosting\skillscontinua_hosting\vocational\management\commands\
+# translate_vocational_content.py
 import json
 import os
 import re
@@ -21,16 +23,22 @@ TARGET_LANGS = ("fr", "ig", "sw", "ar", "es", "pt")
 
 PROTECTED_TOKENS = [
     "SO-DIMM",
+    "LiFePO4",
+    "T568B",
     "CCTV",
     "NVMe",
     "MPPT",
     "RJ45",
     "OLED",
+    "CAT6",
+    "IP65",
+    "IP67",
     "PoE",
     "NVR",
     "PWM",
     "VOC",
     "BMS",
+    "VRM",
     "ESD",
     "PPE",
     "QR",
@@ -45,6 +53,8 @@ PROTECTED_TOKENS = [
     "SATA",
     "RAM",
     "SSD",
+    "SoC",
+    "DoD",
 ]
 
 CATEGORY_MAP = {
@@ -145,7 +155,7 @@ CATEGORY_MAP = {
         ),
         "es": (
             "Reparación de Hardware y Software de Smartphones",
-            "Seguridad ESD, cambio de pantallas y baterías, diagnóstico de energía y solução de fallos de software en teléfonos.",
+            "Seguridad ESD, cambio de pantallas y baterías, diagnóstico de energía y solución de fallos de software en teléfonos.",
         ),
         "pt": (
             "Reparo de Hardware e Software de Smartphones",
@@ -202,7 +212,7 @@ TIER_LABELS = {
         "ig": "Ọkwa 3: Ọkachamara & Asambodo",
         "sw": "Kiwango cha 3: Utaalamu & Cheti",
         "ar": "المستوى 3: الاحتراف والشهادة",
-        "es": "Nivel 3: Maestría Profissional",
+        "es": "Nivel 3: Maestría Profesional",
         "pt": "Nível 3: Maestria Profissional",
     },
 }
@@ -294,14 +304,12 @@ def _translate_text(
 
     result = None
 
-    # 1. Check bundled offline dictionary first
     dict_entry = offline_dict.get(text)
     if isinstance(dict_entry, dict):
         candidate = dict_entry.get(target_lang)
         if candidate and candidate.strip() and candidate != text:
             result = candidate
 
-    # 2. Only try online endpoint if explicitly requested
     if not result and online:
         try:
             result = _translate_online(text, target_lang)
@@ -313,6 +321,28 @@ def _translate_text(
 
     cache[cache_key] = result
     return result
+
+
+def _translate_json_value(
+    value,
+    target_lang: str,
+    online: bool,
+    cache: dict[tuple[str, str], str],
+    offline_dict: dict[str, dict[str, str]],
+):
+    if isinstance(value, str):
+        return _translate_text(value, target_lang, online, cache, offline_dict)
+    if isinstance(value, list):
+        return [_translate_json_value(item, target_lang, online, cache, offline_dict) for item in value]
+    if isinstance(value, dict):
+        translated_dict = {}
+        for k, v in value.items():
+            if k == "answer_index":
+                translated_dict[k] = v
+            else:
+                translated_dict[k] = _translate_json_value(v, target_lang, online, cache, offline_dict)
+        return translated_dict
+    return value
 
 
 class Command(BaseCommand):
@@ -360,6 +390,15 @@ class Command(BaseCommand):
             help="Pause in seconds between online translation calls (default: 0.1).",
         )
 
+    def _has_content(self, val) -> bool:
+        if val is None:
+            return False
+        if isinstance(val, str):
+            return bool(val.strip())
+        if isinstance(val, (list, dict)):
+            return bool(val)
+        return True
+
     def _sync_en_and_translate_model(
         self,
         label,
@@ -374,6 +413,7 @@ class Command(BaseCommand):
         cache,
         offline_dict,
         custom_fn=None,
+        json_fields=(),
     ):
         updated_rows = 0
         pending_remaining = 0
@@ -385,18 +425,24 @@ class Command(BaseCommand):
                 base_val = getattr(obj, field, None)
                 en_field = f"{field}_en"
                 en_val = getattr(obj, en_field, None)
-                if base_val and not en_val:
+                if self._has_content(base_val) and not self._has_content(en_val):
                     setattr(obj, en_field, base_val)
                     changed = True
 
             needs_translation = False
             for lang in langs:
                 for field in fields:
-                    source_val = getattr(obj, f"{field}_en", None) or getattr(obj, field, None)
-                    if not source_val:
+                    source_val = getattr(obj, f"{field}_en", None)
+                    if not self._has_content(source_val):
+                        source_val = getattr(obj, field, None)
+                    if not self._has_content(source_val):
                         continue
                     current_val = getattr(obj, f"{field}_{lang}", None)
-                    if not current_val or force or (skip_identical and current_val == source_val):
+                    if (
+                        not self._has_content(current_val)
+                        or force
+                        or (skip_identical and current_val == source_val)
+                    ):
                         needs_translation = True
                         break
                 if needs_translation:
@@ -410,14 +456,16 @@ class Command(BaseCommand):
 
             for lang in langs:
                 for field in fields:
-                    source_val = getattr(obj, f"{field}_en", None) or getattr(obj, field, None)
-                    if not source_val:
+                    source_val = getattr(obj, f"{field}_en", None)
+                    if not self._has_content(source_val):
+                        source_val = getattr(obj, field, None)
+                    if not self._has_content(source_val):
                         continue
 
                     target_field = f"{field}_{lang}"
                     current_val = getattr(obj, target_field, None)
                     should_run = (
-                        not current_val
+                        not self._has_content(current_val)
                         or force
                         or (skip_identical and current_val == source_val)
                     )
@@ -428,6 +476,19 @@ class Command(BaseCommand):
                     if custom_val:
                         setattr(obj, target_field, custom_val)
                         changed = True
+                    elif field in json_fields:
+                        translated_json = _translate_json_value(
+                            source_val,
+                            lang,
+                            online=online,
+                            cache=cache,
+                            offline_dict=offline_dict,
+                        )
+                        if translated_json != current_val:
+                            setattr(obj, target_field, translated_json)
+                            changed = True
+                        if online and sleep_sec > 0:
+                            time.sleep(sleep_sec)
                     else:
                         translated = _translate_text(
                             source_val,
@@ -541,11 +602,14 @@ class Command(BaseCommand):
                         "why_it_matters",
                         "core_explanation",
                         "step_by_step_field_guide",
+                        "reference_table",
                         "safety_and_traps",
                         "diagram_or_visual_guide",
+                        "visual_caption",
                         "real_life_scenario",
                         "practice_activity",
                         "checkpoint_questions",
+                        "structured_quiz",
                     ],
                     langs,
                     online,
@@ -555,6 +619,7 @@ class Command(BaseCommand):
                     sleep_sec,
                     cache,
                     offline_dict,
+                    json_fields=("reference_table", "structured_quiz"),
                 )
 
             if model_choice in ("all", "glossary"):

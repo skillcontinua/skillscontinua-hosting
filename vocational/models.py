@@ -1,5 +1,6 @@
 # File path: C:\hosting\skillscontinua_hosting\vocational\models.py
 from django.db import models
+from django.utils.text import slugify
 
 
 class TradeCategory(models.Model):
@@ -97,6 +98,11 @@ class TradeCourse(models.Model):
     class Meta:
         ordering = ["tier", "title"]
 
+    def save(self, *args, **kwargs):
+        if self.tier == "tier_1":
+            self.is_free_tier = True
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return f"[{self.get_tier_display()}] {self.title}"
 
@@ -132,6 +138,13 @@ class TradeLesson(models.Model):
         TradeModule, related_name="lessons", on_delete=models.CASCADE
     )
     title = models.CharField(max_length=255)
+    slug = models.SlugField(
+        max_length=255,
+        blank=True,
+        null=True,
+        db_index=True,
+        help_text="Optional URL-friendly identifier auto-populated from title if omitted",
+    )
     order = models.PositiveIntegerField(default=0)
     estimated_minutes = models.PositiveIntegerField(
         default=30,
@@ -149,6 +162,11 @@ class TradeLesson(models.Model):
     step_by_step_field_guide = models.TextField(
         help_text="Exact physical operations, tables, and step-by-step instructions"
     )
+    reference_table = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text="Optional structured table JSON: {'caption': str, 'headers': [...], 'rows': [[...], ...]}",
+    )
     safety_and_traps = models.TextField(
         blank=True,
         help_text="Lesson-specific safety warnings and 'real-life trap' field tips",
@@ -161,7 +179,17 @@ class TradeLesson(models.Model):
         upload_to="vocational/lessons/",
         blank=True,
         null=True,
-        help_text="Optional diagram, wiring chart, or bench setup image for this lesson",
+        help_text="Optional uploaded diagram, wiring chart, or bench setup image for this lesson",
+    )
+    visual_asset_path = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text="Optional static asset relative path (e.g., 'vocational/diagrams/solar_mppt_wiring.svg') for seeder-managed diagrams",
+    )
+    visual_caption = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text="Optional accessible caption displayed beneath the lesson diagram",
     )
     video_url = models.URLField(
         blank=True,
@@ -176,12 +204,26 @@ class TradeLesson(models.Model):
         blank=True,
         help_text="Quick self-check or quiz prompt tied to this lesson before moving forward",
     )
+    structured_quiz = models.JSONField(
+        default=list,
+        blank=True,
+        help_text="Optional interactive quiz JSON list: [{'question': str, 'options': [...], 'answer_index': int, 'explanation': str}]",
+    )
     downloadable_resource_url = models.URLField(
         blank=True, null=True, help_text="PDF blueprint, checklist, or cheat sheet URL"
     )
 
     class Meta:
         ordering = ["order", "id"]
+
+    @property
+    def effective_is_free(self):
+        return self.is_free_preview or self.module.trade_course.is_free_tier
+
+    def save(self, *args, **kwargs):
+        if not self.slug and self.title:
+            self.slug = slugify(self.title)[:255]
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.title
@@ -240,6 +282,9 @@ class TradeGlossaryTerm(models.Model):
 
     class Meta:
         ordering = ["order", "term"]
+        indexes = [
+            models.Index(fields=["topic_group", "available_from_tier_1"]),
+        ]
 
     def __str__(self):
         return f"{self.term} — {self.full_expansion or self.get_topic_group_display()}"

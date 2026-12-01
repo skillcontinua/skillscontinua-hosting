@@ -4,12 +4,13 @@ import re
 
 from django.conf import settings
 from django.contrib import messages
+from django.db.models import Q
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import translation
 
 from assessments.models import Certificate, Quiz, UserProgress
-from .models import TradeCategory, TradeCourse, TradeLesson
+from .models import TradeCategory, TradeCourse, TradeGlossaryTerm, TradeLesson
 
 JOB_SHEET_FILENAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.html$")
 
@@ -160,7 +161,6 @@ def course_detail_view(request, slug):
                 trade_course=course, tier=course.tier, is_active=True
             ).first()
             if price and price.price_amount and price.price_amount > 0:
-                # Redirect to the checkout page instead of showing "coming soon".
                 return redirect("commerce:checkout", course_slug=course.slug)
             else:
                 messages.warning(
@@ -179,7 +179,6 @@ def course_detail_view(request, slug):
     )
     quizzes = Quiz.objects.filter(trade_course=course).order_by("tier", "id")
 
-    # Feature 1: progress + certificate for the current user (if logged in)
     progress = None
     certificate = None
     if request.user.is_authenticated:
@@ -194,7 +193,6 @@ def course_detail_view(request, slug):
             .first()
         )
 
-    # Price lookup for the tier card on non-free tiers
     price_tier = None
     if not (course.is_free_tier or course.tier == "tier_1"):
         from commerce.models import PriceTier
@@ -241,10 +239,16 @@ def lesson_detail_view(request, course_slug, lesson_id):
                 next_lesson = course_lessons[idx + 1]
             break
 
-    # [UPDATED] Feature 2: surface per-lesson checkpoint quizzes.
     lesson_quizzes = lesson.quizzes.filter(
         quiz_type__in=["formative", "module_test"]
     ).order_by("tier", "id")
+
+    glossary_qs = TradeGlossaryTerm.objects.filter(
+        Q(course=course) | Q(course__isnull=True, category=course.category)
+    )
+    if course.tier == "tier_1" and not has_course_access:
+        glossary_qs = glossary_qs.filter(available_from_tier_1=True)
+    glossary_terms = glossary_qs.order_by("order", "term")
 
     context = {
         "course": course,
@@ -253,6 +257,7 @@ def lesson_detail_view(request, course_slug, lesson_id):
         "can_view_lesson": can_view_lesson,
         "prev_lesson": prev_lesson,
         "next_lesson": next_lesson,
-        "lesson_quizzes": lesson_quizzes,  # [UPDATED]
+        "lesson_quizzes": lesson_quizzes,
+        "glossary_terms": glossary_terms,
     }
     return render(request, "vocational/lesson_detail.html", context)

@@ -1,11 +1,15 @@
+# C:\hosting\skillscontinua_hosting\vocational\management\commands\
+# generate_vocational_media.py
 from io import BytesIO
 from pathlib import Path
+import html
 import math
 import textwrap
 
 from django.conf import settings
 from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
+from django.utils.text import slugify
 from PIL import Image, ImageDraw, ImageFont
 
 from vocational.models import TradeCategory, TradeCourse, TradeLesson
@@ -15,7 +19,9 @@ TRADE_THEMES = {
     "solar-renewable-energy": {
         "short": "SOLAR & PV",
         "accent": (180, 83, 9),
+        "hex_accent": "#b45309",
         "secondary": (254, 243, 199),
+        "hex_soft": "#fef3c7",
         "dark": (120, 53, 15),
         "icon": "solar",
         "nodes": ["PV ARRAY\n(Voc / Isc)", "DC MCB + SPD\n& FUSE", "MPPT / INVERTER\n(48V / 24V)", "BATTERY BANK\n(LiFePO4 BMS)", "AC SUB-DB\n& LOADS"],
@@ -23,7 +29,9 @@ TRADE_THEMES = {
     "smartphone-repair": {
         "short": "PHONE REPAIR",
         "accent": (30, 64, 175),
+        "hex_accent": "#1e40af",
         "secondary": (219, 234, 254),
+        "hex_soft": "#dbeafe",
         "dark": (30, 58, 138),
         "icon": "phone",
         "nodes": ["ESD MAT & STRAP\n(<1M Ohm)", "HEAT PAD / IPA\nSAFE OPEN", "DIODE / USB METER\nRAIL CHECK", "DISPLAY / FLEX\nDIODE-TESTED", "BATTERY & SEAL\nPOST-TEST"],
@@ -31,7 +39,9 @@ TRADE_THEMES = {
     "laptop-pc-hardware-repair": {
         "short": "PC & LAPTOP",
         "accent": (21, 128, 61),
+        "hex_accent": "#15803d",
         "secondary": (220, 252, 231),
+        "hex_soft": "#dcfce7",
         "dark": (20, 83, 45),
         "icon": "laptop",
         "nodes": ["DC-IN / USB-C PD\n19V-20V CHECK", "MAIN RAIL & VRM\nSHORT CHECK", "RAM / NVMe SSD\nSLOT TEST", "THERMAL PASTE\n& FAN CLEAN", "BIOS / OS / STRESS\nVALIDATION"],
@@ -39,7 +49,9 @@ TRADE_THEMES = {
     "cctv-intercom-network-installation": {
         "short": "CCTV & NET",
         "accent": (14, 116, 144),
+        "hex_accent": "#0e7490",
         "secondary": (224, 242, 254),
+        "hex_soft": "#e0f2fe",
         "dark": (22, 78, 99),
         "icon": "network",
         "nodes": ["IP / HD CAMERAS\n& INTERCOM", "DRIP LOOP & CONDUIT\nT568B CAT6", "POE SWITCH\nPOWER BUDGET", "NVR / ROUTER\nVLAN & RECORDING", "UPS + SURGE\nHANDOVER"],
@@ -47,7 +59,9 @@ TRADE_THEMES = {
     "barbing-hairdressing-makeup-nail-art": {
         "short": "BEAUTY & CARE",
         "accent": (157, 23, 77),
+        "hex_accent": "#9d174d",
         "secondary": (252, 231, 243),
+        "hex_soft": "#fce7f3",
         "dark": (131, 24, 67),
         "icon": "beauty",
         "nodes": ["CLIENT CONSULT\n& PATCH TEST", "EPA / BARBICIDE\nSANITIZATION", "SECTIONING &\nCLIPPER / SHEAR", "SHADE / PREP &\nBONDING / GEL", "AFTERCARE &\nBOOKING LOG"],
@@ -274,12 +288,57 @@ def _render_lesson_schematic(theme: dict, lesson: TradeLesson, idx: int) -> Cont
     return ContentFile(buf.getvalue())
 
 
+def _render_lesson_svg(theme: dict, lesson: TradeLesson, idx: int) -> str:
+    accent = theme.get("hex_accent", "#1e293b")
+    soft = theme.get("hex_soft", "#e2e8f0")
+    header_txt = html.escape(f"{theme['short']} • {lesson.module.trade_course.get_tier_display()} • LESSON {idx:02d}")
+    title_txt = html.escape(textwrap.shorten(lesson.title, width=78, placeholder="..."))
+    sub_txt = html.escape(f"Module: {lesson.module.title} | Est. Time: {lesson.estimated_minutes} mins")
+    nodes = theme.get("nodes", ["PREPARE", "ISOLATE", "EXECUTE", "VERIFY", "HANDOVER"])
+
+    boxes_svg = []
+    start_x = 32
+    gap = 18
+    box_w = 166
+    for i, raw_label in enumerate(nodes[:5]):
+        bx = start_x + i * (box_w + gap)
+        lines = [html.escape(part) for part in raw_label.split("\n")[:2]]
+        t_spans = "".join(
+            f'<tspan x="{bx + box_w // 2}" dy="{18 if li > 0 else 0}">{ln}</tspan>'
+            for li, ln in enumerate(lines)
+        )
+        boxes_svg.append(
+            f'<rect x="{bx}" y="165" width="{box_w}" height="74" rx="8" fill="{soft}" stroke="{accent}" stroke-width="2"/>'
+            f'<text x="{bx + box_w // 2}" y="196" text-anchor="middle" font-family="Arial, sans-serif" '
+            f'font-size="12" font-weight="bold" fill="#0f172a">{t_spans}</text>'
+        )
+        if i < len(nodes[:5]) - 1:
+            ax1 = bx + box_w + 3
+            ax2 = bx + box_w + gap - 3
+            boxes_svg.append(
+                f'<line x1="{ax1}" y1="202" x2="{ax2}" y2="202" stroke="{accent}" stroke-width="2.5"/>'
+            )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-label="{title_txt}">
+  <rect x="0" y="0" width="960" height="280" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="0" y="0" width="960" height="46" rx="10" fill="{accent}"/>
+  <text x="20" y="29" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">{header_txt}</text>
+  <text x="24" y="82" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">{title_txt}</text>
+  <text x="24" y="108" font-family="Arial, sans-serif" font-size="13" fill="#475569">{sub_txt}</text>
+  {"".join(boxes_svg)}
+</svg>
+"""
+
+
 class Command(BaseCommand):
-    help = "Generates trade emblems, tier banners, and lesson schematic diagrams in MEDIA_ROOT."
+    help = "Generates trade emblems, tier banners, lesson schematic PNGs, and static SVG diagrams."
 
     def handle(self, *args, **options):
         media_root = Path(settings.MEDIA_ROOT)
         media_root.mkdir(parents=True, exist_ok=True)
+
+        static_svg_dir = Path(settings.BASE_DIR) / "vocational" / "static" / "vocational" / "diagrams"
+        static_svg_dir.mkdir(parents=True, exist_ok=True)
 
         cat_count = 0
         course_count = 0
@@ -291,7 +350,9 @@ class Command(BaseCommand):
                 {
                     "short": cat.name[:14].upper(),
                     "accent": (30, 41, 59),
+                    "hex_accent": "#1e293b",
                     "secondary": (226, 232, 240),
+                    "hex_soft": "#e2e8f0",
                     "dark": (15, 23, 42),
                     "icon": "solar",
                     "nodes": ["ASSESS", "PREPARE", "EXECUTE", "VERIFY", "HANDOVER"],
@@ -326,13 +387,24 @@ class Command(BaseCommand):
                     lesson.visual_image.save(
                         f"vocational/lessons/{course.slug}-lesson-{idx:02d}.png",
                         lesson_file,
-                        save=True,
+                        save=False,
                     )
+
+                    base_slug = slugify(lesson.title)[:60] or f"lesson-{lesson.id}"
+                    svg_filename = f"{course.slug}-{idx:02d}-{base_slug}.svg"
+                    (static_svg_dir / svg_filename).write_text(
+                        _render_lesson_svg(theme, lesson, idx),
+                        encoding="utf-8",
+                    )
+                    lesson.visual_asset_path = f"vocational/diagrams/{svg_filename}"
+                    if not lesson.visual_caption:
+                        lesson.visual_caption = f"{lesson.title} — Field Workflow & Inspection Schematic"
+                    lesson.save()
                     lesson_count += 1
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Generated media in {media_root}: "
+                f"Generated media in {media_root} and SVGs in {static_svg_dir}: "
                 f"{cat_count} trade logos, {course_count} tier banners, {lesson_count} lesson diagrams."
             )
         )

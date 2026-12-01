@@ -36,11 +36,14 @@ class TradeLessonTranslationOptions(TranslationOptions):
         "why_it_matters",
         "core_explanation",
         "step_by_step_field_guide",
+        "reference_table",
         "safety_and_traps",
         "diagram_or_visual_guide",
+        "visual_caption",
         "real_life_scenario",
         "practice_activity",
         "checkpoint_questions",
+        "structured_quiz",
     )
 
 
