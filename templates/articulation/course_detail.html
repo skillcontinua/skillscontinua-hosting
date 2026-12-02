@@ -75,4 +75,96 @@
     </div>
   </div>
 </div>
+
+<!-- Interactive Tier Quiz & Exam Readiness Scorer -->
+<div class="mt-4 pt-4 border-top" id="articulationTierQuizBox">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+    <h3 class="h6 fw-bold mb-0">{% trans "Quick Tier Assessment Check (3 Questions)" %}</h3>
+    <span id="tierQuizScoreBadge" class="badge bg-secondary">{% trans "Not Attempted" %}</span>
+  </div>
+  <p class="small text-muted mb-3">
+    {% trans "Answer all 3 questions to check readiness for this tier's checkpoint or certification exam." %}
+  </p>
+
+  <div class="mb-3 small">
+    <div class="fw-semibold mb-1">1. {% trans "What does Bottom Line Up Front (BLUF) put first when speaking?" %}</div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="tq1" id="tq1a" value="wrong">
+      <label class="form-check-label" for="tq1a">{% trans "A long personal backstory before stating the answer" %}</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="tq1" id="tq1b" value="right">
+      <label class="form-check-label" for="tq1b">{% trans "The main conclusion or action in sentence one, followed by plain reason and next steps" %}</label>
+    </div>
+  </div>
+
+  <div class="mb-3 small">
+    <div class="fw-semibold mb-1">2. {% trans "What is the best replacement for filler words ('um', 'you know') or rushing numbers?" %}</div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="tq2" id="tq2a" value="right">
+      <label class="form-check-label" for="tq2a">{% trans "A calm pause, steady breath, and crisp word endings at a controlled pace" %}</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="tq2" id="tq2b" value="wrong">
+      <label class="form-check-label" for="tq2b">{% trans "Speaking faster and dropping the last word of each sentence" %}</label>
+    </div>
+  </div>
+
+  <div class="mb-3 small">
+    <div class="fw-semibold mb-1">3. {% trans "How should structured workplace answers (STAR), quotes, or SBI feedback be delivered?" %}</div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="tq3" id="tq3a" value="wrong">
+      <label class="form-check-label" for="tq3a">{% trans "With defensive arguments or vague labels instead of facts and clear outcomes" %}</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="tq3" id="tq3b" value="right">
+      <label class="form-check-label" for="tq3b">{% trans "With clear facts, calm pacing, observable outcomes, and a confirmed next step" %}</label>
+    </div>
+  </div>
+
+  <div class="d-flex align-items-center flex-wrap gap-2">
+    <button type="button" id="submitTierQuizBtn" class="btn btn-primary btn-sm fw-bold">
+      {% trans "Check Readiness Score" %}
+    </button>
+    <span id="tierQuizFeedback" class="small text-muted"></span>
+  </div>
+</div>
+
+<script>
+(function() {
+  const btn = document.getElementById("submitTierQuizBtn");
+  const badge = document.getElementById("tierQuizScoreBadge");
+  const fb = document.getElementById("tierQuizFeedback");
+  if (!btn || !badge || !fb) return;
+
+  btn.addEventListener("click", function() {
+    let score = 0;
+    let answered = 0;
+    ["tq1", "tq2", "tq3"].forEach(function(name) {
+      const checked = document.querySelector('input[name="' + name + '"]:checked');
+      if (checked) {
+        answered += 1;
+        if (checked.value === "right") score += 1;
+      }
+    });
+
+    if (answered < 3) {
+      badge.className = "badge bg-warning text-dark";
+      badge.innerText = "Incomplete (" + answered + "/3)";
+      fb.innerText = "Please select an option for all 3 questions.";
+      return;
+    }
+
+    badge.innerText = "Score: " + score + "/3";
+    if (score >= 2) {
+      badge.className = "badge bg-success";
+      fb.innerText = "Ready for tier checkpoint & certification review.";
+    } else {
+      badge.className = "badge bg-danger";
+      fb.innerText = "Review the tier lessons and speaking drills above, then try again.";
+    }
+  });
+})();
+</script>
 {% endblock %}
+
