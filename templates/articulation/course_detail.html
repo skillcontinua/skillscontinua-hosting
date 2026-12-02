@@ -40,4 +40,39 @@
     </div>
   {% endfor %}
 </div>
+
+<!-- Tier Exam Readiness & Certification Checkpoint -->
+<div class="card border-success shadow-sm mt-4" id="articulationExamReadiness">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+      <h2 class="h5 fw-bold mb-0">{% trans "Tier Assessment, Exam Readiness & Certification" %}</h2>
+      <span class="badge bg-success">{% trans "Checkpoint Ready" %}</span>
+    </div>
+    <p class="small text-muted mb-3">
+      {% trans "Complete all 4 tier lessons, pass the end-of-tier quiz or mastery exam, and unlock your tier credential." %}
+    </p>
+    <div class="row g-3 small">
+      <div class="col-md-4">
+        <div class="border rounded p-3 h-100 bg-light">
+          <div class="fw-bold mb-1">1. {% trans "Lesson Drills & Downloads" %}</div>
+          <p class="mb-0 text-muted">{% trans "Practice speaking drills aloud and save lesson notes for offline review." %}</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="border rounded p-3 h-100 bg-light">
+          <div class="fw-bold mb-1">2. {% trans "Tier Quiz & Practical Check" %}</div>
+          <p class="mb-0 text-muted">{% trans "Demonstrate BLUF, active listening, STAR, quotes, or SBI/Teach-Back clearly." %}</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="border rounded p-3 h-100 bg-light">
+          <div class="fw-bold mb-1">3. {% trans "Certification & Transcript" %}</div>
+          <p class="mb-0 text-muted">
+            {% if course.credential_awarded %}{{ course.credential_awarded }}{% else %}{% trans "Earn tier completion recognition upon passing the assessment." %}{% endif %}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}
