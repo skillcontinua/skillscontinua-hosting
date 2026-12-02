@@ -46,90 +46,172 @@
   <div class="card-body p-4">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
       <h2 class="h5 fw-bold mb-0">{% trans "Tier Assessment, Exam Readiness & Certification" %}</h2>
-      <span class="badge bg-success">{% trans "Checkpoint Ready" %}</span>
+      <span id="transcriptOverallStatus" class="badge bg-secondary">{% trans "Awaiting Lesson Completion & Exam Score" %}</span>
     </div>
     <p class="small text-muted mb-3">
-      {% trans "Complete all 4 tier lessons, pass the end-of-tier quiz or mastery exam, and unlock your tier credential." %}
+      {% trans "Earn real credential value: download & practice every lesson drill, pass the 8-question scenario assessment (75%+), and build your verifiable tier completion record." %}
     </p>
 
     {% with first_mod=course.modules.first %}
     <div class="row g-3 small">
       <div class="col-md-4">
-        {% if first_mod and first_mod.lessons.first %}
-          <a href="{% url 'articulation:lesson_detail' course.slug first_mod.lessons.first.id %}" class="d-block border rounded p-3 h-100 bg-light text-decoration-none text-dark">
-        {% else %}
-          <a href="#articulationTierQuizBox" class="d-block border rounded p-3 h-100 bg-light text-decoration-none text-dark">
-        {% endif %}
-          <div class="fw-bold mb-1 text-primary">1. {% trans "Lesson Drills & Downloads" %} &rarr;</div>
-          <p class="mb-0 text-muted">{% trans "Practice speaking drills aloud and save lesson notes for offline review." %}</p>
-        </a>
+        <div class="border rounded p-3 h-100 bg-light d-flex flex-column justify-content-between">
+          <div>
+            <div class="fw-bold mb-1 text-primary">1. {% trans "Lesson Drills & Downloads" %}</div>
+            <p class="mb-2 text-muted">{% trans "Practice speaking drills aloud and download the complete tier study notes for offline mastery." %}</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <button type="button" id="downloadFullTierBtn" class="btn btn-success btn-sm fw-bold">
+              {% trans "Download Tier Notes (.txt)" %}
+            </button>
+            {% if first_mod and first_mod.lessons.first %}
+              <a href="{% url 'articulation:lesson_detail' course.slug first_mod.lessons.first.id %}" class="btn btn-outline-primary btn-sm">
+                {% trans "Open First Lesson" %} &rarr;
+              </a>
+            {% endif %}
+          </div>
+        </div>
       </div>
+
       <div class="col-md-4">
         <a href="#articulationTierQuizBox" class="d-block border rounded p-3 h-100 bg-light text-decoration-none text-dark">
-          <div class="fw-bold mb-1 text-primary">2. {% trans "Tier Quiz & Practical Check" %} &rarr;</div>
-          <p class="mb-0 text-muted">{% trans "Demonstrate BLUF, active listening, STAR, quotes, or SBI/Teach-Back clearly." %}</p>
+          <div class="fw-bold mb-1 text-primary">2. {% trans "Comprehensive Tier Quiz & Scenario Test" %} &rarr;</div>
+          <p class="mb-1 text-muted">{% trans "8 real-world scenario questions testing BLUF, active listening, STAR, pricing, handovers, 5-min talks, SBI & Teach-Back." %}</p>
+          <div id="transcriptQuizStatus" class="small fw-semibold text-dark mt-2">{% trans "0% assessment score (75% required)" %}</div>
         </a>
       </div>
+
       <div class="col-md-4">
-        <a href="#articulationTierQuizBox" class="d-block border rounded p-3 h-100 bg-light text-decoration-none text-dark">
-          <div class="fw-bold mb-1 text-primary">3. {% trans "Certification & Transcript" %} &rarr;</div>
-          <p class="mb-0 text-muted">
+        <a href="#articulationTranscriptSummary" class="d-block border rounded p-3 h-100 bg-light text-decoration-none text-dark">
+          <div class="fw-bold mb-1 text-primary">3. {% trans "Certification & Competency Transcript" %} &rarr;</div>
+          <p class="mb-1 text-muted">
             {% if course.credential_awarded %}{{ course.credential_awarded }}{% else %}{% trans "Earn tier completion recognition upon passing the assessment." %}{% endif %}
           </p>
+          <div id="transcriptLessonStatus" class="small fw-semibold text-dark mt-2">{% trans "0 lessons completed" %}</div>
         </a>
       </div>
     </div>
     {% endwith %}
 
-    <!-- Interactive Tier Quiz & Exam Readiness Scorer -->
+    <!-- Competency & Transcript Readiness Ledger -->
+    <div class="mt-4 p-3 rounded border bg-light small" id="articulationTranscriptSummary">
+      <div class="fw-bold text-uppercase text-secondary mb-2">{% trans "Certification & Transcript Standards" %}</div>
+      <ul class="mb-0 ps-3 text-muted">
+        <li><strong>{% trans "Lesson Mastery:" %}</strong> {% trans "Complete all lessons in this tier and record/rehearse each speaking drill aloud." %}</li>
+        <li><strong>{% trans "Scenario & Exam Standard:" %}</strong> {% trans "Score at least 75% (6/8) on the Tier Assessment Check and complete a timed real-life speaking check (interview answer, client quote, status handover, or SBI/Teach-Back walkthrough)." %}</li>
+        <li><strong>{% trans "Transcript Record:" %}</strong> {% trans "Tracks course title, tier level, target credential, lesson completion count, and assessment readiness score." %}</li>
+      </ul>
+    </div>
+
+    <!-- Comprehensive 8-Question Tier Quiz & Real-Life Scenario Test -->
     <div class="mt-4 pt-4 border-top" id="articulationTierQuizBox">
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-        <h3 class="h6 fw-bold mb-0">{% trans "Quick Tier Assessment Check (3 Questions)" %}</h3>
+        <h3 class="h6 fw-bold mb-0">{% trans "Comprehensive Tier Quiz & Real-Life Scenario Test (8 Questions — 75% Pass Target)" %}</h3>
         <span id="tierQuizScoreBadge" class="badge bg-secondary">{% trans "Not Attempted" %}</span>
       </div>
       <p class="small text-muted mb-3">
-        {% trans "Answer all 3 questions to check readiness for this tier's checkpoint or certification exam." %}
+        {% trans "Designed to test retention across real speaking situations—not just definitions." %}
       </p>
 
       <div class="mb-3 small">
-        <div class="fw-semibold mb-1">1. {% trans "What does Bottom Line Up Front (BLUF) put first when speaking?" %}</div>
+        <div class="fw-semibold mb-1">1. {% trans "Scenario (Client Quote): A customer asks what is wrong and how much it costs. What is the clearest BLUF opening?" %}</div>
         <div class="form-check">
           <input class="form-check-input" type="radio" name="tq1" id="tq1a" value="wrong">
-          <label class="form-check-label" for="tq1a">{% trans "A long personal backstory before stating the answer" %}</label>
+          <label class="form-check-label" for="tq1a">{% trans "Spend 3 minutes listing every part you checked before mentioning repair options or cost" %}</label>
         </div>
         <div class="form-check">
           <input class="form-check-input" type="radio" name="tq1" id="tq1b" value="right">
-          <label class="form-check-label" for="tq1b">{% trans "The main conclusion or action in sentence one, followed by plain reason and next steps" %}</label>
+          <label class="form-check-label" for="tq1b">{% trans "State the fix, timeline, and price clearly in sentence one, explain the reason in plain words, and confirm next steps" %}</label>
         </div>
       </div>
 
       <div class="mb-3 small">
-        <div class="fw-semibold mb-1">2. {% trans "What is the best replacement for filler words ('um', 'you know') or rushing numbers?" %}</div>
+        <div class="fw-semibold mb-1">2. {% trans "Scenario (Numbers & Pacing): You are stating a fee, measurement, or deadline to someone who might mishear." %}</div>
         <div class="form-check">
           <input class="form-check-input" type="radio" name="tq2" id="tq2a" value="right">
-          <label class="form-check-label" for="tq2a">{% trans "A calm pause, steady breath, and crisp word endings at a controlled pace" %}</label>
+          <label class="form-check-label" for="tq2a">{% trans "Slow down slightly, release word endings crisply, and pause 1 second instead of using filler words" %}</label>
         </div>
         <div class="form-check">
           <input class="form-check-input" type="radio" name="tq2" id="tq2b" value="wrong">
-          <label class="form-check-label" for="tq2b">{% trans "Speaking faster and dropping the last word of each sentence" %}</label>
+          <label class="form-check-label" for="tq2b">{% trans "Speed up so you finish faster and drop the last consonant of numbers" %}</label>
         </div>
       </div>
 
       <div class="mb-3 small">
-        <div class="fw-semibold mb-1">3. {% trans "How should structured workplace answers (STAR), quotes, or SBI feedback be delivered?" %}</div>
+        <div class="fw-semibold mb-1">3. {% trans "Scenario (Vocal Authority): You state a clear fact or commitment in a meeting or interview." %}</div>
         <div class="form-check">
           <input class="form-check-input" type="radio" name="tq3" id="tq3a" value="wrong">
-          <label class="form-check-label" for="tq3a">{% trans "With defensive arguments or vague labels instead of facts and clear outcomes" %}</label>
+          <label class="form-check-label" for="tq3a">{% trans "Raise your pitch at the end of every sentence like a question ('uptalk')" %}</label>
         </div>
         <div class="form-check">
           <input class="form-check-input" type="radio" name="tq3" id="tq3b" value="right">
-          <label class="form-check-label" for="tq3b">{% trans "With clear facts, calm pacing, observable outcomes, and a confirmed next step" %}</label>
+          <label class="form-check-label" for="tq3b">{% trans "Stress the key action/outcome word and settle pitch calmly downward at the end of the statement" %}</label>
+        </div>
+      </div>
+
+      <div class="mb-3 small">
+        <div class="fw-semibold mb-1">4. {% trans "Scenario (Client Intake): A client gives a long, hurried explanation of a problem with two constraints." %}</div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="tq4" id="tq4a" value="right">
+          <label class="form-check-label" for="tq4a">{% trans "Listen to the full point, pause 1 beat, paraphrase key requirements back, and ask one focused question at a time" %}</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="tq4" id="tq4b" value="wrong">
+          <label class="form-check-label" for="tq4b">{% trans "Interrupt mid-sentence to pitch a solution before hearing the deadline or budget" %}</label>
+        </div>
+      </div>
+
+      <div class="mb-3 small">
+        <div class="fw-semibold mb-1">5. {% trans "Scenario (Job Interview): You have ~60 seconds to answer a behavioral or problem-solving question." %}</div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="tq5" id="tq5a" value="wrong">
+          <label class="form-check-label" for="tq5a">{% trans "Spend 45 seconds on backstory, say 'we' for everything, and stop before sharing the result" %}</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="tq5" id="tq5b" value="right">
+          <label class="form-check-label" for="tq5b">{% trans "Keep Situation & Task brief, clearly state your Action ('I...'), and finish with a concrete Result" %}</label>
+        </div>
+      </div>
+
+      <div class="mb-3 small">
+        <div class="fw-semibold mb-1">6. {% trans "Scenario (Price or Scope Objection): A client pushes back on cost or asks you to skip a standard step." %}</div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="tq6" id="tq6a" value="right">
+          <label class="form-check-label" for="tq6a">{% trans "Acknowledge calmly, clarify scope/quality/safety value, and offer transparent options without cutting safety" %}</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="tq6" id="tq6b" value="wrong">
+          <label class="form-check-label" for="tq6b">{% trans "Apologize repeatedly and immediately drop safety or testing checks to win approval" %}</label>
+        </div>
+      </div>
+
+      <div class="mb-3 small">
+        <div class="fw-semibold mb-1">7. {% trans "Scenario (Shift Handover & Presentations): You are handing over work or closing a presentation." %}</div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="tq7" id="tq7a" value="wrong">
+          <label class="form-check-label" for="tq7a">{% trans "Say 'still working on it' or trail off with 'so yeah, that's basically it'" %}</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="tq7" id="tq7b" value="right">
+          <label class="form-check-label" for="tq7b">{% trans "Cover Done, Blockers/Risks, and Next Action—or close a talk with a clear takeaway and Call to Action" %}</label>
+        </div>
+      </div>
+
+      <div class="mb-3 small">
+        <div class="fw-semibold mb-1">8. {% trans "Scenario (Feedback & Teaching Others): Correcting a mistake or training a junior learner." %}</div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="tq8" id="tq8a" value="right">
+          <label class="form-check-label" for="tq8a">{% trans "Use objective Situation-Behavior-Impact (SBI) and verify understanding with Teach-Back rather than only asking 'Do you get it?'" %}</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="tq8" id="tq8b" value="wrong">
+          <label class="form-check-label" for="tq8b">{% trans "Use personal labels in public and assume silence means full mastery" %}</label>
         </div>
       </div>
 
       <div class="d-flex align-items-center flex-wrap gap-2">
         <button type="button" id="submitTierQuizBtn" class="btn btn-primary btn-sm fw-bold">
-          {% trans "Check Readiness Score" %}
+          {% trans "Submit 8-Question Assessment" %}
         </button>
         <button type="button" id="printSummaryBtn" class="btn btn-outline-secondary btn-sm" onclick="window.print()">
           {% trans "Print / Save Summary" %}
@@ -138,6 +220,7 @@
       </div>
     </div>
   </div>
+</div>
 </div>
 
 <script>
@@ -177,5 +260,6 @@
 })();
 </script>
 {% endblock %}
+
 
 
