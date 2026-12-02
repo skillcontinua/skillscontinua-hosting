@@ -1,5 +1,5 @@
-<!-- C:\hosting\skillscontinua_hosting\templates\articulation\lesson_detail.html -->
 {% extends "base.html" %}
+<!-- C:\hosting\skillscontinua_hosting\templates\articulation\lesson_detail.html -->
 {% load i18n %}
 
 {% block content %}
@@ -14,11 +14,53 @@
 
   <div class="card shadow-sm mb-4">
     <div class="card-body p-4">
-      <div class="d-flex justify-content-between align-items-center mb-2">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
         <span class="badge bg-primary">{{ lesson.module.title }}</span>
-        <span class="text-muted small">{{ lesson.estimated_minutes }} {% trans "mins" %}</span>
+        <div class="d-flex align-items-center gap-2">
+          {% if lesson.is_free_preview or course.is_free_tier %}
+            <span class="badge bg-success">{% trans "Free Lesson" %}</span>
+          {% endif %}
+          <span class="text-muted small">{{ lesson.estimated_minutes }} {% trans "mins" %}</span>
+        </div>
       </div>
       <h1 class="h3 fw-bold mb-3">{{ lesson.title }}</h1>
+
+      <!-- Video Tutorial Section (renders cleanly when video_url is added; provides structured audio/mirror studio fallback when blank) -->
+      <div class="card bg-dark text-white border-0 shadow-sm my-4">
+        <div class="card-body p-3 p-md-4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-warning text-dark fw-bold">{% trans "Guided Demonstration & Vocal Studio" %}</span>
+            <small class="text-white-50">{% trans "Low-Bandwidth Friendly" %}</small>
+          </div>
+          {% if lesson.video_url %}
+            <div class="ratio ratio-16x9 rounded overflow-hidden bg-black">
+              {% if lesson.is_direct_video_file %}
+                <video controls preload="metadata" class="w-100 h-100">
+                  <source src="{{ lesson.video_url }}">
+                  {% trans "Your browser does not support embedded video playback." %}
+                </video>
+              {% else %}
+                <iframe
+                  src="{{ lesson.embed_video_url }}"
+                  title="{{ lesson.title }}"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              {% endif %}
+            </div>
+            {% if lesson.video_caption %}
+              <p class="small text-white-50 mb-0 mt-2">{{ lesson.video_caption }}</p>
+            {% endif %}
+          {% else %}
+            <p class="small text-light mb-2">
+              {% trans "No external video required: use your phone voice recorder and a mirror to complete the timed vocal drill below, or attach a YouTube/Vimeo/MP4 tutorial link in Admin." %}
+            </p>
+            <div class="small text-warning">
+              {% trans "Self-Check Routine: 1) Read aloud once at normal speed -> 2) Record at 85% speed with crisp consonant endings -> 3) Play back and score clarity." %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
 
       <h2 class="h5 fw-bold mt-4">{% trans "Learning Objectives" %}</h2>
       <div style="white-space: pre-line;">{{ lesson.learning_objectives }}</div>
@@ -28,6 +70,13 @@
 
       <h2 class="h5 fw-bold mt-4">{% trans "Core Explanation" %}</h2>
       <div style="white-space: pre-line;">{{ lesson.core_explanation }}</div>
+
+      {% if lesson.visual_diagram_code %}
+        <div class="bg-light border rounded p-3 mt-4">
+          <div class="small fw-bold text-uppercase text-secondary mb-1">{% trans "Delivery Structure Flow" %}</div>
+          <pre class="mb-0 small text-dark" style="white-space: pre-wrap;">{{ lesson.visual_diagram_code }}</pre>
+        </div>
+      {% endif %}
 
       <h2 class="h5 fw-bold mt-4">{% trans "Step-by-Step Practice Guide" %}</h2>
       <div style="white-space: pre-line;">{{ lesson.step_by_step_guide }}</div>
@@ -63,16 +112,24 @@
         <h2 class="h5 fw-bold mt-4">{% trans "Checkpoint Questions" %}</h2>
         <div style="white-space: pre-line;">{{ lesson.checkpoint_questions }}</div>
       {% endif %}
+
+      {% if course.course_glossary_overview %}
+        <div class="border-top pt-3 mt-4 small text-muted">
+          <strong>{% trans "Course Key Terms:" %}</strong> {{ course.course_glossary_overview }}
+        </div>
+      {% endif %}
     </div>
   </div>
 
-  <div class="d-flex justify-content-between">
+  <div class="d-flex justify-content-between gap-2 flex-wrap">
     {% if prev_lesson %}
       <a href="{% url 'articulation:lesson_detail' course.slug prev_lesson.id %}" class="btn btn-outline-secondary">
         &larr; {{ prev_lesson.title }}
       </a>
     {% else %}
-      <span></span>
+      <a href="{% url 'articulation:course_detail' course.slug %}" class="btn btn-outline-secondary">
+        &larr; {% trans "Back to Course Overview" %}
+      </a>
     {% endif %}
     {% if next_lesson %}
       <a href="{% url 'articulation:lesson_detail' course.slug next_lesson.id %}" class="btn btn-primary">
