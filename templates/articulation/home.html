@@ -60,8 +60,10 @@
         <option value="GBP">GBP (£)</option>
         <option value="KES">KES (KSh)</option>
         <option value="ZAR">ZAR (R)</option>
+        <option value="CFA">CFA (CFA Franc — West/Central Africa)</option>
       </select>
     </div>
+    <div class="w-100 small text-muted mt-1">{% trans "Final billing currency is determined by your bank and debit/credit card provider at checkout." %}</div>
   </div>
 </div>
 
@@ -77,7 +79,8 @@
     EUR: { symbol: "€", rate: 0.00057, label: "EUR" },
     GBP: { symbol: "£", rate: 0.00049, label: "GBP" },
     KES: { symbol: "KSh ", rate: 0.08, label: "KES" },
-    ZAR: { symbol: "R ", rate: 0.011, label: "ZAR" }
+    ZAR: { symbol: "R ", rate: 0.011, label: "ZAR" },
+    CFA: { symbol: "CFA ", rate: 0.38, label: "CFA" }
   };
 
   function formatAmount(ngnAmount, currKey) {
@@ -136,3 +139,4 @@
 })();
 </script>
 {% endblock %}
+
