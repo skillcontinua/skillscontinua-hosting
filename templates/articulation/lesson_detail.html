@@ -184,4 +184,71 @@
   });
 })();
 </script>
+
+<!-- Interactive Self-Check & Completion Tracker -->
+<div class="card border-primary shadow-sm mt-4" id="lessonSelfCheckCard">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+      <h2 class="h5 fw-bold mb-0">{% trans "Quick Retention Check & Completion" %}</h2>
+      <span id="lessonDoneBadge" class="badge bg-secondary">{% trans "In Progress" %}</span>
+    </div>
+    <p class="small text-muted mb-3">
+      {% trans "Before moving on, confirm your recall and mark this lesson completed." %}
+    </p>
+    <div class="form-check mb-2">
+      <input class="form-check-input" type="checkbox" id="chkSpeakAloud">
+      <label class="form-check-label" for="chkSpeakAloud">
+        {% trans "I practiced the speaking drill out loud and checked my pacing/clarity." %}
+      </label>
+    </div>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" id="chkRecallPoint">
+      <label class="form-check-label" for="chkRecallPoint">
+        {% trans "I can state the main takeaway of this lesson in my own words." %}
+      </label>
+    </div>
+    <button type="button" id="markLessonCompleteBtn" class="btn btn-success btn-sm fw-bold">
+      {% trans "Mark Lesson Completed" %}
+    </button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const storageKey = "sc_articulation_done_{{ course.slug }}_{{ lesson.id }}";
+  const btn = document.getElementById("markLessonCompleteBtn");
+  const badge = document.getElementById("lessonDoneBadge");
+  const chk1 = document.getElementById("chkSpeakAloud");
+  const chk2 = document.getElementById("chkRecallPoint");
+
+  function setDoneUI(done) {
+    if (!badge || !btn) return;
+    if (done) {
+      badge.className = "badge bg-success";
+      badge.innerText = "Completed";
+      btn.innerText = "Completed (Click to Undo)";
+      if (chk1) chk1.checked = true;
+      if (chk2) chk2.checked = true;
+    } else {
+      badge.className = "badge bg-secondary";
+      badge.innerText = "In Progress";
+      btn.innerText = "Mark Lesson Completed";
+    }
+  }
+
+  if (btn) {
+    setDoneUI(localStorage.getItem(storageKey) === "1");
+    btn.addEventListener("click", function() {
+      const nextState = localStorage.getItem(storageKey) !== "1";
+      if (nextState) {
+        localStorage.setItem(storageKey, "1");
+      } else {
+        localStorage.removeItem(storageKey);
+      }
+      setDoneUI(nextState);
+    });
+  }
+})();
+</script>
 {% endblock %}
+
