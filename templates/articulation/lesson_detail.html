@@ -250,5 +250,72 @@
   }
 })();
 </script>
+
+<script>
+(function() {
+  const dlBtn = document.getElementById("downloadLessonNotesBtn");
+  if (!dlBtn) return;
+
+  dlBtn.addEventListener("click", function() {
+    const title = {{ lesson.title|escapejs }};
+    const moduleTitle = {{ lesson.module.title|escapejs }};
+    const objectives = {{ lesson.learning_objectives|default:""|escapejs }};
+    const whyItMatters = {{ lesson.why_it_matters|default:""|escapejs }};
+    const explanation = {{ lesson.core_explanation|default:""|escapejs }};
+    const guide = {{ lesson.step_by_step_guide|default:""|escapejs }};
+    const drill = {{ lesson.speaking_exercise|default:""|escapejs }};
+    const traps = {{ lesson.safety_and_traps|default:""|escapejs }};
+    const scenario = {{ lesson.real_life_scenario|default:""|escapejs }};
+    const activity = {{ lesson.practice_activity|default:""|escapejs }};
+    const checkpoints = {{ lesson.checkpoint_questions|default:""|escapejs }};
+
+    const content = [
+      "SKILL CONTINUA — ARTICULATION & COMMUNICATION",
+      "==========================================",
+      "Module: " + moduleTitle,
+      "Lesson: " + title,
+      "",
+      "LEARNING OBJECTIVES",
+      objectives,
+      "",
+      "WHY IT MATTERS",
+      whyItMatters,
+      "",
+      "CORE EXPLANATION",
+      explanation,
+      "",
+      "STEP-BY-STEP PRACTICE GUIDE",
+      guide,
+      "",
+      "VOCAL & SPEAKING DRILL",
+      drill,
+      "",
+      "COMMON TRAPS TO AVOID",
+      traps,
+      "",
+      "REAL-LIFE SCENARIO",
+      scenario,
+      "",
+      "HANDS-ON PRACTICE ACTIVITY",
+      activity,
+      "",
+      "CHECKPOINT QUESTIONS",
+      checkpoints
+    ].join("\n");
+
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const safeSlug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    a.href = url;
+    a.download = (safeSlug || "articulation-lesson") + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+})();
+</script>
 {% endblock %}
+
 
