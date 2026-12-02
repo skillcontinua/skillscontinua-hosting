@@ -8,12 +8,12 @@ from articulation.models import (
 
 
 class Command(BaseCommand):
-    help = "Seeds comprehensive Universal Articulation & Communication courses across Tiers 1, 2, and 3."
+    help = "Seeds 12 comprehensive Articulation lessons (4 per tier across Tiers 1, 2, and 3)."
 
     def handle(self, *args, **options):
         curriculum = [
             # =================================================================
-            # TIER 1: UNIVERSAL FOUNDATION (FREE ACCESS FOR ALL LEARNERS)
+            # TIER 1: UNIVERSAL FOUNDATION (4 LESSONS — FREE ACCESS)
             # =================================================================
             {
                 "slug": "articulation-foundation-clarity",
@@ -30,278 +30,236 @@ class Command(BaseCommand):
                     "description": (
                         "FREE UNIVERSAL COURSE: Open to every learner on SkillsContinua. "
                         "Build crisp diction, controlled pacing, calm breath support, active listening, "
-                        "and clear everyday explanations for interviews, clients, classrooms, and teams."
+                        "and clear everyday explanations across 4 foundational lessons."
                     ),
                     "communication_focus": (
-                        "1. Crisp consonant articulation and audible diaphragmatic projection.\n"
-                        "2. Controlled speaking pace (130-150 WPM) with intentional pauses.\n"
-                        "3. Structuring explanations clearly using Bottom Line Up Front (BLUF).\n"
-                        "4. Active listening, summarizing, and Teach-Back confirmation."
+                        "1. Breath support, crisp consonant endings, and calm pacing.\n"
+                        "2. Downward statement inflection, keyword stress, and warm openings.\n"
+                        "3. Bottom Line Up Front (BLUF) and plain-language explanations.\n"
+                        "4. Active listening, paraphrasing, and targeted questioning."
                     ),
                     "required_tools": (
                         "Quiet Practice Space, Smartphone Voice Recorder, Mirror, Notebook & Pen, Glass of Water"
                     ),
                     "safety_guidelines": (
-                        "1. Protect personal and client privacy—omit real phone numbers, addresses, or confidential records in practice recordings.\n"
-                        "2. Stay hydrated and avoid straining your throat; project from diaphragmatic breath rather than shouting."
+                        "1. Protect personal and client privacy in practice recordings.\n"
+                        "2. Hydrate and speak from breath support rather than straining your throat."
                     ),
                     "field_tips_summary": (
-                        "Slow down by 15% when stating numbers, prices, names, or safety steps, "
-                        "and replace filler words ('um', 'like', 'you know') with a calm 1-second pause."
+                        "Slow down when stating numbers, prices, or instructions, and replace filler words "
+                        "with a calm 1-second pause."
                     ),
                     "course_glossary_overview": (
-                        "Diction, Diaphragmatic Breathing, Pacing (WPM), Inflection, BLUF (Bottom Line Up Front), "
-                        "Active Listening, Paraphrasing, and Teach-Back Confirmation."
+                        "Diction, Diaphragmatic Breathing, Pacing, Downward Inflection, BLUF, "
+                        "Active Listening, Paraphrasing, and Teach-Back."
                     ),
                     "is_featured": True,
                 },
                 "modules": [
                     {
                         "order": 1,
-                        "title": "Module 1: Vocal Mechanics, Diction & Intentional Pacing",
+                        "title": "Module 1: Vocal Mechanics, Diction & Vocal Presence",
                         "tier": "tier_1",
-                        "summary": "Breath support, consonant clarity, pacing control, and eliminating filler words.",
+                        "summary": "Breath control, crisp consonant articulation, pacing, and expressive stress.",
                         "lessons": [
                             {
                                 "order": 1,
                                 "title": "Lesson 1: Breath Support, Crisp Diction & Pacing Control",
-                                "estimated_minutes": 35,
+                                "estimated_minutes": 30,
                                 "is_free_preview": True,
                                 "learning_objectives": (
-                                    "- Maintain upright posture and steady diaphragmatic breath support while speaking.\n"
-                                    "- Pronounce final consonants clearly so numbers, terms, and instructions are unmistakable.\n"
-                                    "- Use 1-second pauses instead of filler words when transitioning between points."
+                                    "- Maintain steady breath support from start to finish of every sentence.\n"
+                                    "- Articulate final consonants cleanly so numbers and words are unmistakable.\n"
+                                    "- Replace filler words with a calm 1-second pause."
                                 ),
                                 "why_it_matters": (
-                                    "Whether you are explaining a repair quote, answering an interview question, or teaching a class, "
-                                    "clear diction and steady pacing build immediate trust and prevent costly misunderstandings."
+                                    "Clear word endings and steady pacing prevent costly misunderstandings in quotes, "
+                                    "interviews, and everyday instructions."
                                 ),
                                 "core_explanation": (
-                                    "Articulation is physical clarity—how cleanly your breath, tongue, lips, and jaw shape each word.\n\n"
-                                    "THREE CORE DELIVERY HABITS:\n"
-                                    "1. Breath Support: Inhale steadily before speaking so your voice stays strong through the last word.\n"
-                                    "2. Consonant Release: Finish word endings (-t, -d, -k, -p, -s), especially on numbers ('15' vs '50') and technical terms.\n"
-                                    "3. Strategic Pauses: Pause 1 full second after key facts instead of filling silence with 'um' or 'you know'."
+                                    "Articulation is physical clarity—shaping breath, tongue, lips, and jaw cleanly.\n"
+                                    "1. Breathe calmly before speaking so your voice holds strength to the last word.\n"
+                                    "2. Release word endings clearly on numbers and key nouns.\n"
+                                    "3. Pause 1 full second instead of saying 'um', 'uh', or 'you know'."
                                 ),
                                 "visual_diagram_code": (
-                                    "Upright Posture & Steady Inhale\n"
-                                    "   --> Crisp Consonant Release (-t, -d, -k, -p, -s)\n"
-                                    "   --> Measured Pace (130-150 WPM)\n"
-                                    "   --> 1-Second Pause & Listener Check"
+                                    "Steady Breath --> Crisp Word Endings --> Controlled Pace --> 1-Second Pause"
                                 ),
                                 "step_by_step_guide": (
-                                    "1. Stand or sit upright with relaxed shoulders and take a slow 4-second inhale.\n"
-                                    "2. Record yourself reading a 3-sentence introduction and a price/measurement quote at normal speed.\n"
-                                    "3. Listen back and circle every rushed number, dropped word ending, or filler word.\n"
-                                    "4. Re-record at 85% speed, pausing 1 full second after every sentence.\n"
-                                    "5. Compare both recordings to verify every word and digit is effortless to understand."
+                                    "1. Sit or stand tall with relaxed shoulders and take a calm breath.\n"
+                                    "2. Record a 30-second statement containing numbers and time estimates.\n"
+                                    "3. Listen back, spot rushed phrases or dropped endings, and re-record at 85% speed."
                                 ),
                                 "safety_and_traps": (
-                                    "- TRAP (Trailing Off at Sentence End): Dropping volume on the final word hides key numbers and conditions.\n"
-                                    "- TRAP (Rushing Under Nervousness): Fast speech makes listeners work harder and reduces perceived confidence.\n"
-                                    "- TRAP (Throat Strain): Push air smoothly from your diaphragm instead of forcing volume from your throat."
+                                    "- TRAP (Trailing Off): Dropping volume at the end of a sentence.\n"
+                                    "- TRAP (Rushing Under Pressure): Speaking too fast for the listener to catch numbers."
                                 ),
                                 "real_life_scenario": (
-                                    "During a phone consultation or job interview, a candidate speaks rapidly and blurs figures. "
-                                    "By slowing down 15%, finishing consonants, and pausing after each point, the listener follows "
-                                    "every detail on the first hearing."
+                                    "Giving a clear time and cost estimate over the phone so the listener hears every digit cleanly."
                                 ),
                                 "practice_activity": (
-                                    "Record a 45-second voice note stating your name, what you do, and three clear steps "
-                                    "for completing a task in your field. Re-record until zero digits or endings are blurred."
+                                    "Record two versions of a 30-second service or study summary and compare clarity."
                                 ),
                                 "speaking_exercise": (
-                                    "Read aloud twice—first slowly with crisp endings, second at conversational pace:\n"
-                                    "'Good morning. Today's inspection takes thirty minutes, costs fifteen thousand, and includes a written safety check.'"
+                                    "Read aloud clearly: 'Good morning. Today's check takes thirty minutes, costs fifteen thousand, and includes a written summary.'"
                                 ),
                                 "reflection_prompt": (
-                                    "Which specific sounds, word endings, or filler words did you notice most when playing back your first recording?"
+                                    "Which word endings or numbers tend to blur when you speak quickly?"
                                 ),
                                 "checkpoint_questions": (
-                                    "1. Why should you slow down when stating numbers, prices, or safety rules?\n"
-                                    "2. What should replace filler words like 'um' or 'you know' when pausing to think?\n"
-                                    "3. How does posture affect vocal projection?"
+                                    "1. Why is a 1-second pause stronger than a filler word?\n"
+                                    "2. What happens when you drop volume on the final word of a sentence?"
                                 ),
                             },
                             {
                                 "order": 2,
                                 "title": "Lesson 2: Vocal Stress, Tone Warmth & Confident Openings",
-                                "estimated_minutes": 35,
+                                "estimated_minutes": 30,
                                 "is_free_preview": True,
                                 "learning_objectives": (
-                                    "- Use downward inflection on statements to sound decisive rather than uncertain.\n"
-                                    "- Stress the single most important keyword in each sentence.\n"
-                                    "- Deliver a calm, confident 15-second greeting and self-introduction."
+                                    "- Land statements with calm downward inflection rather than rising pitch.\n"
+                                    "- Emphasize the key action or outcome word in each sentence.\n"
+                                    "- Deliver a warm, steady 15-second self-introduction."
                                 ),
                                 "why_it_matters": (
-                                    "Ending every statement with a rising pitch ('uptalk') makes facts sound like guesses. "
-                                    "Controlled inflection and keyword stress signal competence, warmth, and reliability."
+                                    "Ending statements with upward pitch makes facts sound uncertain; clear stress and warmth "
+                                    "build immediate rapport and confidence."
                                 ),
                                 "core_explanation": (
-                                    "How you emphasize words guides the listener's attention:\n\n"
-                                    "1. Downward Inflection for Facts: Let your pitch settle slightly downward at the end of declarative sentences.\n"
-                                    "2. Keyword Emphasis: Highlight the action, deadline, or figure ('The battery must be disconnected BEFORE opening the cover').\n"
-                                    "3. Warmth + Clarity: Relax your jaw and smile slightly during greetings so your tone sounds welcoming rather than abrupt."
+                                    "1. Use downward pitch at the end of factual statements.\n"
+                                    "2. Stress one key word per sentence to guide listener focus.\n"
+                                    "3. Keep jaw tension low and tone welcoming when opening a conversation."
                                 ),
                                 "visual_diagram_code": (
-                                    "Warm Greeting (Level Tone)\n"
-                                    "   --> Stress Key Action / Number\n"
-                                    "   --> Downward Pitch Finish (Decisive Close)"
+                                    "Warm Opening --> Key Word Stress --> Steady Mid-Range --> Downward Statement Finish"
                                 ),
                                 "step_by_step_guide": (
-                                    "1. Write a 3-sentence introduction: who you are, what problem you solve, and how you help.\n"
-                                    "2. Underline one keyword in each sentence.\n"
-                                    "3. Practice saying each sentence aloud with a slight downward pitch on the final word.\n"
-                                    "4. Record yourself and verify you do not sound like you are asking a question when stating a fact."
+                                    "1. Write a 3-sentence introduction stating who you are and how you help.\n"
+                                    "2. Underline one key word in each sentence.\n"
+                                    "3. Speak aloud with a slight downward settle at the end of each sentence."
                                 ),
                                 "safety_and_traps": (
-                                    "- TRAP (Uptalk on Statements): Rising pitch at the end of a quote or answer undermines authority.\n"
-                                    "- TRAP (Monotone Delivery): Flat rhythm causes listeners to tune out within 20 seconds."
+                                    "- TRAP (Uptalk on Facts): Making statements sound like questions.\n"
+                                    "- TRAP (Flat Monotone): Lacking contrast so key points blend together."
                                 ),
                                 "real_life_scenario": (
-                                    "Two applicants give the exact same qualification summary. The one who uses steady volume, "
-                                    "stresses key outcomes, and closes sentences with calm downward inflection sounds far more prepared."
+                                    "Greeting a client, interviewer, or team member at the start of a meeting."
                                 ),
                                 "practice_activity": (
-                                    "Record a 20-second introduction for a client or employer, emphasizing three underlined keywords "
-                                    "and landing firmly on the final word of each sentence."
+                                    "Record a 20-second introduction three times, shifting stress across your key words."
                                 ),
                                 "speaking_exercise": (
-                                    "Say this sentence three times, shifting emphasis to the capitalized word each time:\n"
-                                    "1) 'WE can finish the installation before noon.'\n"
-                                    "2) 'We CAN finish the installation before noon.'\n"
-                                    "3) 'We can finish the installation BEFORE NOON.'"
+                                    "Say aloud: 'WE can finish the setup BEFORE NOON, and I will confirm once tested.'"
                                 ),
                                 "reflection_prompt": (
-                                    "When you feel nervous, does your pitch rise at the end of sentences or drop too low to hear?"
+                                    "Does your voice rise at the end of sentences when you feel nervous?"
                                 ),
                                 "checkpoint_questions": (
-                                    "1. What impression does rising pitch ('uptalk') create on declarative statements?\n"
-                                    "2. How does stressing one keyword per sentence help a listener?"
+                                    "1. How does downward inflection change how a statement lands?\n"
+                                    "2. Why stress only one main word per sentence?"
                                 ),
                             },
                         ],
                     },
                     {
                         "order": 2,
-                        "title": "Module 2: Structured Explanations (BLUF) & Active Listening",
+                        "title": "Module 2: Structured Clarity (BLUF) & Active Listening",
                         "tier": "tier_1",
-                        "summary": "Leading with the main point, translating jargon, and confirming mutual understanding.",
+                        "summary": "Leading with the main point, plain language, active listening, and confirmation.",
                         "lessons": [
                             {
-                                "order": 1,
+                                "order": 3,
                                 "title": "Lesson 3: Bottom Line Up Front (BLUF) & Plain-Language Clarity",
-                                "estimated_minutes": 40,
+                                "estimated_minutes": 30,
                                 "is_free_preview": True,
                                 "learning_objectives": (
-                                    "- Lead every explanation with the Bottom Line Up Front (BLUF) in one clear sentence.\n"
-                                    "- Translate specialist jargon into plain, everyday outcomes.\n"
-                                    "- Confirm mutual agreement using a concise Teach-Back question."
+                                    "- State the Bottom Line Up Front in the very first sentence.\n"
+                                    "- Translate technical terms or jargon into plain everyday impact.\n"
+                                    "- Close with a clear next step and confirmation check."
                                 ),
                                 "why_it_matters": (
-                                    "People remember the first sentence best. Leading with your conclusion before supporting details "
-                                    "saves time, prevents confusion, and helps clients, supervisors, and peers make fast decisions."
+                                    "Listeners grasp and remember the first point best—leading with your conclusion saves time "
+                                    "and prevents confusion."
                                 ),
                                 "core_explanation": (
-                                    "Use the 3-step BLUF pattern whenever giving an update, diagnosis, or recommendation:\n\n"
-                                    "1. Bottom Line (1 Sentence): State the main conclusion or action immediately.\n"
-                                    "2. Plain Reason (1-2 Sentences): Explain why it matters in everyday language.\n"
-                                    "3. Next Step & Confirmation: State exact cost/time/action and ask a confirming question."
+                                    "1. BLUF First: Give the core answer or recommendation right away.\n"
+                                    "2. Plain Why: Explain the reason in simple, everyday words.\n"
+                                    "3. Next Step & Check: State what happens next and ask to confirm."
                                 ),
                                 "visual_diagram_code": (
-                                    "1. Bottom Line First (1 Sentence)\n"
-                                    "   --> 2. Plain-Language Reason\n"
-                                    "   --> 3. Action, Cost & Timeline\n"
-                                    "   --> 4. Confirm Understanding"
+                                    "1. Bottom Line (Sentence 1) --> 2. Plain Reason --> 3. Next Step & Confirmation"
                                 ),
                                 "step_by_step_guide": (
-                                    "1. Write down the single main takeaway the listener needs first.\n"
-                                    "2. Deliver that takeaway in sentence one without backstory or apologies.\n"
-                                    "3. Explain the cause or benefit in plain words, pairing any technical term with a simple comparison.\n"
-                                    "4. State the exact next step, timeline, and cost (if applicable).\n"
-                                    "5. Ask a confirming question such as: 'Does that plan and timeline work for you?'"
+                                    "1. Identify the single conclusion your listener needs first.\n"
+                                    "2. Speak that conclusion in sentence one before giving background details.\n"
+                                    "3. Pair any technical word with a simple everyday comparison."
                                 ),
                                 "safety_and_traps": (
-                                    "- TRAP (Burying the Lead): Giving a long technical history before saying whether the problem is solved.\n"
-                                    "- TRAP (Unexplained Acronyms): Using specialist codes without translating them into practical impact.\n"
-                                    "- TRAP (Assuming Silence Means Agreement): Always ask for explicit confirmation before proceeding."
+                                    "- TRAP (Burying the Lead): Long backstory before stating the answer.\n"
+                                    "- TRAP (Jargon Overload): Unexplained terms that confuse non-specialists."
                                 ),
                                 "real_life_scenario": (
-                                    "Instead of reciting technical fault codes to a waiting customer, a technician says: "
-                                    "'We can restore full power today in one hour by replacing the worn connector for ₦12,000. Shall I go ahead?' "
-                                    "The customer understands immediately and approves."
+                                    "Explaining a fault diagnosis, schedule change, or solution clearly to a client or supervisor."
                                 ),
                                 "practice_activity": (
-                                    "Take three technical terms from your study track or trade and rewrite each into a 2-sentence "
-                                    "BLUF explanation that anyone outside your field can understand immediately."
+                                    "Rewrite two technical explanations into a 3-sentence BLUF format and speak them aloud."
                                 ),
                                 "speaking_exercise": (
-                                    "Deliver a 30-second BLUF update aloud explaining a delay or repair recommendation "
-                                    "without using a single filler word or unexplained acronym."
+                                    "Say aloud: 'We can restore full power today in one hour by replacing the worn connector for twelve thousand naira. Does that timing work for you?'"
                                 ),
                                 "reflection_prompt": (
-                                    "In your daily conversations, do you tend to start with background details or with the main point? How can BLUF improve your next update?"
+                                    "Where do you tend to bury your main point in long background explanations?"
                                 ),
                                 "checkpoint_questions": (
-                                    "1. What belongs in the very first sentence of a BLUF explanation?\n"
-                                    "2. How should you handle technical terms when speaking to a non-specialist?\n"
-                                    "3. Why close an explanation with a confirming question?"
+                                    "1. What goes in sentence one of a BLUF response?\n"
+                                    "2. How should you explain technical terms to a general listener?"
                                 ),
                             },
                             {
-                                "order": 2,
+                                "order": 4,
                                 "title": "Lesson 4: Active Listening, Paraphrasing & Accurate Questioning",
-                                "estimated_minutes": 40,
+                                "estimated_minutes": 30,
                                 "is_free_preview": True,
                                 "learning_objectives": (
-                                    "- Listen without interrupting until the speaker finishes their core thought.\n"
-                                    "- Paraphrase requirements back in one concise summary sentence.\n"
-                                    "- Use open vs. closed questions intentionally to diagnose problems fast."
+                                    "- Listen to the full point without interrupting.\n"
+                                    "- Paraphrase what you heard in your own words before answering.\n"
+                                    "- Ask focused questions one at a time."
                                 ),
                                 "why_it_matters": (
-                                    "Half of clear articulation is accurate listening. Repeating back what you heard prevents rework, "
-                                    "disputes, and misdiagnosed tasks."
+                                    "Accurate listening prevents wrong assumptions, wasted effort, and repeated explanations."
                                 ),
                                 "core_explanation": (
-                                    "THE L-P-C LISTENING LOOP:\n"
-                                    "1. Listen Fully: Hold your reply for 1 beat after the other person stops speaking.\n"
-                                    "2. Paraphrase & Verify: 'So just to confirm, you need X completed by Y—is that right?'\n"
-                                    "3. Clarify with Targeted Questions: Start broad ('What happened right before it stopped?'), then narrow ('Did the indicator light flash red or stay off?')."
+                                    "1. Listen & Pause: Let the speaker finish, then pause 1 second.\n"
+                                    "2. Paraphrase: Summarize the key requirement back clearly.\n"
+                                    "3. Ask One Question: Clarify missing details cleanly without stacking questions."
                                 ),
                                 "visual_diagram_code": (
-                                    "Listen Without Interrupting\n"
-                                    "   --> 1-Beat Pause\n"
-                                    "   --> Paraphrase Summary ('So to confirm...')\n"
-                                    "   --> Targeted Open/Closed Question"
+                                    "Listen Completely --> 1-Sec Pause --> Paraphrase Back --> Ask 1 Clear Question"
                                 ),
                                 "step_by_step_guide": (
-                                    "1. During your next conversation or client intake, take brief bullet notes of key facts.\n"
-                                    "2. Wait 1 full second after the speaker finishes before replying.\n"
-                                    "3. Summarize their request in 1-2 plain sentences.\n"
-                                    "4. Ask one open question ('How...' or 'What...') followed by one closed confirmation question."
+                                    "1. Note key facts while someone explains a task or problem.\n"
+                                    "2. Summarize their goal and deadline in one sentence.\n"
+                                    "3. Ask a single targeted question to confirm details."
                                 ),
                                 "safety_and_traps": (
-                                    "- TRAP (Interrupting Early): Jumping to a solution before hearing all constraints leads to wrong quotes.\n"
-                                    "- TRAP (Stacked Questions): Asking three questions at once confuses the listener—ask one at a time."
+                                    "- TRAP (Interrupting): Cutting in before hearing the full constraint.\n"
+                                    "- TRAP (Stacked Questions): Asking three questions in one breath."
                                 ),
                                 "real_life_scenario": (
-                                    "A client asks for 'a quick website or flyer.' By paraphrasing their goal and asking two targeted questions "
-                                    "about audience and deadline, you uncover what they actually need before quoting."
+                                    "Taking client requirements or receiving instructions from a team lead."
                                 ),
                                 "practice_activity": (
-                                    "Have a 3-minute conversation with a peer or family member about a task they need done. "
-                                    "Practice pausing 1 second before replying and summarizing their points before offering advice."
+                                    "Practice paraphrasing a 45-second spoken request in 15 seconds and asking one clarifying question."
                                 ),
                                 "speaking_exercise": (
-                                    "Practice this confirmation line aloud with calm, steady pacing:\n"
-                                    "'To make sure I have everything right: you want the inspection done tomorrow morning and a written summary before 2 PM. Did I miss anything?'"
+                                    "Say aloud: 'To make sure I have it right, you need this ready tomorrow morning and a brief summary before two PM. Did I miss anything?'"
                                 ),
                                 "reflection_prompt": (
-                                    "Do you usually plan your reply while the other person is still talking, or listen until they finish?"
+                                    "How often do you interrupt or plan your reply before the other person finishes?"
                                 ),
                                 "checkpoint_questions": (
-                                    "1. What are the three steps of the L-P-C listening loop?\n"
-                                    "2. When should you use an open question versus a closed question?"
+                                    "1. Why paraphrase before proposing a solution?\n"
+                                    "2. What is wrong with asking multiple questions at once?"
                                 ),
                             },
                         ],
@@ -309,7 +267,7 @@ class Command(BaseCommand):
                 ],
             },
             # =================================================================
-            # TIER 2: PROFESSIONAL WORKPLACE, INTERVIEWS & CLIENT COMMUNICATION
+            # TIER 2: WORKPLACE INFLUENCE (4 LESSONS — INTERVIEWS, CLIENTS, TEAMS)
             # =================================================================
             {
                 "slug": "articulation-professional-workplace",
@@ -324,142 +282,234 @@ class Command(BaseCommand):
                     "duration_hours": 8,
                     "credential_awarded": "Tier 2 Professional Articulation Proficiency Certificate",
                     "description": (
-                        "Master structured job interview answers (STAR), confident price and scope conversations, "
-                        "calm objection handling, and concise workplace handovers."
+                        "Build workplace confidence across 4 practical lessons: 60-second STAR interview answers, "
+                        "quotes and objection handling, crisp team handovers, and plain-language alignment."
                     ),
                     "communication_focus": (
-                        "1. Answering interview and competency questions concisely using STAR.\n"
-                        "2. Presenting quotes, timelines, and boundaries without hesitation.\n"
-                        "3. Handling complaints and objections calmly with Acknowledge-Clarify-Resolve."
+                        "1. Structured 60-second STAR responses highlighting personal ownership and results.\n"
+                        "2. Calm price, scope, and objection handling.\n"
+                        "3. Crisp shift handovers and status updates.\n"
+                        "4. Aligning mixed-background teams around clear next actions."
                     ),
                     "required_tools": (
-                        "Smartphone Video/Voice Recorder, Notebook, Sample Resume or Service Price Sheet"
+                        "Voice/Video Recorder, Notebook, Sample Interview Prompts & Service Scope Notes"
                     ),
                     "safety_guidelines": (
-                        "1. Never exaggerate credentials, safety compliance, or delivery timelines during interviews or client pitches.\n"
-                        "2. Document agreed scope and pricing in writing after verbal confirmation."
+                        "1. State accurate capabilities, timelines, and safety standards without exaggeration.\n"
+                        "2. Confirm agreements and scope boundaries clearly."
                     ),
                     "field_tips_summary": (
-                        "State your price or timeline calmly and stop talking—nervous over-explaining after stating a quote "
-                        "invites unnecessary discounting."
+                        "State your number or conclusion calmly, pause without rushing to over-explain, "
+                        "and anchor every handover in facts and next steps."
                     ),
                     "course_glossary_overview": (
-                        "STAR Method, Scope Boundary, Value Framing, Acknowledge-Clarify-Resolve (ACR), and Shift Handover Brief."
+                        "STAR Method, Scope Boundary, Value Framing, Acknowledge-Clarify-Resolve, and Handover Brief."
                     ),
                     "is_featured": True,
                 },
                 "modules": [
                     {
                         "order": 1,
-                        "title": "Module 1: Structured Interview Answers (STAR) & Value Pitches",
+                        "title": "Module 1: Interviews, Quotes & Calm Objection Handling",
                         "tier": "tier_2",
-                        "summary": "Delivering 60-second evidence-backed answers in interviews and client introductions.",
+                        "summary": "STAR answers, pricing clarity, and steady responses to pushback.",
                         "lessons": [
                             {
-                                "order": 1,
-                                "title": "Lesson 1: Mastering the 60-Second STAR Answer",
-                                "estimated_minutes": 45,
+                                "order": 5,
+                                "title": "Lesson 5: Mastering the 60-Second STAR Answer",
+                                "estimated_minutes": 35,
                                 "is_free_preview": True,
                                 "learning_objectives": (
-                                    "- Structure behavioral and technical interview answers using Situation, Task, Action, Result (STAR).\n"
-                                    "- Keep each story under 75 seconds with measurable outcomes.\n"
-                                    "- Eliminate vague group answers ('we did') by clearly stating your own actions ('I diagnosed...')."
+                                    "- Structure behavioral and problem-solving answers using Situation, Task, Action, Result.\n"
+                                    "- Keep responses crisp (around 60 seconds) with concrete results.\n"
+                                    "- Clearly state your own actions ('I...') alongside team context."
                                 ),
                                 "why_it_matters": (
-                                    "Interviewers rarely reject candidates for lack of skill alone—they reject rambling answers that fail to show "
-                                    "what the candidate personally did and what result it produced."
+                                    "Employers look for clear evidence of what you actually did and what changed as a result."
                                 ),
                                 "core_explanation": (
-                                    "THE 60-SECOND STAR TIMING BUDGET:\n"
-                                    "- Situation (10 sec): Where and what was happening.\n"
-                                    "- Task (10 sec): What problem or standard you had to meet.\n"
-                                    "- Action (25 sec): Exact 2-3 steps YOU took.\n"
-                                    "- Result (15 sec): Measurable outcome, time saved, or lesson applied."
+                                    "1. Situation & Task: Set the scene and goal briefly.\n"
+                                    "2. Action: Explain the specific steps you took.\n"
+                                    "3. Result: Share the measurable outcome or improvement."
                                 ),
                                 "visual_diagram_code": (
-                                    "Situation (10s) --> Task (10s) --> Your Action (25s) --> Measurable Result (15s)"
+                                    "Situation (Brief) --> Task (Goal) --> Action (Your Steps) --> Result (Outcome)"
                                 ),
                                 "step_by_step_guide": (
-                                    "1. Pick one real problem you solved in school, a workshop, a job, or a community project.\n"
-                                    "2. Write one bullet each for Situation, Task, Action, and Result.\n"
-                                    "3. Time yourself speaking the answer aloud with a stopwatch.\n"
-                                    "4. Trim backstory until the full answer lands between 50 and 75 seconds."
+                                    "1. Choose a real problem you solved.\n"
+                                    "2. Outline 1 short point for each STAR element.\n"
+                                    "3. Time yourself speaking it aloud in roughly 60 seconds."
                                 ),
                                 "safety_and_traps": (
-                                    "- TRAP (45-Second Backstory): Spending almost the entire answer setting the scene.\n"
-                                    "- TRAP (No Result): Stopping after the action without stating what improved."
+                                    "- TRAP (Long Setup): Spending 45 seconds on background before the action.\n"
+                                    "- TRAP (Missing Result): Stopping before stating the outcome."
                                 ),
                                 "real_life_scenario": (
-                                    "Asked 'Tell me about a time you fixed a difficult issue under pressure,' a candidate delivers a crisp "
-                                    "60-second STAR story ending with 'which cut downtime from 4 hours to 35 minutes.'"
+                                    "Answering 'Tell me about a challenge you resolved' in a job or apprenticeship interview."
                                 ),
                                 "practice_activity": (
-                                    "Record two 60-second STAR answers: one about solving a technical/practical problem, "
-                                    "and one about handling a tight deadline."
+                                    "Record a 60-second STAR answer about solving a practical problem under pressure."
                                 ),
                                 "speaking_exercise": (
-                                    "Practice transitioning cleanly into your Result sentence:\n"
-                                    "'As a result, we completed the job ahead of schedule with zero safety issues and passed inspection on the first check.'"
+                                    "Say aloud: 'I isolated the fault step by step, verified safety checks, and cut turnaround time without repeating the issue.'"
                                 ),
                                 "reflection_prompt": (
-                                    "Which part of STAR—Situation, Task, Action, or Result—do you usually skip or rush?"
+                                    "Do you spend too much time on background and too little on your concrete result?"
                                 ),
                                 "checkpoint_questions": (
-                                    "1. How much of a 60-second STAR answer should focus on your Action and Result?\n"
-                                    "2. Why should you use 'I' rather than only 'we' when describing your action?"
+                                    "1. What are the four letters of STAR?\n"
+                                    "2. Why state your specific Action clearly?"
                                 ),
                             },
                             {
-                                "order": 2,
-                                "title": "Lesson 2: Explaining Quotes, Scope & Objections Calmly",
-                                "estimated_minutes": 45,
+                                "order": 6,
+                                "title": "Lesson 6: Explaining Quotes, Scope & Objections Calmly",
+                                "estimated_minutes": 35,
                                 "is_free_preview": False,
                                 "learning_objectives": (
-                                    "- Present service fees and timelines calmly without apologizing.\n"
-                                    "- Frame cost around safety, durability, and problem resolution.\n"
-                                    "- Respond to price or delay objections using Acknowledge-Clarify-Resolve."
+                                    "- State prices, timelines, and scope calmly without apologizing.\n"
+                                    "- Pause silently after giving a figure instead of talking yourself down.\n"
+                                    "- Respond to pushback with Acknowledge, Clarify, Resolve."
                                 ),
                                 "why_it_matters": (
-                                    "Skilled professionals often lose fair pay because they sound hesitant when stating prices or defensive when questioned."
+                                    "Hesitant pricing or defensive replies weaken trust even when your work quality is high."
                                 ),
                                 "core_explanation": (
-                                    "ACKNOWLEDGE - CLARIFY - RESOLVE (ACR):\n"
-                                    "1. Acknowledge Calmly: 'I understand you want to keep costs predictable.'\n"
-                                    "2. Clarify Value & Scope: Explain what is included (genuine parts, testing, warranty).\n"
-                                    "3. Resolve with Clear Options: Offer Option A (full standard) vs. Option B (phased approach) without cutting safety."
+                                    "1. State the quote/scope clearly and pause.\n"
+                                    "2. Acknowledge the listener's concern calmly.\n"
+                                    "3. Clarify value/safety and offer clear options."
                                 ),
                                 "visual_diagram_code": (
-                                    "State Quote & Pause\n"
-                                    "   --> Acknowledge Concern\n"
-                                    "   --> Clarify Scope & Safety\n"
-                                    "   --> Offer Clear Options"
+                                    "Clear Quote & Pause --> Acknowledge --> Clarify Scope --> Resolve with Options"
                                 ),
                                 "step_by_step_guide": (
-                                    "1. Write out your standard service quote in 3 plain sentences: outcome, what is included, and total price.\n"
-                                    "2. Practice stating the price clearly and pausing 2 full seconds afterward.\n"
-                                    "3. Rehearse a calm ACR response to 'Can you reduce the price?'"
+                                    "1. Write a clear summary of deliverables, timeline, and fee.\n"
+                                    "2. Speak the price calmly and hold a 2-second pause.\n"
+                                    "3. Practice a calm reply to a cost or schedule objection."
                                 ),
                                 "safety_and_traps": (
-                                    "- TRAP (Apologetic Pricing): Saying 'Sorry, it's a bit expensive...' invites immediate pushback.\n"
-                                    "- TRAP (Compromising Safety for a Discount): Never remove essential protection or testing just to lower a quote."
+                                    "- TRAP (Apologizing for Fair Pricing): Sounding guilty invites unnecessary discounts.\n"
+                                    "- TRAP (Cutting Safety): Never drop required checks just to lower a price."
                                 ),
                                 "real_life_scenario": (
-                                    "When a client questions a solar or repair quote, the technician calmly breaks down parts, testing, "
-                                    "and warranty coverage, keeping the client's trust and winning the contract."
+                                    "Discussing service rates or project scope with a client or partner."
                                 ),
                                 "practice_activity": (
-                                    "Role-play or record a 45-second quote presentation and a 30-second ACR objection response."
+                                    "Record yourself stating a quote and handling a 'That is more than I expected' objection."
                                 ),
                                 "speaking_exercise": (
-                                    "Say aloud with steady pacing and a 2-second pause at the end:\n"
-                                    "'The complete service, including genuine components, full safety testing, and a 90-day workmanship guarantee, is ₦35,000.'"
+                                    "Say aloud: 'I understand wanting to manage costs. That rate covers full preparation, quality materials, and testing so the result lasts.'"
                                 ),
                                 "reflection_prompt": (
-                                    "What happens to your speaking speed when someone challenges your price or opinion?"
+                                    "How do you feel right after stating a price or boundary out loud?"
                                 ),
                                 "checkpoint_questions": (
-                                    "1. Why should you pause silently right after stating a price?\n"
-                                    "2. What do A, C, and R stand for in objection handling?"
+                                    "1. Why pause after stating a price?\n"
+                                    "2. How do you protect standards when handling an objection?"
+                                ),
+                            },
+                        ],
+                    },
+                    {
+                        "order": 2,
+                        "title": "Module 2: Handovers, Status Updates & Team Alignment",
+                        "tier": "tier_2",
+                        "summary": "Briefing teammates, handing over tasks cleanly, and aligning mixed audiences.",
+                        "lessons": [
+                            {
+                                "order": 7,
+                                "title": "Lesson 7: Concise Status Updates & Shift Handovers",
+                                "estimated_minutes": 35,
+                                "is_free_preview": False,
+                                "learning_objectives": (
+                                    "- Deliver crisp status updates covering Done, Blockers, and Next Action.\n"
+                                    "- Hand over tasks cleanly so teammates or successors do not start blind.\n"
+                                    "- Flag risks early rather than waiting until deadlines pass."
+                                ),
+                                "why_it_matters": (
+                                    "Clean handovers keep teams moving smoothly across shifts, projects, and busy schedules."
+                                ),
+                                "core_explanation": (
+                                    "Use the D-B-N brief:\n"
+                                    "1. Done: What is completed and verified.\n"
+                                    "2. Blockers/Risks: What is pending, delayed, or needs attention.\n"
+                                    "3. Next Action: The exact next step and who owns it."
+                                ),
+                                "visual_diagram_code": (
+                                    "Completed & Verified --> Current Blockers/Risks --> Exact Next Step & Owner"
+                                ),
+                                "step_by_step_guide": (
+                                    "1. List what is finished, what is blocked, and what comes next.\n"
+                                    "2. Deliver the update in under 60 seconds.\n"
+                                    "3. Confirm the immediate next action before wrapping up."
+                                ),
+                                "safety_and_traps": (
+                                    "- TRAP (Hiding Blockers): Waiting until the last minute to report a delay.\n"
+                                    "- TRAP (Vague 'In Progress'): Saying 'working on it' without status or next step."
+                                ),
+                                "real_life_scenario": (
+                                    "Handing over a task at the end of a shift or updating a project lead."
+                                ),
+                                "practice_activity": (
+                                    "Record a 45-second status update using Done, Blockers, and Next Action."
+                                ),
+                                "speaking_exercise": (
+                                    "Say aloud: 'Part one is complete and tested. We are waiting on one item before final sign-off, so the next step is confirming delivery by noon.'"
+                                ),
+                                "reflection_prompt": (
+                                    "What detail do people most often leave out when handing off work?"
+                                ),
+                                "checkpoint_questions": (
+                                    "1. What three items anchor a clear status update?\n"
+                                    "2. Why report risks early?"
+                                ),
+                            },
+                            {
+                                "order": 8,
+                                "title": "Lesson 8: Plain-Language Alignment Across Diverse Listeners",
+                                "estimated_minutes": 35,
+                                "is_free_preview": False,
+                                "learning_objectives": (
+                                    "- Adapt examples and vocabulary to match the listener's background.\n"
+                                    "- Check shared understanding without sounding patronizing.\n"
+                                    "- Summarize decisions clearly before ending a discussion."
+                                ),
+                                "why_it_matters": (
+                                    "People from different roles, ages, or backgrounds interpret the same words differently "
+                                    "unless alignment is made explicit."
+                                ),
+                                "core_explanation": (
+                                    "1. Read the room: Match depth to what the listener needs to decide or do.\n"
+                                    "2. Use concrete analogies: Connect unfamiliar ideas to everyday life.\n"
+                                    "3. Close with alignment: Restate agreed decisions and next steps."
+                                ),
+                                "visual_diagram_code": (
+                                    "Audience Check --> Everyday Analogy --> Shared Summary --> Clear Next Step"
+                                ),
+                                "step_by_step_guide": (
+                                    "1. Identify who is listening and what decision they need to make.\n"
+                                    "2. Replace insider shorthand with clear, everyday phrasing.\n"
+                                    "3. End by summarizing what everyone agreed to do."
+                                ),
+                                "safety_and_traps": (
+                                    "- TRAP (Insider Shorthand): Assuming everyone knows internal terms or shortcuts.\n"
+                                    "- TRAP (Talking Down): Keeping clarity respectful, natural, and direct."
+                                ),
+                                "real_life_scenario": (
+                                    "Aligning teammates, clients, or community members on a shared plan."
+                                ),
+                                "practice_activity": (
+                                    "Explain a rule, process, or plan simply to a listener unfamiliar with the details, then ask them to restate the key point."
+                                ),
+                                "speaking_exercise": (
+                                    "Say aloud: 'To bring everyone on the same page, here is the simple plan we agreed on, starting with what happens first today.'"
+                                ),
+                                "reflection_prompt": (
+                                    "How do you adjust your explanation when speaking with someone outside your specialty?"
+                                ),
+                                "checkpoint_questions": (
+                                    "1. Why tailor depth to the listener?\n"
+                                    "2. How should a group discussion wrap up?"
                                 ),
                             },
                         ],
@@ -467,7 +517,7 @@ class Command(BaseCommand):
                 ],
             },
             # =================================================================
-            # TIER 3: LEADERSHIP, PUBLIC SPEAKING & MENTORSHIP
+            # TIER 3: LEADERSHIP & PUBLIC SPEAKING (4 LESSONS)
             # =================================================================
             {
                 "slug": "articulation-leadership-public-speaking",
@@ -482,138 +532,235 @@ class Command(BaseCommand):
                     "duration_hours": 10,
                     "credential_awarded": "Tier 3 Master Articulation & Leadership QR Certificate",
                     "description": (
-                        "Command rooms, lead teams, deliver memorable talks, handle high-stakes feedback, "
-                        "and mentor others with clarity and composure."
+                        "Develop commanding presence across 4 advanced lessons: structuring talks, "
+                        "SBI feedback, persuasive alignment, and coaching/teaching others."
                     ),
                     "communication_focus": (
-                        "1. Structuring persuasive talks (Hook, 3 Pillars, Call to Action).\n"
-                        "2. Delivering constructive feedback using Situation-Behavior-Impact (SBI).\n"
-                        "3. Teaching complex skills clearly to apprentices and teams."
+                        "1. Structuring talks with a clear hook, signposted points, and call to action.\n"
+                        "2. Delivering objective, respectful feedback using Situation-Behavior-Impact (SBI).\n"
+                        "3. Persuading stakeholders calmly with evidence and clear trade-offs.\n"
+                        "4. Coaching and teaching learners through demonstration and Teach-Back."
                     ),
                     "required_tools": (
-                        "Camera/Phone Tripod for Posture & Gesture Review, Timer, Presentation Outline Cards"
+                        "Camera/Phone for Posture & Delivery Review, Timer, Key-Point Outline Cards"
                     ),
                     "safety_guidelines": (
-                        "1. Maintain respectful, non-humiliating language during feedback and conflict resolution.\n"
-                        "2. Verify audience comprehension before delegating hazardous or critical tasks."
+                        "1. Keep feedback constructive, objective, and respectful—never personal or humiliating.\n"
+                        "2. Verify safety and comprehension before delegating critical tasks."
                     ),
                     "field_tips_summary": (
-                        "Anchor your feet, keep gestures open between waist and chest height, and make 3-second eye contact "
-                        "with individual listeners across the room."
+                        "Stand tall, pause between main points, keep language constructive, "
+                        "and end every talk or coaching session with a clear next action."
                     ),
                     "course_glossary_overview": (
-                        "Executive Presence, Hook-Pillars-CTA, SBI Feedback Model, Vocal Variety, and Signposting."
+                        "Executive Presence, Signposting, Call to Action, SBI Feedback, and Teach-Back Coaching."
                     ),
                     "is_featured": False,
                 },
                 "modules": [
                     {
                         "order": 1,
-                        "title": "Module 1: Persuasive Presentations & Difficult Conversations",
+                        "title": "Module 1: Public Speaking & Constructive Feedback",
                         "tier": "tier_3",
-                        "summary": "Public speaking structure, physical presence, and calm SBI feedback.",
+                        "summary": "Structured presentations and objective SBI feedback conversations.",
                         "lessons": [
                             {
-                                "order": 1,
-                                "title": "Lesson 1: Structuring a High-Impact 5-Minute Presentation",
-                                "estimated_minutes": 50,
+                                "order": 9,
+                                "title": "Lesson 9: Structuring a High-Impact 5-Minute Presentation",
+                                "estimated_minutes": 40,
                                 "is_free_preview": True,
                                 "learning_objectives": (
-                                    "- Open a presentation with a concrete problem, statistic, or question in the first 15 seconds.\n"
-                                    "- Organize the body into three signposted points.\n"
-                                    "- Close with one unmistakable Call to Action."
+                                    "- Hook listeners early with a clear problem or outcome.\n"
+                                    "- Organize the talk into signposted points with concrete examples.\n"
+                                    "- Finish with a strong Call to Action instead of trailing off."
                                 ),
                                 "why_it_matters": (
-                                    "Leaders win buy-in from investors, communities, and teams by making complex ideas easy to follow and act upon."
+                                    "Structured talks hold attention and turn ideas into action whether speaking to "
+                                    "a small team, a classroom, or a wider audience."
                                 ),
                                 "core_explanation": (
-                                    "THE 5-MINUTE TALK BLUEPRINT:\n"
-                                    "1. Hook (30 sec): Relevant problem or real outcome.\n"
-                                    "2. Road Map (15 sec): 'Today we will cover three practical steps...'\n"
-                                    "3. Three Signposted Pillars (3.5 min): Point -> Evidence/Example -> Takeaway.\n"
-                                    "4. Memorable Close & CTA (45 sec): Restate core message and name the exact next action."
+                                    "1. Hook: Open with a relatable problem or meaningful outcome.\n"
+                                    "2. Roadmap & Points: Signpost your main points clearly.\n"
+                                    "3. Close & CTA: Summarize the takeaway and name the action."
                                 ),
                                 "visual_diagram_code": (
-                                    "Hook (30s) --> 3-Point Road Map (15s) --> Pillar 1 + 2 + 3 --> Specific Call to Action (45s)"
+                                    "Hook --> Signposted Main Points --> Concrete Example --> Clear Call to Action"
                                 ),
                                 "step_by_step_guide": (
-                                    "1. Draft a 1-page outline using bullet keywords rather than a full word-for-word script.\n"
-                                    "2. Record yourself standing on camera delivering the 5-minute talk.\n"
-                                    "3. Watch with the sound muted first to check posture, fidgeting, and hand gestures.\n"
-                                    "4. Listen with eyes closed second to check vocal energy, transitions, and pauses."
+                                    "1. Write brief keyword bullets rather than reading a dense script.\n"
+                                    "2. Practice standing or speaking with clear pauses between points.\n"
+                                    "3. Deliver a firm closing line with a specific call to action."
                                 ),
                                 "safety_and_traps": (
-                                    "- TRAP (Reading Slides Word-for-Word): Breaks eye contact and signals low mastery.\n"
-                                    "- TRAP (Fading Out at the End): Never end with 'So yeah, that's basically it.'"
+                                    "- TRAP (Reading Word-for-Word): Losing eye contact and natural vocal energy.\n"
+                                    "- TRAP (Fading Out): Ending weakly without a clear call to action."
                                 ),
                                 "real_life_scenario": (
-                                    "Pitching a community training initiative or business proposal in 5 minutes with clear signposts "
-                                    "and a decisive closing call to action."
+                                    "Presenting a proposal, workshop overview, or community update."
                                 ),
                                 "practice_activity": (
-                                    "Record a 3-to-5-minute talk on a topic from your field using only 5 bullet prompts on an index card."
+                                    "Deliver a 3-to-5-minute talk from short bullet notes and review your pacing and ending."
                                 ),
                                 "speaking_exercise": (
-                                    "Deliver a strong closing statement without trailing off:\n"
-                                    "'Clear communication turns technical skill into trusted leadership. Choose one habit from today and apply it in your very next conversation.'"
+                                    "Say aloud: 'Clear structure turns good ideas into shared action. Pick one step to apply today and share what you learned.'"
                                 ),
                                 "reflection_prompt": (
-                                    "When watching your muted video recording, what physical habit stood out most?"
+                                    "How do you usually transition from your main points into your closing remarks?"
                                 ),
                                 "checkpoint_questions": (
-                                    "1. Why review a practice talk once muted and once with eyes closed?\n"
-                                    "2. What makes a closing line stronger than 'That's all I have'?"
+                                    "1. Why use short bullet prompts instead of reading a full script?\n"
+                                    "2. What makes a closing Call to Action effective?"
                                 ),
                             },
                             {
-                                "order": 2,
-                                "title": "Lesson 2: Constructive Feedback & Coaching Others (SBI Model)",
-                                "estimated_minutes": 45,
+                                "order": 10,
+                                "title": "Lesson 10: Constructive Feedback & Coaching (SBI Model)",
+                                "estimated_minutes": 40,
                                 "is_free_preview": False,
                                 "learning_objectives": (
-                                    "- Deliver corrective feedback objectively using Situation, Behavior, Impact (SBI).\n"
-                                    "- Separate observable behavior from personal assumptions.\n"
-                                    "- Coach apprentices or teammates using clear demonstration and Teach-Back."
+                                    "- Deliver feedback calmly using Situation, Behavior, Impact.\n"
+                                    "- Separate observable facts from character labels.\n"
+                                    "- Guide improvement through a practical next step."
                                 ),
                                 "why_it_matters": (
-                                    "Leaders and mentors must correct mistakes early without triggering defensiveness or resentment."
+                                    "Clear, objective feedback fixes issues early while preserving trust and dignity."
                                 ),
                                 "core_explanation": (
-                                    "SITUATION - BEHAVIOR - IMPACT (SBI):\n"
-                                    "1. Situation: Anchor the exact time and place ('During this morning's handover...').\n"
-                                    "2. Behavior: Describe only observable facts ('...the checklist was left unsigned...').\n"
-                                    "3. Impact: Explain the practical consequence ('...which delayed the next technician by 20 minutes.').\n"
-                                    "4. Forward Question: 'How can we make sure it gets signed before wrap-up next time?'"
+                                    "1. Situation: State when and where it happened.\n"
+                                    "2. Behavior: Describe observable actions without harsh labels.\n"
+                                    "3. Impact: Explain the practical effect on work or safety."
                                 ),
                                 "visual_diagram_code": (
-                                    "Situation (When/Where) --> Behavior (Observable Fact) --> Impact (Consequence) --> Shared Fix"
+                                    "Situation (When/Where) --> Behavior (Observable Fact) --> Impact --> Constructive Next Step"
                                 ),
                                 "step_by_step_guide": (
-                                    "1. Write down an actual workflow or communication issue you need to address.\n"
-                                    "2. Strip out judgment words ('careless', 'lazy', 'always') and replace with observable facts.\n"
-                                    "3. Practice delivering the 3-sentence SBI statement calmly in private."
+                                    "1. Pick one specific behavior that needs adjustment.\n"
+                                    "2. State the Situation, Behavior, and Impact calmly.\n"
+                                    "3. Invite a constructive fix for next time."
                                 ),
                                 "safety_and_traps": (
-                                    "- TRAP (Public Reprimands): Correcting someone in front of peers or clients damages trust.\n"
-                                    "- TRAP (Vague Labels): Saying 'Be more careful' gives no actionable step to fix."
+                                    "- TRAP (Personal Labels): Calling someone careless instead of describing the action.\n"
+                                    "- TRAP (Public Embarrassment): Correcting issues in front of others when private is better."
                                 ),
                                 "real_life_scenario": (
-                                    "A workshop lead uses SBI to correct a missed safety step with an apprentice, resulting in immediate "
-                                    "compliance and stronger morale."
+                                    "Addressing a missed step, late update, or quality gap with a colleague or trainee."
                                 ),
                                 "practice_activity": (
-                                    "Rewrite two judgmental statements into calm, objective SBI feedback scripts and practice speaking them aloud."
+                                    "Write and speak a 3-part SBI feedback script for a realistic workplace or team scenario."
                                 ),
                                 "speaking_exercise": (
-                                    "Speak this SBI example at a calm, measured pace:\n"
-                                    "'In yesterday's client call, when the delivery timeline wasn't stated upfront, the customer called back twice to check. Next time, let's state the exact window in the first minute.'"
+                                    "Say aloud: 'In this morning's handover, when the checklist wasn't completed before closing, it slowed down the next step. Let's check it together before finishing next time.'"
                                 ),
                                 "reflection_prompt": (
-                                    "How can switching from labels to observable SBI facts change difficult conversations in your work?"
+                                    "How does focusing on observable behavior change the tone of difficult feedback?"
                                 ),
                                 "checkpoint_questions": (
-                                    "1. What do S, B, and I stand for in constructive feedback?\n"
-                                    "2. Why must Behavior describe observable facts rather than motives?"
+                                    "1. What do S, B, and I stand for?\n"
+                                    "2. Why avoid character labels during feedback?"
+                                ),
+                            },
+                        ],
+                    },
+                    {
+                        "order": 2,
+                        "title": "Module 2: Persuasion, Alignment & Coaching Others",
+                        "tier": "tier_3",
+                        "summary": "Winning buy-in calmly and teaching skills so others succeed independently.",
+                        "lessons": [
+                            {
+                                "order": 11,
+                                "title": "Lesson 11: Persuasive Proposals & Calm Alignment",
+                                "estimated_minutes": 40,
+                                "is_free_preview": False,
+                                "learning_objectives": (
+                                    "- Frame proposals around shared goals, benefits, and realistic trade-offs.\n"
+                                    "- Address concerns calmly without becoming defensive.\n"
+                                    "- Summarize agreements and ownership clearly."
+                                ),
+                                "why_it_matters": (
+                                    "Persuasion works best when listeners see how a recommendation solves a shared priority "
+                                    "with clear, honest trade-offs."
+                                ),
+                                "core_explanation": (
+                                    "1. Shared Goal: Start with what both sides care about.\n"
+                                    "2. Clear Proposal & Trade-Off: State the recommendation and honest pros/cons.\n"
+                                    "3. Action & Check-In: Confirm next steps and review points."
+                                ),
+                                "visual_diagram_code": (
+                                    "Shared Goal --> Clear Recommendation --> Honest Trade-Offs --> Agreed Next Step"
+                                ),
+                                "step_by_step_guide": (
+                                    "1. State the shared goal in one sentence.\n"
+                                    "2. Present your recommendation and one practical trade-off.\n"
+                                    "3. Ask what questions or concerns remain."
+                                ),
+                                "safety_and_traps": (
+                                    "- TRAP (Hiding Trade-Offs): Pretending there are zero costs or risks.\n"
+                                    "- TRAP (Arguing): Pushing harder instead of listening to the real concern."
+                                ),
+                                "real_life_scenario": (
+                                    "Proposing a new workflow, schedule, or resource plan to decision-makers."
+                                ),
+                                "practice_activity": (
+                                    "Practice presenting a 60-second proposal with one clear benefit and one honest trade-off."
+                                ),
+                                "speaking_exercise": (
+                                    "Say aloud: 'To protect quality and hit our deadline, I recommend starting with this first phase today and reviewing progress Friday.'"
+                                ),
+                                "reflection_prompt": (
+                                    "How does stating trade-offs openly affect credibility when proposing a change?"
+                                ),
+                                "checkpoint_questions": (
+                                    "1. Why connect a proposal to a shared goal early?\n"
+                                    "2. What happens when you hide trade-offs upfront?"
+                                ),
+                            },
+                            {
+                                "order": 12,
+                                "title": "Lesson 12: Coaching & Teaching Others Through Teach-Back",
+                                "estimated_minutes": 40,
+                                "is_free_preview": False,
+                                "learning_objectives": (
+                                    "- Break a skill into small, clear steps when teaching someone else.\n"
+                                    "- Use Teach-Back to verify real understanding before stepping back.\n"
+                                    "- Reinforce progress with specific, encouraging feedback."
+                                ),
+                                "why_it_matters": (
+                                    "True mastery includes helping others learn clearly—Teach-Back catches gaps early "
+                                    "before mistakes happen on the job."
+                                ),
+                                "core_explanation": (
+                                    "1. Show & Explain Simply: Demonstrate one step at a time.\n"
+                                    "2. Have Them Try & Teach Back: Ask the learner to explain or do it.\n"
+                                    "3. Reinforce Specifics: Highlight what went well and refine the next step."
+                                ),
+                                "visual_diagram_code": (
+                                    "Clear Step Demo --> Guided Practice --> Learner Teach-Back --> Specific Reinforcement"
+                                ),
+                                "step_by_step_guide": (
+                                    "1. Pick a skill or routine you know well.\n"
+                                    "2. Explain it in 3 short steps without rushing.\n"
+                                    "3. Ask the learner to explain back the key steps in their own words."
+                                ),
+                                "safety_and_traps": (
+                                    "- TRAP (Overloading at Once): Dumping ten steps in one rush.\n"
+                                    "- TRAP (Asking 'Do You Understand?'): Most learners say 'yes' even when unsure."
+                                ),
+                                "real_life_scenario": (
+                                    "Mentoring a new team member, junior colleague, or student."
+                                ),
+                                "practice_activity": (
+                                    "Teach a 2-minute mini-lesson to someone and ask them to walk you through the main steps back."
+                                ),
+                                "speaking_exercise": (
+                                    "Say aloud: 'Instead of asking if that makes sense, walk me through the first two steps in your own words so we know we are ready.'"
+                                ),
+                                "reflection_prompt": (
+                                    "Why is asking someone to explain back more reliable than asking 'Do you understand?'"
+                                ),
+                                "checkpoint_questions": (
+                                    "1. Why avoid ending instruction with only 'Do you understand?'?\n"
+                                    "2. How does Teach-Back strengthen learner confidence?"
                                 ),
                             },
                         ],
