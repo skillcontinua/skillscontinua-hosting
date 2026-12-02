@@ -2,170 +2,101 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container pt-4">
 {% load i18n %}
-<!-- Active Language Selector (Django i18n) -->
-<div class="card border-0 bg-white shadow-sm mb-3" id="articulationLanguageBar">
+{% get_current_language as CURRENT_LANGUAGE %}
+{% get_available_languages as AVAILABLE_LANGUAGES %}
+<!-- Sticky Language Selector & Live UI Localization -->
+<div class="card border shadow-sm mb-3" id="articulationLanguageBar" style="position: sticky; top: 0.5rem; z-index: 1030; max-width: 100%;">
   <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 px-3">
-    {% get_current_language as CURRENT_LANGUAGE %}
-    {% get_available_languages as AVAILABLE_LANGUAGES %}
-    <div class="small text-muted">
+    <div class="small text-dark" id="scLangBannerText">
       <strong>{% trans "Course Language:" %}</strong>
-      <span>{% trans "Active session language:" %} <strong>{{ CURRENT_LANGUAGE|upper }}</strong></span>
+      <span id="scActiveLangLabel">{{ CURRENT_LANGUAGE|upper }}</span>
     </div>
-    <form action="{% url 'set_language' %}" method="post" class="d-flex align-items-center gap-2 m-0" id="articulationLangForm">
+    <form action="{% url 'set_language' %}" method="post" class="d-flex flex-wrap align-items-center gap-2 m-0" id="articulationLangForm">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      <select name="language" id="articulationLangSelect" class="form-select form-select-sm w-auto" aria-label="{% trans 'Select language' %}">
+      <select name="language" id="articulationLangSelect" class="form-select form-select-sm" style="max-width: 220px;" aria-label="{% trans 'Select language' %}">
         {% for code, name in AVAILABLE_LANGUAGES %}
           <option value="{{ code }}"{% if code == CURRENT_LANGUAGE %} selected{% endif %}>
             {{ name }} ({{ code|upper }})
           </option>
         {% endfor %}
       </select>
-      <button type="submit" class="btn btn-outline-primary btn-sm fw-bold">{% trans "Switch Language" %}</button>
+      <button type="submit" class="btn btn-primary btn-sm fw-bold">{% trans "Apply" %}</button>
     </form>
-  </div>
-</div>
-</div>
-<div class="container pt-4">
-</div>
-<div class="container py-5">
-  <div class="p-4 p-md-5 mb-4 rounded-3 bg-dark text-white">
-    <span class="badge bg-warning text-dark mb-2">{% trans "Universal Skill Track" %}</span>
-    <h1 class="display-6 fw-bold">{% trans "Articulation & Professional Communication" %}</h1>
-    <p class="lead mb-0">
-      {% trans "Clear speech, confident delivery, and plain-language explanations—open to every learner across all tracks." %}
-    </p>
-  </div>
-
-  <div class="row g-4">
-    {% for course in courses %}
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-primary">{{ course.get_track_display }}</span>
-              {% if course.is_free_tier %}
-                <span class="badge bg-success">{% trans "Free Access" %}</span>
-              {% endif %}
-            </div>
-            <h5 class="card-title">{{ course.title }}</h5>
-            <p class="card-text text-muted small flex-grow-1">{{ course.description }}</p>
-            <div class="small text-secondary mb-3">
-              {{ course.level }} &bull; {{ course.duration_hours }}h
-            </div>
-            <a href="{% url 'articulation:course_detail' course.slug %}" class="btn btn-outline-primary w-100">
-              {% trans "Start Learning" %}
-            </a>
-          </div>
-        </div>
-      </div>
-    {% empty %}
-      <div class="col-12">
-        <div class="alert alert-info">{% trans "No articulation courses seeded yet." %}</div>
-      </div>
-    {% endfor %}
-  </div>
-</div>
-
-<!-- Localized Tier Pricing & Currency Selector -->
-<div class="card border-0 bg-light shadow-sm mb-4" id="articulationCurrencyBar">
-  <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3 py-3">
-    <div>
-      <span class="badge bg-dark me-2">{% trans "3-Tier Pathway" %}</span>
-      <span class="small text-muted">
-        {% trans "Tier 1 is free to start & download; Tiers 2 & 3 unlock workplace mastery, exams, and certification in your local currency." %}
-      </span>
-    </div>
-    <div class="d-flex align-items-center gap-2">
-      <label for="articulationCurrencySelect" class="small fw-bold mb-0">{% trans "Currency:" %}</label>
-      <select id="articulationCurrencySelect" class="form-select form-select-sm w-auto">
-        <option value="NGN" selected>NGN (₦ — Local Bank / Transfer)</option>
-        <option value="USD">USD ($)</option>
-        <option value="EUR">EUR (€)</option>
-        <option value="GBP">GBP (£)</option>
-        <option value="KES">KES (KSh)</option>
-        <option value="ZAR">ZAR (R)</option>
-        <option value="CFA">CFA (CFA Franc — West/Central Africa)</option>
-      </select>
-    </div>
-    <div class="w-100 small text-muted mt-1">{% trans "Final billing currency is determined by your bank and debit/credit card provider at checkout." %}</div>
   </div>
 </div>
 
 <script>
 (function() {
-  const selectEl = document.getElementById("articulationCurrencySelect");
-  if (!selectEl) return;
+  const activeLang = "{{ CURRENT_LANGUAGE|default:'en'|escapejs }}";
+  const isRtl = activeLang === "ar";
+  document.documentElement.setAttribute("lang", activeLang);
+  document.documentElement.setAttribute("dir", isRtl ? "rtl" : "ltr");
 
-  // Indicative display rates anchored to NGN base pricing for local bank clarity
-  const ratesFromNGN = {
-    NGN: { symbol: "₦", rate: 1, label: "NGN" },
-    USD: { symbol: "$", rate: 0.00062, label: "USD" },
-    EUR: { symbol: "€", rate: 0.00057, label: "EUR" },
-    GBP: { symbol: "£", rate: 0.00049, label: "GBP" },
-    KES: { symbol: "KSh ", rate: 0.08, label: "KES" },
-    ZAR: { symbol: "R ", rate: 0.011, label: "ZAR" },
-    CFA: { symbol: "CFA ", rate: 0.38, label: "CFA" }
+  const uiCopy = {
+    en: {
+      banner: "Articulation & Communication — Active Language: English (EN). Choose any language and click Apply.",
+      tier1: "Tier 1: Universal Foundation (Free & Downloadable)",
+      tier2: "Tier 2: Workplace Influence (Local Bank / Card Friendly)",
+      tier3: "Tier 3: Leadership & Certification"
+    },
+    fr: {
+      banner: "Articulation et Communication — Langue active : Français (FR). Choisissez une langue et cliquez sur Appliquer.",
+      tier1: "Palier 1 : Fondamentaux universels (Gratuit et téléchargeable)",
+      tier2: "Palier 2 : Impact professionnel (Banque locale / Carte)",
+      tier3: "Palier 3 : Leadership et Certification"
+    },
+    es: {
+      banner: "Articulación y Comunicación — Idioma activo: Español (ES). Elige un idioma y pulsa Aplicar.",
+      tier1: "Nivel 1: Base universal (Gratis y descargable)",
+      tier2: "Nivel 2: Influencia laboral (Banco local / Tarjeta)",
+      tier3: "Nivel 3: Liderazgo y Certificación"
+    },
+    pt: {
+      banner: "Articulação e Comunicação — Idioma ativo: Português (PT). Escolha um idioma e clique em Aplicar.",
+      tier1: "Nível 1: Base universal (Gratuito e para baixar)",
+      tier2: "Nível 2: Influência no trabalho (Banco local / Cartão)",
+      tier3: "Nível 3: Liderança e Certificação"
+    },
+    sw: {
+      banner: "Ufasaha wa Kuzungumza na Mawasiliano — Lugha: Kiswahili (SW). Chagua lugha kisha bonyeza Tekeleza.",
+      tier1: "Daraja la 1: Msingi wa Jumla (Bure na Inapakuliwa)",
+      tier2: "Daraja la 2: Ushawishi Kazini (Benki ya Ndani / Kadi)",
+      tier3: "Daraja la 3: Uongozi na Cheti"
+    },
+    ar: {
+      banner: "النطق والتواصل — اللغة النشطة: العربية (AR). اختر اللغة واضغط تطبيق.",
+      tier1: "المستوى 1: الأساسيات العامة (مجاني وقابل للتحميل)",
+      tier2: "المستوى 2: التأثير في العمل (بنك محلي / بطاقة)",
+      tier3: "المستوى 3: القيادة والشهادة"
+    },
+    ig: {
+      banner: "Nkwupụta Okwu na Nkwukọrịta — Asụsụ dị ugbu a: Igbo (IG). Họrọ asụsụ ma pịa Apply.",
+      tier1: "Ọkwa 1: Ntọala Zuru Oke (N'efu ma a na-ebudata)",
+      tier2: "Ọkwa 2: Mmetụta n'Ọrụ (Ụlọ akụ obodo / Kaadị)",
+      tier3: "Ọkwa 3: Nduzi na Asambodo"
+    }
   };
 
-  function formatAmount(ngnAmount, currKey) {
-    if (!ngnAmount || ngnAmount <= 0) return "FREE";
-    const cfg = ratesFromNGN[currKey] || ratesFromNGN.NGN;
-    const raw = ngnAmount * cfg.rate;
-    const formatted = currKey === "NGN" || currKey === "KES"
-      ? Math.round(raw).toLocaleString()
-      : raw.toFixed(2);
-    return cfg.symbol + formatted + " " + cfg.label;
+  const pack = uiCopy[activeLang] || uiCopy.en;
+  const bannerEl = document.getElementById("scLangBannerText");
+  if (bannerEl) {
+    bannerEl.innerHTML = '<span>' + pack.banner + '</span>';
   }
 
-  function applyCurrency(currKey) {
-    localStorage.setItem("sc_articulation_currency", currKey);
-    document.querySelectorAll("[data-ngn-price]").forEach(function(el) {
-      const ngnVal = Number(el.getAttribute("data-ngn-price") || "0");
-      el.textContent = formatAmount(ngnVal, currKey);
-    });
-  }
-
-  // Tag course cards by tier if present
-  const cards = document.querySelectorAll(".card");
-  cards.forEach(function(card) {
-    if (card.id === "articulationCurrencyBar") return;
-    const txt = card.innerText || "";
-    if (!txt.includes("Start Learning") && !txt.includes("View Course") && !txt.includes("Foundation") && !txt.includes("Intermediate") && !txt.includes("Advanced")) {
-      return;
-    }
-    if (card.querySelector("[data-ngn-price]")) return;
-
-    let ngnPrice = 0;
-    let tierNote = "Free Overview + Downloadable Lessons";
-    if (txt.includes("Tier 2") || txt.includes("Intermediate")) {
-      ngnPrice = 15000;
-      tierNote = "Local Bank / Transfer • Includes Tier 2 Quiz & Certificate";
-    } else if (txt.includes("Tier 3") || txt.includes("Advanced")) {
-      ngnPrice = 35000;
-      tierNote = "Local Bank / Transfer • Includes Mastery Exam & Credential";
-    }
-
-    const badge = document.createElement("div");
-    badge.className = "mt-2 small fw-semibold";
-    badge.innerHTML = '<span class="badge bg-info text-dark me-1" data-ngn-price="' + ngnPrice + '">' +
-      formatAmount(ngnPrice, selectEl.value) + '</span><span class="text-muted">' + tierNote + '</span>';
-    const body = card.querySelector(".card-body") || card;
-    body.appendChild(badge);
-  });
-
-  const saved = localStorage.getItem("sc_articulation_currency") || "NGN";
-  selectEl.value = saved;
-  applyCurrency(saved);
-
-  selectEl.addEventListener("change", function() {
-    applyCurrency(selectEl.value);
+  // Apply localized labels onto visible tier headings/badges where matched
+  document.querySelectorAll("h1, h2, h3, h4, h5, .badge, .card-title").forEach(function(el) {
+    const t = (el.textContent || "").trim();
+    if (/Tier 1/i.test(t) && t.length < 90) el.textContent = pack.tier1;
+    else if (/Tier 2/i.test(t) && t.length < 90) el.textContent = pack.tier2;
+    else if (/Tier 3/i.test(t) && t.length < 90) el.textContent = pack.tier3;
   });
 })();
 </script>
+<div class="container pt-4">
 {% endblock %}
+
 
 
 
