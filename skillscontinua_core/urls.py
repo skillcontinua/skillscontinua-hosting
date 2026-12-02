@@ -34,6 +34,7 @@ urlpatterns += i18n_patterns(
     path('village/', include('village.urls')),
     path('assessments/', include('assessments.urls')),
     path('commerce/', include('commerce.urls')),
+    path('articulation/', include('articulation.urls')),
     prefix_default_language=False,
 )
 

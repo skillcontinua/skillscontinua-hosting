@@ -1,0 +1,84 @@
+<!-- C:\hosting\skillscontinua_hosting\templates\articulation\lesson_detail.html -->
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'articulation:home' %}">{% trans "Articulation" %}</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'articulation:course_detail' course.slug %}">{{ course.title }}</a></li>
+      <li class="breadcrumb-item active">{{ lesson.title }}</li>
+    </ol>
+  </nav>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge bg-primary">{{ lesson.module.title }}</span>
+        <span class="text-muted small">{{ lesson.estimated_minutes }} {% trans "mins" %}</span>
+      </div>
+      <h1 class="h3 fw-bold mb-3">{{ lesson.title }}</h1>
+
+      <h2 class="h5 fw-bold mt-4">{% trans "Learning Objectives" %}</h2>
+      <div style="white-space: pre-line;">{{ lesson.learning_objectives }}</div>
+
+      <h2 class="h5 fw-bold mt-4">{% trans "Why It Matters" %}</h2>
+      <p>{{ lesson.why_it_matters }}</p>
+
+      <h2 class="h5 fw-bold mt-4">{% trans "Core Explanation" %}</h2>
+      <div style="white-space: pre-line;">{{ lesson.core_explanation }}</div>
+
+      <h2 class="h5 fw-bold mt-4">{% trans "Step-by-Step Practice Guide" %}</h2>
+      <div style="white-space: pre-line;">{{ lesson.step_by_step_guide }}</div>
+
+      {% if lesson.speaking_exercise %}
+        <div class="alert alert-primary mt-4">
+          <strong>{% trans "Vocal & Speaking Drill:" %}</strong>
+          <div class="mt-1" style="white-space: pre-line;">{{ lesson.speaking_exercise }}</div>
+        </div>
+      {% endif %}
+
+      {% if lesson.safety_and_traps %}
+        <div class="alert alert-warning mt-3">
+          <strong>{% trans "Common Traps to Avoid:" %}</strong>
+          <div class="mt-1" style="white-space: pre-line;">{{ lesson.safety_and_traps }}</div>
+        </div>
+      {% endif %}
+
+      <h2 class="h5 fw-bold mt-4">{% trans "Real-Life Scenario" %}</h2>
+      <p>{{ lesson.real_life_scenario }}</p>
+
+      <h2 class="h5 fw-bold mt-4">{% trans "Hands-On Practice Activity" %}</h2>
+      <p>{{ lesson.practice_activity }}</p>
+
+      {% if lesson.reflection_prompt %}
+        <div class="bg-light border rounded p-3 mt-3">
+          <strong>{% trans "Self-Reflection Prompt:" %}</strong>
+          <p class="mb-0 mt-1">{{ lesson.reflection_prompt }}</p>
+        </div>
+      {% endif %}
+
+      {% if lesson.checkpoint_questions %}
+        <h2 class="h5 fw-bold mt-4">{% trans "Checkpoint Questions" %}</h2>
+        <div style="white-space: pre-line;">{{ lesson.checkpoint_questions }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between">
+    {% if prev_lesson %}
+      <a href="{% url 'articulation:lesson_detail' course.slug prev_lesson.id %}" class="btn btn-outline-secondary">
+        &larr; {{ prev_lesson.title }}
+      </a>
+    {% else %}
+      <span></span>
+    {% endif %}
+    {% if next_lesson %}
+      <a href="{% url 'articulation:lesson_detail' course.slug next_lesson.id %}" class="btn btn-primary">
+        {{ next_lesson.title }} &rarr;
+      </a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

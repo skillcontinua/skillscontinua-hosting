@@ -3,23 +3,29 @@ import os
 from pathlib import Path
 import dj_database_url
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 from dotenv import load_dotenv
 load_dotenv(BASE_DIR / ".env")
 
-# SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-skillscontinua-production-key-change-me')
 
-# SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = 'RENDER' not in os.environ
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.onrender.com', 'skillscontinua.com', 'app.skillscontinua.com']
 
+# CRITICAL: CSRF trusted origins for cross-origin POST
+# (language switcher, forms on Render, and local dev)
+CSRF_TRUSTED_ORIGINS = [
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+    "https://skillscontinua-hosting-1.onrender.com",
+    "https://skillscontinua.com",
+    "https://app.skillscontinua.com",
+]
+
 # Application definition
 INSTALLED_APPS = [
-    # Third-party translation utility
     'modeltranslation',
 
     'django.contrib.admin',
@@ -28,22 +34,24 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
-    # Third-party utilities
+
     'crispy_forms',
     'crispy_bootstrap5',
 
-    # SkillsContinua Modular Learning Architecture
     'core',
     'accounts',
+
     'pedagogy',
     'andragogy',
     'heutagogy',
     'cybergogy',
+
+    'articulation',
+
     'vocational',
     'village',
     'assessments',
-    'commerce',   
+    'commerce',
 ]
 
 MIDDLEWARE = [
@@ -78,24 +86,14 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'skillscontinua_core.wsgi.application'
 
-# Database Configuration (Supports local SQLite and cloud PostgreSQL via environment variables)
 database_url = (os.environ.get("DATABASE_URL") or "").strip()
 if database_url:
-    DATABASES = {
-        "default": dj_database_url.parse(database_url, conn_max_age=600)
-    }
+    DATABASES = {"default": dj_database_url.parse(database_url, conn_max_age=600)}
 else:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
-        }
-    }
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
 
-# Custom User Model Reference
 AUTH_USER_MODEL = 'accounts.User'
 
-# Password validation
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -103,12 +101,10 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-# Auth redirects
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "accounts:profile"
 LOGOUT_REDIRECT_URL = "accounts:login"
 
-# Internationalization & Multilingual Setup (7 Languages)
 from django.utils.translation import gettext_lazy as _
 
 LANGUAGE_CODE = 'en'
@@ -125,15 +121,18 @@ LANGUAGES = [
 
 MODELTRANSLATION_DEFAULT_LANGUAGE = 'en'
 
-LOCALE_PATHS = [
-    BASE_DIR / 'locale',
-]
+LOCALE_PATHS = [BASE_DIR / 'locale']
+
+LANGUAGE_SESSION_KEY = '_language'
+LANGUAGE_COOKIE_NAME = 'django_language'
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
+LANGUAGE_COOKIE_SAMESITE = 'Lax'
+LANGUAGE_COOKIE_SECURE = False  # True in prod behind HTTPS; leave False to allow http://127.0.0.1
 
 TIME_ZONE = 'Africa/Lagos'
 USE_I18N = True
 USE_TZ = True
 
-# Static files (CSS, JavaScript, Images) & WhiteNoise configuration
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [BASE_DIR / 'static']
@@ -142,17 +141,11 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# Crispy Forms Bootstrap 5 Config
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# ------------------------------------------------------------------------------
-# Paystack payment integration
-# ------------------------------------------------------------------------------
 PAYSTACK_PUBLIC_KEY = os.environ.get("PAYSTACK_PUBLIC_KEY", "")
 PAYSTACK_SECRET_KEY = os.environ.get("PAYSTACK_SECRET_KEY", "")
-PAYSTACK_CALLBACK_BASE_URL = os.environ.get(
-    "PAYSTACK_CALLBACK_BASE_URL", "http://127.0.0.1:8000"
-)
+PAYSTACK_CALLBACK_BASE_URL = os.environ.get("PAYSTACK_CALLBACK_BASE_URL", "http://127.0.0.1:8000")

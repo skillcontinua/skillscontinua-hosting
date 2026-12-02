@@ -19,7 +19,7 @@
                 <div class="small mb-1 mb-md-0">
                     <i class="bi bi-globe2 me-1 text-info"></i> {% trans "Available in 7 Languages & Low-Bandwidth Mode" %}
                 </div>
-                
+
                 <div class="d-flex align-items-center gap-3 flex-wrap">
                     {% get_current_language as CURRENT_LANG %}
                     {% get_available_languages as AVAILABLE_LANGUAGES %}
@@ -72,6 +72,7 @@
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item"><a class="nav-link" href="#pillars">{% trans "5 Pillars" %}</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'vocational:course_list' %}">{% trans "Courses" %}</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'articulation:home' %}">{% trans "Articulation" %}</a></li>
                         <li class="nav-item"><a class="nav-link" href="#village">{% trans "The Village (Blog & Media)" %}</a></li>
                         <li class="nav-item"><a class="nav-link" href="#pricing">{% trans "Certification & Plans" %}</a></li>
                     </ul>
@@ -94,6 +95,7 @@
             </p>
             <div class="d-flex justify-content-center gap-3 flex-wrap">
                 <a href="{% url 'vocational:course_list' %}" class="btn btn-light btn-lg px-4 fw-bold text-primary shadow">{% trans "Explore Vocational Catalog" %}</a>
+                <a href="{% url 'articulation:home' %}" class="btn btn-warning btn-lg px-4 fw-bold text-dark shadow">{% trans "Start Articulation" %}</a>
                 <a href="#village" class="btn btn-outline-light btn-lg px-4">{% trans "Enter The Village Hub" %}</a>
             </div>
         </div>
@@ -142,7 +144,7 @@
                 </a>
             </div>
 
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <a href="#village" class="text-decoration-none">
                     <div class="card h-100 shadow-sm border-0">
                         <div class="card-body">
@@ -153,12 +155,23 @@
                 </a>
             </div>
 
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <a href="#village" class="text-decoration-none">
                     <div class="card h-100 shadow-sm border-0">
                         <div class="card-body">
                             <h4 class="card-title text-danger fw-bold"><i class="bi bi-compass me-2"></i>{% trans "Heutagogy" %} <i class="bi bi-arrow-right-short float-end"></i></h4>
                             <p class="card-text text-dark">{% trans "Self-determined mastery, independent strategic research, leadership capstones, and portfolio development." %}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{% url 'articulation:home' %}" class="text-decoration-none">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h4 class="card-title text-dark fw-bold"><i class="bi bi-chat-quote me-2"></i>{% trans "Articulation & Speech" %} <i class="bi bi-arrow-right-short float-end"></i></h4>
+                            <p class="card-text text-dark">{% trans "Universal clarity, pacing, client consultation, and plain-language communication open to every learner." %}</p>
                         </div>
                     </div>
                 </a>
@@ -345,6 +358,7 @@
                     <ul class="list-unstyled small">
                         <li><a href="#pillars" class="text-secondary text-decoration-none">{% trans "5 Learning Pillars" %}</a></li>
                         <li><a href="{% url 'vocational:course_list' %}" class="text-secondary text-decoration-none">{% trans "Vocational Catalog" %}</a></li>
+                        <li><a href="{% url 'articulation:home' %}" class="text-secondary text-decoration-none">{% trans "Articulation & Speech" %}</a></li>
                         <li><a href="#village" class="text-secondary text-decoration-none">{% trans "The Village Forums & Blog" %}</a></li>
                         <li><a href="#pricing" class="text-secondary text-decoration-none">{% trans "QR Certificate Verification" %}</a></li>
                     </ul>
