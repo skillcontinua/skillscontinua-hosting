@@ -1033,10 +1033,12 @@ class Command(BaseCommand):
         enriched_lessons = 0
 
         with translation.override("en"):
-            for course_slug, mod_specs in NEW_MODULES_AND_LESSONS.items():
-                course = ArticulationCourse.objects.filter(slug=course_slug).first()
-                if not course:
+            ordered_courses = list(ArticulationCourse.objects.order_by("id"))
+            tier_lists = list(NEW_MODULES_AND_LESSONS.values())
+            for idx, mod_specs in enumerate(tier_lists):
+                if idx >= len(ordered_courses):
                     continue
+                course = ordered_courses[idx]
                 for mspec in mod_specs:
                     mod, m_created = ArticulationModule.objects.get_or_create(
                         course=course,
