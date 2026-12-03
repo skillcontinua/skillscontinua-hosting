@@ -225,4 +225,27 @@
   });
 })();
 </script>
+<script>
+(function() {
+  const form = document.getElementById("articulationLangForm");
+  const sel = document.getElementById("articulationLangSelect");
+  if (!form || !sel) return;
+
+  function cleanNextPath() {
+    const nextInput = form.querySelector('input[name="next"]');
+    if (!nextInput) return;
+    // Strip any existing /fr/, /es/, /pt/, /sw/, /ar/, /ig/, /en/ prefix so Django set_language can route cleanly to the newly chosen language
+    const stripped = nextInput.value.replace(/^\/(en|fr|es|pt|sw|ar|ig)(?=\/|$)/, "") || "/";
+    nextInput.value = stripped;
+  }
+
+  cleanNextPath();
+  sel.addEventListener("change", function() {
+    cleanNextPath();
+    form.submit();
+  });
+  form.addEventListener("submit", cleanNextPath);
+})();
+</script>
 {% endblock %}
+
