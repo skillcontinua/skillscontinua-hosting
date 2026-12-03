@@ -1,3 +1,4 @@
+from django.conf import settings
 # File path: C:\hosting\skillscontinua_hosting\core\models.py
 from django.db import models
 
@@ -170,7 +171,7 @@ class FrameworkEnrollment(models.Model):
         ("cancelled", "Cancelled"),
     ]
 
-    user = models.ForeignKey("auth.User", on_delete=models.CASCADE, related_name="framework_enrollments")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="framework_enrollments")
     framework_key = models.CharField(max_length=30)  # pedagogy, andragogy, heutagogy, cybergogy
     course_slug = models.CharField(max_length=255, blank=True, help_text="Blank = All-Access Pass for this framework")
     plan_title = models.CharField(max_length=255)
@@ -194,7 +195,7 @@ class FrameworkEnrollment(models.Model):
 
 
 class FrameworkLessonProgress(models.Model):
-    user = models.ForeignKey("auth.User", on_delete=models.CASCADE, related_name="framework_progress")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="framework_progress")
     framework_key = models.CharField(max_length=30)
     lesson_id = models.PositiveIntegerField()
     completed = models.BooleanField(default=True)
@@ -206,7 +207,7 @@ class FrameworkLessonProgress(models.Model):
 
 
 class FrameworkCertificate(models.Model):
-    user = models.ForeignKey("auth.User", on_delete=models.CASCADE, related_name="framework_certificates")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="framework_certificates")
     framework_key = models.CharField(max_length=30)
     course_slug = models.CharField(max_length=255, blank=True)
     credential_title = models.CharField(max_length=255)
