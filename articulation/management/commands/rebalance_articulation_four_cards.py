@@ -89,39 +89,51 @@ class Command(BaseCommand):
     help = "Organize the 36 Articulation lessons cleanly across 4 Cards (4 courses x 3 modules x 3 lessons = 36 continuous lessons)."
 
     def handle(self, *args, **options):
-        course_fields = {f.name for f in ArticulationCourse._meta.get_fields()}
+        course_field_map = {
+            f.name: f for f in ArticulationCourse._meta.get_fields() if hasattr(f, "attname")
+        }
+
+        def fit_field(fname, val):
+            f = course_field_map.get(fname)
+            max_len = getattr(f, "max_length", None)
+            if isinstance(val, str) and max_len and len(val) > max_len:
+                return val[: max_len - 1].rstrip()
+            return val
 
         with translation.override("en"):
-            # Ensure all 4 course cards exist
+            template_course = ArticulationCourse.objects.order_by("id").first()
             existing_by_slug = {c.slug: c for c in ArticulationCourse.objects.all()}
             cards = []
             for spec in FOUR_CARD_SPECS:
                 course = existing_by_slug.get(spec["slug"])
+                payload = {
+                    "slug": spec["slug"],
+                    "title": spec["title"],
+                    "pillar": spec["pillar"],
+                    "summary": spec["summary"],
+                    "description": spec["summary"],
+                    "duration_hours": 6,
+                    "order": spec["order"],
+                    "is_published": True,
+                }
                 if not course:
-                    create_kwargs = {
-                        k: v
-                        for k, v in {
-                            "slug": spec["slug"],
-                            "title": spec["title"],
-                            "pillar": spec["pillar"],
-                            "summary": spec["summary"],
-                            "description": spec["summary"],
-                            "order": spec["order"],
-                            "is_published": True,
-                        }.items()
-                        if k in course_fields
-                    }
+                    create_kwargs = {}
+                    # Copy any non-unique required fields from template_course first
+                    if template_course:
+                        for fname, f in course_field_map.items():
+                            if fname in ("id", "pk", "slug"):
+                                continue
+                            val = getattr(template_course, fname, None)
+                            if val is not None:
+                                create_kwargs[fname] = val
+                    for k, v in payload.items():
+                        if k in course_field_map:
+                            create_kwargs[k] = fit_field(k, v)
                     course = ArticulationCourse.objects.create(**create_kwargs)
                 else:
-                    for k, v in {
-                        "title": spec["title"],
-                        "pillar": spec["pillar"],
-                        "summary": spec["summary"],
-                        "description": spec["summary"],
-                        "order": spec["order"],
-                    }.items():
-                        if k in course_fields:
-                            setattr(course, k, v)
+                    for k, v in payload.items():
+                        if k in course_field_map and k != "slug":
+                            setattr(course, k, fit_field(k, v))
                     course.save()
                 cards.append(course)
 
