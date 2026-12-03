@@ -60,3 +60,48 @@ def lesson_detail(request, slug, lesson_id):
             "is_unlocked": is_unlocked,
         },
     )
+
+from io import BytesIO
+from django.http import HttpResponse, JsonResponse
+from django.utils import translation as dj_translation
+
+def lesson_audio_stream(request, pk):
+    lesson = get_object_or_404(ArticulationLesson, pk=pk)
+    lang = (request.GET.get("lang") or dj_translation.get_language() or "en").split("-")[0].lower()
+    with dj_translation.override(lang):
+        lesson_loc = ArticulationLesson.objects.get(pk=lesson.pk)
+        narration = (
+            f"{lesson_loc.title}. "
+            f"{lesson_loc.why_it_matters} "
+            f"{lesson_loc.core_explanation} "
+            f"{lesson_loc.speaking_exercise}"
+        ).strip()
+
+    # Map platform language codes to gTTS supported voices (Swahili 'sw', Arabic 'ar', Portuguese 'pt', French 'fr', Spanish 'es', English 'en'; Igbo uses phonetic 'yo'/'en' fallback if 'ig' unavailable)
+    gtts_lang_map = {
+        "en": "en",
+        "fr": "fr",
+        "es": "es",
+        "pt": "pt",
+        "sw": "sw",
+        "ar": "ar",
+        "ig": "ig",
+    }
+    target_tts = gtts_lang_map.get(lang, "en")
+
+    try:
+        from gtts import gTTS
+        buf = BytesIO()
+        try:
+            tts = gTTS(text=narration[:2800], lang=target_tts, slow=False)
+            tts.write_to_fp(buf)
+        except ValueError:
+            # Fallback if gTTS version lacks 'ig' code: use phonetic syllable pacing
+            tts = gTTS(text=narration[:2800], lang="sw" if lang == "ig" else "en", slow=False)
+            tts.write_to_fp(buf)
+        buf.seek(0)
+        resp = HttpResponse(buf.read(), content_type="audio/mpeg")
+        resp["Cache-Control"] = "public, max-age=86400"
+        return resp
+    except Exception as exc:
+        return JsonResponse({"error": str(exc)}, status=503)
