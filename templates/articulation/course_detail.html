@@ -223,43 +223,8 @@
 </div>
 </div>
 
-<script>
-(function() {
-  const btn = document.getElementById("submitTierQuizBtn");
-  const badge = document.getElementById("tierQuizScoreBadge");
-  const fb = document.getElementById("tierQuizFeedback");
-  if (!btn || !badge || !fb) return;
-
-  btn.addEventListener("click", function() {
-    let score = 0;
-    let answered = 0;
-    ["tq1", "tq2", "tq3"].forEach(function(name) {
-      const checked = document.querySelector('input[name="' + name + '"]:checked');
-      if (checked) {
-        answered += 1;
-        if (checked.value === "right") score += 1;
-      }
-    });
-
-    if (answered < 3) {
-      badge.className = "badge bg-warning text-dark";
-      badge.innerText = "Incomplete (" + answered + "/3)";
-      fb.innerText = "Please select an option for all 3 questions.";
-      return;
-    }
-
-    badge.innerText = "Score: " + score + "/3";
-    if (score >= 2) {
-      badge.className = "badge bg-success";
-      fb.innerText = "Ready for tier checkpoint & certification review.";
-    } else {
-      badge.className = "badge bg-danger";
-      fb.innerText = "Review the tier lessons and speaking drills above, then try again.";
-    }
-  });
-})();
-</script>
 {% endblock %}
+
 
 
 
