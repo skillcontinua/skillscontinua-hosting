@@ -100,7 +100,7 @@ PRICING_UI_TRANSLATIONS = {
         "free_sub": "Usajili wa bure wa papo hapo",
         "one_time": "USD malipo ya mara moja",
         "cta_free": "Washa Kiwango cha Bure",
-        "cta_paystack": "Lipa kupitia Paystack (NGN)",
+        "cta_paystack": "Fungua Sasa (Kadi za Ndani na Kimataifa / Benki)",
         "cta_stripe": "Lipa kwa Kadi / Stripe (USD)",
         "plans": {
             "articulation-starter-foundation": {
@@ -155,7 +155,7 @@ PRICING_UI_TRANSLATIONS = {
         "free_sub": "Ndebanye aha n'efu ozugbo",
         "one_time": "USD ịkwụ ụgwọ otu ugboro",
         "cta_free": "Malite Ọkwa N'efu",
-        "cta_paystack": "Kwụọ ụgwọ na Paystack (NGN)",
+        "cta_paystack": "Meghee Ugbu a (Kaadị Obodo na Mba Ọzọ / Ụlọ Akụ)",
         "cta_stripe": "Kwụọ ụgwọ na Kaadị / Stripe (USD)",
         "plans": {
             "articulation-starter-foundation": {
@@ -210,7 +210,7 @@ PRICING_UI_TRANSLATIONS = {
         "free_sub": "Inscription gratuite immédiate",
         "one_time": "USD paiement unique",
         "cta_free": "Activer le Niveau Gratuit",
-        "cta_paystack": "Payer avec Paystack (NGN)",
+        "cta_paystack": "Débloquer (Cartes Locales & Internationales / Banque)",
         "cta_stripe": "Payer par Carte / Stripe (USD)",
         "plans": {},
     },
@@ -224,7 +224,7 @@ PRICING_UI_TRANSLATIONS = {
         "free_sub": "Inscripción gratuita inmediata",
         "one_time": "USD pago único",
         "cta_free": "Activar Nivel Gratuito",
-        "cta_paystack": "Pagar con Paystack (NGN)",
+        "cta_paystack": "Desbloquear (Tarjetas Locales e Internacionales / Banco)",
         "cta_stripe": "Pagar con Tarjeta / Stripe (USD)",
         "plans": {},
     },
@@ -238,7 +238,7 @@ PRICING_UI_TRANSLATIONS = {
         "free_sub": "Inscrição gratuita imediata",
         "one_time": "USD pagamento único",
         "cta_free": "Ativar Nível Gratuito",
-        "cta_paystack": "Pagar com Paystack (NGN)",
+        "cta_paystack": "Desbloquear (Cartões Locais e Internacionais / Banco)",
         "cta_stripe": "Pagar com Cartão / Stripe (USD)",
         "plans": {},
     },
@@ -252,7 +252,7 @@ PRICING_UI_TRANSLATIONS = {
         "free_sub": "تسجيل مجاني فوري",
         "one_time": "دولار أمريكي دفعة واحدة",
         "cta_free": "تفعيل المستوى المجاني",
-        "cta_paystack": "الدفع عبر Paystack (NGN)",
+        "cta_paystack": "افتح الآن (البطاقات المحلية والدولية / التحويل البنكي)",
         "cta_stripe": "الدفع بالبطاقة / Stripe (USD)",
         "plans": {},
     },
