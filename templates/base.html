@@ -21,15 +21,15 @@
         <ul class="navbar-nav me-auto">
           <li class="nav-item"><a class="nav-link" href="{% url 'vocational:course_list' %}">{% trans "Courses" %}</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'articulation:home' %}">{% trans "Articulation" %}</a></li>
-          <li class="nav-item"><a class="nav-link" href="/village/">{% trans "The Village" %}</a></li>
-          <li class="nav-item"><a class="nav-link" href="/accounts/">{% trans "Account" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'village:home' %}">{% trans "The Village" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">{% trans "Account" %}</a></li>
         </ul>
         <div class="d-flex align-items-center gap-2 flex-wrap">
           {% block nav_extra %}{% endblock %}
-          <form action="{% url 'set_language' %}" method="post" class="d-flex align-items-center mb-0">
+          <form action="{% url 'set_language' %}" method="post" class="d-flex align-items-center mb-0 sc-lang-switcher-form">
             {% csrf_token %}
             <input name="next" type="hidden" value="{{ request.get_full_path }}">
-            <select name="language" onchange="this.form.submit()" class="form-select form-select-sm bg-dark text-white border-secondary" aria-label="Language">
+            <select name="language" class="form-select form-select-sm bg-dark text-white border-secondary sc-lang-select" aria-label="Language">
               {% get_available_languages as LANGUAGES %}
               {% for lang_code, lang_name in LANGUAGES %}
                 <option value="{{ lang_code }}" {% if lang_code == LANGUAGE_CODE %}selected{% endif %}>
@@ -54,6 +54,28 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  (function() {
+    document.querySelectorAll("form.sc-lang-switcher-form").forEach(function(form) {
+      const sel = form.querySelector("select[name='language']");
+      const nextInput = form.querySelector("input[name='next']");
+      if (!sel || !nextInput) return;
+
+      function normalizeNext() {
+        const raw = nextInput.value || window.location.pathname + window.location.search;
+        const stripped = raw.replace(/^\/(en|fr|es|pt|sw|ar|ig)(?=\/|$)/, "") || "/";
+        nextInput.value = stripped;
+      }
+
+      normalizeNext();
+      sel.addEventListener("change", function() {
+        normalizeNext();
+        form.submit();
+      });
+      form.addEventListener("submit", normalizeNext);
+    });
+  })();
+  </script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>
