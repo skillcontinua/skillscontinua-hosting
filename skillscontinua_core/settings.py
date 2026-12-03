@@ -121,6 +121,23 @@ LANGUAGES = [
 
 MODELTRANSLATION_DEFAULT_LANGUAGE = 'en'
 
+# Fallback: if a translation column is empty, use English.
+# This prevents blank pages if any translation is missing.
+MODELTRANSLATION_FALLBACK_LANGUAGES = {
+    'default': ('en',),
+    'fr': ('en',),
+    'ig': ('en',),
+    'sw': ('en',),
+    'ar': ('en',),
+    'es': ('en',),
+    'pt': ('en',),
+}
+
+# Keep False: we populate translations via management commands, not lazily
+# during requests. Set True only if you want modeltranslation to auto-fill
+# columns on .save() (slower, unpredictable — not recommended here).
+MODELTRANSLATION_AUTO_POPULATE = False
+
 LOCALE_PATHS = [BASE_DIR / 'locale']
 
 LANGUAGE_SESSION_KEY = '_language'
@@ -149,3 +166,5 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 PAYSTACK_PUBLIC_KEY = os.environ.get("PAYSTACK_PUBLIC_KEY", "")
 PAYSTACK_SECRET_KEY = os.environ.get("PAYSTACK_SECRET_KEY", "")
 PAYSTACK_CALLBACK_BASE_URL = os.environ.get("PAYSTACK_CALLBACK_BASE_URL", "http://127.0.0.1:8000")
+# Trust Render reverse proxy HTTPS header so CSRF Origin checks match https://
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
