@@ -211,3 +211,127 @@ msgstr "Canales Oficiales"
 
 msgid "Built for scalable global impact."
 msgstr "Construido para un impacto global escalable."
+
+msgid "Guided Demonstration & Audio Studio"
+msgstr "Estudio de demostración guiada y audio"
+
+msgid "Low-Bandwidth Ready"
+msgstr "Listo para bajo ancho de banda"
+
+msgid ""
+"Audio narration is ready right here in your browser. Click Listen to hear "
+"the lesson walkthrough aloud, or practice with your phone voice recorder and"
+" mirror."
+msgstr ""
+"La narración de audio está lista en su navegador. Haga clic en Escuchar para"
+" oír la lección en voz alta."
+
+msgid "Listen to Lesson Audio"
+msgstr "Escuchar audio de la lección"
+
+msgid "Stop Audio"
+msgstr "Detener audio"
+
+msgid "Copy Narration Script"
+msgstr "Copiar guion de narración"
+
+msgid "Learning Objectives"
+msgstr "Objetivos de aprendizaje"
+
+msgid "Why It Matters"
+msgstr "Por qué es importante"
+
+msgid "Core Explanation"
+msgstr "Explicación principal"
+
+msgid "Delivery Structure Flow"
+msgstr "Flujo de estructura de entrega"
+
+msgid "Step-by-Step Practice Guide"
+msgstr "Guía práctica paso a paso"
+
+msgid "Vocal & Speaking Drill:"
+msgstr "Ejercicio vocal y de expresión oral:"
+
+msgid "Common Traps to Avoid:"
+msgstr "Errores comunes que debe evitar:"
+
+msgid "Real-Life Scenario"
+msgstr "Escenario de la vida real"
+
+msgid "Hands-On Practice Activity"
+msgstr "Actividad práctica"
+
+msgid "Self-Reflection Prompt:"
+msgstr "Pregunta de autorreflexión:"
+
+msgid "Checkpoint Questions"
+msgstr "Preguntas de verificación"
+
+msgid "Course Key Terms:"
+msgstr "Términos clave del curso:"
+
+msgid "Back to Course Overview"
+msgstr "Volver al resumen del curso"
+
+msgid "Quick Retention Check & Completion"
+msgstr "Verificación rápida y finalización"
+
+msgid "In Progress"
+msgstr "En progreso"
+
+msgid "Before moving on, confirm your recall and mark this lesson completed."
+msgstr ""
+"Antes de continuar, confirme lo aprendido y marque esta lección como "
+"completada."
+
+msgid "I practiced the speaking drill out loud and checked my pacing/clarity."
+msgstr ""
+"Practiqué el ejercicio oral en voz alta y verifiqué mi ritmo y claridad."
+
+msgid "I can state the main takeaway of this lesson in my own words."
+msgstr ""
+"Puedo expresar la idea principal de esta lección con mis propias palabras."
+
+msgid "Mark Lesson Completed"
+msgstr "Marcar lección como completada"
+
+msgid "Free Lesson"
+msgstr "Lección gratuita"
+
+msgid "mins"
+msgstr "min"
+
+msgid "Communication Focus:"
+msgstr "Enfoque de comunicación:"
+
+msgid "Free Access"
+msgstr "Acceso gratuito"
+
+msgid "Start Learning"
+msgstr "Comenzar aprendizaje"
+
+msgid "3-Tier Pathway"
+msgstr "Ruta de 3 niveles"
+
+msgid ""
+"Tier 1 is free to start & download; Tiers 2 & 3 unlock workplace mastery, "
+"exams, and certification in your local currency."
+msgstr ""
+"El nivel 1 es gratuito; los niveles 2 y 3 desbloquean el dominio laboral, "
+"exámenes y certificación en su moneda local."
+
+msgid "Currency:"
+msgstr "Moneda:"
+
+msgid ""
+"Final billing currency is determined by your bank and debit/credit card "
+"provider at checkout."
+msgstr ""
+"La moneda final de facturación la determina su banco y tarjeta al pagar."
+
+msgid "Course Language:"
+msgstr "Idioma del curso:"
+
+msgid "Apply"
+msgstr "Aplicar"

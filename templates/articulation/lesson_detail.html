@@ -149,8 +149,39 @@
   </div>
 </div>
 
+{% get_current_language as CURRENT_LANGUAGE %}
 <script>
 (function() {
+  const activeLang = "{{ CURRENT_LANGUAGE|default:'en'|escapejs }}";
+  const langToLocale = {
+    en: "en-US",
+    fr: "fr-FR",
+    es: "es-ES",
+    pt: "pt-PT",
+    sw: "sw-KE",
+    ar: "ar-SA",
+    ig: "ig-NG"
+  };
+
+  function pickVoiceForLang(langCode) {
+    const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    if (!voices.length) return null;
+    const targetLocale = (langToLocale[langCode] || langCode).toLowerCase();
+    const basePrefix = langCode.toLowerCase() + "-";
+    return (
+      voices.find(v => (v.lang || "").toLowerCase() === targetLocale) ||
+      voices.find(v => (v.lang || "").toLowerCase().startsWith(basePrefix)) ||
+      (langCode === "pt" ? voices.find(v => (v.lang || "").toLowerCase().startsWith("pt")) : null) ||
+      null
+    );
+  }
+
+  if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = function() {
+      window.speechSynthesis.getVoices();
+    };
+  }
+
   const listenBtn = document.getElementById("lessonAudioListenBtn");
   const stopBtn = document.getElementById("lessonAudioStopBtn");
   const copyBtn = document.getElementById("lessonScriptCopyBtn");
@@ -160,6 +191,12 @@
     listenBtn.addEventListener("click", function() {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(textEl.innerText.trim());
+      utter.lang = langToLocale[activeLang] || activeLang;
+      const matchedVoice = pickVoiceForLang(activeLang);
+      if (matchedVoice) {
+        utter.voice = matchedVoice;
+        utter.lang = matchedVoice.lang;
+      }
       utter.rate = 0.95;
       window.speechSynthesis.speak(utter);
     });

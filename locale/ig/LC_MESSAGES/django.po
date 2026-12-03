@@ -202,3 +202,122 @@ msgstr "Ọwa Mgbasa Ozi"
 
 msgid "Built for scalable global impact."
 msgstr "E wuru ya maka mmetụta zuru ụwa ọnụ."
+
+msgid "Guided Demonstration & Audio Studio"
+msgstr "Ụlọ Ngosi na Ọdịyo Nduzi"
+
+msgid "Low-Bandwidth Ready"
+msgstr "Kwadoro maka Ịntanetị Dị Nwayọọ"
+
+msgid ""
+"Audio narration is ready right here in your browser. Click Listen to hear "
+"the lesson walkthrough aloud, or practice with your phone voice recorder and"
+" mirror."
+msgstr ""
+"Ọgụgụ ọdịyo dị njikere ebe a na ihe nchọgharị gị. Pịa Gee Ntị ka ị nụ nkuzi "
+"a n'olu dara ụda."
+
+msgid "Listen to Lesson Audio"
+msgstr "Gee Ọdịyo Nkuzi"
+
+msgid "Stop Audio"
+msgstr "Kwụsị Ọdịyo"
+
+msgid "Copy Narration Script"
+msgstr "Detuo Ederede Ọgụgụ"
+
+msgid "Learning Objectives"
+msgstr "Ebumnuche Ọmụmụ"
+
+msgid "Why It Matters"
+msgstr "Ihe Mere O Ji Dị Mkpa"
+
+msgid "Core Explanation"
+msgstr "Nkọwa Isi"
+
+msgid "Delivery Structure Flow"
+msgstr "Usoro Nhazi Nkwupụta"
+
+msgid "Step-by-Step Practice Guide"
+msgstr "Nduzi Omume Nzọụkwụ n'Nzọụkwụ"
+
+msgid "Vocal & Speaking Drill:"
+msgstr "Omume Olu na Ikwu Okwu:"
+
+msgid "Common Traps to Avoid:"
+msgstr "Ọnyà Ndị A Na-ahụkarị Ga-ezere:"
+
+msgid "Real-Life Scenario"
+msgstr "Ọnọdụ Ndụ N'ezie"
+
+msgid "Hands-On Practice Activity"
+msgstr "Omume Aka N'ọrụ"
+
+msgid "Self-Reflection Prompt:"
+msgstr "Ajụjụ Nleba Anya Onwe:"
+
+msgid "Checkpoint Questions"
+msgstr "Ajụjụ Nnyocha"
+
+msgid "Course Key Terms:"
+msgstr "Okwu Isi nke Ọmụmụ:"
+
+msgid "Back to Course Overview"
+msgstr "Laghachi na Nchịkọta Ọmụmụ"
+
+msgid "Quick Retention Check & Completion"
+msgstr "Nnyocha Ncheta Ngwa Ngwa na Mmecha"
+
+msgid "In Progress"
+msgstr "Na-aga n'ihu"
+
+msgid "Before moving on, confirm your recall and mark this lesson completed."
+msgstr "Tupu ị gaa n'ihu, kwado ncheta gị ma kaa nkuzi a dị ka emechara."
+
+msgid "I practiced the speaking drill out loud and checked my pacing/clarity."
+msgstr "Emere m omume ikwu okwu n'olu dara ụda ma lelee ọsọ na ido anya m."
+
+msgid "I can state the main takeaway of this lesson in my own words."
+msgstr "Enwere m ike ikwu isi ihe nkuzi a n'okwu nke m."
+
+msgid "Mark Lesson Completed"
+msgstr "Kaa Nkuzi Dị Ka Emechara"
+
+msgid "Free Lesson"
+msgstr "Nkuzi Efu"
+
+msgid "mins"
+msgstr "nkeji"
+
+msgid "Communication Focus:"
+msgstr "Ebumnuche Nkwukọrịta:"
+
+msgid "Free Access"
+msgstr "Nweta Efu"
+
+msgid "Start Learning"
+msgstr "Malite Ịmụ Ihe"
+
+msgid "3-Tier Pathway"
+msgstr "Ụzọ Ọkwa 3"
+
+msgid ""
+"Tier 1 is free to start & download; Tiers 2 & 3 unlock workplace mastery, "
+"exams, and certification in your local currency."
+msgstr ""
+"Ọkwa 1 bụ n'efu; Ọkwa 2 na 3 na-emeghe nka ọrụ, ule, na asambodo n'ego obodo"
+" gị."
+
+msgid "Currency:"
+msgstr "Ego:"
+
+msgid ""
+"Final billing currency is determined by your bank and debit/credit card "
+"provider at checkout."
+msgstr "Ụlọ akụ na kaadị gị na-ekpebi ego ikpeazụ a ga-akwụ n'oge ịkwụ ụgwọ."
+
+msgid "Course Language:"
+msgstr "Asụsụ Ọmụmụ:"
+
+msgid "Apply"
+msgstr "Tinye"

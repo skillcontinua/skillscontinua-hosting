@@ -202,3 +202,121 @@ msgstr "القنوات الرسمية"
 
 msgid "Built for scalable global impact."
 msgstr "بُنيت لإحداث تأثير عالمي واسع النطاق."
+
+msgid "Guided Demonstration & Audio Studio"
+msgstr "استوديو العرض التوضيحي والصوت"
+
+msgid "Low-Bandwidth Ready"
+msgstr "جاهز للإنترنت منخفض السرعة"
+
+msgid ""
+"Audio narration is ready right here in your browser. Click Listen to hear "
+"the lesson walkthrough aloud, or practice with your phone voice recorder and"
+" mirror."
+msgstr ""
+"السرد الصوتي جاهز هنا في متصفحك. انقر على استماع لسماع شرح الدرس بصوت عالٍ."
+
+msgid "Listen to Lesson Audio"
+msgstr "استمع إلى صوت الدرس"
+
+msgid "Stop Audio"
+msgstr "إيقاف الصوت"
+
+msgid "Copy Narration Script"
+msgstr "نسخ نص السرد"
+
+msgid "Learning Objectives"
+msgstr "أهداف التعلم"
+
+msgid "Why It Matters"
+msgstr "لماذا هذا مهم"
+
+msgid "Core Explanation"
+msgstr "الشرح الأساسي"
+
+msgid "Delivery Structure Flow"
+msgstr "تسلسل هيكل الإلقاء"
+
+msgid "Step-by-Step Practice Guide"
+msgstr "دليل التدريب خطوة بخطوة"
+
+msgid "Vocal & Speaking Drill:"
+msgstr "تمرين الصوت والتحدث:"
+
+msgid "Common Traps to Avoid:"
+msgstr "أخطاء شائعة يجب تجنبها:"
+
+msgid "Real-Life Scenario"
+msgstr "سيناريو من الحياة الواقعية"
+
+msgid "Hands-On Practice Activity"
+msgstr "نشاط تطبيقي عملي"
+
+msgid "Self-Reflection Prompt:"
+msgstr "سؤال التأمل الذاتي:"
+
+msgid "Checkpoint Questions"
+msgstr "أسئلة المراجعة"
+
+msgid "Course Key Terms:"
+msgstr "المصطلحات الأساسية للدورة:"
+
+msgid "Back to Course Overview"
+msgstr "العودة إلى نظرة عامة على الدورة"
+
+msgid "Quick Retention Check & Completion"
+msgstr "فحص الاستيعاب السريع والإتمام"
+
+msgid "In Progress"
+msgstr "قيد التقدم"
+
+msgid "Before moving on, confirm your recall and mark this lesson completed."
+msgstr "قبل المتابعة، أكّد استيعابك وحدد هذا الدرس كمكتمل."
+
+msgid "I practiced the speaking drill out loud and checked my pacing/clarity."
+msgstr "لقد تدربت على التمرين الصوتي بصوت عالٍ وتحققت من سرعتي ووضوحي."
+
+msgid "I can state the main takeaway of this lesson in my own words."
+msgstr "أستطيع صياغة الفكرة الرئيسية لهذا الدرس بأسلوبي الخاص."
+
+msgid "Mark Lesson Completed"
+msgstr "تحديد الدرس كمكتمل"
+
+msgid "Free Lesson"
+msgstr "درس مجاني"
+
+msgid "mins"
+msgstr "دقيقة"
+
+msgid "Communication Focus:"
+msgstr "تركيز التواصل:"
+
+msgid "Free Access"
+msgstr "وصول مجاني"
+
+msgid "Start Learning"
+msgstr "ابدأ التعلم"
+
+msgid "3-Tier Pathway"
+msgstr "مسار من 3 مستويات"
+
+msgid ""
+"Tier 1 is free to start & download; Tiers 2 & 3 unlock workplace mastery, "
+"exams, and certification in your local currency."
+msgstr ""
+"المستوى الأول مجاني؛ والمستويان الثاني والثالث يفتحان الإتقان المهني "
+"والاختبارات والشهادات بعملتك المحلية."
+
+msgid "Currency:"
+msgstr "العملة:"
+
+msgid ""
+"Final billing currency is determined by your bank and debit/credit card "
+"provider at checkout."
+msgstr "يتم تحديد عملة الفوترة النهائية من قبل البنك وبطاقتك عند الدفع."
+
+msgid "Course Language:"
+msgstr "لغة الدورة:"
+
+msgid "Apply"
+msgstr "تطبيق"
