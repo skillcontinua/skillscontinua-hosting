@@ -5,11 +5,13 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from vocational.views import vocational_job_sheet_view
+from articulation.views import paystack_webhook
 
 # Non-translated global endpoints (Admin panel, language switcher, and job sheet media)
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('i18n/', include('django.conf.urls.i18n')),
+    path('articulation/webhook/paystack/', paystack_webhook, name='global_articulation_paystack_webhook'),
     path(
         'media/vocational/resources/<str:filename>/',
         vocational_job_sheet_view,

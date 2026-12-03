@@ -2,11 +2,12 @@
 {% load i18n %}
 
 {% block content %}
-<div class="container py-5">
+{% get_current_language as CURRENT_LANGUAGE %}
+<div class="container py-5" dir="{% if CURRENT_LANGUAGE == 'ar' %}rtl{% else %}ltr{% endif %}">
   <nav aria-label="breadcrumb" class="mb-3">
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a href="{% url 'articulation:home' %}">{% trans "Articulation" %}</a></li>
-      <li class="breadcrumb-item active">{% trans "Plans & Mastery Pass" %}</li>
+      <li class="breadcrumb-item active">{{ ui.heading }}</li>
     </ol>
   </nav>
 
@@ -20,11 +21,9 @@
   {% endif %}
 
   <div class="text-center mx-auto mb-5" style="max-width: 760px;">
-    <span class="badge bg-warning text-dark mb-2">{% trans "Invest in Measurable Communication Power" %}</span>
-    <h1 class="display-6 fw-bold">{% trans "Choose Your Articulation Mastery Path" %}</h1>
-    <p class="lead text-muted">
-      {% trans "Start free on Card 1 (Lessons 1–9), preview Lesson 1 of every advanced module, and unlock full career-ready training + verifiable QR certification in NGN or USD." %}
-    </p>
+    <span class="badge bg-warning text-dark mb-2">{{ ui.badge }}</span>
+    <h1 class="display-6 fw-bold">{{ ui.heading }}</h1>
+    <p class="lead text-muted">{{ ui.sub }}</p>
   </div>
 
   <div class="row g-4">
@@ -34,29 +33,29 @@
           <div class="card-body d-flex flex-column p-4">
             <div class="mb-2">
               {% if plan.is_popular %}
-                <span class="badge bg-primary">{% trans "Most Popular • Save 45%" %}</span>
+                <span class="badge bg-primary">{{ ui.popular }}</span>
               {% elif plan.price_ngn == 0 %}
-                <span class="badge bg-success">{% trans "Free Forever" %}</span>
+                <span class="badge bg-success">{{ ui.free_badge }}</span>
               {% else %}
-                <span class="badge bg-dark">{% trans "Single Card Unlock" %}</span>
+                <span class="badge bg-dark">{{ ui.single_badge }}</span>
               {% endif %}
             </div>
 
-            <h2 class="h5 fw-bold">{{ plan.name }}</h2>
-            <p class="small text-muted">{{ plan.tagline }}</p>
+            <h2 class="h5 fw-bold">{{ plan.display_name }}</h2>
+            <p class="small text-muted">{{ plan.display_tagline }}</p>
 
             <div class="my-3 py-2 border-top border-bottom">
               {% if plan.price_ngn == 0 %}
                 <div class="h3 fw-bold text-success mb-0">₦0 / $0</div>
-                <div class="small text-muted">{% trans "Instant free enrollment" %}</div>
+                <div class="small text-muted">{{ ui.free_sub }}</div>
               {% else %}
                 <div class="h3 fw-bold text-dark mb-0">₦{{ plan.price_ngn }}</div>
-                <div class="small text-primary fw-semibold">${{ plan.price_usd }} USD {% trans "one-time unlock" %}</div>
+                <div class="small text-primary fw-semibold">${{ plan.price_usd }} {{ ui.one_time }}</div>
               {% endif %}
             </div>
 
             <ul class="small ps-3 flex-grow-1 mb-4">
-              {% for item in plan.bullet_list %}
+              {% for item in plan.display_bullets %}
                 <li class="mb-2">{{ item }}</li>
               {% endfor %}
             </ul>
@@ -64,14 +63,14 @@
             <div class="d-grid gap-2 mt-auto">
               {% if plan.price_ngn == 0 %}
                 <a href="{% url 'articulation:checkout_plan' plan.slug %}" class="btn btn-success fw-bold">
-                  {% trans "Activate Free Tier" %}
+                  {{ ui.cta_free }}
                 </a>
               {% else %}
                 <a href="{% url 'articulation:checkout_plan' plan.slug %}?gateway=paystack" class="btn btn-primary fw-bold">
-                  {% trans "Pay with Paystack (NGN)" %}
+                  {{ ui.cta_paystack }}
                 </a>
                 <a href="{% url 'articulation:checkout_plan' plan.slug %}?gateway=stripe" class="btn btn-outline-dark btn-sm fw-bold">
-                  {% trans "Pay with Card / Stripe (USD)" %}
+                  {{ ui.cta_stripe }}
                 </a>
               {% endif %}
             </div>

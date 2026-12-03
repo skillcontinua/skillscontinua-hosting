@@ -10,6 +10,7 @@ urlpatterns = [
     path("payment/verify/", views.payment_verify, name="payment_verify"),
     path("webhook/paystack/", views.paystack_webhook, name="paystack_webhook"),
     path("verify/<str:certificate_code>/", views.verify_certificate, name="verify_certificate"),
+    path("certificate/<str:certificate_code>/pdf/", views.certificate_pdf_download, name="certificate_pdf_download"),
     path("lesson/<int:pk>/audio/", views.lesson_audio_stream, name="lesson_audio_stream"),
     path("course/<slug:slug>/", views.course_detail, name="course_detail"),
     path("course/<slug:slug>/lesson/<int:lesson_id>/", views.lesson_detail, name="lesson_detail"),

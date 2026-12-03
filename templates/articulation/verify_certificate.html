@@ -2,7 +2,8 @@
 {% load i18n %}
 
 {% block content %}
-<div class="container py-5" style="max-width: 780px;">
+{% get_current_language as CURRENT_LANGUAGE %}
+<div class="container py-5" style="max-width: 780px;" dir="{% if CURRENT_LANGUAGE == 'ar' %}rtl{% else %}ltr{% endif %}">
   <nav aria-label="breadcrumb" class="mb-3">
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a href="{% url 'articulation:home' %}">{% trans "Articulation" %}</a></li>
@@ -37,9 +38,14 @@
           </div>
         </div>
 
-        <button type="button" onclick="window.print()" class="btn btn-outline-dark btn-sm fw-bold">
-          {% trans "Print / Save Official Certificate PDF" %}
-        </button>
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+          <a href="{% url 'articulation:certificate_pdf_download' certificate.certificate_code %}?lang={{ CURRENT_LANGUAGE }}" class="btn btn-success btn-sm fw-bold">
+            {% trans "Download Certificate PDF" %} ({{ CURRENT_LANGUAGE|upper }})
+          </a>
+          <button type="button" onclick="window.print()" class="btn btn-outline-dark btn-sm fw-bold">
+            {% trans "Print Page" %}
+          </button>
+        </div>
       </div>
     </div>
   {% else %}

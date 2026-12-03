@@ -6,6 +6,7 @@ import urllib.request
 import uuid
 from io import BytesIO
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, JsonResponse
@@ -25,8 +26,240 @@ from .models import (
 )
 
 
+def _get_paystack_secret():
+    return (getattr(settings, "PAYSTACK_SECRET_KEY", "") or os.environ.get("PAYSTACK_SECRET_KEY", "")).strip()
+
+
+def _get_stripe_secret():
+    return (getattr(settings, "STRIPE_SECRET_KEY", "") or os.environ.get("STRIPE_SECRET_KEY", "")).strip()
+
+
+PRICING_UI_TRANSLATIONS = {
+    "en": {
+        "badge": "Invest in Measurable Communication Power",
+        "heading": "Choose Your Articulation Mastery Path",
+        "sub": "Start free on Card 1 (Lessons 1–9), preview Lesson 1 of every advanced module, and unlock full career-ready training + verifiable PDF/QR certification.",
+        "popular": "Most Popular • Save 45%",
+        "free_badge": "Free Forever",
+        "single_badge": "Single Card Unlock",
+        "free_sub": "Instant free enrollment",
+        "one_time": "USD one-time unlock",
+        "cta_free": "Activate Free Tier",
+        "cta_paystack": "Pay with Paystack (NGN)",
+        "cta_stripe": "Pay with Card / Stripe (USD)",
+        "plans": {
+            "articulation-starter-foundation": {
+                "name": "Tier 1 — Foundation Clarity (Card 1)",
+                "tagline": "Build daily vocal confidence, breath support, and consonant clarity at zero cost.",
+                "bullets": [
+                    "Full access to Card 1 (Lessons 1–9 across Modules 1–3)",
+                    "Native MP3 audio narration in all 7 languages",
+                    "Free preview access to Lesson 1 of every advanced module (18 free lessons total)",
+                    "Downloadable Foundation study notes",
+                ],
+            },
+            "articulation-connected-fluency-pass": {
+                "name": "Tier 2 — Digital & Everyday Fluency (Card 2)",
+                "tagline": "Command phone calls, voice notes, online meetings, and recorded micro-tutorials.",
+                "bullets": [
+                    "Unlocks all 9 lessons in Card 2 (Lessons 10–18)",
+                    "Phone & low-bandwidth phonetic spelling protocols",
+                    "Virtual meeting turn-taking & remote handoff scripts",
+                    "Verifiable Tier 2 Digital Fluency PDF Certificate",
+                ],
+            },
+            "articulation-workplace-authority-pass": {
+                "name": "Tier 3 — Workplace & Negotiation Authority (Card 3)",
+                "tagline": "Win interviews, lead technical briefings, calm upset clients, and state prices without apology.",
+                "bullets": [
+                    "Unlocks all 9 lessons in Card 3 (Lessons 19–27)",
+                    "SBAR safety-critical handover & 15-minute standup templates",
+                    "Customer de-escalation & value-first pricing frameworks",
+                    "Verifiable Tier 3 Workplace Authority PDF Certificate",
+                ],
+            },
+            "articulation-all-access-mastery": {
+                "name": "Complete 36-Lesson Mastery Pass (All 4 Cards + PDF/QR Credential)",
+                "tagline": "Lifetime access to all 36 lessons across Cards 1–4 plus your verified Executive PDF Certificate.",
+                "bullets": [
+                    "Unlocks ALL 36 lessons across Cards 1, 2, 3 & 4 (Save 45% vs individual tiers)",
+                    "Includes Card 4 Executive Presence, Impromptu PREP, Media Bridging & Keynotes (Lessons 28–36)",
+                    "Full multilingual MP3 audio streaming across all 7 languages",
+                    "Official Verifiable PDF Certificate of Articulation Mastery in your language",
+                ],
+            },
+        },
+    },
+    "sw": {
+        "badge": "Wekeza Katika Nguvu ya Mawasiliano Yanayopimika",
+        "heading": "Chagua Njia Yako ya Umahiri wa Matamshi",
+        "sub": "Anza bure kwenye Kadi ya 1 (Masomo 1–9), hakiki Somo la 1 la kila moduli ya juu, na ufungue mafunzo kamili + cheti cha PDF kinachothibitishwa.",
+        "popular": "Maarufu Zaidi • Okoa 45%",
+        "free_badge": "Bure Milele",
+        "single_badge": "Fungua Kadi Moja",
+        "free_sub": "Usajili wa bure wa papo hapo",
+        "one_time": "USD malipo ya mara moja",
+        "cta_free": "Washa Kiwango cha Bure",
+        "cta_paystack": "Lipa kupitia Paystack (NGN)",
+        "cta_stripe": "Lipa kwa Kadi / Stripe (USD)",
+        "plans": {
+            "articulation-starter-foundation": {
+                "name": "Ngazi ya 1 — Msingi wa Uwazi (Kadi ya 1)",
+                "tagline": "Jenga kujiamini kwa sauti, udhibiti wa pumzi, na matamshi sahihi bila malipo.",
+                "bullets": [
+                    "Ufikiaji kamili wa Kadi ya 1 (Masomo 1–9 katika Moduli 1–3)",
+                    "Usomaji wa sauti ya MP3 katika lugha zote 7",
+                    "Hakikisho la bure la Somo la 1 la kila moduli ya juu (masomo 18 bure)",
+                    "Muhtasari wa masomo ya msingi unaoweza kupakuliwa",
+                ],
+            },
+            "articulation-connected-fluency-pass": {
+                "name": "Ngazi ya 2 — Ufasaha wa Simu na Dijitali (Kadi ya 2)",
+                "tagline": "Simamia simu, ujumbe wa sauti, mikutano ya mtandaoni, na mafunzo yaliyorekodiwa.",
+                "bullets": [
+                    "Hufungua masomo yote 9 katika Kadi ya 2 (Masomo 10–18)",
+                    "Mbinu za kutamka nambari na majina kwenye simu zenye mtandao hafifu",
+                    "Miundo ya kuongoza mikutano ya mtandaoni",
+                    "Cheti cha PDF kinachothibitishwa cha Ngazi ya 2",
+                ],
+            },
+            "articulation-workplace-authority-pass": {
+                "name": "Ngazi ya 3 — Mamlaka Kazini na Majadiliano (Kadi ya 3)",
+                "tagline": "Shinda usaili wa kazi, ongoza taarifa za kiufundi, tuliza wateja, na taja bei kwa kujiamini.",
+                "bullets": [
+                    "Hufungua masomo yote 9 katika Kadi ya 3 (Masomo 19–27)",
+                    "Violezo vya makabidhiano ya zamu (SBAR) na mikutano mifupi",
+                    "Mbinu za kutuliza malalamiko ya wateja na kutaja bei bila kuomba msamaha",
+                    "Cheti cha PDF kinachothibitishwa cha Ngazi ya 3",
+                ],
+            },
+            "articulation-all-access-mastery": {
+                "name": "Pasi Kamili ya Masomo 36 (Kadi Zote 4 + Cheti cha PDF/QR)",
+                "tagline": "Ufikiaji wa kudumu wa masomo yote 36 katika Kadi 1–4 pamoja na Cheti chako rasmi cha PDF.",
+                "bullets": [
+                    "Hufungua MASOMO YOTE 36 katika Kadi 1, 2, 3 & 4 (Okoa 45%)",
+                    "Inajumuisha Kadi ya 4: Hotuba Kuu, Majibu ya Papo Hapo (PREP), na Uongozi (Masomo 28–36)",
+                    "Sauti kamili ya MP3 katika lugha zote 7",
+                    "Cheti Rasmi cha PDF kinachothibitishwa katika lugha yako",
+                ],
+            },
+        },
+    },
+    "ig": {
+        "badge": "Tinye Ego n'Ike Nkwukọrịta Doro Anya",
+        "heading": "Họrọ Ụzọ Ọkachamara Nkwupụta Okwu Gị",
+        "sub": "Malite n'efu na Kaadị 1 (Nkuzi 1–9), lee Nkuzi 1 nke modul ọ bụla n'efu, ma meghee nkuzi niile + Asambodo PDF a na-enyocha.",
+        "popular": "Nke A Kachasị Ahọrọ • Chekwaa 45%",
+        "free_badge": "N'efu Mgbe Niile",
+        "single_badge": "Meghee Otu Kaadị",
+        "free_sub": "Ndebanye aha n'efu ozugbo",
+        "one_time": "USD ịkwụ ụgwọ otu ugboro",
+        "cta_free": "Malite Ọkwa N'efu",
+        "cta_paystack": "Kwụọ ụgwọ na Paystack (NGN)",
+        "cta_stripe": "Kwụọ ụgwọ na Kaadị / Stripe (USD)",
+        "plans": {
+            "articulation-starter-foundation": {
+                "name": "Ọkwa 1 — Ntọala Nkwupụta Doro Anya (Kaadị 1)",
+                "tagline": "Wulite obi ike olu kwa ụbọchị, nkwado iku ume, na nkwupụta mgbochiume n'efu.",
+                "bullets": [
+                    "Nnwere onwe zuru oke na Kaadị 1 (Nkuzi 1–9 n'ime Modul 1–3)",
+                    "Ọdịyo MP3 n'asụsụ 7 niile",
+                    "Nlele n'efu nke Nkuzi 1 na modul ọ bụla dị elu (nkuzi 18 n'efu)",
+                    "Ndetu ọmụmụ ntọala a na-ebudata",
+                ],
+            },
+            "articulation-connected-fluency-pass": {
+                "name": "Ọkwa 2 — Nkwukọrịta Ekwentị na Dijitalụ (Kaadị 2)",
+                "tagline": "Chịkwaa oku ekwentị, ozi olu, nzukọ ịntanetị, na nkuzi ndị e dekọrọ.",
+                "bullets": [
+                    "Na-emeghe nkuzi 9 niile dị na Kaadị 2 (Nkuzi 10–18)",
+                    "Usoro mkpọpụta mkpụrụokwu na nọmba n'ekwentị",
+                    "Atụmatụ nzukọ ịntanetị na nnyefe ọrụ",
+                    "Asambodo PDF Ọkwa 2 a na-enyocha",
+                ],
+            },
+            "articulation-workplace-authority-pass": {
+                "name": "Ọkwa 3 — Ikike Ọrụ na Azụmahịa (Kaadị 3)",
+                "tagline": "Merie ajụjụ ọnụ ọrụ, duo nkọwa teknụzụ, mee ka ndị ahịa jụrụ oyi, ma kwuo ọnụahịa n'atụghị egwu.",
+                "bullets": [
+                    "Na-emeghe nkuzi 9 niile dị na Kaadị 3 (Nkuzi 19–27)",
+                    "Usoro nnyefe ọrụ SBAR na nzukọ nkeji 15",
+                    "Usoro idozi mkpesa ndị ahịa na ikwu ọnụahịa",
+                    "Asambodo PDF Ọkwa 3 a na-enyocha",
+                ],
+            },
+            "articulation-all-access-mastery": {
+                "name": "Pasi Zuru Oke nke Nkuzi 36 (Kaadị 4 Niile + Asambodo PDF/QR)",
+                "tagline": "Nnwere onwe ebighị ebi na nkuzi 36 niile n'ime Kaadị 1–4 gbakwunyere Asambodo PDF gị.",
+                "bullets": [
+                    "Na-emeghe NKUZI 36 NIILE n'ime Kaadị 1, 2, 3 & 4 (Chekwaa 45%)",
+                    "Gụnyere Kaadị 4: Okwu Isi N'ihu Ọha, Ọsịsa Ngwa Ngwa (PREP), na Nduzi (Nkuzi 28–36)",
+                    "Ọdịyo MP3 zuru oke n'asụsụ 7 niile",
+                    "Asambodo PDF Nkwupụta Okwu Ọkachamara n'asụsụ gị",
+                ],
+            },
+        },
+    },
+    "fr": {
+        "badge": "Investissez dans une Communication Mesurable",
+        "heading": "Choisissez Votre Parcours de Maîtrise",
+        "sub": "Commencez gratuitement sur la Carte 1 (Leçons 1–9), prévisualisez la Leçon 1 de chaque module avancé et débloquez les 36 leçons + certificat PDF vérifiable.",
+        "popular": "Le Plus Populaire • Économisez 45 %",
+        "free_badge": "Gratuit à Vie",
+        "single_badge": "Déblocage Carte Unique",
+        "free_sub": "Inscription gratuite immédiate",
+        "one_time": "USD paiement unique",
+        "cta_free": "Activer le Niveau Gratuit",
+        "cta_paystack": "Payer avec Paystack (NGN)",
+        "cta_stripe": "Payer par Carte / Stripe (USD)",
+        "plans": {},
+    },
+    "es": {
+        "badge": "Invierte en Comunicación Clara y Medible",
+        "heading": "Elige Tu Ruta de Dominio en Articulación",
+        "sub": "Comienza gratis en la Tarjeta 1 (Lecciones 1–9), previsualiza la Lección 1 de cada módulo avanzado y desbloquea las 36 lecciones + certificado PDF verificable.",
+        "popular": "Más Popular • Ahorra 45 %",
+        "free_badge": "Gratis para Siempre",
+        "single_badge": "Desbloqueo de Tarjeta",
+        "free_sub": "Inscripción gratuita inmediata",
+        "one_time": "USD pago único",
+        "cta_free": "Activar Nivel Gratuito",
+        "cta_paystack": "Pagar con Paystack (NGN)",
+        "cta_stripe": "Pagar con Tarjeta / Stripe (USD)",
+        "plans": {},
+    },
+    "pt": {
+        "badge": "Invista em Comunicação Clara e Mensurável",
+        "heading": "Escolha Sua Trilha de Maestria em Articulação",
+        "sub": "Comece grátis no Cartão 1 (Lições 1–9), visualize a Lição 1 de cada módulo avançado e desbloqueie todas as 36 lições + certificado PDF verificável.",
+        "popular": "Mais Popular • Economize 45%",
+        "free_badge": "Grátis para Sempre",
+        "single_badge": "Desbloqueio de Cartão",
+        "free_sub": "Inscrição gratuita imediata",
+        "one_time": "USD pagamento único",
+        "cta_free": "Ativar Nível Gratuito",
+        "cta_paystack": "Pagar com Paystack (NGN)",
+        "cta_stripe": "Pagar com Cartão / Stripe (USD)",
+        "plans": {},
+    },
+    "ar": {
+        "badge": "استثمر في قوة التواصل الواضح",
+        "heading": "اختر مسار إتقان النطق والخطابة",
+        "sub": "ابدأ مجاناً في البطاقة 1 (الدروس 1–9)، وعاين الدرس الأول من كل وحدة متقدمة، وافتح جميع الدروس الـ 36 + شهادة PDF موثقة.",
+        "popular": "الأكثر طلباً • وفر 45%",
+        "free_badge": "مجاني للأبد",
+        "single_badge": "فتح بطاقة واحدة",
+        "free_sub": "تسجيل مجاني فوري",
+        "one_time": "دولار أمريكي دفعة واحدة",
+        "cta_free": "تفعيل المستوى المجاني",
+        "cta_paystack": "الدفع عبر Paystack (NGN)",
+        "cta_stripe": "الدفع بالبطاقة / Stripe (USD)",
+        "plans": {},
+    },
+}
+
+
 def user_unlocked_course_ids(user):
-    """Return set of ArticulationCourse IDs unlocked for this user (or 'ALL' if All-Access Pass)."""
     if not user or not user.is_authenticated:
         return set()
     if user.is_staff or user.is_superuser:
@@ -177,7 +410,18 @@ def lesson_detail(request, slug, lesson_id):
 
 
 def pricing(request):
-    plans = ArticulationPricingPlan.objects.filter(is_active=True).select_related("course")
+    lang = (dj_translation.get_language() or "en").split("-")[0].lower()
+    ui = PRICING_UI_TRANSLATIONS.get(lang) or PRICING_UI_TRANSLATIONS["en"]
+    en_plans_map = PRICING_UI_TRANSLATIONS["en"]["plans"]
+    lang_plans_map = ui.get("plans") or {}
+
+    plans = list(ArticulationPricingPlan.objects.filter(is_active=True).select_related("course"))
+    for p in plans:
+        p_loc = lang_plans_map.get(p.slug) or en_plans_map.get(p.slug) or {}
+        p.display_name = p_loc.get("name") or p.name
+        p.display_tagline = p_loc.get("tagline") or p.tagline
+        p.display_bullets = p_loc.get("bullets") or p.bullet_list
+
     unlocked_ids = user_unlocked_course_ids(request.user)
     return render(
         request,
@@ -185,6 +429,7 @@ def pricing(request):
         {
             "plans": plans,
             "unlocked_ids": unlocked_ids,
+            "ui": ui,
         },
     )
 
@@ -193,7 +438,6 @@ def pricing(request):
 def checkout_plan(request, plan_slug):
     plan = get_object_or_404(ArticulationPricingPlan, slug=plan_slug, is_active=True)
 
-    # Free tier activates immediately
     if plan.price_ngn == 0 and float(plan.price_usd) == 0:
         ref = f"FREE-{request.user.id}-{plan.slug}-{uuid.uuid4().hex[:6].upper()}"
         enr = ArticulationEnrollment.objects.create(
@@ -216,8 +460,8 @@ def checkout_plan(request, plan_slug):
     callback_url = request.build_absolute_uri(reverse("articulation:payment_verify")) + f"?reference={reference}"
 
     if gateway == "stripe":
-        stripe_secret = os.environ.get("STRIPE_SECRET_KEY", "").strip()
-        enr = ArticulationEnrollment.objects.create(
+        stripe_secret = _get_stripe_secret()
+        ArticulationEnrollment.objects.create(
             user=request.user,
             plan=plan,
             course=plan.course,
@@ -229,8 +473,8 @@ def checkout_plan(request, plan_slug):
         if not stripe_secret:
             messages.info(
                 request,
-                "Stripe checkout key is not configured yet in environment variables (STRIPE_SECRET_KEY). "
-                "Set STRIPE_SECRET_KEY on Render to enable live international card payments.",
+                "Stripe checkout key (STRIPE_SECRET_KEY) is not configured on this server yet. "
+                "Use Paystack (NGN) or add STRIPE_SECRET_KEY in Render Environment Variables.",
             )
             return redirect("articulation:pricing")
 
@@ -262,9 +506,8 @@ def checkout_plan(request, plan_slug):
             messages.error(request, f"Stripe initialization error: {exc}")
             return redirect("articulation:pricing")
 
-    # Default: Paystack (NGN Bank Transfer, USSD, Mobile Money, Local & International Cards)
-    paystack_secret = os.environ.get("PAYSTACK_SECRET_KEY", "").strip()
-    enr = ArticulationEnrollment.objects.create(
+    paystack_secret = _get_paystack_secret()
+    ArticulationEnrollment.objects.create(
         user=request.user,
         plan=plan,
         course=plan.course,
@@ -276,8 +519,7 @@ def checkout_plan(request, plan_slug):
     if not paystack_secret:
         messages.info(
             request,
-            "Paystack secret key is not configured yet in environment variables (PAYSTACK_SECRET_KEY). "
-            "Set PAYSTACK_SECRET_KEY on Render to enable instant NGN bank transfer, USSD & card payments.",
+            "Paystack secret key (PAYSTACK_SECRET_KEY) is not configured in Render Environment Variables yet.",
         )
         return redirect("articulation:pricing")
 
@@ -321,7 +563,7 @@ def payment_verify(request):
         return redirect("articulation:home")
 
     if enr.gateway == "paystack":
-        secret = os.environ.get("PAYSTACK_SECRET_KEY", "").strip()
+        secret = _get_paystack_secret()
         if secret:
             req = urllib.request.Request(
                 f"https://api.paystack.co/transaction/verify/{reference}",
@@ -335,7 +577,7 @@ def payment_verify(request):
                 return redirect("articulation:home")
 
     elif enr.gateway == "stripe":
-        secret = os.environ.get("STRIPE_SECRET_KEY", "").strip()
+        secret = _get_stripe_secret()
         session_id = request.GET.get("session_id", "").strip()
         if secret and session_id:
             import stripe
@@ -353,7 +595,7 @@ def payment_verify(request):
 @csrf_exempt
 @require_POST
 def paystack_webhook(request):
-    secret = os.environ.get("PAYSTACK_SECRET_KEY", "").strip()
+    secret = _get_paystack_secret()
     sig = request.headers.get("x-paystack-signature", "")
     if secret:
         expected = hmac.new(secret.encode("utf-8"), request.body, hashlib.sha512).hexdigest()
@@ -384,7 +626,6 @@ def mark_lesson_complete(request, slug, lesson_id):
         defaults={"completed": True, "self_rating": rating},
     )
 
-    # Check if learner completed all 9 lessons of this Card (and has access / credential eligibility)
     course_lessons = ArticulationLesson.objects.filter(module__course=course)
     completed_course_lessons = ArticulationLessonProgress.objects.filter(
         user=request.user, lesson__in=course_lessons, completed=True
@@ -409,7 +650,6 @@ def mark_lesson_complete(request, slug, lesson_id):
                 f"Congratulations! You completed {course.title} and earned verified credential {cert.certificate_code}!",
             )
 
-    # Check if learner completed ALL 36 lessons across all 4 Cards
     total_lessons = ArticulationLesson.objects.count()
     total_completed = ArticulationLessonProgress.objects.filter(user=request.user, completed=True).count()
     if unlocked_ids == "ALL" and total_lessons > 0 and total_completed >= total_lessons:
@@ -434,6 +674,84 @@ def verify_certificate(request, certificate_code):
             "queried_code": certificate_code.strip(),
         },
     )
+
+
+def certificate_pdf_download(request, certificate_code):
+    """Generate a localized PDF Certificate in the learner's active language."""
+    cert = get_object_or_404(
+        ArticulationCertificate.objects.select_related("user", "course"),
+        certificate_code__iexact=certificate_code.strip(),
+    )
+    lang = (request.GET.get("lang") or dj_translation.get_language() or "en").split("-")[0].lower()
+    learner_name = cert.user.get_full_name() or cert.user.username
+    verify_url = request.build_absolute_uri(reverse("articulation:verify_certificate", args=[cert.certificate_code]))
+
+    cert_labels = {
+        "en": ("SKILLSCONTINUA ACADEMY", "CERTIFICATE OF ARTICULATION MASTERY", "This certifies that", "has successfully completed practical vocal mastery assessments and earned:", "Credential ID", "Issued Date", "Verify Online"),
+        "fr": ("ACADÉMIE SKILLSCONTINUA", "CERTIFICAT DE MAÎTRISE EN ARTICULATION", "Ceci certifie que", "a validé avec succès les évaluations pratiques et obtenu :", "ID du Certificat", "Date de Délivrance", "Vérifier en Ligne"),
+        "es": ("ACADEMIA SKILLSCONTINUA", "CERTIFICADO DE DOMINIO EN ARTICULACIÓN", "Se certifica que", "ha completado con éxito las evaluaciones prácticas y obtenido:", "ID de Credencial", "Fecha de Emisión", "Verificar en Línea"),
+        "pt": ("ACADEMIA SKILLSCONTINUA", "CERTIFICADO DE MAESTRIA EM ARTICULAÇÃO", "Certifica-se que", "concluiu com êxito as avaliações práticas e conquistou:", "ID da Credencial", "Data de Emissão", "Verificar Online"),
+        "sw": ("CHUO CHA SKILLSCONTINUA", "CHETI CHA UMAHIRI WA MATAMSHI NA HOTUBA", "Hii inathibitisha kuwa", "amekamilisha tathmini za vitendo kwa mafanikio na kutunukiwa:", "Nambari ya Cheti", "Tarehe ya Kutolewa", "Thibitisha Mtandaoni"),
+        "ar": ("أكاديمية سكيلز كونتينوا", "شهادة إتقان النطق والتواصل المهني", "تشهد هذه الوثيقة بأن", "قد أتم بنجاح التقييمات العملية وحصل على:", "رمز الشهادة", "تاريخ الإصدار", "التحقق عبر الإنترنت"),
+        "ig": ("ỤLỌ AKWỤKWỌ SKILLSCONTINUA", "ASAMBODO ỌKACHAMARA NKWUPỤTA OKWU", "Nke a na-egosi na", "emechala nyocha nka n'ụzọ gara nke ọma ma nweta:", "Koodu Asambodo", "Ụbọchị Enyere", "Nyochaa n'Ịntanetị"),
+    }
+    org_lbl, title_lbl, cert_that, earned_lbl, id_lbl, date_lbl, ver_lbl = cert_labels.get(lang, cert_labels["en"])
+
+    try:
+        from reportlab.lib.pagesizes import landscape, A4
+        from reportlab.pdfgen import canvas
+
+        buf = BytesIO()
+        c = canvas.Canvas(buf, pagesize=landscape(A4))
+        w, h = landscape(A4)
+
+        # Border frame
+        c.setStrokeColorRGB(0.08, 0.25, 0.45)
+        c.setLineWidth(4)
+        c.rect(28, 28, w - 56, h - 56)
+        c.setLineWidth(1)
+        c.rect(36, 36, w - 72, h - 72)
+
+        c.setFont("Helvetica-Bold", 14)
+        c.drawCentredString(w / 2, h - 90, org_lbl)
+
+        c.setFont("Helvetica-Bold", 24)
+        c.drawCentredString(w / 2, h - 135, title_lbl)
+
+        c.setFont("Helvetica", 13)
+        c.drawCentredString(w / 2, h - 185, cert_that)
+
+        c.setFont("Helvetica-Bold", 26)
+        c.drawCentredString(w / 2, h - 230, learner_name)
+
+        c.setFont("Helvetica", 13)
+        c.drawCentredString(w / 2, h - 275, earned_lbl)
+
+        c.setFont("Helvetica-Bold", 16)
+        c.drawCentredString(w / 2, h - 315, cert.credential_title[:90])
+
+        c.setFont("Helvetica", 11)
+        c.drawCentredString(w / 2, h - 380, f"{id_lbl}: {cert.certificate_code}   |   {date_lbl}: {cert.issued_at.strftime('%Y-%m-%d')}")
+        c.setFont("Helvetica", 9)
+        c.drawCentredString(w / 2, h - 410, f"{ver_lbl}: {verify_url}")
+
+        c.showPage()
+        c.save()
+        buf.seek(0)
+        resp = HttpResponse(buf.read(), content_type="application/pdf")
+        resp["Content-Disposition"] = f'attachment; filename="{cert.certificate_code}-{lang}.pdf"'
+        return resp
+    except Exception:
+        # Clean fallback if reportlab is not installed
+        txt = (
+            f"{org_lbl}\n{title_lbl}\n\n{cert_that}: {learner_name}\n"
+            f"{earned_lbl}\n{cert.credential_title}\n\n"
+            f"{id_lbl}: {cert.certificate_code}\n{date_lbl}: {cert.issued_at.strftime('%Y-%m-%d')}\n"
+            f"{ver_lbl}: {verify_url}\n"
+        )
+        resp = HttpResponse(txt, content_type="text/plain; charset=utf-8")
+        resp["Content-Disposition"] = f'attachment; filename="{cert.certificate_code}-{lang}.txt"'
+        return resp
 
 
 def lesson_audio_stream(request, pk):
