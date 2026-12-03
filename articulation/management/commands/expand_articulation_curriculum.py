@@ -1048,26 +1048,31 @@ class Command(BaseCommand):
                     )
                     if m_created:
                         created_modules += 1
+                    valid_fields = {f.name for f in ArticulationLesson._meta.get_fields()}
                     for lspec in mspec["lessons"]:
+                        raw_defaults = {
+                            "title": lspec["title"],
+                            "duration_minutes": lspec["duration"],
+                            "estimated_minutes": lspec["duration"],
+                            "is_free_preview": (lspec["order"] == 1),
+                            "learning_objectives": lspec["objectives"],
+                            "why_it_matters": lspec["why"],
+                            "core_explanation": lspec["core"],
+                            "delivery_structure_flow": lspec["flow"],
+                            "structure_flow": lspec["flow"],
+                            "step_by_step_guide": lspec["steps"],
+                            "safety_and_traps": lspec["traps"],
+                            "real_life_scenario": lspec["scenario"],
+                            "practice_activity": lspec["practice"],
+                            "speaking_exercise": lspec["drill"],
+                            "reflection_prompt": lspec["reflection"],
+                            "checkpoint_questions": lspec["checkpoints"],
+                        }
+                        safe_defaults = {k: v for k, v in raw_defaults.items() if k in valid_fields}
                         lesson, l_created = ArticulationLesson.objects.get_or_create(
                             module=mod,
                             order=lspec["order"],
-                            defaults={
-                                "title": lspec["title"],
-                                "duration_minutes": lspec["duration"],
-                                "is_free_preview": (lspec["order"] == 1),
-                                "learning_objectives": lspec["objectives"],
-                                "why_it_matters": lspec["why"],
-                                "core_explanation": lspec["core"],
-                                "delivery_structure_flow": lspec["flow"],
-                                "step_by_step_guide": lspec["steps"],
-                                "safety_and_traps": lspec["traps"],
-                                "real_life_scenario": lspec["scenario"],
-                                "practice_activity": lspec["practice"],
-                                "speaking_exercise": lspec["drill"],
-                                "reflection_prompt": lspec["reflection"],
-                                "checkpoint_questions": lspec["checkpoints"],
-                            },
+                            defaults=safe_defaults,
                         )
                         if l_created:
                             created_lessons += 1
@@ -1081,7 +1086,7 @@ class Command(BaseCommand):
                     if cur and marker not in cur:
                         setattr(lesson, field_name, cur + appendix)
                         changed = True
-                if (lesson.duration_minutes or 30) < 35:
+                if hasattr(lesson, "duration_minutes") and (lesson.duration_minutes or 30) < 35:
                     lesson.duration_minutes = 35
                     changed = True
                 if changed:
