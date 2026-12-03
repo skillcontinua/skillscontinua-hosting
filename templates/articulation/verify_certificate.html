@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 780px;">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'articulation:home' %}">{% trans "Articulation" %}</a></li>
+      <li class="breadcrumb-item active">{% trans "Credential Verification" %}</li>
+    </ol>
+  </nav>
+
+  {% if certificate %}
+    <div class="card border-success border-2 shadow">
+      <div class="card-header bg-success text-white py-3 d-flex justify-content-between align-items-center">
+        <span class="fw-bold">{% trans "VERIFIED SKILLSCONTINUA CREDENTIAL" %}</span>
+        <span class="badge bg-light text-dark">{{ certificate.certificate_code }}</span>
+      </div>
+      <div class="card-body p-4 p-md-5 text-center">
+        <div class="text-uppercase small text-muted mb-2">{% trans "This certifies that" %}</div>
+        <h1 class="h2 fw-bold mb-3">{{ certificate.user.get_full_name|default:certificate.user.username }}</h1>
+        <p class="text-muted mb-2">{% trans "has successfully completed practical vocal mastery assessments and earned:" %}</p>
+        <h2 class="h4 fw-bold text-primary mb-4">{{ certificate.credential_title }}</h2>
+
+        <div class="row g-3 text-start bg-light rounded p-3 small mb-4">
+          <div class="col-sm-6">
+            <strong>{% trans "Credential ID:" %}</strong> {{ certificate.certificate_code }}
+          </div>
+          <div class="col-sm-6">
+            <strong>{% trans "Issued Date:" %}</strong> {{ certificate.issued_at|date:"F j, Y" }}
+          </div>
+          <div class="col-sm-6">
+            <strong>{% trans "Issuing Institution:" %}</strong> Skillscontinua Vocational & Executive Academy
+          </div>
+          <div class="col-sm-6">
+            <strong>{% trans "Verification Status:" %}</strong> <span class="text-success fw-bold">{% trans "Authentic & Active" %}</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="window.print()" class="btn btn-outline-dark btn-sm fw-bold">
+          {% trans "Print / Save Official Certificate PDF" %}
+        </button>
+      </div>
+    </div>
+  {% else %}
+    <div class="card border-danger shadow-sm">
+      <div class="card-body p-4 text-center">
+        <h1 class="h4 fw-bold text-danger">{% trans "Credential Not Found" %}</h1>
+        <p class="text-muted">
+          {% trans "No active Skillscontinua credential matched code:" %} <code>{{ queried_code }}</code>
+        </p>
+        <a href="{% url 'articulation:home' %}" class="btn btn-primary btn-sm">{% trans "Return to Articulation Academy" %}</a>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

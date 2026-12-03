@@ -11,126 +11,214 @@
     </ol>
   </nav>
 
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
   <div class="card shadow-sm mb-4">
     <div class="card-body p-4">
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
         <span class="badge bg-primary">{{ lesson.module.title }}</span>
         <div class="d-flex align-items-center gap-2">
-          {% if lesson.is_free_preview or course.is_free_tier %}
-            <span class="badge bg-success">{% trans "Free Lesson" %}</span>
+          {% if is_unlocked %}
+            <span class="badge bg-success">{% trans "Unlocked Lesson" %}</span>
+          {% else %}
+            <span class="badge bg-warning text-dark">{% trans "Pro Mastery Lesson" %}</span>
           {% endif %}
           <span class="text-muted small">{{ lesson.estimated_minutes }} {% trans "mins" %}</span>
         </div>
       </div>
       <h1 class="h3 fw-bold mb-3">{{ lesson.title }}</h1>
 
-      <!-- Video & Audio Studio Block -->
-      <div class="card bg-dark text-white border-0 shadow-sm my-4">
-        <div class="card-body p-3 p-md-4">
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-            <span class="badge bg-warning text-dark fw-bold">{% trans "Guided Demonstration & Audio Studio" %}</span>
-            <small class="text-white-50">{% trans "Low-Bandwidth Ready" %}</small>
-          </div>
-          {% if lesson.video_url %}
-            <div class="ratio ratio-16x9 rounded overflow-hidden bg-black">
-              {% if lesson.is_direct_video_file %}
-                <video controls preload="metadata" class="w-100 h-100">
-                  <source src="{{ lesson.video_url }}">
-                  {% trans "Your browser does not support embedded video playback." %}
-                </video>
-              {% else %}
-                <iframe
-                  src="{{ lesson.embed_video_url }}"
-                  title="{{ lesson.title }}"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen>
-                </iframe>
-              {% endif %}
-            </div>
-            {% if lesson.video_caption %}
-              <p class="small text-white-50 mb-0 mt-2">{{ lesson.video_caption }}</p>
-            {% endif %}
-          {% else %}
-            <p class="small text-light mb-3">
-              {% trans "Audio narration is ready right here in your browser. Click Listen to hear the lesson walkthrough aloud, or practice with your phone voice recorder and mirror." %}
-            </p>
-            <div class="d-flex flex-wrap gap-2 mb-3">
-              <button type="button" id="lessonAudioListenBtn" class="btn btn-warning btn-sm fw-bold text-dark">
-                {% trans "Listen to Lesson Audio" %}
-              </button>
-              <button type="button" id="lessonAudioStopBtn" class="btn btn-outline-light btn-sm">
-                {% trans "Stop Audio" %}
-              </button>
-              <button type="button" id="lessonScriptCopyBtn" class="btn btn-outline-info btn-sm">
-                {% trans "Copy Narration Script" %}
-              </button>
-            </div>
-            <audio id="lessonServerAudioPlayer" preload="none" style="width:100%;max-width:440px;margin:0.5rem 0;display:none;" controls></audio>
-      <div id="lessonNarrationText" class="bg-secondary bg-opacity-25 border border-secondary rounded p-3 small text-light">
-              {{ lesson.title }}. {{ lesson.why_it_matters }} {{ lesson.speaking_exercise }}
-            </div>
-          {% endif %}
-        </div>
-      </div>
-
-      <h2 class="h5 fw-bold mt-4">{% trans "Learning Objectives" %}</h2>
+      <!-- Always show Learning Objectives & Career Payoff so learners see the exact value -->
+      <h2 class="h5 fw-bold mt-3">{% trans "Learning Objectives" %}</h2>
       <div style="white-space: pre-line;">{{ lesson.learning_objectives }}</div>
 
       <h2 class="h5 fw-bold mt-4">{% trans "Why It Matters" %}</h2>
       <p>{{ lesson.why_it_matters }}</p>
 
-      <h2 class="h5 fw-bold mt-4">{% trans "Core Explanation" %}</h2>
-      <div style="white-space: pre-line;">{{ lesson.core_explanation }}</div>
-
-      {% if lesson.visual_diagram_code %}
-        <div class="bg-light border rounded p-3 mt-4">
-          <div class="small fw-bold text-uppercase text-secondary mb-1">{% trans "Delivery Structure Flow" %}</div>
-          <pre class="mb-0 small text-dark" style="white-space: pre-wrap;">{{ lesson.visual_diagram_code }}</pre>
+      {% if is_unlocked %}
+        <!-- Full Audio Studio & Complete Lesson Instruction -->
+        <div class="card bg-dark text-white border-0 shadow-sm my-4">
+          <div class="card-body p-3 p-md-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+              <span class="badge bg-warning text-dark fw-bold">{% trans "Guided Demonstration & Audio Studio" %}</span>
+              <small class="text-white-50">{% trans "7-Language Native MP3 Stream" %}</small>
+            </div>
+            {% if lesson.video_url %}
+              <div class="ratio ratio-16x9 rounded overflow-hidden bg-black">
+                {% if lesson.is_direct_video_file %}
+                  <video controls preload="metadata" class="w-100 h-100">
+                    <source src="{{ lesson.video_url }}">
+                  </video>
+                {% else %}
+                  <iframe src="{{ lesson.embed_video_url }}" title="{{ lesson.title }}" allowfullscreen></iframe>
+                {% endif %}
+              </div>
+            {% else %}
+              <p class="small text-light mb-3">
+                {% trans "Click Listen to hear the complete lesson walkthrough and vocal drill aloud in your active language." %}
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <button type="button" id="lessonAudioListenBtn" class="btn btn-warning btn-sm fw-bold text-dark">
+                  {% trans "Listen to Lesson Audio" %}
+                </button>
+                <button type="button" id="lessonAudioStopBtn" class="btn btn-outline-light btn-sm">
+                  {% trans "Stop Audio" %}
+                </button>
+                <button type="button" id="lessonScriptCopyBtn" class="btn btn-outline-info btn-sm">
+                  {% trans "Copy Narration Script" %}
+                </button>
+              </div>
+              <audio id="lessonServerAudioPlayer" preload="none" style="width:100%;max-width:440px;margin:0.5rem 0;display:none;" controls></audio>
+              <div id="lessonNarrationText" class="bg-secondary bg-opacity-25 border border-secondary rounded p-3 small text-light">
+                {{ lesson.title }}. {{ lesson.why_it_matters }} {{ lesson.speaking_exercise }}
+              </div>
+            {% endif %}
+          </div>
         </div>
-      {% endif %}
 
-      <h2 class="h5 fw-bold mt-4">{% trans "Step-by-Step Practice Guide" %}</h2>
-      <div style="white-space: pre-line;">{{ lesson.step_by_step_guide }}</div>
+        <h2 class="h5 fw-bold mt-4">{% trans "Core Explanation" %}</h2>
+        <div style="white-space: pre-line;">{{ lesson.core_explanation }}</div>
 
-      {% if lesson.speaking_exercise %}
-        <div class="alert alert-primary mt-4">
-          <strong>{% trans "Vocal & Speaking Drill:" %}</strong>
-          <div class="mt-1" style="white-space: pre-line;">{{ lesson.speaking_exercise }}</div>
-        </div>
-      {% endif %}
+        {% if lesson.visual_diagram_code %}
+          <div class="bg-light border rounded p-3 mt-4">
+            <div class="small fw-bold text-uppercase text-secondary mb-1">{% trans "Delivery Structure Flow" %}</div>
+            <pre class="mb-0 small text-dark" style="white-space: pre-wrap;">{{ lesson.visual_diagram_code }}</pre>
+          </div>
+        {% endif %}
 
-      {% if lesson.safety_and_traps %}
-        <div class="alert alert-warning mt-3">
-          <strong>{% trans "Common Traps to Avoid:" %}</strong>
-          <div class="mt-1" style="white-space: pre-line;">{{ lesson.safety_and_traps }}</div>
-        </div>
-      {% endif %}
+        <h2 class="h5 fw-bold mt-4">{% trans "Step-by-Step Practice Guide" %}</h2>
+        <div style="white-space: pre-line;">{{ lesson.step_by_step_guide }}</div>
 
-      <h2 class="h5 fw-bold mt-4">{% trans "Real-Life Scenario" %}</h2>
-      <p>{{ lesson.real_life_scenario }}</p>
+        {% if lesson.speaking_exercise %}
+          <div class="alert alert-primary mt-4">
+            <strong>{% trans "Vocal & Speaking Drill:" %}</strong>
+            <div class="mt-1" style="white-space: pre-line;">{{ lesson.speaking_exercise }}</div>
+          </div>
+        {% endif %}
 
-      <h2 class="h5 fw-bold mt-4">{% trans "Hands-On Practice Activity" %}</h2>
-      <p>{{ lesson.practice_activity }}</p>
+        {% if lesson.safety_and_traps %}
+          <div class="alert alert-warning mt-3">
+            <strong>{% trans "Common Traps to Avoid:" %}</strong>
+            <div class="mt-1" style="white-space: pre-line;">{{ lesson.safety_and_traps }}</div>
+          </div>
+        {% endif %}
 
-      {% if lesson.reflection_prompt %}
-        <div class="bg-light border rounded p-3 mt-3">
-          <strong>{% trans "Self-Reflection Prompt:" %}</strong>
-          <p class="mb-0 mt-1">{{ lesson.reflection_prompt }}</p>
-        </div>
-      {% endif %}
+        <h2 class="h5 fw-bold mt-4">{% trans "Real-Life Scenario" %}</h2>
+        <p>{{ lesson.real_life_scenario }}</p>
 
-      {% if lesson.checkpoint_questions %}
-        <h2 class="h5 fw-bold mt-4">{% trans "Checkpoint Questions" %}</h2>
-        <div style="white-space: pre-line;">{{ lesson.checkpoint_questions }}</div>
-      {% endif %}
+        <h2 class="h5 fw-bold mt-4">{% trans "Hands-On Practice Activity" %}</h2>
+        <p>{{ lesson.practice_activity }}</p>
 
-      {% if course.course_glossary_overview %}
-        <div class="border-top pt-3 mt-4 small text-muted">
-          <strong>{% trans "Course Key Terms:" %}</strong> {{ course.course_glossary_overview }}
+        {% if lesson.reflection_prompt %}
+          <div class="bg-light border rounded p-3 mt-3">
+            <strong>{% trans "Self-Reflection Prompt:" %}</strong>
+            <p class="mb-0 mt-1">{{ lesson.reflection_prompt }}</p>
+          </div>
+        {% endif %}
+
+        {% if lesson.checkpoint_questions %}
+          <h2 class="h5 fw-bold mt-4">{% trans "Checkpoint Questions" %}</h2>
+          <div style="white-space: pre-line;">{{ lesson.checkpoint_questions }}</div>
+        {% endif %}
+      {% else %}
+        <!-- High-Converting Pro Unlock Gate -->
+        <div class="card border-warning bg-light shadow-sm my-4">
+          <div class="card-body p-4">
+            <span class="badge bg-warning text-dark mb-2">{% trans "Pro Mastery Content" %}</span>
+            <h2 class="h4 fw-bold">{% trans "Unlock Full Lesson Walkthrough, MP3 Audio Studio & Verifiable Certificate" %}</h2>
+            <p class="text-muted">
+              {% trans "You are viewing the preview summary for this Pro lesson. Upgrade to access the full step-by-step practice guide, vocal drills, real-life workplace scenarios, 7-language audio stream, and your verified completion credential." %}
+            </p>
+            <div class="row g-3 mt-2">
+              {% if matching_plan %}
+                <div class="col-md-6">
+                  <div class="border rounded bg-white p-3 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                      <div class="fw-bold">{{ matching_plan.name }}</div>
+                      <div class="h5 fw-bold text-primary my-1">₦{{ matching_plan.price_ngn }} / ${{ matching_plan.price_usd }}</div>
+                      <p class="small text-muted mb-3">{{ matching_plan.tagline }}</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a href="{% url 'articulation:checkout_plan' matching_plan.slug %}?gateway=paystack" class="btn btn-success btn-sm fw-bold">
+                        {% trans "Pay with Paystack (NGN)" %}
+                      </a>
+                      <a href="{% url 'articulation:checkout_plan' matching_plan.slug %}?gateway=stripe" class="btn btn-outline-primary btn-sm fw-bold">
+                        {% trans "Pay with Card (USD)" %}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+              {% if all_access_plan %}
+                <div class="col-md-6">
+                  <div class="border border-primary rounded bg-white p-3 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                      <span class="badge bg-primary mb-1">{% trans "Best Value • Save 45%" %}</span>
+                      <div class="fw-bold">{{ all_access_plan.name }}</div>
+                      <div class="h5 fw-bold text-dark my-1">₦{{ all_access_plan.price_ngn }} / ${{ all_access_plan.price_usd }}</div>
+                      <p class="small text-muted mb-3">{{ all_access_plan.tagline }}</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a href="{% url 'articulation:checkout_plan' all_access_plan.slug %}?gateway=paystack" class="btn btn-primary btn-sm fw-bold">
+                        {% trans "Unlock All 36 Lessons (NGN)" %}
+                      </a>
+                      <a href="{% url 'articulation:checkout_plan' all_access_plan.slug %}?gateway=stripe" class="btn btn-outline-dark btn-sm fw-bold">
+                        {% trans "Unlock All 36 Lessons (USD)" %}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+          </div>
         </div>
       {% endif %}
     </div>
   </div>
+
+  {% if is_unlocked %}
+    <!-- Server-Persisted Completion & Credential Progress Tracker -->
+    <div class="card border-primary shadow-sm mb-4">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+          <h2 class="h5 fw-bold mb-0">{% trans "Lesson Mastery & Credential Progress" %}</h2>
+          {% if is_completed %}
+            <span class="badge bg-success">{% trans "Completed & Recorded" %}</span>
+          {% else %}
+            <span class="badge bg-secondary">{% trans "Not Recorded Yet" %}</span>
+          {% endif %}
+        </div>
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'articulation:mark_lesson_complete' course.slug lesson.id %}" class="d-flex flex-wrap align-items-center gap-3 mt-3">
+            {% csrf_token %}
+            <div>
+              <label for="selfRatingSelect" class="small fw-bold me-1">{% trans "Vocal Confidence Rating:" %}</label>
+              <select name="self_rating" id="selfRatingSelect" class="form-select form-select-sm d-inline-block w-auto">
+                <option value="5">5 / 5 — {% trans "Clear & Confident" %}</option>
+                <option value="4">4 / 5 — {% trans "Good, Minor Polish Needed" %}</option>
+                <option value="3">3 / 5 — {% trans "Practiced Once, Will Rehearse" %}</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-success btn-sm fw-bold">
+              {% if is_completed %}{% trans "Update Mastery Record" %}{% else %}{% trans "Complete Lesson & Save Progress" %}{% endif %}
+            </button>
+          </form>
+        {% else %}
+          <p class="small text-muted mb-0">
+            <a href="{% url 'login' %}?next={{ request.path }}" class="fw-bold">{% trans "Sign in or create a free account" %}</a>
+            {% trans "to save your lesson completion progress and earn your verifiable certificate." %}
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
 
   <div class="d-flex justify-content-between gap-2 flex-wrap">
     {% if prev_lesson %}
@@ -154,39 +242,6 @@
 <script>
 (function() {
   const activeLang = "{{ CURRENT_LANGUAGE|default:'en'|escapejs }}";
-  const langToLocales = {
-    en: ["en-US", "en-GB", "en"],
-    fr: ["fr-FR", "fr-CA", "fr"],
-    es: ["es-ES", "es-MX", "es-419", "es"],
-    pt: ["pt-BR", "pt-PT", "pt"],
-    sw: ["sw-KE", "sw-TZ", "sw"],
-    ar: ["ar-SA", "ar-EG", "ar"],
-    ig: ["ig-NG", "ig"]
-  };
-
-  function pickVoiceForLang(langCode) {
-    const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-    if (!voices.length) return null;
-    const candidates = (langToLocales[langCode] || [langCode]).map(c => c.toLowerCase());
-    for (const cand of candidates) {
-      const remoteExact = voices.find(v => !v.localService && (v.lang || "").toLowerCase().replace("_", "-") === cand);
-      if (remoteExact) return remoteExact;
-    }
-    for (const cand of candidates) {
-      const exact = voices.find(v => (v.lang || "").toLowerCase().replace("_", "-") === cand);
-      if (exact) return exact;
-    }
-    for (const cand of candidates) {
-      const prefix = voices.find(v => (v.lang || "").toLowerCase().replace("_", "-").startsWith(cand));
-      if (prefix) return prefix;
-    }
-    return null;
-  }
-
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.getVoices();
-  }
-
   const listenBtn = document.getElementById("lessonAudioListenBtn");
   const stopBtn = document.getElementById("lessonAudioStopBtn");
   const copyBtn = document.getElementById("lessonScriptCopyBtn");
@@ -194,51 +249,21 @@
   const serverAudio = document.getElementById("lessonServerAudioPlayer");
   const serverAudioUrl = "{% url 'articulation:lesson_audio_stream' lesson.id %}?lang=" + encodeURIComponent(activeLang);
 
-  function speakBrowserFallback() {
-    if (!textEl || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(textEl.innerText.trim());
-    utter.lang = (langToLocales[activeLang] || [activeLang])[0];
-    const matchedVoice = pickVoiceForLang(activeLang);
-    if (matchedVoice) {
-      utter.voice = matchedVoice;
-      utter.lang = matchedVoice.lang;
-    }
-    utter.rate = 0.95;
-    window.speechSynthesis.speak(utter);
-  }
-
-  if (listenBtn) {
+  if (listenBtn && serverAudio) {
     listenBtn.addEventListener("click", function() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+      serverAudio.style.display = "block";
+      if (!serverAudio.src || !serverAudio.src.includes("lang=" + encodeURIComponent(activeLang))) {
+        serverAudio.src = serverAudioUrl;
       }
-      if (serverAudio) {
-        serverAudio.style.display = "block";
-        if (!serverAudio.src || !serverAudio.src.includes("lang=" + encodeURIComponent(activeLang))) {
-          serverAudio.src = serverAudioUrl;
-        }
-        serverAudio.play().catch(function() {
-          speakBrowserFallback();
-        });
-      } else {
-        speakBrowserFallback();
-      }
+      serverAudio.play();
     });
   }
-
-  if (stopBtn) {
+  if (stopBtn && serverAudio) {
     stopBtn.addEventListener("click", function() {
-      if (serverAudio) {
-        serverAudio.pause();
-        serverAudio.currentTime = 0;
-      }
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      serverAudio.pause();
+      serverAudio.currentTime = 0;
     });
   }
-
   if (copyBtn && textEl) {
     copyBtn.addEventListener("click", function() {
       navigator.clipboard.writeText(textEl.innerText.trim());
@@ -246,138 +271,4 @@
   }
 })();
 </script>
-
-<!-- Interactive Self-Check & Completion Tracker -->
-<div class="card border-primary shadow-sm mt-4" id="lessonSelfCheckCard">
-  <div class="card-body p-4">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-      <h2 class="h5 fw-bold mb-0">{% trans "Quick Retention Check & Completion" %}</h2>
-      <span id="lessonDoneBadge" class="badge bg-secondary">{% trans "In Progress" %}</span>
-    </div>
-    <p class="small text-muted mb-3">
-      {% trans "Before moving on, confirm your recall and mark this lesson completed." %}
-    </p>
-    <div class="form-check mb-2">
-      <input class="form-check-input" type="checkbox" id="chkSpeakAloud">
-      <label class="form-check-label" for="chkSpeakAloud">
-        {% trans "I practiced the speaking drill out loud and checked my pacing/clarity." %}
-      </label>
-    </div>
-    <div class="form-check mb-3">
-      <input class="form-check-input" type="checkbox" id="chkRecallPoint">
-      <label class="form-check-label" for="chkRecallPoint">
-        {% trans "I can state the main takeaway of this lesson in my own words." %}
-      </label>
-    </div>
-    <button type="button" id="markLessonCompleteBtn" class="btn btn-success btn-sm fw-bold">
-      {% trans "Mark Lesson Completed" %}
-    </button>
-  </div>
-</div>
-
-<script>
-(function() {
-  const storageKey = "sc_articulation_done_{{ course.slug }}_{{ lesson.id }}";
-  const btn = document.getElementById("markLessonCompleteBtn");
-  const badge = document.getElementById("lessonDoneBadge");
-  const chk1 = document.getElementById("chkSpeakAloud");
-  const chk2 = document.getElementById("chkRecallPoint");
-
-  function setDoneUI(done) {
-    if (!badge || !btn) return;
-    if (done) {
-      badge.className = "badge bg-success";
-      badge.innerText = "Completed";
-      btn.innerText = "Completed (Click to Undo)";
-      if (chk1) chk1.checked = true;
-      if (chk2) chk2.checked = true;
-    } else {
-      badge.className = "badge bg-secondary";
-      badge.innerText = "In Progress";
-      btn.innerText = "Mark Lesson Completed";
-    }
-  }
-
-  if (btn) {
-    setDoneUI(localStorage.getItem(storageKey) === "1");
-    btn.addEventListener("click", function() {
-      const nextState = localStorage.getItem(storageKey) !== "1";
-      if (nextState) {
-        localStorage.setItem(storageKey, "1");
-      } else {
-        localStorage.removeItem(storageKey);
-      }
-      setDoneUI(nextState);
-    });
-  }
-})();
-</script>
-
-<script>
-(function() {
-  const dlBtn = document.getElementById("downloadLessonNotesBtn");
-  if (!dlBtn) return;
-
-  dlBtn.addEventListener("click", function() {
-    const title = {{ lesson.title|escapejs }};
-    const moduleTitle = {{ lesson.module.title|escapejs }};
-    const objectives = {{ lesson.learning_objectives|default:""|escapejs }};
-    const whyItMatters = {{ lesson.why_it_matters|default:""|escapejs }};
-    const explanation = {{ lesson.core_explanation|default:""|escapejs }};
-    const guide = {{ lesson.step_by_step_guide|default:""|escapejs }};
-    const drill = {{ lesson.speaking_exercise|default:""|escapejs }};
-    const traps = {{ lesson.safety_and_traps|default:""|escapejs }};
-    const scenario = {{ lesson.real_life_scenario|default:""|escapejs }};
-    const activity = {{ lesson.practice_activity|default:""|escapejs }};
-    const checkpoints = {{ lesson.checkpoint_questions|default:""|escapejs }};
-
-    const content = [
-      "SKILL CONTINUA — ARTICULATION & COMMUNICATION",
-      "==========================================",
-      "Module: " + moduleTitle,
-      "Lesson: " + title,
-      "",
-      "LEARNING OBJECTIVES",
-      objectives,
-      "",
-      "WHY IT MATTERS",
-      whyItMatters,
-      "",
-      "CORE EXPLANATION",
-      explanation,
-      "",
-      "STEP-BY-STEP PRACTICE GUIDE",
-      guide,
-      "",
-      "VOCAL & SPEAKING DRILL",
-      drill,
-      "",
-      "COMMON TRAPS TO AVOID",
-      traps,
-      "",
-      "REAL-LIFE SCENARIO",
-      scenario,
-      "",
-      "HANDS-ON PRACTICE ACTIVITY",
-      activity,
-      "",
-      "CHECKPOINT QUESTIONS",
-      checkpoints
-    ].join("\n");
-
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const safeSlug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    a.href = url;
-    a.download = (safeSlug || "articulation-lesson") + ".txt";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  });
-})();
-</script>
 {% endblock %}
-
-

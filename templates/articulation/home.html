@@ -12,50 +12,118 @@
         <strong>{% trans "Course Language:" %}</strong>
         <span id="scActiveLangCode">{{ CURRENT_LANGUAGE|upper }}</span>
       </div>
-      <form action="{% url 'set_language' %}" method="post" class="d-flex flex-wrap align-items-center gap-2 m-0" id="articulationLangForm">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.get_full_path }}">
-        <select name="language" id="articulationLangSelect" class="form-select form-select-sm w-auto" aria-label="{% trans 'Select language' %}">
-          {% for code, name in AVAILABLE_LANGUAGES %}
-            <option value="{{ code }}"{% if code == CURRENT_LANGUAGE %} selected{% endif %}>
-              {{ name }} ({{ code|upper }})
-            </option>
-          {% endfor %}
-        </select>
-        <button type="submit" class="btn btn-primary btn-sm fw-bold">{% trans "Apply" %}</button>
-      </form>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <a href="{% url 'articulation:pricing' %}" class="btn btn-warning btn-sm fw-bold text-dark">
+          {% trans "Plans & Mastery Pass" %}
+        </a>
+        <form action="{% url 'set_language' %}" method="post" class="d-flex flex-wrap align-items-center gap-2 m-0" id="articulationLangForm">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <select name="language" id="articulationLangSelect" class="form-select form-select-sm w-auto" aria-label="{% trans 'Select language' %}">
+            {% for code, name in AVAILABLE_LANGUAGES %}
+              <option value="{{ code }}"{% if code == CURRENT_LANGUAGE %} selected{% endif %}>
+                {{ name }} ({{ code|upper }})
+              </option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm fw-bold">{% trans "Apply" %}</button>
+        </form>
+      </div>
     </div>
   </div>
 </div>
 
 <div class="container py-4">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
   <div class="p-4 p-md-5 mb-4 rounded-3 bg-dark text-white">
-    <span class="badge bg-warning text-dark mb-2" id="scHeroBadge">{% trans "Universal Skill Track" %}</span>
-    <h1 class="display-6 fw-bold" id="scHeroTitle">{% trans "Articulation & Professional Communication" %}</h1>
-    <p class="lead mb-0" id="scHeroLead">
-      {% trans "Clear speech, confident delivery, and plain-language explanations—open to every learner across all tracks." %}
-    </p>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+      <div style="max-width: 760px;">
+        <span class="badge bg-warning text-dark mb-2" id="scHeroBadge">{% trans "4-Stage Mastery Pathway • 36 Lessons" %}</span>
+        <h1 class="display-6 fw-bold" id="scHeroTitle">{% trans "Articulation & Professional Communication" %}</h1>
+        <p class="lead mb-3" id="scHeroLead">
+          {% trans "Master vocal clarity, phone & digital fluency, workplace negotiations, and executive public speaking across 4 progressive cards and 7 languages." %}
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'articulation:pricing' %}" class="btn btn-warning fw-bold text-dark">
+            {% trans "Unlock Full 36-Lesson Mastery + QR Certificate" %} &rarr;
+          </a>
+          {% if user.is_authenticated %}
+            <span class="badge bg-success align-self-center py-2 px-3">
+              {% trans "Your Progress:" %} {{ completed_count }} / 36 {% trans "Lessons Completed" %}
+            </span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
   </div>
 
+  {% if certificates %}
+    <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <strong>{% trans "Your Verified Credentials:" %}</strong>
+        {% for cert in certificates %}
+          <a href="{% url 'articulation:verify_certificate' cert.certificate_code %}" class="badge bg-dark text-white text-decoration-none ms-1">
+            {{ cert.credential_title }} ({{ cert.certificate_code }})
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Balanced 2x2 Grid for the 4 Cards (Lessons 1-9, 10-18, 19-27, 28-36) -->
   <div class="row g-4">
     {% for course in courses %}
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm sc-course-card">
-          <div class="card-body d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-primary">{{ course.get_track_display }}</span>
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm sc-course-card {% if course.has_full_access %}border-success{% endif %}">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+              <div>
+                <span class="badge bg-dark me-1">{% trans "Card" %} {{ course.card_number }}</span>
+                <span class="badge bg-primary">{{ course.get_track_display }}</span>
+              </div>
               {% if course.is_free_tier %}
-                <span class="badge bg-success">{% trans "Free Access" %}</span>
+                <span class="badge bg-success">{% trans "100% Free Foundation" %}</span>
+              {% elif course.has_full_access %}
+                <span class="badge bg-success">{% trans "Pro Unlocked" %}</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">{% trans "Free Preview + Pro Unlock" %}</span>
               {% endif %}
             </div>
-            <h5 class="card-title">{{ course.title }}</h5>
+
+            <h2 class="h5 card-title fw-bold mt-1">{{ course.title }}</h2>
             <p class="card-text text-muted small flex-grow-1">{{ course.description }}</p>
-            <div class="small text-secondary mb-3">
-              {{ course.level }} &bull; {{ course.duration_hours }}h
+
+            {% if course.communication_focus %}
+              <div class="small bg-light border rounded p-2 mb-3 text-dark">
+                <strong>{% trans "Scope:" %}</strong> {{ course.communication_focus }}
+              </div>
+            {% endif %}
+
+            <div class="d-flex justify-content-between align-items-center small text-secondary mb-3">
+              <span>{{ course.modules.count }} {% trans "Modules" %} &bull; {{ course.total_lessons_count }} {% trans "Lessons" %} &bull; {{ course.duration_hours }}h</span>
+              {% if user.is_authenticated %}
+                <span class="fw-semibold text-success">{{ course.completed_lessons_count }}/{{ course.total_lessons_count }} {% trans "Done" %}</span>
+              {% endif %}
             </div>
-            <a href="{% url 'articulation:course_detail' course.slug %}" class="btn btn-outline-primary w-100 sc-start-btn">
-              {% trans "Start Learning" %}
-            </a>
+
+            <div class="d-flex gap-2 mt-auto">
+              <a href="{% url 'articulation:course_detail' course.slug %}" class="btn btn-primary flex-grow-1 fw-bold sc-start-btn">
+                {% if course.has_full_access %}{% trans "Start Learning" %}{% else %}{% trans "Try Free Preview" %}{% endif %}
+              </a>
+              {% if not course.has_full_access %}
+                <a href="{% url 'articulation:pricing' %}" class="btn btn-outline-dark fw-bold">
+                  {% trans "Unlock" %}
+                </a>
+              {% endif %}
+            </div>
           </div>
         </div>
       </div>
@@ -66,29 +134,17 @@
     {% endfor %}
   </div>
 
-  <!-- Localized Tier Pricing & Currency Selector -->
+  <!-- Value & Currency Bar -->
   <div class="card border-0 bg-light shadow-sm mt-4 mb-2" id="articulationCurrencyBar">
     <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3 py-3">
       <div>
-        <span class="badge bg-dark me-2">{% trans "3-Tier Pathway" %}</span>
+        <span class="badge bg-dark me-2">{% trans "Transparent Value Pricing" %}</span>
         <span class="small text-muted">
-          {% trans "Tier 1 is free to start & download; Tiers 2 & 3 unlock workplace mastery, exams, and certification in your local currency." %}
+          {% trans "Card 1 (Lessons 1–9) plus Lesson 1 of every module (18 lessons total) are free. Unlock individual Cards or the All-Access Mastery Pass with verified QR certification." %}
         </span>
       </div>
       <div class="d-flex align-items-center gap-2">
-        <label for="articulationCurrencySelect" class="small fw-bold mb-0">{% trans "Currency:" %}</label>
-        <select id="articulationCurrencySelect" class="form-select form-select-sm w-auto">
-          <option value="NGN" selected>NGN (₦ — Local Bank / Transfer)</option>
-          <option value="USD">USD ($)</option>
-          <option value="EUR">EUR (€)</option>
-          <option value="GBP">GBP (£)</option>
-          <option value="KES">KES (KSh)</option>
-          <option value="ZAR">ZAR (R)</option>
-          <option value="CFA">CFA (CFA Franc — West/Central Africa)</option>
-        </select>
-      </div>
-      <div class="w-100 small text-muted mt-1">
-        {% trans "Final billing currency is determined by your bank and debit/credit card provider at checkout." %}
+        <a href="{% url 'articulation:pricing' %}" class="btn btn-dark btn-sm fw-bold">{% trans "Compare Plans & Checkout" %} &rarr;</a>
       </div>
     </div>
   </div>
@@ -101,151 +157,32 @@
   document.documentElement.setAttribute("dir", activeLang === "ar" ? "rtl" : "ltr");
 
   const langPacks = {
-    en: {
-      banner: "Active Language: English (EN)",
-      badge: "Universal Skill Track",
-      title: "Articulation & Professional Communication",
-      lead: "Clear speech, confident delivery, and plain-language explanations—open to every learner across all tracks.",
-      cta: "Start Learning"
-    },
-    fr: {
-      banner: "Langue active : Français (FR)",
-      badge: "Parcours transversal",
-      title: "Articulation et Communication Professionnelle",
-      lead: "Expression claire, assurance à l'oral et explications simples pour chaque apprenant.",
-      cta: "Commencer le cours"
-    },
-    es: {
-      banner: "Idioma activo: Español (ES)",
-      badge: "Ruta transversal",
-      title: "Articulación y Comunicación Profesional",
-      lead: "Habla clara, seguridad al expresarte y explicaciones sencillas para todos los recorridos.",
-      cta: "Comenzar aprendizaje"
-    },
-    pt: {
-      banner: "Idioma ativo: Português (PT)",
-      badge: "Trilha transversal",
-      title: "Articulação e Comunicação Profissional",
-      lead: "Fala clara, segurança na expressão e explicações simples para todos os alunos.",
-      cta: "Iniciar curso"
-    },
-    sw: {
-      banner: "Lugha inayotumika: Kiswahili (SW)",
-      badge: "Njia ya Jumla ya Ustadi",
-      title: "Ufasaha wa Kuzungumza na Mawasiliano ya Kitaalamu",
-      lead: "Matamshi wazi, kujiamini unapozungumza, na maelezo rahisi kwa kila mwanafunzi.",
-      cta: "Anza Kujifunza"
-    },
-    ar: {
-      banner: "اللغة النشطة: العربية (AR)",
-      badge: "مسار مهارات عام",
-      title: "النطق والتواصل المهني",
-      lead: "وضوح الكلام والثقة في الإلقاء وشرح مبسط لجميع المتعلمين.",
-      cta: "ابدأ التعلم"
-    },
-    ig: {
-      banner: "Asụsụ a na-eji: Igbo (IG)",
-      badge: "Ụzọ Nkà Zuru Oke",
-      title: "Nkwupụta Okwu na Nkwukọrịta Ọrụ",
-      lead: "Okwu doro anya, obi ike n'ikwu okwu, na nkọwa dị mfe maka onye ọ bụla.",
-      cta: "Malite Ịmụ Ihe"
-    }
+    en: { banner: "Active Language: English (EN)", title: "Articulation & Professional Communication" },
+    fr: { banner: "Langue active : Français (FR)", title: "Articulation et Communication Professionnelle" },
+    es: { banner: "Idioma activo: Español (ES)", title: "Articulación y Comunicación Profesional" },
+    pt: { banner: "Idioma ativo: Português (PT)", title: "Articulação e Comunicação Profissional" },
+    sw: { banner: "Lugha inayotumika: Kiswahili (SW)", title: "Ufasaha wa Kuzungumza na Mawasiliano ya Kitaalamu" },
+    ar: { banner: "اللغة النشطة: العربية (AR)", title: "النطق والتواصل المهني" },
+    ig: { banner: "Asụsụ a na-eji: Igbo (IG)", title: "Nkwupụta Okwu na Nkwukọrịta Ọrụ" }
   };
-
   const pack = langPacks[activeLang] || langPacks.en;
   const bannerEl = document.getElementById("scLangBannerText");
   if (bannerEl) bannerEl.innerHTML = "<strong>" + pack.banner + "</strong>";
-  const badgeEl = document.getElementById("scHeroBadge");
-  if (badgeEl) badgeEl.textContent = pack.badge;
   const titleEl = document.getElementById("scHeroTitle");
   if (titleEl) titleEl.textContent = pack.title;
-  const leadEl = document.getElementById("scHeroLead");
-  if (leadEl) leadEl.textContent = pack.lead;
-  document.querySelectorAll(".sc-start-btn").forEach(function(btn) {
-    btn.textContent = pack.cta;
-  });
 
-  const selectEl = document.getElementById("articulationCurrencySelect");
-  if (!selectEl) return;
-
-  const ratesFromNGN = {
-    NGN: { symbol: "₦", rate: 1, label: "NGN" },
-    USD: { symbol: "$", rate: 0.00062, label: "USD" },
-    EUR: { symbol: "€", rate: 0.00057, label: "EUR" },
-    GBP: { symbol: "£", rate: 0.00049, label: "GBP" },
-    KES: { symbol: "KSh ", rate: 0.08, label: "KES" },
-    ZAR: { symbol: "R ", rate: 0.011, label: "ZAR" },
-    CFA: { symbol: "CFA ", rate: 0.38, label: "CFA" }
-  };
-
-  function formatAmount(ngnAmount, currKey) {
-    if (!ngnAmount || ngnAmount <= 0) return "FREE";
-    const cfg = ratesFromNGN[currKey] || ratesFromNGN.NGN;
-    const raw = ngnAmount * cfg.rate;
-    const formatted = currKey === "NGN" || currKey === "KES"
-      ? Math.round(raw).toLocaleString()
-      : raw.toFixed(2);
-    return cfg.symbol + formatted + " " + cfg.label;
-  }
-
-  function applyCurrency(currKey) {
-    localStorage.setItem("sc_articulation_currency", currKey);
-    document.querySelectorAll("[data-ngn-price]").forEach(function(el) {
-      const ngnVal = Number(el.getAttribute("data-ngn-price") || "0");
-      el.textContent = formatAmount(ngnVal, currKey);
-    });
-  }
-
-  document.querySelectorAll(".sc-course-card").forEach(function(card) {
-    if (card.querySelector("[data-ngn-price]")) return;
-    const txt = card.innerText || "";
-    let ngnPrice = 0;
-    let tierNote = "Free Overview + Downloadable Lessons";
-    if (txt.includes("Tier 2") || txt.includes("Professional")) {
-      ngnPrice = 15000;
-      tierNote = "Local Bank / Transfer • Includes Tier 2 Quiz & Certificate";
-    } else if (txt.includes("Tier 3") || txt.includes("Leadership")) {
-      ngnPrice = 35000;
-      tierNote = "Local Bank / Transfer • Includes Mastery Exam & Credential";
-    }
-    const badge = document.createElement("div");
-    badge.className = "mt-2 small fw-semibold";
-    badge.innerHTML = '<span class="badge bg-info text-dark me-1" data-ngn-price="' + ngnPrice + '">' +
-      formatAmount(ngnPrice, selectEl.value) + '</span><span class="text-muted">' + tierNote + '</span>';
-    const body = card.querySelector(".card-body") || card;
-    body.appendChild(badge);
-  });
-
-  const saved = localStorage.getItem("sc_articulation_currency") || "NGN";
-  selectEl.value = saved;
-  applyCurrency(saved);
-
-  selectEl.addEventListener("change", function() {
-    applyCurrency(selectEl.value);
-  });
-})();
-</script>
-<script>
-(function() {
   const form = document.getElementById("articulationLangForm");
   const sel = document.getElementById("articulationLangSelect");
-  if (!form || !sel) return;
-
-  function cleanNextPath() {
-    const nextInput = form.querySelector('input[name="next"]');
-    if (!nextInput) return;
-    // Strip any existing /fr/, /es/, /pt/, /sw/, /ar/, /ig/, /en/ prefix so Django set_language can route cleanly to the newly chosen language
-    const stripped = nextInput.value.replace(/^\/(en|fr|es|pt|sw|ar|ig)(?=\/|$)/, "") || "/";
-    nextInput.value = stripped;
-  }
-
-  cleanNextPath();
-  sel.addEventListener("change", function() {
+  if (form && sel) {
+    function cleanNextPath() {
+      const nextInput = form.querySelector('input[name="next"]');
+      if (!nextInput) return;
+      nextInput.value = nextInput.value.replace(/^\/(en|fr|es|pt|sw|ar|ig)(?=\/|$)/, "") || "/";
+    }
     cleanNextPath();
-    form.submit();
-  });
-  form.addEventListener("submit", cleanNextPath);
+    sel.addEventListener("change", function() { cleanNextPath(); form.submit(); });
+    form.addEventListener("submit", cleanNextPath);
+  }
 })();
 </script>
 {% endblock %}
-

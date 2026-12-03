@@ -1,5 +1,8 @@
 # C:\hosting\skillscontinua_hosting\articulation\management\commands\seed_articulation.py
+from django.core.management import call_command
 from django.core.management.base import BaseCommand
+from django.db import transaction
+
 from articulation.models import (
     ArticulationCourse,
     ArticulationModule,
@@ -9,6 +12,13 @@ from articulation.models import (
 
 class Command(BaseCommand):
     help = "Seeds 12 comprehensive Articulation lessons (4 per tier across Tiers 1, 2, and 3)."
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--skip-translate",
+            action="store_true",
+            help="Seed English only; do not auto-run translate_articulation_content.",
+        )
 
     def handle(self, *args, **options):
         curriculum = [
@@ -772,37 +782,54 @@ class Command(BaseCommand):
         total_courses = 0
         total_lessons = 0
 
-        for course_spec in curriculum:
-            course, _ = ArticulationCourse.objects.update_or_create(
-                slug=course_spec["slug"],
-                defaults=course_spec["defaults"],
-            )
-            total_courses += 1
-
-            for mod_spec in course_spec["modules"]:
-                module, _ = ArticulationModule.objects.update_or_create(
-                    course=course,
-                    order=mod_spec["order"],
-                    defaults={
-                        "title": mod_spec["title"],
-                        "tier": mod_spec["tier"],
-                        "summary": mod_spec["summary"],
-                    },
+        with transaction.atomic():
+            for course_spec in curriculum:
+                course, _ = ArticulationCourse.objects.update_or_create(
+                    slug=course_spec["slug"],
+                    defaults=course_spec["defaults"],
                 )
+                total_courses += 1
 
-                for lesson_spec in mod_spec["lessons"]:
-                    lesson_defaults = {
-                        k: v for k, v in lesson_spec.items() if k != "order"
-                    }
-                    ArticulationLesson.objects.update_or_create(
-                        module=module,
-                        order=lesson_spec["order"],
-                        defaults=lesson_defaults,
+                for mod_spec in course_spec["modules"]:
+                    module, _ = ArticulationModule.objects.update_or_create(
+                        course=course,
+                        order=mod_spec["order"],
+                        defaults={
+                            "title": mod_spec["title"],
+                            "tier": mod_spec["tier"],
+                            "summary": mod_spec["summary"],
+                        },
                     )
-                    total_lessons += 1
+
+                    for lesson_spec in mod_spec["lessons"]:
+                        lesson_defaults = {
+                            k: v for k, v in lesson_spec.items() if k != "order"
+                        }
+                        ArticulationLesson.objects.update_or_create(
+                            module=module,
+                            order=lesson_spec["order"],
+                            defaults=lesson_defaults,
+                        )
+                        total_lessons += 1
 
         self.stdout.write(
             self.style.SUCCESS(
                 f"Seeded {total_courses} Articulation courses and {total_lessons} comprehensive lessons across Tiers 1, 2, and 3."
             )
         )
+
+        # Auto-populate translations unless the caller opts out.
+        if options["skip_translate"]:
+            self.stdout.write(
+                self.style.WARNING(
+                    "--skip-translate given: leaving non-English columns empty."
+                )
+            )
+            return
+
+        self.stdout.write(
+            self.style.NOTICE(
+                "\nNow translating Articulation content into fr, ar, sw, ig, es, pt..."
+            )
+        )
+        call_command("translate_articulation_content")
