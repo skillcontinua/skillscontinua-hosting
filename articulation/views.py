@@ -539,6 +539,7 @@ def checkout_plan(request, plan_slug):
             headers={
                 "Authorization": f"Bearer {paystack_secret}",
                 "Content-Type": "application/json",
+                "User-Agent": "Skillscontinua/1.0 (+https://skillscontinua-hosting-1.onrender.com)",
             },
             method="POST",
         )
@@ -567,7 +568,10 @@ def payment_verify(request):
         if secret:
             req = urllib.request.Request(
                 f"https://api.paystack.co/transaction/verify/{reference}",
-                headers={"Authorization": f"Bearer {secret}"},
+                headers={
+                    "Authorization": f"Bearer {secret}",
+                    "User-Agent": "Skillscontinua/1.0 (+https://skillscontinua-hosting-1.onrender.com)",
+                },
             )
             with urllib.request.urlopen(req, timeout=15) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
