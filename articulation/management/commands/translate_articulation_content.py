@@ -119,7 +119,7 @@ class Command(BaseCommand):
 
         counts = {"translated": 0, "skipped": 0, "failed": 0}
         # Per-run state for incremental cache flush
-        state = {"new_since_flush": 0}
+        state = {"new_since_flush": 0, "consecutive_429": 0, "abort_429": False}
 
         self.stdout.write(self.style.NOTICE(
             f"Starting translation: langs={target_langs}  sleep={sleep_seconds}s  "
@@ -256,6 +256,8 @@ class Command(BaseCommand):
         key = f"{lang}::{source}"
         if key in cache:
             return cache[key]
+        if state.get('abort_429'):
+            return ''
 
         try:
             if sleep_seconds > 0:
@@ -272,6 +274,12 @@ class Command(BaseCommand):
             return result
         except Exception as exc:
             counts["failed"] += 1
+            if "TooManyRequests" in type(exc).__name__ or "429" in str(exc):
+                state["consecutive_429"] = state.get("consecutive_429", 0) + 1
+                if state["consecutive_429"] >= 6:
+                    state["abort_429"] = True
+            else:
+                state["consecutive_429"] = 0
             self.stderr.write(
                 self.style.WARNING(
                     f"  translate failed [{lang}] ({type(exc).__name__}): {source[:60]}"
