@@ -149,9 +149,7 @@
                       <a href="{% url 'articulation:checkout_plan' matching_plan.slug %}?gateway=paystack" class="btn btn-success btn-sm fw-bold">
                         {% trans "Pay with Paystack (NGN)" %}
                       </a>
-                      <a href="{% url 'articulation:checkout_plan' matching_plan.slug %}?gateway=stripe" class="btn btn-outline-primary btn-sm fw-bold">
-                        {% trans "Pay with Card (USD)" %}
-                      </a>
+
                     </div>
                   </div>
                 </div>
@@ -169,9 +167,7 @@
                       <a href="{% url 'articulation:checkout_plan' all_access_plan.slug %}?gateway=paystack" class="btn btn-primary btn-sm fw-bold">
                         {% trans "Unlock All 36 Lessons (NGN)" %}
                       </a>
-                      <a href="{% url 'articulation:checkout_plan' all_access_plan.slug %}?gateway=stripe" class="btn btn-outline-dark btn-sm fw-bold">
-                        {% trans "Unlock All 36 Lessons (USD)" %}
-                      </a>
+
                     </div>
                   </div>
                 </div>

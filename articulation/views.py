@@ -45,7 +45,7 @@ PRICING_UI_TRANSLATIONS = {
         "free_sub": "Instant free enrollment",
         "one_time": "USD one-time unlock",
         "cta_free": "Activate Free Tier",
-        "cta_paystack": "Pay with Paystack (NGN)",
+        "cta_paystack": "Unlock Now (Local & International Cards / Bank)",
         "cta_stripe": "Pay with Card / Stripe (USD)",
         "plans": {
             "articulation-starter-foundation": {

@@ -69,9 +69,7 @@
                 <a href="{% url 'articulation:checkout_plan' plan.slug %}?gateway=paystack" class="btn btn-primary fw-bold">
                   {{ ui.cta_paystack }}
                 </a>
-                <a href="{% url 'articulation:checkout_plan' plan.slug %}?gateway=stripe" class="btn btn-outline-dark btn-sm fw-bold">
-                  {{ ui.cta_stripe }}
-                </a>
+
               {% endif %}
             </div>
           </div>
