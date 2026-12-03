@@ -1,8 +1,17 @@
-# File path: C:\hosting\skillscontinua_hosting\cybergogy\translation.py
-from modeltranslation.translator import translator, TranslationOptions
+# C:\hosting\skillscontinua_hosting\cybergogy\translation.py
+from modeltranslation.translator import register, TranslationOptions
 from .models import CybergogicCourse
 
-class CybergogicCourseTranslationOptions(TranslationOptions):
-    fields = ('title', 'description')
 
-translator.register(CybergogicCourse, CybergogicCourseTranslationOptions)
+@register(CybergogicCourse)
+class CybergogicCourseTranslationOptions(TranslationOptions):
+    fields = (
+        "title",
+        "pillar",
+        "description",
+        "credential_awarded",
+        "required_tools",
+        "safety_guidelines",
+        "field_tips_summary",
+        "course_glossary_overview",
+    )

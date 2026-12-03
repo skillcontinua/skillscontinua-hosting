@@ -1,8 +1,17 @@
-# File path: C:\hosting\skillscontinua_hosting\heutagogy\translation.py
-from modeltranslation.translator import translator, TranslationOptions
+# C:\hosting\skillscontinua_hosting\heutagogy\translation.py
+from modeltranslation.translator import register, TranslationOptions
 from .models import HeutagogicCourse
 
-class HeutagogicCourseTranslationOptions(TranslationOptions):
-    fields = ('title', 'description')
 
-translator.register(HeutagogicCourse, HeutagogicCourseTranslationOptions)
+@register(HeutagogicCourse)
+class HeutagogicCourseTranslationOptions(TranslationOptions):
+    fields = (
+        "title",
+        "pillar",
+        "description",
+        "credential_awarded",
+        "required_tools",
+        "safety_guidelines",
+        "field_tips_summary",
+        "course_glossary_overview",
+    )

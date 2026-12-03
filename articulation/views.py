@@ -612,6 +612,11 @@ def paystack_webhook(request):
             enr = ArticulationEnrollment.objects.filter(reference=ref).first()
             if enr:
                 enr.activate()
+            else:
+                from core.models import FrameworkEnrollment
+                fw_enr = FrameworkEnrollment.objects.filter(reference=ref).first()
+                if fw_enr:
+                    fw_enr.activate()
     except Exception:
         pass
     return HttpResponse(status=200)

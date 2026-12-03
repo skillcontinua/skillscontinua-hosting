@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<div class="container py-5" dir="{% if CURRENT_LANGUAGE == 'ar' %}rtl{% else %}ltr{% endif %}">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="p-4 p-md-5 mb-5 rounded-4 text-white shadow" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 60%, #2b4162 100%);">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="badge {{ meta.badge_class }} mb-2">{{ meta.name }} • 7 Languages</span>
+        <h1 class="display-5 fw-bold mb-3">{{ meta.headline }}</h1>
+        <p class="lead text-white-50 mb-4">{{ meta.subtitle }}</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url fw_key|add:':pricing' %}" class="btn btn-warning btn-lg fw-bold text-dark">
+            {% trans "Unlock Full Mastery + PDF Certificate" %}
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card bg-dark border-secondary text-white">
+          <div class="card-body">
+            <h2 class="h6 text-uppercase text-warning fw-bold mb-3">{% trans "Your Learner Progress" %}</h2>
+            <div class="d-flex justify-content-between mb-2">
+              <span>{% trans "Completed Lessons:" %}</span>
+              <strong>{{ completed_count }}</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>{% trans "Earned Credentials:" %}</span>
+              <strong>{{ certificates|length }}</strong>
+            </div>
+            {% for cert in certificates %}
+              <div class="mt-2 pt-2 border-top border-secondary small">
+                <a href="{% url fw_key|add:':verify_certificate' cert.certificate_code %}" class="text-warning text-decoration-none fw-bold">
+                  {{ cert.certificate_code }} &rarr;
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    {% for course in courses %}
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-dark">Card {{ course.card_number }}</span>
+              {% if course.is_free_tier %}
+                <span class="badge bg-success">{% trans "Free Foundation" %}</span>
+              {% elif course.has_full_access %}
+                <span class="badge bg-primary">{% trans "Pro Unlocked" %}</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">{% trans "Free Lesson 1 Previews + Pro" %}</span>
+              {% endif %}
+            </div>
+            <h2 class="h4 fw-bold">{{ course.title }}</h2>
+            <p class="text-muted small flex-grow-1">{{ course.description }}</p>
+            <div class="small text-muted mb-3">
+              <strong>{% trans "Duration:" %}</strong> {{ course.duration_hours }}h &nbsp;|&nbsp;
+              <strong>{% trans "Progress:" %}</strong> {{ course.completed_lessons_count }}/{{ course.total_lessons_count }}
+            </div>
+            <a href="{% url fw_key|add:':course_detail' course.slug %}" class="btn btn-primary fw-bold mt-auto">
+              {% trans "Open Curriculum & Audio Studio" %}
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

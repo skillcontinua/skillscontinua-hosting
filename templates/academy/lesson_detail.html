@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<div class="container py-5" style="max-width: 900px;" dir="{% if CURRENT_LANGUAGE == 'ar' %}rtl{% else %}ltr{% endif %}">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url fw_key|add:':home' %}">{{ meta.name }}</a></li>
+      <li class="breadcrumb-item"><a href="{% url fw_key|add:':course_detail' course.slug %}">{{ course.title }}</a></li>
+      <li class="breadcrumb-item active">{{ lesson.title }}</li>
+    </ol>
+  </nav>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if is_unlocked %}
+    <div class="card bg-dark text-white mb-4 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+          <span class="fw-bold text-warning">{% trans "Native Audio Studio" %}</span>
+          <div class="d-flex align-items-center gap-2">
+            <small class="text-white-50">{% trans "7-Language Native MP3 Stream" %}</small>
+            {% if course.is_free_tier or lesson.is_free_preview %}
+              <a href="{% url fw_key|add:':free_lesson_notes_download' course.slug lesson.id %}?lang={{ CURRENT_LANGUAGE }}" class="btn btn-outline-warning btn-sm py-0 px-2">
+                {% trans "Download Free Notes" %}
+              </a>
+            {% endif %}
+          </div>
+        </div>
+        <audio controls preload="none" class="w-100">
+          <source src="{% url fw_key|add:':lesson_audio_stream' lesson.id %}?lang={{ CURRENT_LANGUAGE }}" type="audio/mpeg">
+        </audio>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4 p-md-5">
+        <h1 class="h2 fw-bold mb-3">{{ lesson.title }}</h1>
+
+        <h2 class="h5 fw-bold text-primary mt-4">{% trans "Learning Objectives" %}</h2>
+        <div style="white-space: pre-line;">{{ lesson.learning_objectives }}</div>
+
+        <h2 class="h5 fw-bold text-primary mt-4">{% trans "Why It Matters" %}</h2>
+        <div style="white-space: pre-line;">{{ lesson.why_it_matters }}</div>
+
+        <h2 class="h5 fw-bold text-primary mt-4">{% trans "Core Explanation" %}</h2>
+        <div style="white-space: pre-line;">{{ lesson.core_explanation }}</div>
+
+        <h2 class="h5 fw-bold text-primary mt-4">{% trans "Step-by-Step Guide" %}</h2>
+        <div style="white-space: pre-line;">{{ lesson.step_by_step_guide }}</div>
+
+        {% if lesson.safety_and_traps %}
+          <div class="alert alert-warning mt-4">
+            <strong>{% trans "Safety & Common Traps:" %}</strong>
+            <div class="mt-1" style="white-space: pre-line;">{{ lesson.safety_and_traps }}</div>
+          </div>
+        {% endif %}
+
+        <h2 class="h5 fw-bold text-primary mt-4">{% trans "Real-Life Scenario" %}</h2>
+        <div style="white-space: pre-line;">{{ lesson.real_life_scenario }}</div>
+
+        <div class="p-3 bg-light rounded border mt-4">
+          <h2 class="h5 fw-bold text-success">{% trans "Hands-On Practice Activity" %}</h2>
+          <div style="white-space: pre-line;">{{ lesson.practice_activity }}</div>
+        </div>
+
+        {% if extra_field_val %}
+          <div class="p-3 bg-primary-subtle rounded border border-primary mt-4">
+            <h2 class="h5 fw-bold text-dark">{{ meta.extra_lesson_label }}</h2>
+            <div style="white-space: pre-line;">{{ extra_field_val }}</div>
+          </div>
+        {% endif %}
+
+        {% if lesson.checkpoint_questions %}
+          <div class="card border-info mt-4">
+            <div class="card-header bg-info-subtle fw-bold text-dark">
+              {% trans "Interactive Practical Checkpoint & Self-Test" %}
+            </div>
+            <div class="card-body">
+              <div class="mb-3" style="white-space: pre-line;">{{ lesson.checkpoint_questions }}</div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="fwCp1">
+                <label class="form-check-label small" for="fwCp1">
+                  {% trans "I have completed the practical checkpoint questions and verified my understanding." %}
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="fwCp2">
+                <label class="form-check-label small" for="fwCp2">
+                  {% trans "I have executed the Hands-On Practice Activity and reviewed all traps." %}
+                </label>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url fw_key|add:':mark_lesson_complete' course.slug lesson.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn {% if is_completed %}btn-outline-success{% else %}btn-success{% endif %} fw-bold">
+                {% if is_completed %}{% trans "Completed ✓ (Save Again)" %}{% else %}{% trans "Mark Lesson Complete" %}{% endif %}
+              </button>
+            </form>
+          {% else %}
+            <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-outline-primary fw-bold">
+              {% trans "Sign In to Track Progress & Earn Certificate" %}
+            </a>
+          {% endif %}
+
+          <div class="d-flex gap-2">
+            {% if prev_lesson %}
+              <a href="{% url fw_key|add:':lesson_detail' course.slug prev_lesson.id %}" class="btn btn-outline-secondary btn-sm">&larr; {% trans "Previous" %}</a>
+            {% endif %}
+            {% if next_lesson %}
+              <a href="{% url fw_key|add:':lesson_detail' course.slug next_lesson.id %}" class="btn btn-primary btn-sm">{% trans "Next Lesson" %} &rarr;</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="card border-warning border-2 shadow-sm text-center p-5">
+      <h1 class="h3 fw-bold mb-2">{% trans "Pro Mastery Lesson" %}</h1>
+      <p class="text-muted mb-4">{% trans "Unlock this card or the Complete Mastery Pass to access all Pro lessons, audio drills, and your verifiable PDF certificate." %}</p>
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <a href="{% url fw_key|add:':checkout_plan' 'card-'|add:course.slug %}" class="btn btn-success fw-bold">
+          {% trans "Unlock Now (Local & International Cards / Bank)" %}
+        </a>
+        <a href="{% url fw_key|add:':pricing' %}" class="btn btn-outline-dark fw-bold">
+          {% trans "Compare All Tiers" %}
+        </a>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -162,3 +162,63 @@ class BaseLesson(models.Model):
     class Meta:
         abstract = True
         ordering = ["order", "id"]
+
+class FrameworkEnrollment(models.Model):
+    STATUS_CHOICES = [
+        ("pending", "Pending Payment"),
+        ("active", "Active — Unlocked"),
+        ("cancelled", "Cancelled"),
+    ]
+
+    user = models.ForeignKey("auth.User", on_delete=models.CASCADE, related_name="framework_enrollments")
+    framework_key = models.CharField(max_length=30)  # pedagogy, andragogy, heutagogy, cybergogy
+    course_slug = models.CharField(max_length=255, blank=True, help_text="Blank = All-Access Pass for this framework")
+    plan_title = models.CharField(max_length=255)
+    gateway = models.CharField(max_length=30, default="paystack")
+    currency = models.CharField(max_length=10, default="NGN")
+    amount_paid = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    reference = models.CharField(max_length=120, unique=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="pending")
+    activated_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def activate(self):
+        from django.utils import timezone
+        if self.status != "active":
+            self.status = "active"
+            self.activated_at = timezone.now()
+            self.save(update_fields=["status", "activated_at"])
+
+
+class FrameworkLessonProgress(models.Model):
+    user = models.ForeignKey("auth.User", on_delete=models.CASCADE, related_name="framework_progress")
+    framework_key = models.CharField(max_length=30)
+    lesson_id = models.PositiveIntegerField()
+    completed = models.BooleanField(default=True)
+    self_rating = models.PositiveSmallIntegerField(default=5)
+    completed_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = ("user", "framework_key", "lesson_id")
+
+
+class FrameworkCertificate(models.Model):
+    user = models.ForeignKey("auth.User", on_delete=models.CASCADE, related_name="framework_certificates")
+    framework_key = models.CharField(max_length=30)
+    course_slug = models.CharField(max_length=255, blank=True)
+    credential_title = models.CharField(max_length=255)
+    certificate_code = models.CharField(max_length=40, unique=True, blank=True)
+    issued_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-issued_at"]
+
+    def save(self, *args, **kwargs):
+        if not self.certificate_code:
+            import uuid
+            prefix = self.framework_key[:3].upper()
+            self.certificate_code = f"SC-{prefix}-{uuid.uuid4().hex[:10].upper()}"
+        super().save(*args, **kwargs)
