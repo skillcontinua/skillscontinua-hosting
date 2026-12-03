@@ -15,4 +15,5 @@ urlpatterns = [
     path("course/<slug:slug>/", views.course_detail, name="course_detail"),
     path("course/<slug:slug>/lesson/<int:lesson_id>/", views.lesson_detail, name="lesson_detail"),
     path("course/<slug:slug>/lesson/<int:lesson_id>/complete/", views.mark_lesson_complete, name="mark_lesson_complete"),
+    path("course/<slug:slug>/lesson/<int:lesson_id>/notes/", views.free_lesson_notes_download, name="free_lesson_notes_download"),
 ]

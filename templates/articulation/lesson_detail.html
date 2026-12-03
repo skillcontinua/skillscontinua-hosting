@@ -48,7 +48,14 @@
           <div class="card-body p-3 p-md-4">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
               <span class="badge bg-warning text-dark fw-bold">{% trans "Guided Demonstration & Audio Studio" %}</span>
-              <small class="text-white-50">{% trans "7-Language Native MP3 Stream" %}</small>
+              <div class="d-flex align-items-center gap-2">
+                <small class="text-white-50">{% trans "7-Language Native MP3 Stream" %}</small>
+                {% if course.is_free_tier or lesson.is_free_preview %}
+                  <a href="{% url 'articulation:free_lesson_notes_download' course.slug lesson.id %}?lang={{ CURRENT_LANGUAGE }}" class="btn btn-outline-warning btn-sm py-0 px-2">
+                    {% trans "Download Free Notes" %}
+                  </a>
+                {% endif %}
+              </div>
             </div>
             {% if lesson.video_url %}
               <div class="ratio ratio-16x9 rounded overflow-hidden bg-black">
@@ -124,8 +131,27 @@
         {% endif %}
 
         {% if lesson.checkpoint_questions %}
-          <h2 class="h5 fw-bold mt-4">{% trans "Checkpoint Questions" %}</h2>
-          <div style="white-space: pre-line;">{{ lesson.checkpoint_questions }}</div>
+          <div class="card border-info mt-4" id="lessonCheckpointBox">
+            <div class="card-header bg-info-subtle fw-bold text-dark d-flex justify-content-between align-items-center">
+              <span>{% trans "Interactive Practical Checkpoint & Self-Test" %}</span>
+              <span class="badge bg-dark" id="checkpointScoreBadge">{% trans "Verify Before Completing" %}</span>
+            </div>
+            <div class="card-body">
+              <div class="mb-3" style="white-space: pre-line;">{{ lesson.checkpoint_questions }}</div>
+              <div class="form-check mb-2">
+                <input class="form-check-input sc-cp-check" type="checkbox" id="cpCheck1">
+                <label class="form-check-label small" for="cpCheck1">
+                  {% trans "I have answered the checkpoint questions aloud using clear breath support and crisp consonants." %}
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input sc-cp-check" type="checkbox" id="cpCheck2">
+                <label class="form-check-label small" for="cpCheck2">
+                  {% trans "I have rehearsed the Vocal & Speaking Drill at least twice and reviewed the Common Traps." %}
+                </label>
+              </div>
+            </div>
+          </div>
         {% endif %}
       {% else %}
         <!-- High-Converting Pro Unlock Gate -->

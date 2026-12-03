@@ -796,3 +796,33 @@ def lesson_audio_stream(request, pk):
         return resp
     except Exception as exc:
         return JsonResponse({"error": str(exc)}, status=503)
+
+
+def free_lesson_notes_download(request, slug, lesson_id):
+    """Allow downloadable study notes ONLY for free-tier / free-preview lessons (prevents Pro piracy)."""
+    course = get_object_or_404(ArticulationCourse, slug=slug)
+    lesson = get_object_or_404(ArticulationLesson, pk=lesson_id, module__course=course)
+    if not (course.is_free_tier or lesson.is_free_preview):
+        messages.warning(request, "Full downloadable notes are reserved for Foundation Free lessons. Pro lessons stream inside the Audio Studio.")
+        return redirect("articulation:lesson_detail", slug=course.slug, lesson_id=lesson.id)
+
+    lang = (request.GET.get("lang") or dj_translation.get_language() or "en").split("-")[0].lower()
+    with dj_translation.override(lang):
+        loc_course = ArticulationCourse.objects.get(pk=course.pk)
+        loc_lesson = ArticulationLesson.objects.get(pk=lesson.pk)
+        content = (
+            f"SKILLSCONTINUA ACADEMY — FOUNDATION STUDY NOTES ({lang.upper()})\n"
+            f"Course: {loc_course.title}\n"
+            f"Lesson: {loc_lesson.title}\n"
+            f"{'=' * 64}\n\n"
+            f"LEARNING OBJECTIVES:\n{loc_lesson.learning_objectives}\n\n"
+            f"WHY IT MATTERS:\n{loc_lesson.why_it_matters}\n\n"
+            f"CORE EXPLANATION:\n{loc_lesson.core_explanation}\n\n"
+            f"STEP-BY-STEP PRACTICE GUIDE:\n{loc_lesson.step_by_step_guide}\n\n"
+            f"VOCAL & SPEAKING DRILL:\n{loc_lesson.speaking_exercise}\n\n"
+            f"Continue all 36 lessons + verified PDF certificate at:\n"
+            f"https://skillscontinua-hosting-1.onrender.com/articulation/pricing/\n"
+        )
+    resp = HttpResponse(content, content_type="text/plain; charset=utf-8")
+    resp["Content-Disposition"] = f'attachment; filename="Skillscontinua-{loc_course.slug}-L{loc_lesson.id}-{lang}.txt"'
+    return resp
