@@ -65,7 +65,8 @@
                 {% trans "Copy Narration Script" %}
               </button>
             </div>
-            <div id="lessonNarrationText" class="bg-secondary bg-opacity-25 border border-secondary rounded p-3 small text-light">
+            <audio id="lessonServerAudioPlayer" preload="none" style="width:100%;max-width:440px;margin:0.5rem 0;display:none;" controls></audio>
+      <div id="lessonNarrationText" class="bg-secondary bg-opacity-25 border border-secondary rounded p-3 small text-light">
               {{ lesson.title }}. {{ lesson.why_it_matters }} {{ lesson.speaking_exercise }}
             </div>
           {% endif %}
@@ -153,72 +154,96 @@
 <script>
 (function() {
   const activeLang = "{{ CURRENT_LANGUAGE|default:'en'|escapejs }}";
-  const langToLocale = {
-    en: "en-US",
-    fr: "fr-FR",
-    es: "es-ES",
-    pt: "pt-PT",
-    sw: "sw-KE",
-    ar: "ar-SA",
-    ig: "ig-NG"
+  const langToLocales = {
+    en: ["en-US", "en-GB", "en"],
+    fr: ["fr-FR", "fr-CA", "fr"],
+    es: ["es-ES", "es-MX", "es-419", "es"],
+    pt: ["pt-BR", "pt-PT", "pt"],
+    sw: ["sw-KE", "sw-TZ", "sw"],
+    ar: ["ar-SA", "ar-EG", "ar"],
+    ig: ["ig-NG", "ig"]
   };
 
   function pickVoiceForLang(langCode) {
     const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
     if (!voices.length) return null;
-    const targetLocale = (langToLocale[langCode] || langCode).toLowerCase();
-    const basePrefix = langCode.toLowerCase() + "-";
-    return (
-      voices.find(v => (v.lang || "").toLowerCase() === targetLocale) ||
-      voices.find(v => (v.lang || "").toLowerCase().startsWith(basePrefix)) ||
-      (langCode === "pt" ? voices.find(v => (v.lang || "").toLowerCase().startsWith("pt")) : null) ||
-      null
-    );
+    const candidates = (langToLocales[langCode] || [langCode]).map(c => c.toLowerCase());
+    for (const cand of candidates) {
+      const remoteExact = voices.find(v => !v.localService && (v.lang || "").toLowerCase().replace("_", "-") === cand);
+      if (remoteExact) return remoteExact;
+    }
+    for (const cand of candidates) {
+      const exact = voices.find(v => (v.lang || "").toLowerCase().replace("_", "-") === cand);
+      if (exact) return exact;
+    }
+    for (const cand of candidates) {
+      const prefix = voices.find(v => (v.lang || "").toLowerCase().replace("_", "-").startsWith(cand));
+      if (prefix) return prefix;
+    }
+    return null;
   }
 
-  if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-    window.speechSynthesis.onvoiceschanged = function() {
-      window.speechSynthesis.getVoices();
-    };
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
   }
 
   const listenBtn = document.getElementById("lessonAudioListenBtn");
   const stopBtn = document.getElementById("lessonAudioStopBtn");
   const copyBtn = document.getElementById("lessonScriptCopyBtn");
   const textEl = document.getElementById("lessonNarrationText");
+  const serverAudio = document.getElementById("lessonServerAudioPlayer");
+  const serverAudioUrl = "{% url 'articulation:lesson_audio_stream' lesson.id %}?lang=" + encodeURIComponent(activeLang);
 
-  if (listenBtn && textEl && "speechSynthesis" in window) {
+  function speakBrowserFallback() {
+    if (!textEl || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(textEl.innerText.trim());
+    utter.lang = (langToLocales[activeLang] || [activeLang])[0];
+    const matchedVoice = pickVoiceForLang(activeLang);
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.lang = matchedVoice.lang;
+    }
+    utter.rate = 0.95;
+    window.speechSynthesis.speak(utter);
+  }
+
+  if (listenBtn) {
     listenBtn.addEventListener("click", function() {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(textEl.innerText.trim());
-      utter.lang = langToLocale[activeLang] || activeLang;
-      const matchedVoice = pickVoiceForLang(activeLang);
-      if (matchedVoice) {
-        utter.voice = matchedVoice;
-        utter.lang = matchedVoice.lang;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
-      utter.rate = 0.95;
-      window.speechSynthesis.speak(utter);
+      if (serverAudio) {
+        serverAudio.style.display = "block";
+        if (!serverAudio.src || !serverAudio.src.includes("lang=" + encodeURIComponent(activeLang))) {
+          serverAudio.src = serverAudioUrl;
+        }
+        serverAudio.play().catch(function() {
+          speakBrowserFallback();
+        });
+      } else {
+        speakBrowserFallback();
+      }
     });
   }
-  if (stopBtn && "speechSynthesis" in window) {
+
+  if (stopBtn) {
     stopBtn.addEventListener("click", function() {
-      window.speechSynthesis.cancel();
+      if (serverAudio) {
+        serverAudio.pause();
+        serverAudio.currentTime = 0;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     });
   }
-  if (copyBtn && textEl && navigator.clipboard) {
+
+  if (copyBtn && textEl) {
     copyBtn.addEventListener("click", function() {
       navigator.clipboard.writeText(textEl.innerText.trim());
-      const orig = copyBtn.innerText;
-      copyBtn.innerText = "Copied";
-      setTimeout(function() { copyBtn.innerText = orig; }, 1200);
     });
   }
-  window.addEventListener("beforeunload", function() {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-  });
 })();
 </script>
 
