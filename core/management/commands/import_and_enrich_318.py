@@ -64,6 +64,23 @@ CARD_MODULES = [
 ]
 
 
+
+def _clamp_model_fields(instances):
+    if not instances:
+        return instances
+    model = instances[0].__class__
+    char_limits = {
+        f.name: f.max_length
+        for f in model._meta.get_fields()
+        if getattr(f, "max_length", None) and not f.is_relation
+    }
+    for obj in instances:
+        for fname, max_len in char_limits.items():
+            val = getattr(obj, fname, None)
+            if isinstance(val, str) and len(val) > max_len:
+                setattr(obj, fname, val[:max_len])
+    return instances
+
 def _classify_course(title: str, raw_cat: str):
     hay = f"{title} {raw_cat}".lower()
     for keywords, slug, name, tools, safety in DOMAIN_PROFILES:
@@ -141,7 +158,7 @@ class Command(BaseCommand):
             existing_slugs.add(slug)
 
         if new_courses:
-            TradeCourse.objects.bulk_create(new_courses, batch_size=200)
+            TradeCourse.objects.bulk_create(_clamp_model_fields(new_courses), batch_size=200)
             self.stdout.write(self.style.SUCCESS(f"Created {len(new_courses)} new TradeCourses."))
 
         all_courses = list(TradeCourse.objects.select_related("category").all().order_by("id"))
@@ -183,7 +200,7 @@ class Command(BaseCommand):
                                 order=mod_idx,
                             )
                         )
-                TradeModule.objects.bulk_create(created_mods)
+                TradeModule.objects.bulk_create(_clamp_model_fields(created_mods))
                 saved_mods = list(TradeModule.objects.filter(trade_course=course).order_by("order"))
 
                 lesson_objs = []
@@ -266,7 +283,7 @@ class Command(BaseCommand):
                                 ),
                             )
                         )
-                TradeLesson.objects.bulk_create(lesson_objs, batch_size=100)
+                TradeLesson.objects.bulk_create(_clamp_model_fields(lesson_objs), batch_size=100)
 
                 # Ensure 12 glossary terms per course
                 if TradeGlossaryTerm.objects.filter(course=course).count() < 12:
@@ -285,14 +302,14 @@ class Command(BaseCommand):
                         )
                         for i in range(1, 13)
                     ]
-                    TradeGlossaryTerm.objects.bulk_create(terms)
+                    TradeGlossaryTerm.objects.bulk_create(_clamp_model_fields(terms))
 
                 # Ensure PriceTier rows exist (Tier 2 & Tier 3 unlock cards; Tier 1 is always Free)
                 if not PriceTier.objects.filter(trade_course=course).exists():
-                    PriceTier.objects.bulk_create([
+                    PriceTier.objects.bulk_create(_clamp_model_fields([
                         PriceTier(trade_course=course, tier="tier_2", price_amount=15000, currency="NGN", is_active=True, notes="Card 2 Applied Practice + Pro Certificate"),
                         PriceTier(trade_course=course, tier="tier_3", price_amount=25000, currency="NGN", is_active=True, notes="Cards 3 & 4 Full Mastery + Verifiable Transcript & Certificate"),
-                    ])
+                    ]))
 
             enriched_courses += 1
             if enriched_courses % 25 == 0:
