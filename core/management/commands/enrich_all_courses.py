@@ -269,7 +269,7 @@ class Command(BaseCommand):
                         course=course,
                         term=f"{course.title[:28]} Standard #{t_i}",
                         defaults={
-                            "category": course.category.name if course.category else "Technical",
+                            "category": course.category,
                             "topic_group": f"Card {(t_i - 1) // 4 + 1} Core Terminology",
                             "full_expansion": f"Operational Reference & Diagnostic Standard {t_i} for {course.title}",
                             "definition": f"Verified technical parameter, safety threshold, or diagnostic checkpoint #{t_i} required for field mastery in {course.title}.",
