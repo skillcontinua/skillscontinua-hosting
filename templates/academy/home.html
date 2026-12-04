@@ -13,25 +13,25 @@
     {% endfor %}
   {% endif %}
 
-  <div class="p-4 p-md-5 mb-5 rounded-4 text-white shadow" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 60%, #2b4162 100%);">
+  <div class="p-4 p-md-5 mb-4 rounded-4 text-white shadow" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 60%, #2b4162 100%);">
     <div class="row align-items-center g-4">
       <div class="col-lg-8">
-        <span class="badge {{ meta.badge_class }} mb-2">{{ meta.name }} • 7 Languages</span>
+        <span class="badge {{ meta.badge_class }} mb-2">{{ meta.name }} • 4 Cards • 36 Deep Lessons • 7 Languages</span>
         <h1 class="display-5 fw-bold mb-3">{{ meta.headline }}</h1>
         <p class="lead text-white-50 mb-4">{{ meta.subtitle }}</p>
         <div class="d-flex flex-wrap gap-2">
           <a href="{% url fw_key|add:':pricing' %}" class="btn btn-warning btn-lg fw-bold text-dark">
-            {% trans "Unlock Full Mastery + PDF Certificate" %}
+            {% trans "Unlock All 4 Cards + Verified PDF Certificate" %}
           </a>
         </div>
       </div>
       <div class="col-lg-4">
         <div class="card bg-dark border-secondary text-white">
           <div class="card-body">
-            <h2 class="h6 text-uppercase text-warning fw-bold mb-3">{% trans "Your Learner Progress" %}</h2>
+            <h2 class="h6 text-uppercase text-warning fw-bold mb-3">{% trans "Your Mastery & Readiness Tracker" %}</h2>
             <div class="d-flex justify-content-between mb-2">
               <span>{% trans "Completed Lessons:" %}</span>
-              <strong>{{ completed_count }}</strong>
+              <strong>{{ completed_count }} / 36</strong>
             </div>
             <div class="d-flex justify-content-between mb-2">
               <span>{% trans "Earned Credentials:" %}</span>
@@ -50,29 +50,50 @@
     </div>
   </div>
 
+  <div class="row g-3 mb-5">
+    <div class="col-md-4">
+      <div class="p-3 bg-light rounded-3 border h-100">
+        <div class="fw-bold text-dark mb-1">1. {% trans "Real-Time Scenario Readiness" %}</div>
+        <div class="small text-muted">{% trans "Every lesson pairs core theory with step-by-step field protocols, safety traps, and worked real-life scenarios." %}</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3 bg-light rounded-3 border h-100">
+        <div class="fw-bold text-dark mb-1">2. {% trans "Memory-Retentive Structure" %}</div>
+        <div class="small text-muted">{% trans "36 structured lessons across 4 progressive Cards with native MP3 audio narration and active recall drills." %}</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3 bg-light rounded-3 border h-100">
+        <div class="fw-bold text-dark mb-1">3. {% trans "Lifetime Credential Value" %}</div>
+        <div class="small text-muted">{% trans "Card 1 (9 lessons) is 100% free forever; Pro Cards unlock verifiable PDF credentials employers trust." %}</div>
+      </div>
+    </div>
+  </div>
+
   <div class="row g-4">
     {% for course in courses %}
       <div class="col-md-6">
         <div class="card h-100 shadow-sm border-0">
           <div class="card-body p-4 d-flex flex-column">
             <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-dark">Card {{ course.card_number }}</span>
+              <span class="badge bg-dark">Card {{ course.card_number }} of 4</span>
               {% if course.is_free_tier %}
-                <span class="badge bg-success">{% trans "Free Foundation" %}</span>
+                <span class="badge bg-success">{% trans "100% Free Foundation (9 Lessons)" %}</span>
               {% elif course.has_full_access %}
-                <span class="badge bg-primary">{% trans "Pro Unlocked" %}</span>
+                <span class="badge bg-primary">{% trans "Pro Unlocked (9 Lessons)" %}</span>
               {% else %}
-                <span class="badge bg-warning text-dark">{% trans "Free Lesson 1 Previews + Pro" %}</span>
+                <span class="badge bg-warning text-dark">{% trans "3 Free Module Previews + Pro" %}</span>
               {% endif %}
             </div>
             <h2 class="h4 fw-bold">{{ course.title }}</h2>
             <p class="text-muted small flex-grow-1">{{ course.description }}</p>
             <div class="small text-muted mb-3">
               <strong>{% trans "Duration:" %}</strong> {{ course.duration_hours }}h &nbsp;|&nbsp;
-              <strong>{% trans "Progress:" %}</strong> {{ course.completed_lessons_count }}/{{ course.total_lessons_count }}
+              <strong>{% trans "Mastery:" %}</strong> {{ course.completed_lessons_count }}/{{ course.total_lessons_count }} {% trans "lessons" %}
             </div>
             <a href="{% url fw_key|add:':course_detail' course.slug %}" class="btn btn-primary fw-bold mt-auto">
-              {% trans "Open Curriculum & Audio Studio" %}
+              {% trans "Open 9-Lesson Curriculum & Audio Studio" %}
             </a>
           </div>
         </div>
