@@ -42,6 +42,7 @@ class Command(BaseCommand):
     help = "Enriches vocational courses & lessons with domain SVG diagrams, structured tables, and accurate IT/CMS tooling."
 
     def handle(self, *args, **options):
+        print("Starting vocational media & table enrichment...", flush=True)
         updated_courses = 0
         for c in TradeCourse.objects.all():
             t = c.title.lower()
@@ -91,8 +92,6 @@ class Command(BaseCommand):
                 batch_size=500,
             )
 
-        self.stdout.write(
-            self.style.SUCCESS(
-                f"Enrichment complete: updated {updated_courses} IT/CMS courses and enriched {len(to_update)} lessons with SVG diagrams & tables."
-            )
-        )
+        msg = f"Enrichment complete: updated {updated_courses} IT/CMS courses and enriched {len(to_update)} lessons with SVG diagrams & tables."
+        print(msg, flush=True)
+        self.stdout.write(self.style.SUCCESS(msg))

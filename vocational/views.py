@@ -16,7 +16,14 @@ JOB_SHEET_FILENAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.html$")
 
 
 def vocational_job_sheet_view(request, filename):
-    """Serve or dynamically generate printable vocational job-sheet HTML resources (zero 404s)."""
+    """Serve or dynamically generate printable vocational job-sheet HTML resources (zero 404/500)."""
+    import os
+    import re
+    from django.conf import settings
+    from django.http import Http404, HttpResponse
+    from django.utils.html import escape
+    from .models import TradeLesson
+
     safe_name = os.path.basename(filename)
     if not safe_name.endswith(".html"):
         raise Http404("Invalid job sheet resource.")
@@ -26,10 +33,6 @@ def vocational_job_sheet_view(request, filename):
     if os.path.isfile(target_path):
         with open(target_path, "r", encoding="utf-8") as fh:
             return HttpResponse(fh.read(), content_type="text/html; charset=utf-8")
-
-    # Dynamically reconstruct the printable Job Sheet from PostgreSQL if ephemeral disk reset
-    import re
-    from django.utils.html import escape
 
     m = re.search(r"-lesson-(\d+)-job-sheet\.html$", safe_name)
     if not m:
@@ -45,16 +48,19 @@ def vocational_job_sheet_view(request, filename):
         raise Http404("Requested lesson job sheet was not found.")
 
     course = lesson.module.trade_course
+    raw_lines = [ln.strip() for ln in (lesson.step_by_step_field_guide or "").splitlines() if ln.strip()][:12]
     steps_html = "".join(
-        f"<tr><td><input type='checkbox'></td><td><strong>Step {idx}</strong></td><td>{escape(line.strip())}</td><td>________</td></tr>"
-        for idx, line in enumerate(
-            [ln for ln in (lesson.step_by_step_field_guide or "").splitlines() if ln.strip()][:12],
-            start=1,
-        )
+        f"<tr><td><input type='checkbox'></td><td><strong>Step {idx}</strong></td><td>{escape(line)}</td><td>________</td></tr>"
+        for idx, line in enumerate(raw_lines, start=1)
     )
     if not steps_html:
-        steps_html = "<tr><td><input type='checkbox'></td><td><strong>Step 1</strong></td><td>Verify safety lockout, baseline readings, and tool calibration before execution.</td><td>________</td></tr>"
+        steps_html = (
+            "<tr><td><input type='checkbox'></td><td><strong>Step 1</strong></td>"
+            "<td>Verify safety lockout, baseline readings, and tool calibration before execution.</td>"
+            "<td>________</td></tr>"
+        )
 
+    tier_display = course.get_tier_display() if hasattr(course, "get_tier_display") else str(course.tier)
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -78,7 +84,7 @@ def vocational_job_sheet_view(request, filename):
   </div>
   <div class="header">
     <div>
-      <span class="badge">{escape(course.category.name)} &bull; {escape(course.get_tier_display())}</span>
+      <span class="badge">{escape(course.category.name)} &bull; {escape(tier_display)}</span>
       <h1 style="margin:8px 0 4px 0; font-size:22px;">FIELD JOB SHEET &amp; QC CHECKLIST</h1>
       <div style="color:#475569; font-size:14px;"><strong>Course:</strong> {escape(course.title)} &nbsp;|&nbsp; <strong>Lesson:</strong> {escape(lesson.title)}</div>
     </div>
@@ -87,10 +93,10 @@ def vocational_job_sheet_view(request, filename):
     </div>
   </div>
   <div class="box">
-    <strong>Required Tools &amp; PPE:</strong><br>{escape(course.required_tools)}
+    <strong>Required Tools &amp; PPE:</strong><br>{escape(course.required_tools or "Standard Trade PPE & Calibrated Diagnostic Toolkit")}
   </div>
   <div class="box safety">
-    <strong style="color:#991b1b;">Mandatory Safety &amp; Lockout Protocol:</strong><br>{escape(lesson.safety_and_traps or course.safety_guidelines)}
+    <strong style="color:#991b1b;">Mandatory Safety &amp; Lockout Protocol:</strong><br>{escape(lesson.safety_and_traps or course.safety_guidelines or "Follow standard lockout/tagout and ESD safety protocols.")}
   </div>
   <h2 style="font-size:16px; margin-bottom:6px;">Field Execution &amp; Verification Sign-Off Table</h2>
   <table>
