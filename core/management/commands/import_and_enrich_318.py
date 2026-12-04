@@ -123,14 +123,14 @@ class Command(BaseCommand):
             new_courses.append(
                 TradeCourse(
                     category=cats.get(cat_slug, default_cat),
-                    title=item["title"],
+                    title=item["title"][:200],
                     slug=slug,
                     description=item.get("description") or f"Practical mastery in {item['title']}.",
                     tier="tier_1",
                     is_free_tier=True,
-                    level=item.get("level") or "Foundation to Master",
+                    level=(item.get("level") or "Foundation to Master")[:50],
                     duration_hours=max(int(item.get("duration_hours") or 48), 48),
-                    credential_awarded=f"Certified Practitioner — {item['title']}",
+                    credential_awarded=f"Certified Practitioner — {item['title']}"[:200],
                     required_tools=tools,
                     safety_guidelines=safety,
                     field_tips_summary="Log baseline measurements first, isolate one subsystem at a time, and stress-test before client handover.",
