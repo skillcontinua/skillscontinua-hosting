@@ -76,14 +76,39 @@ def _sync_user_language(request):
 
 def course_list_view(request):
     _sync_user_language(request)
-    categories = TradeCategory.objects.prefetch_related(
-        "trade_courses__modules__lessons",
-        "trade_courses__quizzes",
-    ).all()
+    selected_category = request.GET.get("category", "").strip()
+    selected_tier = request.GET.get("tier", "").strip()
+    search_query = request.GET.get("q", "").strip()
+
+    all_categories = list(TradeCategory.objects.all())
+    categories = all_categories
+    if selected_category:
+        categories = [c for c in categories if c.slug == selected_category]
+
+    courses_qs = TradeCourse.objects.select_related("category").only(
+        "id", "slug", "title", "tier", "is_free_tier", "duration_hours",
+        "description", "credential_awarded", "banner_image", "category_id",
+        "category__id", "category__name", "category__slug", "category__description", "category__logo_image",
+    )
+    if selected_category:
+        courses_qs = courses_qs.filter(category__slug=selected_category)
+    if selected_tier in {"tier_1", "tier_2", "tier_3"}:
+        courses_qs = courses_qs.filter(tier=selected_tier)
+    if search_query:
+        courses_qs = courses_qs.filter(
+            Q(title__icontains=search_query) | Q(description__icontains=search_query)
+        )
+
+    courses_by_cat = {}
+    all_courses = list(courses_qs)
+    for c in all_courses:
+        courses_by_cat.setdefault(c.category_id, []).append(c)
 
     tracks = []
     for category in categories:
-        cat_courses = list(category.trade_courses.all())
+        cat_courses = courses_by_cat.get(category.id, [])
+        if not cat_courses:
+            continue
         tier_map = {c.tier: c for c in cat_courses}
         tracks.append(
             {
@@ -97,7 +122,11 @@ def course_list_view(request):
 
     context = {
         "tracks": tracks,
-        "courses": TradeCourse.objects.select_related("category").all(),
+        "courses": all_courses,
+        "all_categories": all_categories,
+        "selected_category": selected_category,
+        "selected_tier": selected_tier,
+        "search_query": search_query,
     }
     return render(request, "vocational/course_list.html", context)
 

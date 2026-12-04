@@ -12,11 +12,42 @@
         <p class="lead text-muted mb-3">
             {% blocktrans %}Start free in <strong>Tier 1 (Foundation &amp; Value Preview)</strong> to master safety, tools, and core calculations—then unlock <strong>Tier 2 (Practical Proficiency)</strong> and <strong>Tier 3 (Professional Mastery &amp; QR-Verifiable Credential)</strong>.{% endblocktrans %}
         </p>
-        <div class="d-flex flex-wrap gap-2 small">
+        <div class="d-flex flex-wrap gap-2 small mb-4">
             <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2">{% trans "Tier 1: Free Open Access" %}</span>
             <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2">{% trans "Tier 2: Affordable Practical Proficiency" %}</span>
             <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2">{% trans "Tier 3: Master Field Certification + QR Transcript" %}</span>
         </div>
+
+        <form method="get" class="row g-2 align-items-end pt-3 border-top">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold mb-1">{% trans "Search Courses" %}</label>
+                <input type="text" name="q" value="{{ search_query }}" class="form-control form-control-sm" placeholder="{% trans 'e.g. Poultry, Solar, Plumbing, AI, Python...' %}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold mb-1">{% trans "Trade / Domain Category" %}</label>
+                <select name="category" class="form-select form-select-sm">
+                    <option value="">{% trans "All Categories" %} ({{ all_categories|length }})</option>
+                    {% for cat in all_categories %}
+                        <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">{% trans "Tier" %}</label>
+                <select name="tier" class="form-select form-select-sm">
+                    <option value="">{% trans "All Tiers" %}</option>
+                    <option value="tier_1" {% if selected_tier == "tier_1" %}selected{% endif %}>Tier 1 (Free)</option>
+                    <option value="tier_2" {% if selected_tier == "tier_2" %}selected{% endif %}>Tier 2</option>
+                    <option value="tier_3" {% if selected_tier == "tier_3" %}selected{% endif %}>Tier 3</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-1">
+                <button type="submit" class="btn btn-primary btn-sm w-100 fw-semibold">{% trans "Filter" %}</button>
+                {% if search_query or selected_category or selected_tier %}
+                    <a href="{% url 'vocational:course_list' %}" class="btn btn-outline-secondary btn-sm">{% trans "Reset" %}</a>
+                {% endif %}
+            </div>
+        </form>
     </div>
 
     {% for track in tracks %}
