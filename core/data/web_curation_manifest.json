@@ -1,0 +1,94 @@
+{
+  "tracks": [
+    {
+      "query": "Poultry",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Poultry_farming",
+        "https://en.wikipedia.org/wiki/Broiler",
+        "https://en.wikipedia.org/wiki/Egg_production",
+        "https://en.wikipedia.org/wiki/Biosecurity"
+      ]
+    },
+    {
+      "query": "Fish",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Aquaculture",
+        "https://en.wikipedia.org/wiki/Catfish",
+        "https://en.wikipedia.org/wiki/Tilapia",
+        "https://en.wikipedia.org/wiki/Recirculating_aquaculture_system"
+      ]
+    },
+    {
+      "query": "Plumbing",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Plumbing",
+        "https://en.wikipedia.org/wiki/Piping_and_plumbing_fitting",
+        "https://en.wikipedia.org/wiki/Drain-waste-vent_system",
+        "https://en.wikipedia.org/wiki/Hydrostatic_test"
+      ]
+    },
+    {
+      "query": "Welding",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Welding",
+        "https://en.wikipedia.org/wiki/Shielded_metal_arc_welding",
+        "https://en.wikipedia.org/wiki/Gas_metal_arc_welding",
+        "https://en.wikipedia.org/wiki/Welding_defect"
+      ]
+    },
+    {
+      "query": "HVAC",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Heating,_ventilation,_and_air_conditioning",
+        "https://en.wikipedia.org/wiki/Air_conditioning",
+        "https://en.wikipedia.org/wiki/Refrigeration",
+        "https://en.wikipedia.org/wiki/Heat_pump"
+      ]
+    },
+    {
+      "query": "Fashion",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Tailor",
+        "https://en.wikipedia.org/wiki/Pattern_(sewing)",
+        "https://en.wikipedia.org/wiki/Sewing",
+        "https://en.wikipedia.org/wiki/Textile"
+      ]
+    },
+    {
+      "query": "Makeup",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Cosmetics",
+        "https://en.wikipedia.org/wiki/Skin_care",
+        "https://en.wikipedia.org/wiki/Color_theory",
+        "https://en.wikipedia.org/wiki/Cosmetology"
+      ]
+    },
+    {
+      "query": "Accounting",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Accounting",
+        "https://en.wikipedia.org/wiki/Double-entry_bookkeeping",
+        "https://en.wikipedia.org/wiki/Cash_flow_statement",
+        "https://en.wikipedia.org/wiki/Working_capital"
+      ]
+    },
+    {
+      "query": "Export",
+      "urls": [
+        "https://en.wikipedia.org/wiki/International_trade",
+        "https://en.wikipedia.org/wiki/Incoterms",
+        "https://en.wikipedia.org/wiki/Bill_of_lading",
+        "https://en.wikipedia.org/wiki/Letter_of_credit"
+      ]
+    },
+    {
+      "query": "Digital Marketing",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Digital_marketing",
+        "https://en.wikipedia.org/wiki/Search_engine_optimization",
+        "https://en.wikipedia.org/wiki/Content_marketing",
+        "https://en.wikipedia.org/wiki/Conversion_rate_optimization"
+      ]
+    }
+  ]
+}
