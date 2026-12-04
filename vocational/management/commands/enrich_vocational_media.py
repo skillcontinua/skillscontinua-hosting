@@ -1,3 +1,4 @@
+import gc
 import json
 from django.core.management.base import BaseCommand
 from vocational.models import TradeCourse, TradeLesson
@@ -39,12 +40,12 @@ def pick_diagram(title: str, cat: str):
 
 
 class Command(BaseCommand):
-    help = "Enriches vocational courses & lessons with domain SVG diagrams, structured tables, and accurate IT/CMS tooling."
+    help = "Low-memory chunked enrichment of vocational courses & lessons with SVG diagrams and structured tables."
 
     def handle(self, *args, **options):
-        print("Starting vocational media & table enrichment...", flush=True)
+        print("Starting low-memory vocational enrichment...", flush=True)
         updated_courses = 0
-        for c in TradeCourse.objects.all():
+        for c in TradeCourse.objects.only("id", "title", "required_tools", "safety_guidelines").iterator(chunk_size=100):
             t = c.title.lower()
             if any(k in t for k in IT_KEYWORDS) and "HACCP" in (c.required_tools or ""):
                 c.required_tools = (
@@ -59,9 +60,27 @@ class Command(BaseCommand):
                 c.glossary_terms.filter(term__in=["Unit Economics", "COGS", "Working Capital"]).delete()
                 updated_courses += 1
 
-        lessons = list(TradeLesson.objects.select_related("module__trade_course__category").all())
-        to_update = []
-        for l in lessons:
+        print(f"Course check done ({updated_courses} IT/CMS courses updated). Streaming lessons in batches...", flush=True)
+
+        qs = (
+            TradeLesson.objects.select_related("module__trade_course__category")
+            .only(
+                "id",
+                "visual_asset_path",
+                "visual_caption",
+                "reference_table",
+                "module__trade_course__title",
+                "module__trade_course__category__name",
+            )
+            .order_by("id")
+        )
+
+        batch = []
+        scanned = 0
+        updated_lessons = 0
+
+        for l in qs.iterator(chunk_size=250):
+            scanned += 1
             changed = False
             path, cap = pick_diagram(l.module.trade_course.title, l.module.trade_course.category.name)
             if not l.visual_asset_path or not l.visual_asset_path.startswith("vocational/diagrams/"):
@@ -83,15 +102,31 @@ class Command(BaseCommand):
                 changed = True
 
             if changed:
-                to_update.append(l)
+                batch.append(l)
 
-        if to_update:
+            if len(batch) >= 250:
+                TradeLesson.objects.bulk_update(
+                    batch,
+                    ["visual_asset_path", "visual_caption", "reference_table"],
+                    batch_size=250,
+                )
+                updated_lessons += len(batch)
+                batch.clear()
+                gc.collect()
+
+            if scanned % 2500 == 0:
+                print(f"  ...scanned {scanned} lessons ({updated_lessons} updated so far)", flush=True)
+
+        if batch:
             TradeLesson.objects.bulk_update(
-                to_update,
+                batch,
                 ["visual_asset_path", "visual_caption", "reference_table"],
-                batch_size=500,
+                batch_size=250,
             )
+            updated_lessons += len(batch)
+            batch.clear()
+            gc.collect()
 
-        msg = f"Enrichment complete: updated {updated_courses} IT/CMS courses and enriched {len(to_update)} lessons with SVG diagrams & tables."
+        msg = f"Enrichment complete: scanned {scanned} lessons, updated {updated_lessons} lessons and {updated_courses} IT/CMS courses."
         print(msg, flush=True)
         self.stdout.write(self.style.SUCCESS(msg))
