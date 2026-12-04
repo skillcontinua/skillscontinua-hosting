@@ -175,6 +175,13 @@ class Command(BaseCommand):
                 state["new_since_flush"] = 0
             return result
         except Exception as exc:
+                    if "TooManyRequests" in str(type(exc).__name__) or "TooManyRequests" in str(exc):
+                        self._rate_limited = getattr(self, "_rate_limited", 0) + 1
+                        if self._rate_limited >= 3:
+                            self.stdout.write(self.style.WARNING("Rate-limited by free translator endpoint; saving cache and exiting cleanly."))
+                            cache_path.parent.mkdir(parents=True, exist_ok=True)
+                            cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+                            return
             counts["failed"] += 1
             self.stderr.write(self.style.WARNING(
                 f"  translate failed [{lang}] ({type(exc).__name__}): {source[:60]}"
