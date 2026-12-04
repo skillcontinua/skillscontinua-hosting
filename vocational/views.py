@@ -99,9 +99,19 @@ def course_list_view(request):
             Q(title__icontains=search_query) | Q(description__icontains=search_query)
         )
 
+    from django.core.paginator import Paginator
+    from django.db.models import Count
+
+    all_categories = list(
+        TradeCategory.objects.annotate(course_total=Count("trade_courses")).order_by("name")
+    )
+
+    all_courses = list(courses_qs.order_by("category__name", "tier", "title"))
+    paginator = Paginator(all_courses, 24)
+    page_obj = paginator.get_page(request.GET.get("page", 1))
+
     courses_by_cat = {}
-    all_courses = list(courses_qs)
-    for c in all_courses:
+    for c in page_obj.object_list:
         courses_by_cat.setdefault(c.category_id, []).append(c)
 
     tracks = []
@@ -122,7 +132,9 @@ def course_list_view(request):
 
     context = {
         "tracks": tracks,
-        "courses": all_courses,
+        "courses": page_obj.object_list,
+        "page_obj": page_obj,
+        "total_matching_courses": paginator.count,
         "all_categories": all_categories,
         "selected_category": selected_category,
         "selected_tier": selected_tier,
