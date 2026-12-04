@@ -230,21 +230,26 @@ class Command(BaseCommand):
                         les.real_life_scenario = spec["scenario"]
                     les.save(update_fields=["reference_table", "diagram_or_visual_guide", "safety_and_traps", "real_life_scenario"])
 
-                # Add authentic domain glossary terms
+                # Add authentic domain glossary terms (deduplicating if earlier seeders created duplicates)
                 for g_idx, (term, expansion, definition) in enumerate(spec["glossary"], start=1):
-                    TradeGlossaryTerm.objects.update_or_create(
-                        course=course,
-                        term=term,
-                        defaults={
-                            "category": course.category,
-                            "topic_group": "Flagship Technical Standards",
-                            "full_expansion": expansion,
-                            "definition": definition,
-                            "field_application": f"Verified during live bench and field diagnostics in {course.title}.",
-                            "available_from_tier_1": True,
-                            "order": g_idx,
-                        },
-                    )
+                    qs = TradeGlossaryTerm.objects.filter(course=course, term=term).order_by("id")
+                    defaults = {
+                        "category": course.category,
+                        "topic_group": "Flagship Technical Standards",
+                        "full_expansion": expansion,
+                        "definition": definition,
+                        "field_application": f"Verified during live bench and field diagnostics in {course.title}.",
+                        "available_from_tier_1": True,
+                        "order": g_idx,
+                    }
+                    if qs.exists():
+                        first = qs.first()
+                        qs.exclude(pk=first.pk).delete()
+                        for k, v in defaults.items():
+                            setattr(first, k, v)
+                        first.save()
+                    else:
+                        TradeGlossaryTerm.objects.create(course=course, term=term, **defaults)
 
                 # Create / update automated MCQ Assessment Quiz for Tier 1 Foundation
                 quiz, q_created = Quiz.objects.get_or_create(
