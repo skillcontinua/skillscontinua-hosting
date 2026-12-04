@@ -172,8 +172,9 @@ class Command(BaseCommand):
         new_quizzes = 0
 
         for course in TradeCourse.objects.select_related("category").all():
-            # Skip courses already upgraded by deepen_flagship_courses
-            if Quiz.objects.filter(trade_course=course).exists():
+            # Skip courses already upgraded with domain-specific reference tables
+            sample_les = TradeLesson.objects.filter(module__trade_course=course).first()
+            if sample_les and "1. Pre-Work | Safety & PPE Check" not in (sample_les.reference_table or ""):
                 continue
 
             hay = f"{course.title} {course.category.name}".lower()
@@ -223,16 +224,20 @@ class Command(BaseCommand):
                     else:
                         TradeGlossaryTerm.objects.create(course=course, term=term, **defaults)
 
-                quiz = Quiz.objects.create(
+                quiz, q_created = Quiz.objects.get_or_create(
                     trade_course=course,
                     tier="tier_1",
                     title=f"{course.title[:160]} — Foundation Diagnostic Assessment",
-                    instructions="Answer all scenario questions carefully. A minimum score of 70% verifies readiness for applied practice.",
-                    quiz_type="tier_exam",
-                    passing_score_percentage=70,
-                    time_limit_minutes=25,
+                    defaults={
+                        "instructions": "Answer all scenario questions carefully. A minimum score of 70% verifies readiness for applied practice.",
+                        "quiz_type": "tier_exam",
+                        "passing_score_percentage": 70,
+                        "time_limit_minutes": 25,
+                    },
                 )
-                new_quizzes += 1
+                if q_created:
+                    new_quizzes += 1
+                Question.objects.filter(quiz=quiz).delete()
                 for q_order, (q_text, opt_a, opt_b, opt_c, opt_d, ans, expl) in enumerate(pack["questions"], start=1):
                     Question.objects.create(
                         quiz=quiz,
