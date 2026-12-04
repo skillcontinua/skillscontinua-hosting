@@ -163,7 +163,15 @@ class Command(BaseCommand):
             existing_slugs.add(slug)
 
         if new_courses:
-            TradeCourse.objects.bulk_create(_clamp_model_fields(new_courses), batch_size=200)
+            clamped = _clamp_model_fields(new_courses)
+            seen = set(TradeCourse.objects.values_list("slug", flat=True))
+            deduped = []
+            for c in clamped:
+                if c.slug not in seen:
+                    seen.add(c.slug)
+                    deduped.append(c)
+            new_courses = deduped
+            TradeCourse.objects.bulk_create(new_courses, batch_size=200)
             self.stdout.write(self.style.SUCCESS(f"Created {len(new_courses)} new TradeCourses."))
 
         all_courses = list(TradeCourse.objects.select_related("category").all().order_by("id"))
