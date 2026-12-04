@@ -68,6 +68,7 @@ CARD_MODULES = [
 def _clamp_model_fields(instances):
     if not instances:
         return instances
+    import hashlib
     model = instances[0].__class__
     char_limits = {
         f.name: f.max_length
@@ -78,7 +79,11 @@ def _clamp_model_fields(instances):
         for fname, max_len in char_limits.items():
             val = getattr(obj, fname, None)
             if isinstance(val, str) and len(val) > max_len:
-                setattr(obj, fname, val[:max_len])
+                if "slug" in fname:
+                    h = hashlib.sha1(val.encode("utf-8")).hexdigest()[:6]
+                    setattr(obj, fname, f"{val[:max_len - 7]}-{h}")
+                else:
+                    setattr(obj, fname, val[:max_len])
     return instances
 
 def _classify_course(title: str, raw_cat: str):
