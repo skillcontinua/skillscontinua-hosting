@@ -1,75 +1,133 @@
 <!-- C:\hosting\skillscontinua_hosting\village\templates\village\home.html -->
 {% extends "base.html" %}
-{% block title %}The Village — SkillsContinua{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "The Village — Community, Media & Peer Mentorship" %} | SkillsContinua{% endblock %}
 
 {% block content %}
 <div class="container py-5">
-  <h1 class="mb-4">The Village</h1>
-  <p class="lead mb-5">Community, media & peer mentorship — learn through bite-sized reels, low-data podcasts, and mentor forums.</p>
+  <div class="p-4 p-md-5 mb-5 rounded-3 bg-dark text-white shadow-sm">
+    <span class="badge bg-info text-dark mb-2">{% trans "THE VILLAGE HUB" %}</span>
+    <h1 class="display-6 fw-bold mb-2">{% trans "Community, Field Media & Peer Mentorship" %}</h1>
+    <p class="lead text-light mb-3">
+      {% trans "Learn through practical technician case studies, low-data audio briefings, workshop replays, and verified mentor Q&A across every trade pillar." %}
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'village:post_list' %}" class="btn btn-light btn-sm fw-semibold">{% trans "Field Articles & Stories" %}</a>
+      <a href="{% url 'village:media_list' %}" class="btn btn-outline-info btn-sm fw-semibold">{% trans "Reels & Podcasts" %}</a>
+      <a href="{% url 'village:forum_list' %}" class="btn btn-outline-light btn-sm fw-semibold">{% trans "Mentor Q&A Forum" %}</a>
+    </div>
+  </div>
 
   <section class="mb-5">
-    <h2 class="h4">Articles & Success Stories</h2>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 fw-bold mb-0">{% trans "Articles, Safety Bulletins & Graduate Stories" %}</h2>
+      <a href="{% url 'village:post_list' %}" class="btn btn-outline-dark btn-sm">{% trans "View All Articles" %} &rarr;</a>
+    </div>
     <div class="row g-3">
       {% for post in posts %}
         <div class="col-md-4">
-          <div class="card h-100">
+          <div class="card h-100 border-0 shadow-sm">
             <div class="card-body">
-              <span class="badge bg-secondary mb-2">{{ post.get_category_display }}</span>
-              <h3 class="h5 card-title">{{ post.title }}</h3>
-              <p class="card-text">{{ post.summary|truncatewords:20 }}</p>
-              <a href="{% url 'village:post_detail' post.slug %}" class="stretched-link">Read more →</a>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-secondary">{{ post.get_category_display }}</span>
+                {% if post.related_trade_pillar %}<small class="text-muted">{{ post.related_trade_pillar }}</small>{% endif %}
+              </div>
+              <h3 class="h5 card-title fw-bold">{{ post.title }}</h3>
+              <p class="card-text text-muted small">{{ post.summary|truncatewords:22 }}</p>
+              <a href="{% url 'village:post_detail' post.slug %}" class="stretched-link fw-semibold text-decoration-none">{% trans "Read guide" %} &rarr;</a>
             </div>
           </div>
         </div>
       {% empty %}
-        <p class="text-muted">No articles published yet. Add one in the admin.</p>
+        <p class="text-muted">{% trans "No articles published yet." %}</p>
       {% endfor %}
     </div>
   </section>
 
   <section class="mb-5">
-    <h2 class="h4">Reels & Low-Data Podcasts</h2>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 fw-bold mb-0">{% trans "Field Reels, Podcasts & Workshop Replays" %}</h2>
+      <a href="{% url 'village:media_list' %}" class="btn btn-outline-dark btn-sm">{% trans "Browse All Media" %} &rarr;</a>
+    </div>
     <div class="row g-3">
       {% for m in media %}
         <div class="col-md-4">
-          <div class="card h-100">
+          <div class="card h-100 border-0 shadow-sm">
             <div class="card-body">
-              <span class="badge bg-info text-dark mb-2">{{ m.get_media_type_display }}</span>
-              <h3 class="h5 card-title">{{ m.title }}</h3>
-              <p class="card-text">{{ m.description|truncatewords:15 }}</p>
-              <a href="{{ m.external_url }}" target="_blank" rel="noopener" class="stretched-link">Watch / Listen →</a>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-info text-dark">{{ m.get_media_type_display }}</span>
+                {% if m.duration_label %}<small class="text-muted">{{ m.duration_label }}</small>{% endif %}
+              </div>
+              <h3 class="h5 card-title fw-bold">{{ m.title }}</h3>
+              <p class="card-text text-muted small">{{ m.description|truncatewords:18 }}</p>
+              <a href="{{ m.external_url }}" target="_blank" rel="noopener noreferrer" class="stretched-link fw-semibold text-decoration-none">{% trans "Open Stream" %} &rarr;</a>
             </div>
           </div>
         </div>
       {% empty %}
-        <p class="text-muted">No reels or podcasts uploaded yet.</p>
+        <p class="text-muted">{% trans "No media streams uploaded yet." %}</p>
       {% endfor %}
     </div>
   </section>
 
   <section class="mb-5">
-    <h2 class="h4">Live Mentor Forums & Channels</h2>
-    <ul class="list-group mb-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 fw-bold mb-0">{% trans "Live Mentor Q&A Forum" %}</h2>
+      <a href="{% url 'village:forum_list' %}" class="btn btn-dark btn-sm">{% trans "Open Forum & Ask a Question" %} &rarr;</a>
+    </div>
+    <div class="list-group shadow-sm mb-4">
       {% for topic in topics %}
-        <li class="list-group-item d-flex justify-content-between">
-          <a href="{% url 'village:forum_detail' topic.slug %}">{{ topic.title }}</a>
-          <span class="text-muted">{{ topic.pillar_tag }}</span>
-        </li>
-      {% empty %}
-        <li class="list-group-item text-muted">No forum topics started yet.</li>
-      {% endfor %}
-    </ul>
-
-    <h3 class="h6">Connect Instantly</h3>
-    <div class="d-flex flex-wrap gap-2">
-      {% for c in channels %}
-        <a href="{{ c.url }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm">
-          {{ c.handle_or_label }}{% if c.follower_count_label %} · {{ c.follower_count_label }}{% endif %}
+        <a href="{% url 'village:forum_detail' topic.slug %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            {% if topic.is_pinned %}<span class="badge bg-warning text-dark me-1">{% trans "Pinned" %}</span>{% endif %}
+            <strong>{{ topic.title }}</strong>
+            <span class="badge bg-light text-dark border ms-1">{{ topic.pillar_tag }}</span>
+          </div>
+          <small class="text-muted">{{ topic.reply_count }} repl{{ topic.reply_count|pluralize:"y,ies" }}</small>
         </a>
       {% empty %}
-        <span class="text-muted">Add social channels in the admin.</span>
+        <div class="list-group-item text-muted">{% trans "No forum topics started yet." %}</div>
+      {% endfor %}
+    </div>
+
+    <h3 class="h6 fw-bold text-uppercase text-muted mb-2">{% trans "Connect Instantly on Official Channels" %}</h3>
+    <div class="d-flex flex-wrap gap-2">
+      {% for c in channels %}
+        <a href="{{ c.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">
+          {{ c.handle_or_label }}{% if c.follower_count_label %} &middot; {{ c.follower_count_label }}{% endif %}
+        </a>
+      {% empty %}
+        <span class="text-muted">{% trans "Official channels coming soon." %}</span>
       {% endfor %}
     </div>
   </section>
+
+  {% if offers %}
+  <section class="pt-3 border-top">
+    <h2 class="h4 fw-bold mb-3">{% trans "3-Tier Mastery & Certification Pathways" %}</h2>
+    <div class="row g-3">
+      {% for offer in offers %}
+        <div class="col-md-4">
+          <div class="card h-100 {% if offer.is_highlighted %}border-primary shadow{% else %}border shadow-sm{% endif %}">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-dark">{{ offer.get_tier_display }}</span>
+                <span class="fw-bold text-primary">{{ offer.price_display }}</span>
+              </div>
+              <h3 class="h5 fw-bold">{{ offer.title }}</h3>
+              {% if offer.credential_summary %}
+                <p class="small text-success fw-semibold mb-2">{{ offer.credential_summary }}</p>
+              {% endif %}
+              <p class="small text-muted flex-grow-1">{{ offer.description }}</p>
+              <a href="{{ offer.action_url }}" class="btn {% if offer.is_highlighted %}btn-primary{% else %}btn-outline-dark{% endif %} btn-sm mt-2">
+                {{ offer.call_to_action_text }}
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 </div>
 {% endblock %}

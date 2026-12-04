@@ -1,32 +1,84 @@
 <!-- C:\hosting\skillscontinua_hosting\village\templates\village\forum_list.html -->
 {% extends "base.html" %}
 {% load i18n %}
-{% block title %}Mentor Forums — SkillsContinua{% endblock %}
+{% block title %}{% trans "Mentor Forums" %} — SkillsContinua{% endblock %}
 
 {% block content %}
 <div class="container py-5">
-  <h1 class="mb-4">Live Mentor Forums & Channels</h1>
-  <p class="lead mb-4">Peer-to-peer discussion boards and mentor Q&A across every trade pillar.</p>
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <div>
+      <a href="{% url 'village:home' %}" class="text-decoration-none small">&larr; {% trans "Back to The Village" %}</a>
+      <h1 class="h2 fw-bold mt-1 mb-0">{% trans "Live Mentor Forums & Channels" %}</h1>
+    </div>
+    {% if user.is_authenticated %}
+      <button class="btn btn-dark" type="button" data-bs-toggle="collapse" data-bs-target="#newTopicCard" aria-expanded="{% if form.errors %}true{% else %}false{% endif %}">
+        + {% trans "Start New Discussion" %}
+      </button>
+    {% else %}
+      <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-outline-dark">
+        {% trans "Log in to Ask a Mentor" %}
+      </a>
+    {% endif %}
+  </div>
 
-  <div class="list-group">
+  <p class="lead text-muted mb-4">{% trans "Peer-to-peer troubleshooting boards and verified mentor Q&A across every trade pillar." %}</p>
+
+  {% if user.is_authenticated %}
+    <div class="collapse {% if form.errors %}show{% endif %} mb-4" id="newTopicCard">
+      <div class="card border-dark shadow-sm">
+        <div class="card-header bg-dark text-white fw-semibold">{% trans "Post a New Field Question or Case Discussion" %}</div>
+        <div class="card-body">
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="{{ form.title.id_for_label }}" class="form-label fw-semibold">{{ form.title.label }}</label>
+              {{ form.title }}
+              {% for err in form.title.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="mb-3">
+              <label for="{{ form.pillar_tag.id_for_label }}" class="form-label fw-semibold">{{ form.pillar_tag.label }}</label>
+              {{ form.pillar_tag }}
+            </div>
+            <div class="mb-3">
+              <label for="{{ form.body.id_for_label }}" class="form-label fw-semibold">{{ form.body.label }}</label>
+              {{ form.body }}
+              {% for err in form.body.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+            </div>
+            <button type="submit" class="btn btn-primary">{% trans "Publish Discussion" %}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if pillars %}
+    <div class="mb-4 d-flex flex-wrap gap-1">
+      <a href="{% url 'village:forum_list' %}" class="btn btn-sm {% if not active_pillar %}btn-dark{% else %}btn-outline-secondary{% endif %}">{% trans "All Pillars" %}</a>
+      {% for p in pillars %}
+        <a href="?pillar={{ p|urlencode }}" class="btn btn-sm {% if active_pillar == p %}btn-dark{% else %}btn-outline-secondary{% endif %}">{{ p }}</a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="list-group shadow-sm">
     {% for topic in topics %}
       <a href="{% url 'village:forum_detail' topic.slug %}" class="list-group-item list-group-item-action">
         <div class="d-flex w-100 justify-content-between">
-          <h2 class="h5 mb-1">
-            {% if topic.is_pinned %}<span class="badge bg-warning text-dark me-1">Pinned</span>{% endif %}
+          <h2 class="h5 fw-bold mb-1">
+            {% if topic.is_pinned %}<span class="badge bg-warning text-dark me-1">{% trans "Pinned" %}</span>{% endif %}
             {{ topic.title }}
           </h2>
           <small class="text-muted">{{ topic.created_at|date:"M j, Y" }}</small>
         </div>
-        <p class="mb-1 text-muted">{{ topic.body|truncatewords:20 }}</p>
+        <p class="mb-1 text-muted">{{ topic.body|truncatewords:24 }}</p>
         <small>
           <span class="badge bg-secondary">{{ topic.pillar_tag }}</span>
-          · Started by {{ topic.started_by.get_full_name|default:topic.started_by.username }}
-          · {{ topic.replies.count }} repl{{ topic.replies.count|pluralize:"y,ies" }}
+          &middot; {% trans "Started by" %} {{ topic.started_by.get_full_name|default:topic.started_by.username }}
+          &middot; <strong>{{ topic.reply_count }}</strong> repl{{ topic.reply_count|pluralize:"y,ies" }}
         </small>
       </a>
     {% empty %}
-      <div class="list-group-item text-muted">No forum topics started yet.</div>
+      <div class="list-group-item text-muted">{% trans "No forum topics started yet." %}</div>
     {% endfor %}
   </div>
 </div>

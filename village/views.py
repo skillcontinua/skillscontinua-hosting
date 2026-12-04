@@ -1,10 +1,12 @@
 # File path: C:\hosting\skillscontinua_hosting\village\views.py
+import uuid
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
+from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.text import slugify
 
-from .forms import ForumReplyForm
+from .forms import ForumReplyForm, ForumTopicForm
 from .models import (
     CommunityPost, MediaStream, ForumTopic,
     SocialChannel, MonetizationOffer,
@@ -14,7 +16,7 @@ from .models import (
 def village_home(request):
     posts = CommunityPost.objects.filter(is_published=True)[:6]
     media = MediaStream.objects.all()[:6]
-    topics = ForumTopic.objects.all()[:5]
+    topics = ForumTopic.objects.annotate(reply_count=Count("replies")).all()[:5]
     channels = SocialChannel.objects.filter(is_active=True)
     offers = MonetizationOffer.objects.filter(is_active=True)[:3]
     return render(request, "village/home.html", {
@@ -64,8 +66,37 @@ def media_list(request):
 
 
 def forum_list(request):
-    topics = ForumTopic.objects.all()
-    return render(request, "village/forum_list.html", {"topics": topics})
+    pillar = request.GET.get("pillar", "").strip()
+    topics_qs = ForumTopic.objects.select_related("started_by").annotate(reply_count=Count("replies"))
+    if pillar:
+        topics_qs = topics_qs.filter(pillar_tag=pillar)
+
+    form = ForumTopicForm()
+    if request.method == "POST":
+        if not request.user.is_authenticated:
+            return redirect(f"/accounts/login/?next={request.path}")
+        form = ForumTopicForm(request.POST)
+        if form.is_valid():
+            topic = form.save(commit=False)
+            topic.started_by = request.user
+            base_slug = slugify(topic.title)[:200] or "discussion"
+            slug = base_slug
+            if ForumTopic.objects.filter(slug=slug).exists():
+                slug = f"{base_slug[:190]}-{uuid.uuid4().hex[:6]}"
+            topic.slug = slug
+            topic.save()
+            messages.success(request, "Your discussion topic is live in The Village Forum.")
+            return redirect("village:forum_detail", slug=topic.slug)
+
+    pillars = list(
+        ForumTopic.objects.values_list("pillar_tag", flat=True).distinct().order_by("pillar_tag")
+    )
+    return render(request, "village/forum_list.html", {
+        "topics": topics_qs,
+        "form": form,
+        "pillars": pillars,
+        "active_pillar": pillar,
+    })
 
 
 def forum_detail(request, slug):
@@ -76,7 +107,6 @@ def forum_detail(request, slug):
 
     if request.method == "POST":
         if not request.user.is_authenticated:
-            # Preserve the intent — send them to login, then back here.
             return redirect(f"/accounts/login/?next={request.path}")
 
         form = ForumReplyForm(request.POST)
@@ -84,9 +114,8 @@ def forum_detail(request, slug):
             reply = form.save(commit=False)
             reply.topic = topic
             reply.author = request.user
-            # Auto-badge mentor replies (option (a) + mentor flag).
             reply.is_verified_mentor_answer = bool(
-                getattr(request.user, "is_mentor", False)
+                getattr(request.user, "is_mentor", False) or request.user.is_staff
             )
             reply.save()
             messages.success(request, "Your reply was posted.")
