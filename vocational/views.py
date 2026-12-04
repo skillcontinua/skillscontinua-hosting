@@ -215,9 +215,16 @@ def course_detail_view(request, slug):
     # GET: compute context for the page render
     # ------------------------------------------------------------------
     has_access = _user_has_course_access(request, course)
-    sibling_courses = list(
-        TradeCourse.objects.filter(category=course.category).order_by("tier", "title")
+    base_prefix = course.title.split("—")[0].split(" - Tier")[0].strip()
+    raw_siblings = list(
+        TradeCourse.objects.filter(
+            category=course.category,
+            title__startswith=base_prefix,
+        ).order_by("tier", "title")
     )
+    # Only show the 3-Tier Switcher when the track actually has distinct Tier 1 / Tier 2 / Tier 3 courses
+    distinct_tiers = {s.tier for s in raw_siblings}
+    sibling_courses = raw_siblings if len(distinct_tiers) > 1 and len(raw_siblings) <= 6 else []
     quizzes = Quiz.objects.filter(trade_course=course).order_by("tier", "id")
 
     progress = None
