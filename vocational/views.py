@@ -15,22 +15,106 @@ from .models import TradeCategory, TradeCourse, TradeGlossaryTerm, TradeLesson
 JOB_SHEET_FILENAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.html$")
 
 
-def vocational_job_sheet_view(request, filename: str):
-    """Serve generated HTML job sheets safely from MEDIA_ROOT/vocational/resources."""
-    if not JOB_SHEET_FILENAME_RE.fullmatch(filename):
-        raise Http404("Invalid job sheet filename.")
+def vocational_job_sheet_view(request, filename):
+    """Serve or dynamically generate printable vocational job-sheet HTML resources (zero 404s)."""
+    safe_name = os.path.basename(filename)
+    if not safe_name.endswith(".html"):
+        raise Http404("Invalid job sheet resource.")
 
-    base_dir = (Path(settings.MEDIA_ROOT) / "vocational" / "resources").resolve()
-    target_path = (base_dir / filename).resolve()
+    target_dir = os.path.join(settings.MEDIA_ROOT, "vocational", "resources")
+    target_path = os.path.join(target_dir, safe_name)
+    if os.path.isfile(target_path):
+        with open(target_path, "r", encoding="utf-8") as fh:
+            return HttpResponse(fh.read(), content_type="text/html; charset=utf-8")
 
-    if base_dir not in target_path.parents or not target_path.is_file():
-        raise Http404("Job sheet file not found.")
+    # Dynamically reconstruct the printable Job Sheet from PostgreSQL if ephemeral disk reset
+    import re
+    from django.utils.html import escape
 
-    return FileResponse(
-        open(target_path, "rb"),
-        content_type="text/html; charset=utf-8",
+    m = re.search(r"-lesson-(\d+)-job-sheet\.html$", safe_name)
+    if not m:
+        raise Http404("Requested job sheet was not found.")
+
+    lesson_id = int(m.group(1))
+    lesson = (
+        TradeLesson.objects.select_related("module__trade_course__category")
+        .filter(id=lesson_id)
+        .first()
     )
+    if not lesson:
+        raise Http404("Requested lesson job sheet was not found.")
 
+    course = lesson.module.trade_course
+    steps_html = "".join(
+        f"<tr><td><input type='checkbox'></td><td><strong>Step {idx}</strong></td><td>{escape(line.strip())}</td><td>________</td></tr>"
+        for idx, line in enumerate(
+            [ln for ln in (lesson.step_by_step_field_guide or "").splitlines() if ln.strip()][:12],
+            start=1,
+        )
+    )
+    if not steps_html:
+        steps_html = "<tr><td><input type='checkbox'></td><td><strong>Step 1</strong></td><td>Verify safety lockout, baseline readings, and tool calibration before execution.</td><td>________</td></tr>"
+
+    html_doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Job Sheet — {escape(lesson.title)} | SkillsContinua</title>
+  <style>
+    body {{ font-family: system-ui, -apple-system, sans-serif; color: #0f172a; max-width: 900px; margin: 24px auto; padding: 0 20px; line-height: 1.5; }}
+    .header {{ display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #0f172a; padding-bottom: 12px; margin-bottom: 20px; }}
+    .badge {{ background: #0f172a; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; }}
+    .box {{ border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 16px; background: #f8fafc; }}
+    .safety {{ border-left: 5px solid #dc2626; background: #fef2f2; }}
+    table {{ width: 100%; border-collapse: collapse; margin-top: 8px; }}
+    th, td {{ border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; font-size: 14px; }}
+    th {{ background: #0f172a; color: #fff; }}
+    @media print {{ .no-print {{ display: none; }} body {{ margin: 0; }} }}
+  </style>
+</head>
+<body>
+  <div class="no-print" style="text-align:right; margin-bottom:12px;">
+    <button onclick="window.print()" style="padding:8px 16px; background:#2563eb; color:#fff; border:none; border-radius:6px; font-weight:700; cursor:pointer;">Print / Save as PDF Job Sheet</button>
+  </div>
+  <div class="header">
+    <div>
+      <span class="badge">{escape(course.category.name)} &bull; {escape(course.get_tier_display())}</span>
+      <h1 style="margin:8px 0 4px 0; font-size:22px;">FIELD JOB SHEET &amp; QC CHECKLIST</h1>
+      <div style="color:#475569; font-size:14px;"><strong>Course:</strong> {escape(course.title)} &nbsp;|&nbsp; <strong>Lesson:</strong> {escape(lesson.title)}</div>
+    </div>
+    <div style="text-align:right; font-size:13px;">
+      <strong>SkillsContinua Standard</strong><br>Job ID: SC-JS-{lesson.id}<br>Est. Duration: {lesson.estimated_minutes} mins
+    </div>
+  </div>
+  <div class="box">
+    <strong>Required Tools &amp; PPE:</strong><br>{escape(course.required_tools)}
+  </div>
+  <div class="box safety">
+    <strong style="color:#991b1b;">Mandatory Safety &amp; Lockout Protocol:</strong><br>{escape(lesson.safety_and_traps or course.safety_guidelines)}
+  </div>
+  <h2 style="font-size:16px; margin-bottom:6px;">Field Execution &amp; Verification Sign-Off Table</h2>
+  <table>
+    <thead>
+      <tr><th style="width:40px;">Done</th><th style="width:90px;">Stage</th><th>Action &amp; Tolerance Standard</th><th style="width:110px;">Reading / Init.</th></tr>
+    </thead>
+    <tbody>{steps_html}</tbody>
+  </table>
+  <div class="box" style="margin-top:18px; display:flex; justify-content:space-between; gap:20px;">
+    <div><strong>Technician Name:</strong> ___________________________</div>
+    <div><strong>Supervisor / Client Sign-Off:</strong> ___________________________</div>
+    <div><strong>Date:</strong> _______________</div>
+  </div>
+</body>
+</html>"""
+
+    try:
+        os.makedirs(target_dir, exist_ok=True)
+        with open(target_path, "w", encoding="utf-8") as fh:
+            fh.write(html_doc)
+    except OSError:
+        pass
+
+    return HttpResponse(html_doc, content_type="text/html; charset=utf-8")
 
 def _user_has_course_access(request, course: TradeCourse) -> bool:
     """
