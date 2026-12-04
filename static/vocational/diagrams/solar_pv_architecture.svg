@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320">
+  <rect width="860" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="430" y="34" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">OFF-GRID SOLAR PV, MPPT &amp; HYBRID INVERTER PROTECTION TOPOLOGY</text>
+  <rect x="30" y="75" width="165" height="145" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="112" y="108" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">PV Solar Array</text>
+  <text x="112" y="132" font-family="system-ui,sans-serif" font-size="12" fill="#1e40af" text-anchor="middle">Voc &lt; Controller Max</text>
+  <text x="112" y="154" font-family="system-ui,sans-serif" font-size="12" fill="#1e40af" text-anchor="middle">MC4 Polarity Verified</text>
+  <text x="112" y="176" font-family="system-ui,sans-serif" font-size="12" fill="#1e40af" text-anchor="middle">6mm² UV DC Cable</text>
+  <line x1="195" y1="145" x2="245" y2="145" stroke="#dc2626" stroke-width="3"/>
+  <polygon points="245,145 235,139 235,151" fill="#dc2626"/>
+  <rect x="245" y="85" width="150" height="125" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="320" y="116" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#92400e" text-anchor="middle">DC Combiner &amp; SPD</text>
+  <text x="320" y="138" font-family="system-ui,sans-serif" font-size="11" fill="#78350f" text-anchor="middle">DC MCB / Fuse</text>
+  <text x="320" y="158" font-family="system-ui,sans-serif" font-size="11" fill="#78350f" text-anchor="middle">Type-2 Surge Arrestor</text>
+  <text x="320" y="178" font-family="system-ui,sans-serif" font-size="11" fill="#78350f" text-anchor="middle">Earth Bonding &lt; 5Ω</text>
+  <line x1="395" y1="145" x2="445" y2="145" stroke="#2563eb" stroke-width="3"/>
+  <polygon points="445,145 435,139 435,151" fill="#2563eb"/>
+  <rect x="445" y="75" width="175" height="145" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="532" y="108" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#14532d" text-anchor="middle">MPPT Hybrid Inverter</text>
+  <text x="532" y="132" font-family="system-ui,sans-serif" font-size="12" fill="#166534" text-anchor="middle">Pure Sine 230V AC</text>
+  <text x="532" y="154" font-family="system-ui,sans-serif" font-size="12" fill="#166534" text-anchor="middle">Bulk / Float Configured</text>
+  <text x="532" y="176" font-family="system-ui,sans-serif" font-size="12" fill="#166534" text-anchor="middle">Low-Voltage Cutoff Set</text>
+  <line x1="620" y1="145" x2="670" y2="145" stroke="#16a34a" stroke-width="3"/>
+  <polygon points="670,145 660,139 660,151" fill="#16a34a"/>
+  <rect x="670" y="85" width="160" height="125" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="750" y="116" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">AC Load &amp; Battery</text>
+  <text x="750" y="138" font-family="system-ui,sans-serif" font-size="11" fill="#334155" text-anchor="middle">LiFePO4 / Tubular Bank</text>
+  <text x="750" y="158" font-family="system-ui,sans-serif" font-size="11" fill="#334155" text-anchor="middle">RCBO + AC Changeover</text>
+  <text x="750" y="178" font-family="system-ui,sans-serif" font-size="11" fill="#334155" text-anchor="middle">Surge-Protected Outlets</text>
+  <text x="430" y="285" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#dc2626" text-anchor="middle">LOCKOUT RULE: Always connect Battery Breaker FIRST, PV Array LAST — Disconnect in reverse order.</text>
+</svg>

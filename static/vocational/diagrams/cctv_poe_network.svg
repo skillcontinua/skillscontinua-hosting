@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320">
+  <rect width="860" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="430" y="34" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">IP/PoE SURVEILLANCE, INTERCOM &amp; STRUCTURED CAT6 LAN ARCHITECTURE</text>
+  <rect x="30" y="80" width="180" height="140" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="120" y="112" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">Field Endpoints</text>
+  <text x="120" y="136" font-family="system-ui,sans-serif" font-size="11" fill="#1e40af" text-anchor="middle">IP67 PoE Bullet/Dome</text>
+  <text x="120" y="156" font-family="system-ui,sans-serif" font-size="11" fill="#1e40af" text-anchor="middle">SIP Video Gate Intercom</text>
+  <text x="120" y="176" font-family="system-ui,sans-serif" font-size="11" fill="#1e40af" text-anchor="middle">Drip-Loop Weather Seal</text>
+  <line x1="210" y1="150" x2="255" y2="150" stroke="#2563eb" stroke-width="3"/>
+  <rect x="255" y="80" width="185" height="140" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="347" y="112" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#92400e" text-anchor="middle">Pure-Copper Cat6 Trunk</text>
+  <text x="347" y="136" font-family="system-ui,sans-serif" font-size="11" fill="#78350f" text-anchor="middle">T568B Pinout Both Ends</text>
+  <text x="347" y="156" font-family="system-ui,sans-serif" font-size="11" fill="#78350f" text-anchor="middle">Max Run &lt; 90m Permanent</text>
+  <text x="347" y="176" font-family="system-ui,sans-serif" font-size="11" fill="#78350f" text-anchor="middle">Inline Ethernet SPD</text>
+  <line x1="440" y1="150" x2="485" y2="150" stroke="#d97706" stroke-width="3"/>
+  <rect x="485" y="80" width="165" height="140" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="567" y="112" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle">Managed PoE+ Switch</text>
+  <text x="567" y="136" font-family="system-ui,sans-serif" font-size="11" fill="#166534" text-anchor="middle">802.3af/at Power Budget</text>
+  <text x="567" y="156" font-family="system-ui,sans-serif" font-size="11" fill="#166534" text-anchor="middle">CCTV VLAN Isolation</text>
+  <text x="567" y="176" font-family="system-ui,sans-serif" font-size="11" fill="#166534" text-anchor="middle">Online UPS Backed</text>
+  <line x1="650" y1="150" x2="690" y2="150" stroke="#16a34a" stroke-width="3"/>
+  <rect x="690" y="80" width="140" height="140" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="760" y="112" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">NVR &amp; Remote</text>
+  <text x="760" y="136" font-family="system-ui,sans-serif" font-size="11" fill="#334155" text-anchor="middle">Surveillance HDD RAID</text>
+  <text x="760" y="156" font-family="system-ui,sans-serif" font-size="11" fill="#334155" text-anchor="middle">H.265 Bitrate Tuned</text>
+  <text x="760" y="176" font-family="system-ui,sans-serif" font-size="11" fill="#334155" text-anchor="middle">Encrypted P2P View</text>
+  <text x="430" y="285" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#dc2626" text-anchor="middle">FIELD RULE: Never use Copper-Clad Aluminium (CCA) cable for PoE — high resistance drops voltage at night IR load.</text>
+</svg>
