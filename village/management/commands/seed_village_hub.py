@@ -192,12 +192,9 @@ class Command(BaseCommand):
                 "pillar_tag": "Study & Certification Help",
                 "is_pinned": True,
                 "body": (
-                    "Welcome to SkillsContinua's peer & mentor hub! When asking a diagnostic question, include:
-"
-                    "1. Equipment/system model and rated voltage/spec
-"
-                    "2. Exact multimeter, software log, or field measurements already taken
-"
+                    "Welcome to SkillsContinua's peer & mentor hub! When asking a diagnostic question, include:\n"
+                    "1. Equipment/system model and rated voltage/spec\n"
+                    "2. Exact multimeter, software log, or field measurements already taken\n"
                     "3. Safety checks completed so far."
                 ),
                 "reply": (
