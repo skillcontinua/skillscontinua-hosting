@@ -79,10 +79,10 @@ def forum_list(request):
         if form.is_valid():
             topic = form.save(commit=False)
             topic.started_by = request.user
-            base_slug = slugify(topic.title)[:200] or "discussion"
+            base_slug = slugify(topic.title)[:42] or "discussion"
             slug = base_slug
             if ForumTopic.objects.filter(slug=slug).exists():
-                slug = f"{base_slug[:190]}-{uuid.uuid4().hex[:6]}"
+                slug = f"{base_slug[:42]}-{uuid.uuid4().hex[:6]}"
             topic.slug = slug
             topic.save()
             messages.success(request, "Your discussion topic is live in The Village Forum.")

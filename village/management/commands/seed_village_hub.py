@@ -29,7 +29,7 @@ class Command(BaseCommand):
 
         posts_data = [
             {
-                "slug": "sizing-hybrid-solar-pv-strings-without-blowing-mppt",
+                "slug": "sizing-hybrid-solar-pv-mppt-voc-limits",
                 "title": "Field Bulletin: Sizing Hybrid Solar PV Strings Without Exceeding MPPT Voc Limits",
                 "category": "field_tip",
                 "related_trade_pillar": "Solar & Renewable Energy",
@@ -44,7 +44,7 @@ class Command(BaseCommand):
                 ),
             },
             {
-                "slug": "half-split-power-rail-diagnostics-laptops-smartphones",
+                "slug": "half-split-power-rail-diagnostics-guide",
                 "title": "Technician Guide: Half-Split Power-Rail Diagnostics for No-Power Laptops & Phones",
                 "category": "blog",
                 "related_trade_pillar": "Hardware & Device Repair",
@@ -59,7 +59,7 @@ class Command(BaseCommand):
                 ),
             },
             {
-                "slug": "from-roadside-bench-to-verified-qr-solar-contractor",
+                "slug": "roadside-bench-to-qr-solar-contractor",
                 "title": "Graduate Story: Scaling From Single-Room Inverter Repairs to Commercial Micro-Grids",
                 "category": "success_story",
                 "related_trade_pillar": "Solar & Renewable Energy",
@@ -73,7 +73,7 @@ class Command(BaseCommand):
                 ),
             },
             {
-                "slug": "cat6-pure-copper-vs-cca-poe-cctv-night-dropouts",
+                "slug": "cat6-pure-copper-vs-cca-poe-cctv-trap",
                 "title": "CCTV & Networking Trap: Why CCA Ethernet Cable Causes Night-Time Camera Dropouts",
                 "category": "field_tip",
                 "related_trade_pillar": "CCTV & Networking",
@@ -87,7 +87,7 @@ class Command(BaseCommand):
                 ),
             },
             {
-                "slug": "commercial-broiler-catfish-weekly-fcr-ledger",
+                "slug": "commercial-livestock-weekly-fcr-ledger",
                 "title": "Agribusiness Playbook: Tracking Weekly Feed Conversion Ratio (FCR) to Protect Margins",
                 "category": "industry_news",
                 "related_trade_pillar": "Agribusiness & Livestock",
@@ -100,7 +100,7 @@ class Command(BaseCommand):
                 ),
             },
             {
-                "slug": "executive-articulation-structured-client-scoping",
+                "slug": "executive-articulation-client-scoping",
                 "title": "Articulation & Leadership: Framing Technical Quotes So Clients Approve Without Haggling",
                 "category": "blog",
                 "related_trade_pillar": "Articulation & Communication",
@@ -187,7 +187,7 @@ class Command(BaseCommand):
 
         topics_data = [
             {
-                "slug": "welcome-village-mentor-qa-guidelines",
+                "slug": "welcome-village-mentor-qa-guide",
                 "title": "Welcome to The Village Mentor Q&A — How to Post Field Readings for Fast Answers",
                 "pillar_tag": "Study & Certification Help",
                 "is_pinned": True,
@@ -202,7 +202,7 @@ class Command(BaseCommand):
                 ),
             },
             {
-                "slug": "lifepo4-bms-cutoff-vs-inverter-low-voltage-setting",
+                "slug": "lifepo4-bms-cutoff-vs-inverter-voltage",
                 "title": "Setting Inverter Low-Voltage Cutoff Above LiFePO4 BMS Protection Threshold",
                 "pillar_tag": "Solar & Renewable Energy",
                 "is_pinned": False,
@@ -215,7 +215,7 @@ class Command(BaseCommand):
                 ),
             },
             {
-                "slug": "nvme-ssd-not-detected-in-uefi-after-thermal-service",
+                "slug": "nvme-ssd-not-detected-in-uefi-bios",
                 "title": "M.2 NVMe SSD Not Showing in UEFI BIOS After Heatsink Repaste",
                 "pillar_tag": "Hardware & Device Repair",
                 "is_pinned": False,
