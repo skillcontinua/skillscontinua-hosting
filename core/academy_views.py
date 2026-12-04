@@ -348,12 +348,22 @@ def framework_course_detail(request, framework_key, slug):
     )
 
 
+
+def _resolve_course_lesson(Lesson, course, lesson_id):
+    all_lessons = list(Lesson.objects.select_related("module__course").filter(module__course=course).order_by("module__order", "order", "id"))
+    for idx, item in enumerate(all_lessons):
+        if item.pk == lesson_id:
+            return item, all_lessons, idx
+    if 1 <= lesson_id <= len(all_lessons):
+        idx = lesson_id - 1
+        return all_lessons[idx], all_lessons, idx
+    from django.http import Http404
+    raise Http404("Lesson not found in this course.")
+
 def framework_lesson_detail(request, framework_key, slug, lesson_id):
     meta, Course, Module, Lesson = _get_models(framework_key)
     course = get_object_or_404(Course, slug=slug)
-    lesson = get_object_or_404(Lesson.objects.select_related("module__course"), pk=lesson_id, module__course=course)
-    all_lessons = list(Lesson.objects.filter(module__course=course).order_by("module__order", "order", "id"))
-    idx = all_lessons.index(lesson)
+    lesson, all_lessons, idx = _resolve_course_lesson(Lesson, course, lesson_id)
     prev_lesson = all_lessons[idx - 1] if idx > 0 else None
     next_lesson = all_lessons[idx + 1] if idx < len(all_lessons) - 1 else None
 
@@ -392,7 +402,7 @@ def framework_lesson_detail(request, framework_key, slug, lesson_id):
 def framework_mark_complete(request, framework_key, slug, lesson_id):
     meta, Course, Module, Lesson = _get_models(framework_key)
     course = get_object_or_404(Course, slug=slug)
-    lesson = get_object_or_404(Lesson, pk=lesson_id, module__course=course)
+    lesson, _, _ = _resolve_course_lesson(Lesson, course, lesson_id)
     rating = max(1, min(5, int(request.POST.get("self_rating", 5) or 5)))
 
     FrameworkLessonProgress.objects.update_or_create(
@@ -426,7 +436,7 @@ def framework_mark_complete(request, framework_key, slug, lesson_id):
 def framework_free_notes(request, framework_key, slug, lesson_id):
     meta, Course, Module, Lesson = _get_models(framework_key)
     course = get_object_or_404(Course, slug=slug)
-    lesson = get_object_or_404(Lesson, pk=lesson_id, module__course=course)
+    lesson, _, _ = _resolve_course_lesson(Lesson, course, lesson_id)
     if not (course.is_free_tier or lesson.is_free_preview):
         messages.warning(request, "Downloadable study notes are reserved for Foundation Free lessons.")
         return redirect(f"{framework_key}:lesson_detail", slug=course.slug, lesson_id=lesson.id)
