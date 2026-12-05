@@ -77,27 +77,21 @@ def commerce_index(request):
     })
 
 
-def _get_purchasable_tier_or_none(course: TradeCourse):
-    """Return the PriceTier for this course's tier if it's active and priced.
-
-    Returns None if:
-      - This is a free tier (Tier 1) — should never reach checkout
-      - No PriceTier row exists for this (course, tier)
-      - The PriceTier row exists but is inactive
-      - The PriceTier row exists but price_amount is 0
-    """
-    if course.is_free_tier or course.tier == "tier_1":
-        return None
-    return (
-        PriceTier.objects.filter(
-            trade_course=course,
-            tier=course.tier,
-            is_active=True,
-            price_amount__gt=0,
-        )
-        .order_by("-updated_at")
-        .first()
+def _get_purchasable_tier_or_none(course: TradeCourse, requested_tier: str = ""):
+    """Return the active paid PriceTier for this course (defaults to tier_2 or lowest active paid tier)."""
+    qs = PriceTier.objects.filter(
+        trade_course=course,
+        is_active=True,
+        price_amount__gt=0,
     )
+    if requested_tier in ("tier_2", "tier_3"):
+        return qs.filter(tier=requested_tier).order_by("-updated_at").first()
+    if course.tier in ("tier_2", "tier_3"):
+        match = qs.filter(tier=course.tier).order_by("-updated_at").first()
+        if match:
+            return match
+    return qs.order_by("tier", "-updated_at").first()
+
 
 
 @login_required
@@ -145,16 +139,6 @@ def checkout_view(request, course_slug):
 @login_required
 @require_POST
 def paystack_initialize_view(request):
-    """
-    POST: create a Paystack transaction and redirect the browser to Paystack.
-
-    Expected POST fields:
-        course_slug — the slug of the course being purchased
-        tier        — the tier string (sanity check against course.tier)
-
-    On success: 302 redirect to Paystack's authorization_url
-    On failure: redirect back to checkout with an error message
-    """
     course_slug = request.POST.get("course_slug", "").strip()
     tier = request.POST.get("tier", "").strip()
 
@@ -163,7 +147,6 @@ def paystack_initialize_view(request):
         return redirect("vocational:course_list")
 
     course = get_object_or_404(TradeCourse, slug=course_slug)
-
     price = _get_purchasable_tier_or_none(course, tier)
     if price is None:
         messages.error(request, "This tier is not currently purchasable.")
@@ -194,14 +177,15 @@ def paystack_initialize_view(request):
             request,
             f"We couldn't start the payment: {exc}. Please try again or contact support.",
         )
-        return redirect("commerce:checkout", course_slug=course.slug)
+        return redirect(f"/commerce/checkout/{course.slug}/?tier={price.tier}")
 
     authorization_url = result.get("authorization_url")
     if not authorization_url:
         messages.error(request, "Paystack did not return a checkout URL.")
-        return redirect("commerce:checkout", course_slug=course.slug)
+        return redirect(f"/commerce/checkout/{course.slug}/?tier={price.tier}")
 
     return redirect(authorization_url)
+
 
 
 @login_required
