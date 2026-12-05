@@ -37,6 +37,46 @@ from .models import Enrollment, PriceTier
 logger = logging.getLogger(__name__)
 
 
+from django.core.paginator import Paginator
+from django.db.models import Q
+from vocational.models import TradeCategory
+
+
+def commerce_index(request):
+    """Public pricing & tier catalog for Vocational Tier 2 & Tier 3 tracks."""
+    q = request.GET.get("q", "").strip()
+    tier_filter = request.GET.get("tier", "").strip()
+    cat_slug = request.GET.get("category", "").strip()
+
+    qs = (
+        PriceTier.objects.filter(is_active=True, price_amount__gt=0)
+        .select_related("trade_course", "trade_course__category")
+        .order_by("trade_course__category__name", "trade_course__title", "tier")
+    )
+    if q:
+        qs = qs.filter(
+            Q(trade_course__title__icontains=q)
+            | Q(trade_course__category__name__icontains=q)
+        )
+    if tier_filter in ("tier_2", "tier_3"):
+        qs = qs.filter(tier=tier_filter)
+    if cat_slug:
+        qs = qs.filter(trade_course__category__slug=cat_slug)
+
+    paginator = Paginator(qs, 18)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    categories = TradeCategory.objects.all().order_by("name")
+
+    return render(request, "commerce/index.html", {
+        "page_obj": page_obj,
+        "categories": categories,
+        "q": q,
+        "tier_filter": tier_filter,
+        "cat_slug": cat_slug,
+        "total_offers": qs.count(),
+    })
+
+
 def _get_purchasable_tier_or_none(course: TradeCourse):
     """Return the PriceTier for this course's tier if it's active and priced.
 

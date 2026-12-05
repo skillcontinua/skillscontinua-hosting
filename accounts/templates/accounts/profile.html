@@ -1,26 +1,163 @@
 <!-- C:\hosting\skillscontinua_hosting\accounts\templates\accounts\profile.html -->
 {% extends "base.html" %}
-{% block title %}My Profile — SkillsContinua{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Learner Dashboard & Profile" %} — SkillsContinua{% endblock %}
 
 {% block content %}
 <div class="container py-5">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h1>My Profile</h1>
-    <a href="{% url 'accounts:logout' %}" class="btn btn-outline-secondary btn-sm">Log Out</a>
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <div>
+      <span class="badge bg-dark mb-1">{% trans "LEARNER COMMAND CENTER" %}</span>
+      <h1 class="h2 fw-bold mb-0">{{ user_obj.get_full_name|default:user_obj.username }}</h1>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{% url 'commerce:index' %}" class="btn btn-primary btn-sm">{% trans "Browse Tier Plans" %}</a>
+      <a href="{% url 'assessments:verify' %}" class="btn btn-outline-dark btn-sm">{% trans "Verify QR Credential" %}</a>
+      <a href="{% url 'accounts:logout' %}" class="btn btn-outline-secondary btn-sm">{% trans "Log Out" %}</a>
+    </div>
   </div>
 
-  <div class="card">
-    <div class="card-body">
-      <dl class="row mb-0">
-        <dt class="col-sm-3">Username</dt><dd class="col-sm-9">{{ user_obj.username }}</dd>
-        <dt class="col-sm-3">Email</dt><dd class="col-sm-9">{{ user_obj.email|default:"—" }}</dd>
-        <dt class="col-sm-3">Full name</dt><dd class="col-sm-9">{{ user_obj.get_full_name|default:"—" }}</dd>
-        <dt class="col-sm-3">Preferred language</dt><dd class="col-sm-9">{{ user_obj.get_preferred_language_display }}</dd>
-        <dt class="col-sm-3">Region</dt><dd class="col-sm-9">{{ user_obj.region_location|default:"—" }}</dd>
-        <dt class="col-sm-3">Mentor</dt><dd class="col-sm-9">{{ user_obj.is_mentor|yesno:"Yes,No" }}</dd>
-        <dt class="col-sm-3">Corporate partner</dt><dd class="col-sm-9">{{ user_obj.is_corporate_partner|yesno:"Yes,No" }}</dd>
-        <dt class="col-sm-3">Joined</dt><dd class="col-sm-9">{{ user_obj.date_joined|date:"F j, Y" }}</dd>
-      </dl>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase fw-semibold">{% trans "Active Paid Tracks" %}</div>
+          <div class="display-6 fw-bold text-primary">{{ total_active_tracks }}</div>
+          <small class="text-muted">{% trans "Vocational, Framework & Articulation enrollments" %}</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase fw-semibold">{% trans "In-Progress Courses" %}</div>
+          <div class="display-6 fw-bold text-dark">{{ vocational_progress|length }}</div>
+          <small class="text-muted">{% trans "Tracked vocational learning records" %}</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase fw-semibold">{% trans "Verified Credentials" %}</div>
+          <div class="display-6 fw-bold text-success">{{ total_certificates }}</div>
+          <small class="text-muted">{% trans "Issued certificates & QR transcripts" %}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white fw-bold">{% trans "Unlocked Vocational Courses" %}</div>
+        <div class="list-group list-group-flush">
+          {% for enr in vocational_enrollments %}
+            <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <div class="fw-bold">{{ enr.trade_course.title }}</div>
+                <small class="text-muted">
+                  <span class="badge bg-secondary">{{ enr.get_tier_display }}</span>
+                  &middot; {{ enr.trade_course.category.name }}
+                  {% if enr.payment_reference %}&middot; Ref: <code>{{ enr.payment_reference }}</code>{% endif %}
+                </small>
+              </div>
+              <a href="{% url 'vocational:course_detail' enr.trade_course.slug %}" class="btn btn-sm btn-outline-primary">{% trans "Open Course" %} &rarr;</a>
+            </div>
+          {% empty %}
+            <div class="list-group-item text-muted">
+              {% trans "No paid vocational enrollments yet. All Tier 1 foundation courses are open for free in the catalog." %}
+              <div class="mt-2">
+                <a href="{% url 'vocational:course_list' %}" class="btn btn-sm btn-dark">{% trans "Explore Free Tier 1 Courses" %}</a>
+                <a href="{% url 'commerce:index' %}" class="btn btn-sm btn-outline-primary">{% trans "View Tier 2 & 3 Pricing" %}</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white fw-bold">{% trans "Pedagogical Frameworks & Articulation Access" %}</div>
+        <div class="list-group list-group-flush">
+          {% for fe in framework_enrollments %}
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold">{{ fe.plan_title }}</div>
+                <small class="text-muted text-uppercase">{{ fe.framework_key }} &middot; {{ fe.get_status_display }}</small>
+              </div>
+              <a href="/{{ fe.framework_key }}/" class="btn btn-sm btn-outline-dark">{% trans "Open Pillar" %} &rarr;</a>
+            </div>
+          {% endfor %}
+          {% for ae in articulation_enrollments %}
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold">{{ ae.course.title|default:ae.plan.name }}</div>
+                <small class="text-muted">{% trans "Articulation & Leadership" %} &middot; {{ ae.get_status_display }}</small>
+              </div>
+              <a href="{% url 'articulation:home' %}" class="btn btn-sm btn-outline-dark">{% trans "Open Track" %} &rarr;</a>
+            </div>
+          {% endfor %}
+          {% if not framework_enrollments and not articulation_enrollments %}
+            <div class="list-group-item text-muted">
+              {% trans "No active Pedagogical Framework or Articulation passes yet." %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white fw-bold">{% trans "Issued Certificates & Competency Transcripts" %}</div>
+        <div class="list-group list-group-flush">
+          {% for cert in vocational_certificates %}
+            <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <div class="fw-bold">{{ cert.trade_course.title }} ({{ cert.get_tier_display }})</div>
+                <small class="text-muted">Code: <code>{{ cert.certificate_code }}</code> &middot; Score: {{ cert.final_score }}%</small>
+              </div>
+              <a href="{% url 'assessments:verify' %}?code={{ cert.certificate_code|urlencode }}" class="btn btn-sm btn-success">{% trans "Verify" %}</a>
+            </div>
+          {% endfor %}
+          {% for fcert in framework_certificates %}
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold">{{ fcert.credential_title }}</div>
+                <small class="text-muted">Code: <code>{{ fcert.certificate_code }}</code></small>
+              </div>
+              <span class="badge bg-success">{% trans "Verified" %}</span>
+            </div>
+          {% endfor %}
+          {% for acert in articulation_certificates %}
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold">{{ acert.course.title }}</div>
+                <small class="text-muted">Code: <code>{{ acert.certificate_code }}</code></small>
+              </div>
+              <span class="badge bg-success">{% trans "Verified" %}</span>
+            </div>
+          {% endfor %}
+          {% if not total_certificates %}
+            <div class="list-group-item text-muted">
+              {% trans "Complete a course assessment to earn your tamper-evident QR certificate and competency transcript." %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-dark text-white fw-bold">{% trans "Account Details" %}</div>
+        <div class="card-body">
+          <dl class="row mb-0 small">
+            <dt class="col-5 text-muted">{% trans "Username" %}</dt><dd class="col-7 fw-semibold">{{ user_obj.username }}</dd>
+            <dt class="col-5 text-muted">{% trans "Email" %}</dt><dd class="col-7">{{ user_obj.email|default:"—" }}</dd>
+            <dt class="col-5 text-muted">{% trans "Language" %}</dt><dd class="col-7">{{ user_obj.get_preferred_language_display }}</dd>
+            <dt class="col-5 text-muted">{% trans "Region" %}</dt><dd class="col-7">{{ user_obj.region_location|default:"—" }}</dd>
+            <dt class="col-5 text-muted">{% trans "Mentor Status" %}</dt><dd class="col-7">{{ user_obj.is_mentor|yesno:"Verified Mentor,Learner" }}</dd>
+            <dt class="col-5 text-muted">{% trans "Joined" %}</dt><dd class="col-7">{{ user_obj.date_joined|date:"M j, Y" }}</dd>
+          </dl>
+        </div>
+      </div>
     </div>
   </div>
 </div>

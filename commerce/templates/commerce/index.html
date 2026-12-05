@@ -1,0 +1,115 @@
+<!-- C:\hosting\skillscontinua_hosting\commerce\templates\commerce\index.html -->
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Pricing & Certification Tiers" %} — SkillsContinua{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="p-4 p-md-5 mb-4 rounded-3 bg-dark text-white shadow-sm">
+    <span class="badge bg-warning text-dark mb-2">{% trans "3-TIER ACCESS & CREDENTIAL PRICING" %}</span>
+    <h1 class="display-6 fw-bold mb-2">{% trans "Start Free in Tier 1. Upgrade When Ready for Mastery & QR Credentials." %}</h1>
+    <p class="lead text-light mb-0">
+      {% trans "Every vocational track includes free Tier 1 foundation access. Unlock Tier 2 practical proficiency or Tier 3 Master Practitioner certification with instant Paystack checkout." %}
+    </p>
+  </div>
+
+  <div class="row g-3 mb-5">
+    <div class="col-md-4">
+      <div class="card h-100 border shadow-sm">
+        <div class="card-body d-flex flex-column">
+          <span class="badge bg-secondary align-self-start mb-2">{% trans "TIER 1" %}</span>
+          <h2 class="h5 fw-bold">{% trans "Foundation & Bench Readiness" %}</h2>
+          <div class="h4 fw-bold text-success mb-2">{% trans "Free" %}</div>
+          <p class="small text-muted flex-grow-1">{% trans "Core safety manuals, technical SVG schematics, audio briefings, and printable Field Job Sheets across all 13 trade pillars." %}</p>
+          <a href="{% url 'vocational:course_list' %}" class="btn btn-outline-dark btn-sm">{% trans "Browse Free Courses" %}</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-primary shadow">
+        <div class="card-body d-flex flex-column">
+          <span class="badge bg-primary align-self-start mb-2">{% trans "TIER 2" %}</span>
+          <h2 class="h5 fw-bold">{% trans "Practical Proficiency Track" %}</h2>
+          <div class="h4 fw-bold text-primary mb-2">{% trans "Per-Course Access" %}</div>
+          <p class="small text-muted flex-grow-1">{% trans "Full diagnostic walkthroughs, real-life fault scenarios, module proficiency tests, and Verified Tier 2 Proficiency Certificate." %}</p>
+          <a href="?tier=tier_2" class="btn btn-primary btn-sm">{% trans "Filter Tier 2 Tracks" %}</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border shadow-sm">
+        <div class="card-body d-flex flex-column">
+          <span class="badge bg-dark align-self-start mb-2">{% trans "TIER 3" %}</span>
+          <h2 class="h5 fw-bold">{% trans "Master Practitioner & QR ID" %}</h2>
+          <div class="h4 fw-bold text-dark mb-2">{% trans "Full Mastery + QR" %}</div>
+          <p class="small text-muted flex-grow-1">{% trans "Capstone scenario exams, employer-verifiable QR certificate, and itemized Competency Transcript." %}</p>
+          <a href="?tier=tier_3" class="btn btn-outline-dark btn-sm">{% trans "Filter Tier 3 Tracks" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <form method="get" class="row g-2 mb-4">
+    <div class="col-md-4">
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="{% trans 'Search trade or course title...' %}">
+    </div>
+    <div class="col-md-4">
+      <select name="category" class="form-select">
+        <option value="">{% trans "All Trade Categories" %}</option>
+        {% for cat in categories %}
+          <option value="{{ cat.slug }}" {% if cat_slug == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select name="tier" class="form-select">
+        <option value="">{% trans "All Paid Tiers" %}</option>
+        <option value="tier_2" {% if tier_filter == "tier_2" %}selected{% endif %}>Tier 2</option>
+        <option value="tier_3" {% if tier_filter == "tier_3" %}selected{% endif %}>Tier 3</option>
+      </select>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button type="submit" class="btn btn-dark">{% trans "Filter" %} ({{ total_offers }})</button>
+    </div>
+  </form>
+
+  <div class="row g-3">
+    {% for pt in page_obj %}
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge {% if pt.tier == 'tier_3' %}bg-dark{% else %}bg-primary{% endif %}">{{ pt.get_tier_display }}</span>
+              <span class="fw-bold text-success">{{ pt.currency }} {{ pt.price_amount|floatformat:0 }}</span>
+            </div>
+            <small class="text-muted mb-1">{{ pt.trade_course.category.name }}</small>
+            <h3 class="h6 fw-bold flex-grow-1">{{ pt.trade_course.title }}</h3>
+            <div class="d-flex gap-2 mt-3">
+              <a href="{% url 'vocational:course_detail' pt.trade_course.slug %}" class="btn btn-outline-secondary btn-sm">{% trans "Details" %}</a>
+              <a href="{% url 'commerce:checkout' pt.trade_course.slug %}" class="btn btn-dark btn-sm flex-grow-1">{% trans "Unlock Track" %} &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-light border">{% trans "No priced courses matched your filters." %}</div>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+    <nav class="mt-4" aria-label="Pricing pagination">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ q|urlencode }}&category={{ cat_slug|urlencode }}&tier={{ tier_filter|urlencode }}">&laquo;</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">{% trans "Page" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ q|urlencode }}&category={{ cat_slug|urlencode }}&tier={{ tier_filter|urlencode }}">&raquo;</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}
