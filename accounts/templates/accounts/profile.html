@@ -12,7 +12,7 @@
     </div>
     <div class="d-flex gap-2">
       <a href="{% url 'commerce:index' %}" class="btn btn-primary btn-sm">{% trans "Browse Tier Plans" %}</a>
-      <a href="{% url 'assessments:verify' %}" class="btn btn-outline-dark btn-sm">{% trans "Verify QR Credential" %}</a>
+      <a href="/assessments/verify/" class="btn btn-outline-dark btn-sm">{% trans "Verify QR Credential" %}</a>
       <a href="{% url 'accounts:logout' %}" class="btn btn-outline-secondary btn-sm">{% trans "Log Out" %}</a>
     </div>
   </div>
@@ -114,7 +114,7 @@
                 <div class="fw-bold">{{ cert.trade_course.title }} ({{ cert.get_tier_display }})</div>
                 <small class="text-muted">Code: <code>{{ cert.certificate_code }}</code> &middot; Score: {{ cert.final_score }}%</small>
               </div>
-              <a href="{% url 'assessments:verify' %}?code={{ cert.certificate_code|urlencode }}" class="btn btn-sm btn-success">{% trans "Verify" %}</a>
+              <a href="/assessments/verify/?code={{ cert.certificate_code|urlencode }}" class="btn btn-sm btn-success">{% trans "Verify" %}</a>
             </div>
           {% endfor %}
           {% for fcert in framework_certificates %}
