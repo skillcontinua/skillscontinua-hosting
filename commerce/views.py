@@ -108,7 +108,8 @@ def checkout_view(request, course_slug):
     to paystack_initialize_view.
     """
     course = get_object_or_404(TradeCourse, slug=course_slug)
-    price = _get_purchasable_tier_or_none(course)
+    requested_tier = request.GET.get("tier", "").strip()
+    price = _get_purchasable_tier_or_none(course, requested_tier)
 
     if price is None:
         messages.warning(
@@ -122,20 +123,21 @@ def checkout_view(request, course_slug):
     existing = Enrollment.objects.filter(
         user=request.user,
         trade_course=course,
-        tier=course.tier,
+        tier=price.tier,
         status="paid",
         revoked_at__isnull=True,
     ).first()
     if existing and existing.is_active:
         messages.info(
             request,
-            f"You already have access to {course.title} ({course.get_tier_display()}).",
+            f"You already have access to {course.title} ({price.get_tier_display()}).",
         )
         return redirect("vocational:course_detail", slug=course.slug)
 
     context = {
         "course": course,
         "price": price,
+        "selected_tier": price.tier,
     }
     return render(request, "commerce/checkout.html", context)
 
@@ -162,17 +164,13 @@ def paystack_initialize_view(request):
 
     course = get_object_or_404(TradeCourse, slug=course_slug)
 
-    if tier and tier != course.tier:
-        messages.error(request, "Tier mismatch. Please try again.")
-        return redirect("commerce:checkout", course_slug=course.slug)
-
-    price = _get_purchasable_tier_or_none(course)
+    price = _get_purchasable_tier_or_none(course, tier)
     if price is None:
         messages.error(request, "This tier is not currently purchasable.")
         return redirect("vocational:course_detail", slug=course.slug)
 
     reference = services.generate_reference(
-        request.user.id, course.id, course.tier
+        request.user.id, course.id, price.tier
     )
     callback_url = services.build_callback_url()
 
@@ -186,7 +184,7 @@ def paystack_initialize_view(request):
                 "user_id": request.user.id,
                 "course_id": course.id,
                 "course_slug": course.slug,
-                "tier": course.tier,
+                "tier": price.tier,
                 "price_ngn": str(price.price_amount),
             },
         )

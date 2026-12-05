@@ -38,7 +38,7 @@
 								<span class="badge bg-dark">{{ course.category.name }}</span>
 								<h2 class="h5 fw-bold mt-2 mb-1">{{ course.title }}</h2>
 								<div class="small text-muted">
-									{{ course.get_tier_display }}
+									{{ price.get_tier_display }}
 									{% if course.duration_hours %}&nbsp;·&nbsp;{{ course.duration_hours }} hours{% endif %}
 									{% if course.level %}&nbsp;·&nbsp;{{ course.level }}{% endif %}
 								</div>
@@ -59,7 +59,7 @@
 					<form method="post" action="{% url 'commerce:paystack_initialize' %}">
 						{% csrf_token %}
 						<input type="hidden" name="course_slug" value="{{ course.slug }}">
-						<input type="hidden" name="tier" value="{{ course.tier }}">
+						<input type="hidden" name="tier" value="{{ price.tier }}">
 						<button type="submit" class="btn btn-success btn-lg w-100 fw-semibold">
 							Pay {{ price.price_amount }} {{ price.currency }} with Paystack
 						</button>
@@ -80,7 +80,7 @@
 
 			<div class="alert alert-info mt-4 small">
 				<strong>About this payment:</strong>
-				This is a one-time payment for lifetime access to the {{ course.get_tier_display }} track.
+				This is a one-time payment for lifetime access to the {{ price.get_tier_display }} track.
 				You will be able to access the full manual, quizzes, and (where applicable) a verifiable
 				certificate of completion.
 			</div>

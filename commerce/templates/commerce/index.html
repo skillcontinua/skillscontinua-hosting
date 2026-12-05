@@ -86,7 +86,7 @@
             <h3 class="h6 fw-bold flex-grow-1">{{ pt.trade_course.title }}</h3>
             <div class="d-flex gap-2 mt-3">
               <a href="{% url 'vocational:course_detail' pt.trade_course.slug %}" class="btn btn-outline-secondary btn-sm">{% trans "Details" %}</a>
-              <a href="{% url 'commerce:checkout' pt.trade_course.slug %}" class="btn btn-dark btn-sm flex-grow-1">{% trans "Unlock Track" %} &rarr;</a>
+              <a href="{% url 'commerce:checkout' pt.trade_course.slug %}?tier={{ pt.tier }}" class="btn btn-dark btn-sm flex-grow-1">{% trans "Unlock Track" %} &rarr;</a>
             </div>
           </div>
         </div>
