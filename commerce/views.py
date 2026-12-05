@@ -155,7 +155,7 @@ def paystack_initialize_view(request):
     reference = services.generate_reference(
         request.user.id, course.id, price.tier
     )
-    callback_url = services.build_callback_url()
+    callback_url = services.build_callback_url(request)
 
     try:
         result = services.initialize_transaction(

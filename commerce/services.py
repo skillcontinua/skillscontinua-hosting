@@ -226,11 +226,12 @@ def generate_reference(user_id: int, course_id: int, tier: str) -> str:
     return f"SC-{user_id}-{course_id}-{tier_slug}-{suffix}"
 
 
-def build_callback_url() -> str:
-    """Build the callback URL Paystack redirects the browser to after payment.
-
-    Uses PAYSTACK_CALLBACK_BASE_URL from settings (http://127.0.0.1:8000 in dev,
-    https://app.skillscontinua.com in prod) plus the callback path.
-    """
-    base = getattr(settings, "PAYSTACK_CALLBACK_BASE_URL", "http://127.0.0.1:8000")
+def build_callback_url(request=None) -> str:
+    """Build the callback URL Paystack redirects the browser to after payment."""
+    configured = getattr(settings, "PAYSTACK_CALLBACK_BASE_URL", "").strip()
+    if configured and "127.0.0.1" not in configured and "localhost" not in configured:
+        return f"{configured.rstrip('/')}/commerce/paystack/callback/"
+    if request is not None:
+        return request.build_absolute_uri("/commerce/paystack/callback/")
+    base = configured or "http://127.0.0.1:8000"
     return f"{base.rstrip('/')}/commerce/paystack/callback/"
