@@ -122,13 +122,13 @@ def vocational_job_sheet_view(request, filename):
 
     return HttpResponse(html_doc, content_type="text/html; charset=utf-8")
 
-def _user_has_course_access(request, course: TradeCourse) -> bool:
+def _user_has_tier_access(request, course: TradeCourse, required_tier: str = "tier_1") -> bool:
     """
-    Tier 1 (is_free_tier=True) is open to everyone.
-    Tier 2 / Tier 3 require an active Enrollment OR staff/partner override.
-    Session-based preview unlocks are still respected for previewing outline only.
+    Tier 1 is free for everyone.
+    Tier 2 requires a paid tier_2 or tier_3 Enrollment.
+    Tier 3 requires a paid tier_3 Enrollment.
     """
-    if course.is_free_tier or course.tier == "tier_1":
+    if required_tier == "tier_1":
         return True
 
     user = getattr(request, "user", None)
@@ -137,18 +137,23 @@ def _user_has_course_access(request, course: TradeCourse) -> bool:
             return True
 
         from commerce.models import Enrollment
-        active = Enrollment.objects.filter(
+        allowed_tiers = ["tier_2", "tier_3"] if required_tier == "tier_2" else ["tier_3"]
+        qs = Enrollment.objects.filter(
             user=user,
             trade_course=course,
-            tier=course.tier,
+            tier__in=allowed_tiers,
             status="paid",
             revoked_at__isnull=True,
-        ).first()
-        if active and active.is_active:
+        )
+        if any(e.is_active for e in qs):
             return True
 
     unlocked_slugs = request.session.get("unlocked_trade_courses", [])
     return course.slug in unlocked_slugs
+
+
+def _user_has_course_access(request, course: TradeCourse) -> bool:
+    return _user_has_tier_access(request, course, course.tier or "tier_1")
 
 
 def _sync_user_language(request):
@@ -359,7 +364,8 @@ def lesson_detail_view(request, course_slug, lesson_id):
         module__trade_course=course,
     )
 
-    has_course_access = _user_has_course_access(request, course)
+    required_tier = getattr(lesson.module, "tier", None) or course.tier or "tier_1"
+    has_course_access = _user_has_tier_access(request, course, required_tier)
     can_view_lesson = has_course_access or lesson.is_free_preview
 
     course_lessons = list(
