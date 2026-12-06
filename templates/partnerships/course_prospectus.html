@@ -3,47 +3,141 @@
 {% load i18n %}
 
 {% block content %}
-<div style="max-width:980px; margin:0 auto; padding:2rem 1rem 4rem; font-family:system-ui,-apple-system,sans-serif;">
-  <p><a href="{% url 'partnerships:roadmap' %}">← Back to 318-Course Master Catalog</a></p>
+<style>
+  .sc-pros-wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1rem 4rem; font-family: system-ui, -apple-system, sans-serif; }
+  .sc-top-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+  .sc-box { border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; background: #fff; }
+  .sc-box-green { border: 1px solid #10b981; background: #f0fdf4; }
+  .sc-stake-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 1.25rem; padding: 0.85rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; }
+  .sc-stake-btn { padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+  .sc-stake-btn.active { background: #0b1f3a; color: #fff; border-color: #0b1f3a; }
+  .sc-stake-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.15rem; margin-bottom: 2rem; }
+  .sc-stake-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+  .sc-stake-card h3 { margin: 0.35rem 0 0.65rem; font-size: 1.08rem; color: #0f172a; }
+  .sc-stake-tag { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 6px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+  .sc-btn { display: inline-block; padding: 0.65rem 1.1rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+</style>
+
+<div class="sc-pros-wrap">
+  <p><a href="{% url 'partnerships:roadmap' %}">&larr; Back to 318-Course Master Catalog</a></p>
   <span style="background:#fef3c7; color:#92400e; padding:0.25rem 0.65rem; border-radius:999px; font-weight:700; font-size:0.82rem;">
-    {{ course.get_development_status_display }} • {{ course.get_pillar_display }} / {{ course.sub_category }}
+    {{ course.get_development_status_display }} &bull; {{ course.get_pillar_display }} / {{ course.sub_category }}
   </span>
   <h1 style="margin:0.65rem 0;">{{ course.title }}</h1>
   <p style="font-size:1.05rem; color:#334155;">{{ course.summary }}</p>
 
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.25rem; margin:1.5rem 0;">
-    <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1.25rem; background:#fff;">
-      <h3>Course & Credential Specs</h3>
+  <!-- Core Track & 1-Page Sponsorship Overview -->
+  <div class="sc-top-grid">
+    <div class="sc-box">
+      <h3>Course &amp; Credential Specs</h3>
       <p><strong>Career / Enterprise Outcome:</strong> {{ course.trade_outcome }}</p>
-      <p><strong>Structure:</strong> {{ course.tier_scope }}</p>
+      <p><strong>Progression:</strong> {{ course.tier_scope }}</p>
       <p><strong>Duration:</strong> {{ course.duration_hours }} Practical Hours</p>
-      <p><strong>OEM Manual Reference:</strong> {{ course.oem_manual_reference|default:"Standard Industry Curriculum" }}</p>
-      <p><strong>Native-Speaker Reviewed Languages:</strong> {{ course.native_reviewed_languages|join:", "|upper }}</p>
+      <p><strong>OEM Standard:</strong> {{ course.oem_manual_reference|default:"Standard Industry Curriculum" }}</p>
+      <p><strong>Native-Reviewed Languages:</strong> {{ course.native_reviewed_languages|join:", "|upper }}</p>
       {% if course.linked_trade_course %}
-        <a href="{% url 'vocational:course_detail' course.linked_trade_course.slug %}" style="display:inline-block; margin-top:0.5rem; padding:0.6rem 1rem; background:#0b1f3a; color:#fff; border-radius:8px; text-decoration:none; font-weight:600;">Start Free Tier 1 Lessons →</a>
+        <a href="{% url 'vocational:course_detail' course.linked_trade_course.slug %}" class="sc-btn" style="background:#0b1f3a; color:#fff; margin-top:0.5rem;">Start Free Tier 1 Lessons &rarr;</a>
       {% endif %}
     </div>
 
-    <div style="border:1px solid #10b981; border-radius:12px; padding:1.25rem; background:#f0fdf4;">
-      <h3>1-Page Track Sponsorship Budget</h3>
+    <div class="sc-box sc-box-green">
+      <h3>1-Page Global Track Sponsorship</h3>
       <p style="font-size:1.4rem; font-weight:800; color:#065f46; margin:0.4rem 0;">
-		  ${{ course.sponsorship_budget_usd }} USD / ₦{{ course.sponsorship_budget_ngn }}
-	  </p>
+        ${{ course.sponsorship_budget_usd }} USD / ₦{{ course.sponsorship_budget_ngn }}
+      </p>
       <pre style="white-space:pre-wrap; font-family:inherit; font-size:0.9rem;">{{ course.sponsorship_deliverables }}</pre>
-      <a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" style="display:inline-block; margin-top:0.65rem; padding:0.65rem 1.1rem; background:#10b981; color:#062118; border-radius:8px; text-decoration:none; font-weight:700;">Sponsor This Track</a>
+      <a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" class="sc-btn" style="background:#10b981; color:#062118; margin-top:0.65rem;">Sponsor This Track</a>
     </div>
   </div>
 
-  <!-- Mandatory Safety & Hazard Layer -->
-  <div style="border:1px solid #fecaca; background:#fef2f2; border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
-    <h3 style="color:#991b1b; margin-top:0;">Mandatory Safety, PPE & Lockout/Tagout Layer</h3>
-    <p>{{ course.safety_framework_summary }}</p>
-    <p><strong>Safety Co-Review Status:</strong> {{ course.safety_endorsed_by.name|default:"Open for Safety Body / Red Cross / Insurer Co-Review" }}</p>
+  <!-- 8-Stakeholder Interactive Filter Bar -->
+  <h2 style="margin-top:2rem; margin-bottom:0.25rem;">8-Stakeholder Course Architecture</h2>
+  <p style="color:#475569; margin-top:0;">Select your department or partner role to inspect exact operational, technical, safety, and commercial specifications.</p>
+
+  <div class="sc-stake-bar" id="stakeholderFilterBar">
+    <button type="button" class="sc-stake-btn active" data-group="all">All 8 Groups</button>
+    <button type="button" class="sc-stake-btn" data-group="operators">1. Operators</button>
+    <button type="button" class="sc-stake-btn" data-group="maintenance">2. Maintenance</button>
+    <button type="button" class="sc-stake-btn" data-group="safety">3. Safety Dept</button>
+    <button type="button" class="sc-stake-btn" data-group="oems">4. Manufacturers (OEMs)</button>
+    <button type="button" class="sc-stake-btn" data-group="toolmakers">5. Tool Makers</button>
+    <button type="button" class="sc-stake-btn" data-group="marketers">6. Marketers &amp; Distributors</button>
+    <button type="button" class="sc-stake-btn" data-group="trainers">7. Trainers &amp; Hubs</button>
+    <button type="button" class="sc-stake-btn" data-group="employers">8. Employers &amp; QA</button>
   </div>
 
+  {% if blueprint %}
+  <div class="sc-stake-grid" id="stakeholderCards">
+    <!-- 1. Operators -->
+    <div class="sc-stake-card" data-group="operators">
+      <span class="sc-stake-tag" style="background:#dbeafe; color:#1e40af;">1. Operators</span>
+      <h3>Daily Operation &amp; Safe Limits</h3>
+      <p><strong>Daily SOP:</strong> {{ blueprint.operator_daily_sop }}</p>
+      <p><strong>Operating Limits:</strong> {{ blueprint.operator_operating_limits }}</p>
+    </div>
+
+    <!-- 2. Maintenance -->
+    <div class="sc-stake-card" data-group="maintenance">
+      <span class="sc-stake-tag" style="background:#e0e7ff; color:#3730a3;">2. Maintenance &amp; Diagnostics</span>
+      <h3>Preventive Servicing &amp; Fault Isolation</h3>
+      <p><strong>Service Schedule:</strong> {{ blueprint.maintenance_preventive_schedule }}</p>
+      <p><strong>Diagnostic Workflow:</strong> {{ blueprint.maintenance_diagnostic_workflow }}</p>
+    </div>
+
+    <!-- 3. Safety Department -->
+    <div class="sc-stake-card" data-group="safety" style="border-color:#fecaca; background:#fef2f2;">
+      <span class="sc-stake-tag" style="background:#fee2e2; color:#991b1b;">3. Safety, Health &amp; Hazards</span>
+      <h3>PPE Matrix, LOTO &amp; Emergency Protocol</h3>
+      <p><strong>Mandatory PPE:</strong> {{ blueprint.safety_ppe_matrix }}</p>
+      <p><strong>Lockout/Tagout &amp; First Aid:</strong> {{ blueprint.safety_loto_and_emergency }}</p>
+      <p><small><strong>Co-Review Body:</strong> {{ course.safety_endorsed_by.name|default:"Open for Safety Regulator / Red Cross Co-Review" }}</small></p>
+    </div>
+
+    <!-- 4. Manufacturers (OEMs) -->
+    <div class="sc-stake-card" data-group="oems">
+      <span class="sc-stake-tag" style="background:#dcfce7; color:#166534;">4. Manufacturers (OEMs)</span>
+      <h3>Official Manual Alignment &amp; Warranty Protection</h3>
+      <p><strong>Standards &amp; Manuals:</strong> {{ blueprint.oem_engineering_standards }}</p>
+      <p><strong>Warranty &amp; Co-Branding:</strong> {{ blueprint.oem_warranty_and_co_branding }}</p>
+    </div>
+
+    <!-- 5. Tool Makers -->
+    <div class="sc-stake-card" data-group="toolmakers">
+      <span class="sc-stake-tag" style="background:#fef3c7; color:#92400e;">5. Tool Makers &amp; Calibration</span>
+      <h3>Diagnostic Instrumentation &amp; Tolerances</h3>
+      <p><strong>Required Instruments:</strong> {{ blueprint.toolmaker_instrument_specs }}</p>
+      <p><strong>Calibration &amp; Care:</strong> {{ blueprint.toolmaker_calibration_rules }}</p>
+    </div>
+
+    <!-- 6. Marketers & Distributors -->
+    <div class="sc-stake-card" data-group="marketers">
+      <span class="sc-stake-tag" style="background:#fae8ff; color:#86198f;">6. Marketers &amp; Distributors</span>
+      <h3>Spare-Parts BOM &amp; Graduate Starter Kits</h3>
+      <p><strong>Fast-Moving Spare Parts:</strong> {{ blueprint.marketer_spare_parts_bom }}</p>
+      <p><strong>Starter Kit &amp; Channel Model:</strong> {{ blueprint.marketer_starter_kit_bundle }}</p>
+    </div>
+
+    <!-- 7. Trainers & Physical Hubs -->
+    <div class="sc-stake-card" data-group="trainers">
+      <span class="sc-stake-tag" style="background:#ccfbf1; color:#115e59;">7. Trainers &amp; Physical Hubs</span>
+      <h3>Workshop Lab Setup &amp; Tier 2 Grading Rubric</h3>
+      <p><strong>Hub Lab Requirements:</strong> {{ blueprint.trainer_hub_lab_requirements }}</p>
+      <p><strong>Practical Exam Rubric:</strong> {{ blueprint.trainer_practical_grading_rubric }}</p>
+    </div>
+
+    <!-- 8. Employers & QA -->
+    <div class="sc-stake-card" data-group="employers">
+      <span class="sc-stake-tag" style="background:#f1f5f9; color:#0f172a;">8. Employers &amp; Quality Assurance</span>
+      <h3>Verified Workforce KPIs &amp; QR Audit</h3>
+      <p><strong>Measured Outcomes:</strong> {{ blueprint.employer_verified_kpis }}</p>
+      <p><a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" style="font-weight:700;">Partner or Hire Verified Graduates &rarr;</a></p>
+    </div>
+  </div>
+  {% endif %}
+
   <!-- Sponsorable Recommended Equipment & Tools Slots -->
-  <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1.25rem; background:#fff;">
-    <h3>Recommended Tools, Diagnostic Gear & Sponsorable Product Slots</h3>
+  <div class="sc-box">
+    <h3>Recommended Tools, Diagnostic Gear &amp; Sponsorable Product Slots (Tool Makers &amp; Distributors)</h3>
     {% if equipment_slots %}
       <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
         <thead>
@@ -62,15 +156,30 @@
             <td style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">{{ slot.estimated_price_display }}</td>
             <td style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">
               {{ slot.sponsor_brand.name|default:"Available Brand Slot" }}
-              {% if slot.partner_outlet_url %} — <a href="{{ slot.partner_outlet_url }}" target="_blank" rel="noopener">Distributor Link</a>{% endif %}
+              {% if slot.partner_outlet_url %} &mdash; <a href="{{ slot.partner_outlet_url }}" target="_blank" rel="noopener">Distributor Link</a>{% endif %}
             </td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
-    {% else %}
-      <p>Equipment slots for this track are open for OEM and regional distributor sponsorship.</p>
     {% endif %}
   </div>
 </div>
+
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('#stakeholderFilterBar .sc-stake-btn');
+    const cards = document.querySelectorAll('#stakeholderCards .sc-stake-card');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        const group = btn.getAttribute('data-group');
+        cards.forEach(function (card) {
+          card.style.display = (group === 'all' || card.getAttribute('data-group') === group) ? 'block' : 'none';
+        });
+      });
+    });
+  })();
+</script>
 {% endblock %}

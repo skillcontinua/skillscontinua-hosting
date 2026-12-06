@@ -1,6 +1,7 @@
 # C:\hosting\skillscontinua_hosting\partnerships\admin.py
 from django.contrib import admin
 from .models import (
+    CourseStakeholderBlueprint,
     DonorCohortVoucher,
     PartnerInquiry,
     PartnerOrganization,
@@ -8,6 +9,12 @@ from .models import (
     SponsoredEquipmentSlot,
     TrainingHub,
 )
+
+
+class CourseStakeholderBlueprintInline(admin.StackedInline):
+    model = CourseStakeholderBlueprint
+    can_delete = False
+    extra = 0
 
 
 class SponsoredEquipmentInline(admin.TabularInline):
@@ -31,7 +38,7 @@ class RoadmapCourseAdmin(admin.ModelAdmin):
         "sub_category",
         "development_status",
         "startup_tool_cost",
-        "sponsorship_budget_ngn",
+        "sponsorship_budget_usd",
         "lead_sponsor",
     )
     list_filter = (
@@ -43,7 +50,7 @@ class RoadmapCourseAdmin(admin.ModelAdmin):
     )
     search_fields = ("title", "sub_category", "summary", "search_synonyms", "trade_outcome")
     prepopulated_fields = {"slug": ("title",)}
-    inlines = [SponsoredEquipmentInline]
+    inlines = [CourseStakeholderBlueprintInline, SponsoredEquipmentInline]
 
 
 @admin.register(TrainingHub)

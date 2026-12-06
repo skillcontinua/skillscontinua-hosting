@@ -339,3 +339,88 @@ class PartnerInquiry(models.Model):
 
     def __str__(self):
         return f"{self.organization_name} — {self.get_contribution_model_display()}"
+        
+class CourseStakeholderBlueprint(models.Model):
+    """
+    8-Stakeholder Enrichment Layer attached to every course so Operators, Maintenance,
+    Safety, OEMs, Tool Makers, Marketers, Trainers, and Employers each get dedicated specs.
+    """
+
+    roadmap_course = models.OneToOneField(
+        RoadmapCourse,
+        on_delete=models.CASCADE,
+        related_name="blueprint",
+    )
+    linked_trade_course = models.ForeignKey(
+        "vocational.TradeCourse",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="stakeholder_blueprints",
+    )
+
+    # 1. Operators Track
+    operator_daily_sop = models.TextField(
+        help_text="Pre-start inspection, startup/shutdown sequence, and daily operator log checklist."
+    )
+    operator_operating_limits = models.TextField(
+        help_text="Rated load, temperature, voltage, pressure, or duty-cycle limits to prevent misuse."
+    )
+
+    # 2. Maintenance & Diagnostics Track
+    maintenance_preventive_schedule = models.TextField(
+        help_text="Daily, weekly, monthly, and hourly preventive servicing intervals."
+    )
+    maintenance_diagnostic_workflow = models.TextField(
+        help_text="Systematic fault-isolation steps, test points, and corrective repair tolerances."
+    )
+
+    # 3. Safety Department & Regulators
+    safety_ppe_matrix = models.TextField(
+        help_text="Required Personal Protective Equipment (voltage/impact/chemical/respiratory ratings)."
+    )
+    safety_loto_and_emergency = models.TextField(
+        help_text="Lockout/Tagout (LOTO) energy isolation steps, hazard controls, and first-aid protocol."
+    )
+
+    # 4. Manufacturers (OEMs)
+    oem_engineering_standards = models.TextField(
+        help_text="Aligned international standards (IEC, ISO, SAE, FAO, CompTIA) and official OEM service manuals."
+    )
+    oem_warranty_and_co_branding = models.TextField(
+        help_text="Warranty-preservation rules and OEM co-branding / demo-unit integration terms."
+    )
+
+    # 5. Tool Makers & Calibration
+    toolmaker_instrument_specs = models.TextField(
+        help_text="Required testing meters, diagnostic scanners, crimpers, and bench instrumentation specs."
+    )
+    toolmaker_calibration_rules = models.TextField(
+        help_text="Instrument accuracy tolerances, zeroing/calibration checks, and tool care."
+    )
+
+    # 6. Marketers, Distributors & Supply Chain
+    marketer_spare_parts_bom = models.TextField(
+        help_text="Fast-moving spare parts, consumables, and replacement components bill of materials."
+    )
+    marketer_starter_kit_bundle = models.TextField(
+        help_text="Recommended graduate startup toolkit tier and regional distributor fulfillment structure."
+    )
+
+    # 7. Trainers, Assessors & Physical Hubs
+    trainer_hub_lab_requirements = models.TextField(
+        help_text="Physical workshop bench setup, power/ventilation needs, and trainee-to-equipment ratio."
+    )
+    trainer_practical_grading_rubric = models.TextField(
+        help_text="Objective Tier 2 hands-on practical exam checkpoints required before issuing QR credentials."
+    )
+
+    # 8. Employers & Quality Assurance
+    employer_verified_kpis = models.TextField(
+        help_text="Measurable workplace outcomes: downtime reduction, first-time fix rate, and safety compliance."
+    )
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"8-Stakeholder Blueprint: {self.roadmap_course.title}"

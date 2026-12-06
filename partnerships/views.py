@@ -181,12 +181,16 @@ def roadmap_catalog_view(request):
 def course_prospectus_view(request, slug):
     course = get_object_or_404(
         RoadmapCourse.objects.select_related(
-            "lead_sponsor", "safety_endorsed_by", "linked_trade_course"
+            "lead_sponsor",
+            "safety_endorsed_by",
+            "linked_trade_course",
+            "blueprint",
         ).prefetch_related("equipment_slots__sponsor_brand"),
         slug=slug,
     )
     context = {
         "course": course,
+        "blueprint": getattr(course, "blueprint", None),
         "equipment_slots": course.equipment_slots.all(),
     }
     return render(request, "partnerships/course_prospectus.html", context)

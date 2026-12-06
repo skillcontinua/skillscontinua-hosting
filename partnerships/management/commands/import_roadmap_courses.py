@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
+from django.core.management import call_command
 from django.db import transaction
 from django.utils.text import slugify
 
@@ -131,6 +132,8 @@ class Command(BaseCommand):
                     created_count += 1
                 else:
                     updated_count += 1
+                    
+        call_command("enrich_all_courses")
 
         self.stdout.write(
             self.style.SUCCESS(
