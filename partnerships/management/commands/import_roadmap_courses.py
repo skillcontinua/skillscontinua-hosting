@@ -131,9 +131,9 @@ class Command(BaseCommand):
                 if created:
                     created_count += 1
                 else:
-                    updated_count += 1
-                    
-        call_command("enrich_all_courses")
+                    updated_count += 1                    
+        
+        call_command("build_stakeholder_blueprints")
 
         self.stdout.write(
             self.style.SUCCESS(

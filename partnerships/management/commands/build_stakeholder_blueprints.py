@@ -1,5 +1,7 @@
+# C:\hosting\skillscontinua_hosting\partnerships\management\commands\build_stakeholder_blueprints.py
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.utils.text import slugify
 
 from partnerships.models import (
     CourseStakeholderBlueprint,
@@ -7,11 +9,12 @@ from partnerships.models import (
     RoadmapCourse,
     SponsoredEquipmentSlot,
 )
+from vocational.models import TradeCourse
 
 
 DOMAIN_PROFILES = {
     "energy": {
-        "keywords": ("solar", "inverter", "hydro", "flywheel", "battery", "power", "energy"),
+        "keywords": ("solar", "inverter", "hydro", "flywheel", "battery", "power", "energy", "electrical"),
         "operator_sop": "Pre-start DC/AC bus voltage verification, charge-controller/governor status check, load-bank ramp-up, and daily kWh/frequency logging.",
         "operator_limits": "Never exceed inverter surge rating, battery Depth-of-Discharge (DoD) floor, or turbine overspeed/over-voltage thresholds.",
         "maint_sched": "Weekly: Terminal torque & dust/debris clearing. Monthly: Battery cell balance & surge arrester check. Semi-Annual: Insulation resistance & bearing/cooling service.",
@@ -30,7 +33,7 @@ DOMAIN_PROFILES = {
         "default_tool": ("CAT III 1000V Insulation & Clamp Diagnostic Kit", "diagnostic", "medium", "$35 – $55 (₦52,000 – ₦82,000)"),
     },
     "automotive_plant": {
-        "keywords": ("automotive", "obd", "plant", "tractor", "hydraulic", "generator", "motorcycle", "engine", "diesel"),
+        "keywords": ("automotive", "obd", "plant", "tractor", "hydraulic", "generator", "motorcycle", "engine", "diesel", "welding", "plumbing"),
         "operator_sop": "Walk-around fluid level check (engine oil, coolant, hydraulic fluid), belt/tire/track tension check, 3-minute idle warm-up, and hour-meter logging.",
         "operator_limits": "Maintain coolant temperature below 98°C, hydraulic pressure within OEM relief valve spec, and rated kVA/RPM governor limits.",
         "maint_sched": "Every 50–100 hrs: Air filter & fuel water-separator drain. Every 250–500 hrs: Oil/filter change, valve lash check, and hydraulic hose inspection.",
@@ -68,7 +71,7 @@ DOMAIN_PROFILES = {
         "default_tool": ("Propulsion Thrust, Vibration & Telemetry Diagnostic Kit", "diagnostic", "medium", "$45 – $75 (₦68,000 – ₦112,000)"),
     },
     "ict_security": {
-        "keywords": ("cctv", "smartphone", "laptop", "desktop", "server", "network", "electronics", "micro-soldering"),
+        "keywords": ("cctv", "smartphone", "phone", "laptop", "desktop", "server", "network", "electronics", "micro-soldering", "computer", "cyber"),
         "operator_sop": "ESD wrist-strap grounding check, NVR/server RAID & storage health check, thermal airflow verification, and configuration backup.",
         "operator_limits": "Observe PoE port wattage budgets, hot-air rework temperature/airflow limits (under 380°C near plastic connectors), and ESD thresholds.",
         "maint_sched": "Monthly: Camera lens/housing weather-seal check, dust filter cleaning, and firmware patching. Quarterly: UPS battery load test and thermal paste renewal.",
@@ -87,7 +90,7 @@ DOMAIN_PROFILES = {
         "default_tool": ("ESD Bench Mat, Precision Driver & LAN/PoE Verifier Kit", "tool", "low", "$20 – $32 (₦30,000 – ₦48,000)"),
     },
     "agro_beauty": {
-        "keywords": ("poultry", "fishery", "aquaculture", "piggery", "apiculture", "barbering", "beauty", "salon"),
+        "keywords": ("poultry", "fishery", "aquaculture", "piggery", "apiculture", "barbering", "beauty", "salon", "agro", "crop", "livestock"),
         "operator_sop": "Daily hygiene/biosecurity sanitization, water/brooder/sterilizer parameter logging, input rationing, and client/flock health intake screening.",
         "operator_limits": "Maintain pond dissolved oxygen/pH, brooder temperature, or clipper/UV sterilizer contact time strictly within biological safety bounds.",
         "maint_sched": "Daily: Equipment disinfection, drinker/feeder/clipper blade oiling. Weekly: Water quality/hygiene audit and inventory reconciliation.",
@@ -137,14 +140,55 @@ def resolve_profile(course: RoadmapCourse) -> dict:
 
 
 class Command(BaseCommand):
-    help = "Enrich all RoadmapCourses with the 8-Stakeholder Course Blueprint and default sponsorable equipment slots."
+    help = "Sync live Tier 1 TradeCourses into RoadmapCourse and attach 8-Stakeholder Course Blueprints to all tracks."
 
     @transaction.atomic
     def handle(self, *args, **options):
         oem_partner = PartnerOrganization.objects.filter(slug="open-oem-alliance").first()
+        safety_board = PartnerOrganization.objects.filter(slug="occupational-safety-review-board").first()
+
+        # 1. Sync live Tier 1 TradeCourses into RoadmapCourse so live catalog courses are represented
+        synced_count = 0
+        for tc in TradeCourse.objects.select_related("category").filter(tier="tier_1"):
+            base_title = tc.title.split("—")[0].strip() if "—" in tc.title else tc.title.strip()
+            slug = slugify(base_title)[:255]
+            if not slug:
+                continue
+            _, created = RoadmapCourse.objects.get_or_create(
+                slug=slug,
+                defaults={
+                    "pillar": "vocational",
+                    "sub_category": tc.category.name if tc.category else "Vocational & Trade",
+                    "title": base_title,
+                    "summary": tc.description[:400],
+                    "trade_outcome": tc.credential_awarded or f"Certified {base_title} Practitioner",
+                    "search_synonyms": f"{base_title.lower()}, {tc.category.name.lower() if tc.category else ''}",
+                    "duration_hours": tc.duration_hours or 24,
+                    "is_free_tier": True,
+                    "is_low_data_friendly": True,
+                    "startup_tool_cost": "low",
+                    "startup_capital_estimate": "Under $35 (₦50,000)",
+                    "languages_available": ["en", "fr", "es", "pt", "sw", "ar", "ig"],
+                    "native_reviewed_languages": ["en", "ig"],
+                    "collection_tags": ["under-50k"],
+                    "development_status": "live",
+                    "sponsorship_budget_usd": 1500,
+                    "sponsorship_budget_ngn": 2250000,
+                    "safety_endorsed_by": safety_board,
+                    "linked_trade_course": tc,
+                    "sponsorship_deliverables": (
+                        "1. Global co-branded curriculum & QR Competency Transcript badge\n"
+                        "2. Official OEM manual & tool specifications embedded across 7+ languages\n"
+                        "3. Multi-regional learner cohort completion, certification & employment telemetry report"
+                    ),
+                },
+            )
+            if created:
+                synced_count += 1
+
+        # 2. Attach 8-Stakeholder Blueprint & default tool slot to every RoadmapCourse
         enriched_count = 0
         slots_added = 0
-
         for course in RoadmapCourse.objects.all():
             profile = resolve_profile(course)
             CourseStakeholderBlueprint.objects.update_or_create(
@@ -189,6 +233,7 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Enriched {enriched_count} courses with full 8-Stakeholder Blueprints ({slots_added} new tool slots added)."
+                f"Stakeholder Blueprints built: {synced_count} live TradeCourses synced, "
+                f"{enriched_count} RoadmapCourses enriched with 8-Stakeholder Blueprints ({slots_added} tool slots added)."
             )
         )
