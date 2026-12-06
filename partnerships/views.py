@@ -50,14 +50,14 @@ def partners_hub_view(request):
             )
             messages.success(
                 request,
-                "Thank you. Your partnership inquiry has been logged for our curriculum & hub team.",
+                "Thank you. Your international partnership proposal has been logged for our global curriculum and hub team.",
             )
             return redirect("partnerships:hub")
         messages.error(request, "Please complete all required organization and contact fields.")
 
     pillar_summary = (
         RoadmapCourse.objects.values("pillar")
-        .annotate(total=Count("id"), budget_ngn=Sum("sponsorship_budget_ngn"))
+        .annotate(total=Count("id"), budget_usd=Sum("sponsorship_budget_usd"))
         .order_by("pillar")
     )
 
@@ -74,26 +74,26 @@ def partners_hub_view(request):
         "selected_course": selected_course,
         "pillar_summary": pillar_summary,
         "metrics": {
+            "addressable_population": "3B+",
+            "target_regions_count": 5,
             "total_target_courses": 318,
-            "cataloged_tracks": RoadmapCourse.objects.count(),
-            "live_trade_courses": TradeCourse.objects.count(),
             "languages_count": 7,
-            "pilot_target_learners": 100,
-            "certificates_issued": Certificate.objects.filter(is_revoked=False).count(),
-            "transcripts_issued": CompetencyTranscript.objects.count(),
             "sponsored_seats": DonorCohortVoucher.objects.aggregate(
                 total=Sum("seats_funded")
             )["total"]
             or 100,
+            "certificates_issued": Certificate.objects.filter(is_revoked=False).count(),
+            "transcripts_issued": CompetencyTranscript.objects.count(),
         },
     }
     return render(request, "partnerships/hub.html", context)
 
 
 def roadmap_catalog_view(request):
-    qs = RoadmapCourse.objects.select_related("lead_sponsor", "safety_endorsed_by", "linked_trade_course")
+    qs = RoadmapCourse.objects.select_related(
+        "lead_sponsor", "safety_endorsed_by", "linked_trade_course"
+    )
 
-    # 1. Pillar & Sub-category hierarchy
     pillar = request.GET.get("pillar", "").strip()
     sub_category = request.GET.get("sub_category", "").strip()
     if pillar:
@@ -101,7 +101,6 @@ def roadmap_catalog_view(request):
     if sub_category:
         qs = qs.filter(sub_category__iexact=sub_category)
 
-    # 2. Decision filters (Language pinned first)
     language = request.GET.get("lang_filter", "").strip()
     status = request.GET.get("status", "").strip()
     tool_cost = request.GET.get("tool_cost", "").strip()
@@ -121,7 +120,6 @@ def roadmap_catalog_view(request):
     if low_data == "1":
         qs = qs.filter(is_low_data_friendly=True)
 
-    # 3. Search across title, summary, trade outcome, sub-category & local synonyms
     if q:
         qs = qs.filter(
             Q(title__icontains=q)
@@ -131,14 +129,13 @@ def roadmap_catalog_view(request):
             | Q(search_synonyms__icontains=q)
         )
 
-    # JSON list filters (SQLite-safe Python filtering for language & featured collections)
     items = list(qs)
     if language:
         items = [c for c in items if language in (c.languages_available or [])]
     if collection:
         items = [c for c in items if collection in (c.collection_tags or [])]
 
-    paginator = Paginator(items, 12)  # 12 courses per page for low-bandwidth browsing
+    paginator = Paginator(items, 12)
     page_obj = paginator.get_page(request.GET.get("page"))
 
     pillar_counts = {
@@ -169,13 +166,13 @@ def roadmap_catalog_view(request):
             "q": q,
         },
         "language_options": [
-            ("en", "English"),
-            ("fr", "Français (French)"),
-            ("es", "Español (Spanish)"),
-            ("pt", "Português (Portuguese)"),
-            ("sw", "Kiswahili (Swahili)"),
-            ("ar", "العربية (Arabic)"),
-            ("ig", "Igbo"),
+            ("en", "English (Global / Africa / Asia / Oceania)"),
+            ("fr", "Français (West & Central Africa / MENA)"),
+            ("es", "Español (Latin America)"),
+            ("pt", "Português (Brazil / Lusophone Africa)"),
+            ("sw", "Kiswahili (East & Central Africa)"),
+            ("ar", "العربية (Middle East & North Africa)"),
+            ("ig", "Igbo (West Africa Hub)"),
         ],
     }
     return render(request, "partnerships/roadmap.html", context)
@@ -215,7 +212,7 @@ def redeem_voucher_view(request):
                 tier=voucher.tier_unlocked,
                 defaults={
                     "amount_paid": 0,
-                    "currency": "NGN",
+                    "currency": "USD",
                     "payment_reference": f"GRANT-{voucher.code}-{request.user.id}",
                     "payment_gateway": "donor_voucher",
                     "status": "active",

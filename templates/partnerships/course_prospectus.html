@@ -27,8 +27,8 @@
     <div style="border:1px solid #10b981; border-radius:12px; padding:1.25rem; background:#f0fdf4;">
       <h3>1-Page Track Sponsorship Budget</h3>
       <p style="font-size:1.4rem; font-weight:800; color:#065f46; margin:0.4rem 0;">
-        ₦{{ course.sponsorship_budget_ngn }} / ${{ course.sponsorship_budget_usd }}
-      </p>
+		  ${{ course.sponsorship_budget_usd }} USD / ₦{{ course.sponsorship_budget_ngn }}
+	  </p>
       <pre style="white-space:pre-wrap; font-family:inherit; font-size:0.9rem;">{{ course.sponsorship_deliverables }}</pre>
       <a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" style="display:inline-block; margin-top:0.65rem; padding:0.65rem 1.1rem; background:#10b981; color:#062118; border-radius:8px; text-decoration:none; font-weight:700;">Sponsor This Track</a>
     </div>
