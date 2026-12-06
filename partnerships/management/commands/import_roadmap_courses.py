@@ -1,5 +1,6 @@
 # C:\hosting\skillscontinua_hosting\partnerships\management\commands\import_roadmap_courses.py
 import csv
+import re
 from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
@@ -28,6 +29,13 @@ class Command(BaseCommand):
         return str(value).strip().lower() in ("1", "true", "yes", "y")
 
     @staticmethod
+    def _to_int(value, default):
+        if value is None or str(value).strip() == "":
+            return default
+        cleaned = re.sub(r"[^\d.]", "", str(value))
+        return int(float(cleaned)) if cleaned else default
+
+    @staticmethod
     def _to_list(value, default=None):
         if not value or not str(value).strip():
             return default or []
@@ -49,6 +57,12 @@ class Command(BaseCommand):
         with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
             reader = csv.DictReader(f)
             for row_num, row in enumerate(reader, start=2):
+                if None in row:
+                    raise CommandError(
+                        f"CSV formatting error on row {row_num}: extra unquoted commas detected. "
+                        "Enclose text fields containing commas in double quotes."
+                    )
+
                 title = (row.get("title") or "").strip()
                 if not title:
                     continue
@@ -59,9 +73,9 @@ class Command(BaseCommand):
                 status = (row.get("development_status") or "seeking_sponsor").strip().lower()
                 tool_cost = (row.get("startup_tool_cost") or "low").strip().lower()
 
-                budget_usd = int(float(row.get("sponsorship_budget_usd") or 1200))
-                budget_ngn = int(float(row.get("sponsorship_budget_ngn") or budget_usd * 1500))
-                duration_hours = int(float(row.get("duration_hours") or 20))
+                budget_usd = self._to_int(row.get("sponsorship_budget_usd"), 1200)
+                budget_ngn = self._to_int(row.get("sponsorship_budget_ngn"), budget_usd * 1500)
+                duration_hours = self._to_int(row.get("duration_hours"), 20)
 
                 linked_tc = TradeCourse.objects.filter(
                     title__icontains=title.split(",")[0].split("&")[0].strip()
@@ -72,13 +86,19 @@ class Command(BaseCommand):
                     "sub_category": sub_category,
                     "title": title,
                     "summary": (row.get("summary") or "").strip(),
-                    "trade_outcome": (row.get("trade_outcome") or f"Certified {title} Technician").strip(),
+                    "trade_outcome": (
+                        row.get("trade_outcome") or f"Certified {title} Technician"
+                    ).strip(),
                     "search_synonyms": (row.get("search_synonyms") or "").strip(),
                     "duration_hours": duration_hours,
                     "is_free_tier": self._to_bool(row.get("is_free_tier"), default=True),
-                    "is_low_data_friendly": self._to_bool(row.get("is_low_data_friendly"), default=True),
+                    "is_low_data_friendly": self._to_bool(
+                        row.get("is_low_data_friendly"), default=True
+                    ),
                     "startup_tool_cost": tool_cost,
-                    "startup_capital_estimate": (row.get("startup_capital_estimate") or "Under $35 (₦50,000)").strip(),
+                    "startup_capital_estimate": (
+                        row.get("startup_capital_estimate") or "Under $35 (₦50,000)"
+                    ).strip(),
                     "languages_available": self._to_list(
                         row.get("languages_available"),
                         default=["en", "fr", "es", "pt", "sw", "ar", "ig"],
