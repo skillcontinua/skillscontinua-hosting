@@ -22,6 +22,7 @@ urlpatterns = [
         vocational_job_sheet_view,
         name='vocational_media_job_sheet',
     ),
+    path('partners/', include('partnerships.urls')),
 ]
 
 # Localized/Translated URL patterns for your 7 languages

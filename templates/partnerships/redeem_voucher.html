@@ -1,0 +1,26 @@
+<!-- C:\hosting\skillscontinua_hosting\templates\partnerships\redeem_voucher.html -->
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div style="max-width:560px; margin:2.5rem auto; padding:1.75rem; border:1px solid #e2e8f0; border-radius:12px; background:#fff; font-family:system-ui,-apple-system,sans-serif;">
+  <h2>Redeem Donor, NGO or OEM Cohort Voucher</h2>
+  <p>Enter your sponsored cohort code to unlock Tier 2 practical hub assessment or Tier 3 certification at zero cost.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div style="margin-bottom:1rem;">
+      <label><strong>Cohort Voucher Code *</strong></label>
+      <input type="text" name="voucher_code" placeholder="e.g. UMUAHIA100" required style="width:100%; padding:0.65rem; border:1px solid #cbd5e1; border-radius:8px; text-transform:uppercase;">
+    </div>
+    <div style="margin-bottom:1.25rem;">
+      <label><strong>Select Trade Track *</strong></label>
+      <select name="trade_course_id" required style="width:100%; padding:0.65rem; border:1px solid #cbd5e1; border-radius:8px;">
+        {% for tc in trade_courses %}
+          <option value="{{ tc.id }}">{{ tc.title }} ({{ tc.get_tier_display }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" style="width:100%; padding:0.75rem; background:#10b981; color:#062118; border:none; border-radius:8px; font-weight:700; cursor:pointer;">Activate Sponsored Seat</button>
+  </form>
+</div>
+{% endblock %}

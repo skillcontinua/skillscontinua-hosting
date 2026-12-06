@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SkillsContinua Articulation — All 12 Lesson Audio Studio</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 880px; margin: 28px auto; padding: 0 16px; background: #f8f9fa; color: #212529; }
+    .card { background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+    button { padding: 7px 13px; margin-right: 8px; cursor: pointer; border-radius: 5px; border: 1px solid #0d6efd; background: #0d6efd; color: #fff; }
+    button.stop { background: #6c757d; border-color: #6c757d; }
+    pre { white-space: pre-wrap; background: #f1f3f5; padding: 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Articulation Studio — All 12 Lessons (4 Per Tier)</h1>
+  <div id="lessons"></div>
+  <script>
+    const lessons = [
+      { title: "Tier 1 — Lesson 1: Breath Support, Crisp Diction & Pacing Control", text: "Welcome to Lesson 1. Clear articulation starts before you speak a single word. Stand or sit tall, relax your shoulders, and take a calm breath so your voice reaches the last word without dropping. Replace filler words like um or you know with a calm one-second pause." },
+      { title: "Tier 1 — Lesson 2: Vocal Stress, Tone Warmth & Confident Openings", text: "Ending every statement with a rising pitch makes facts sound like guesses. On statements, let your pitch settle gently downward at the end. Stress one key word per sentence so listeners hear what matters most." },
+      { title: "Tier 1 — Lesson 3: Bottom Line Up Front (BLUF) & Plain-Language Clarity", text: "When someone asks for an update or quote, lead with the Bottom Line Up Front in sentence one. Give the main point first, explain the reason in simple everyday words, and confirm next steps." },
+      { title: "Tier 1 — Lesson 4: Active Listening, Paraphrasing & Accurate Questioning", text: "Clear communication starts with listening without interrupting. Pause one full second after the speaker finishes, summarize what you heard in your own words, and ask one focused question at a time." },
+      { title: "Tier 2 — Lesson 5: Mastering the 60-Second STAR Answer", text: "In interviews, structure your answer in about sixty seconds using Situation, Task, Action, and Result. Keep background brief, highlight the exact steps you took, and share a clear result." },
+      { title: "Tier 2 — Lesson 6: Explaining Quotes, Scope & Objections Calmly", text: "State your price and scope calmly, then pause without rushing to apologize or cut safety steps. When a client raises an objection, acknowledge the concern, clarify the value, and offer clear options." },
+      { title: "Tier 2 — Lesson 7: Concise Status Updates & Shift Handovers", text: "Keep updates and handovers sharp by covering what is completed, any blockers or risks, and the exact next action with who owns it." },
+      { title: "Tier 2 — Lesson 8: Plain-Language Alignment Across Diverse Listeners", text: "Match your depth and examples to the listener's background. Avoid unexplained jargon, use simple analogies, and summarize agreements before closing." },
+      { title: "Tier 3 — Lesson 9: Structuring a High-Impact 5-Minute Presentation", text: "Open with a real problem or clear outcome, present signposted main points with concrete examples, and close decisively with a clear call to action." },
+      { title: "Tier 3 — Lesson 10: Constructive Feedback & Coaching (SBI Model)", text: "Deliver feedback calmly using Situation, Behavior, and Impact. Describe observable actions rather than labels, explain the practical impact, and agree on a clear next step." },
+      { title: "Tier 3 — Lesson 11: Persuasive Proposals & Calm Alignment", text: "Connect recommendations to a shared goal, state trade-offs honestly, and confirm clear next steps without arguing or defensiveness." },
+      { title: "Tier 12 — Coaching & Teaching Others Through Teach-Back", text: "Break skills into clear steps, demonstrate calmly, and ask the learner to explain or walk through the steps back to verify true understanding." }
+    ];
+    const root = document.getElementById("lessons");
+    lessons.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `<h3>${item.title}</h3><pre>${item.text}</pre><button onclick="play(${i})">Listen</button><button class="stop" onclick="speechSynthesis.cancel()">Stop</button><button onclick="copyItem(${i})">Copy Script</button>`;
+      root.appendChild(div);
+    });
+    function play(i) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(lessons[i].text);
+      u.rate = 0.95;
+      speechSynthesis.speak(u);
+    }
+    function copyItem(i) {
+      navigator.clipboard.writeText(lessons[i].text);
+    }
+  </script>
+</body>
+</html>

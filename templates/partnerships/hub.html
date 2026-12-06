@@ -1,0 +1,242 @@
+<!-- C:\hosting\skillscontinua_hosting\templates\partnerships\hub.html -->
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+  .sc-partner-wrap { max-width: 1180px; margin: 0 auto; padding: 2rem 1rem 4rem; font-family: system-ui, -apple-system, sans-serif; }
+  .sc-hero { background: linear-gradient(135deg, #0b1f3a 0%, #123b2d 100%); color: #fff; border-radius: 16px; padding: 2.5rem 2rem; margin-bottom: 2rem; }
+  .sc-hero h1 { font-size: 2rem; margin-bottom: 0.75rem; line-height: 1.25; }
+  .sc-hero p { font-size: 1.05rem; opacity: 0.92; max-width: 820px; }
+  .sc-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .sc-btn { display: inline-block; padding: 0.7rem 1.25rem; border-radius: 8px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; }
+  .sc-btn-primary { background: #10b981; color: #062118; }
+  .sc-btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .sc-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+  .sc-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.15rem; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+  .sc-kpi-num { font-size: 1.65rem; font-weight: 800; color: #0f172a; }
+  .sc-kpi-lbl { font-size: 0.85rem; color: #475569; margin-top: 0.25rem; }
+  .sc-section { margin-bottom: 2.75rem; }
+  .sc-section h2 { font-size: 1.45rem; color: #0f172a; margin-bottom: 0.5rem; }
+  .sc-table-wrap { overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
+  .sc-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  .sc-table th, .sc-table td { padding: 0.85rem 1rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+  .sc-table th { background: #f8fafc; font-weight: 700; color: #0f172a; }
+  .sc-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+  .sc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.35rem; }
+  .sc-badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .sc-badge-live { background: #dcfce7; color: #166534; }
+  .sc-badge-sponsor { background: #fef3c7; color: #92400e; }
+  .sc-badge-safety { background: #fee2e2; color: #991b1b; }
+  .sc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .sc-input { width: 100%; padding: 0.65rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+</style>
+
+<div class="sc-partner-wrap">
+  <div class="sc-hero">
+    <span class="sc-badge sc-badge-live">7 Languages Active • 318-Course Industrial Roadmap • QR-Verified Credentials</span>
+    <h1>Institutional Partnerships, OEM Sponsorships & Workforce Hubs</h1>
+    <p>
+      SkillsContinua trains and certifies equipment operators, repair technicians, clean-energy installers, and agro-entrepreneurs across emerging markets. Partner with us to reduce warranty failures, equip regional workshops, co-review safety standards, or sponsor 100-learner cohorts.
+    </p>
+    <div class="sc-cta-row">
+      <a href="#partner-inquiry" class="sc-btn sc-btn-primary">Sponsor a Course or Cohort</a>
+      <a href="{% url 'partnerships:roadmap' %}" class="sc-btn sc-btn-outline">Browse 318-Course Roadmap & Budgets</a>
+      <a href="{% url 'partnerships:redeem_voucher' %}" class="sc-btn sc-btn-outline">Redeem Donor Cohort Voucher</a>
+    </div>
+  </div>
+
+  <!-- Live Telemetry & Pilot Counters -->
+  <div class="sc-kpi-grid">
+    <div class="sc-kpi">
+      <div class="sc-kpi-num">{{ metrics.total_target_courses }}</div>
+      <div class="sc-kpi-lbl">Phased Master Courses (5 Pillars)</div>
+    </div>
+    <div class="sc-kpi">
+      <div class="sc-kpi-num">{{ metrics.languages_count }}</div>
+      <div class="sc-kpi-lbl">Active Languages (EN, FR, ES, PT, SW, AR, IG)</div>
+    </div>
+    <div class="sc-kpi">
+      <div class="sc-kpi-num">{{ metrics.pilot_target_learners }}</div>
+      <div class="sc-kpi-lbl">Umuahia 3-Month Pilot Cohort Target</div>
+    </div>
+    <div class="sc-kpi">
+      <div class="sc-kpi-num">{{ metrics.sponsored_seats }}</div>
+      <div class="sc-kpi-lbl">Donor-Funded Scholarship Seats</div>
+    </div>
+    <div class="sc-kpi">
+      <div class="sc-kpi-num">{{ metrics.certificates_issued }}</div>
+      <div class="sc-kpi-lbl">QR-Verifiable Certificates Issued</div>
+    </div>
+  </div>
+
+  <!-- 1. Partner Value Matrix -->
+  <div class="sc-section">
+    <h2>1. Why Manufacturers, Marketers, Donors & Safety Bodies Fund SkillsContinua</h2>
+    <div class="sc-table-wrap">
+      <table class="sc-table">
+        <thead>
+          <tr>
+            <th>Partner Group</th>
+            <th>Core Operational Problem</th>
+            <th>What SkillsContinua Delivers</th>
+            <th>Funding / Co-Investment Model</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Equipment & Machinery Makers (OEMs)</strong></td>
+            <td>Equipment misuse, preventable warranty claims, lack of local service crews.</td>
+            <td>Co-branded operator & maintenance courses built from official OEM manuals + certified technicians.</td>
+            <td>Single-track sponsorship (₦1.5M–₦5.5M / $1,000–$3,600) + donated demo units.</td>
+          </tr>
+          <tr>
+            <td><strong>Marketers & Distributors</strong></td>
+            <td>Buyers cannot install or maintain purchased solar, CCTV, repair, or agro kits.</td>
+            <td>In-lesson <em>Recommended Product</em> slots, graduate starter toolkits & regional outlet referrals.</td>
+            <td>Tool slot sponsorship, starter-kit bundles & regional demo workshops.</td>
+          </tr>
+          <tr>
+            <td><strong>Donors, NGOs & Gov TVET</strong></td>
+            <td>Need auditable youth employment, clean-energy adoption, and income telemetry.</td>
+            <td>Bulk cohort vouchers + live completion, Tier 2 assessment & QR credential reports.</td>
+            <td>100–1,000 learner cohort grants & regional translation expansion.</td>
+          </tr>
+          <tr>
+            <td><strong>Safety, Health & Hazard Bodies</strong></td>
+            <td>Workplace electrical/mechanical accidents and weak PPE compliance.</td>
+            <td>Mandatory Hazards, PPE, First Aid & Lockout/Tagout (LOTO) module in every technical track.</td>
+            <td>Safety co-review endorsement & compliance grants (Red Cross, insurers, regulators).</td>
+          </tr>
+          <tr>
+            <td><strong>Employers & Fleet Operators</strong></td>
+            <td>Unverified technician resumes and costly equipment downtime.</td>
+            <td>Instant QR credential verification (<code>SC-CERT</code> / <code>SC-TRN</code>) + regional talent directory.</td>
+            <td>Custom fleet/plant SOP tracks & verified technician hiring access.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2. Three-Tier Model & Umuahia Pilot Hub -->
+  <div class="sc-section">
+    <h2>2. Three-Tier Competency Architecture & Physical Training Hubs</h2>
+    <div class="sc-grid-2">
+      <div class="sc-card">
+        <h3>Tier 1 → Tier 2 → Tier 3 Progression</h3>
+        <p><strong>Tier 1 (Free Online Theory):</strong> Low-bandwidth lessons, diagrams, glossaries, and safety fundamentals in 7 languages.</p>
+        <p><strong>Tier 2 (Physical Hub Practical Assessment):</strong> Hands-on bench testing at accredited workshops/polytechnics, funded by learners or donor vouchers.</p>
+        <p><strong>Tier 3 (Master Certification & Employer Matching):</strong> QR-verifiable Certificate & Competency Transcript.</p>
+      </div>
+      <div class="sc-card">
+        <span class="sc-badge sc-badge-live">Flagship Pilot Hub</span>
+        <h3>Umuahia Pilot Hub & Accredited Partner Labs</h3>
+        {% for hub in training_hubs %}
+          <p><strong>{{ hub.name }}</strong> ({{ hub.city }}, {{ hub.country }})<br>
+          <em>Trades:</em> {{ hub.trades_supported }}<br>
+          <em>Demo Kit Capacity:</em> {{ hub.learner_capacity }} learners / cohort</p>
+        {% empty %}
+          <p><strong>Umuahia Pilot Technical Hub (Abia State, Nigeria):</strong> Partner workshop & polytechnic lab hosting our 100-learner 3-month benchmark pilot.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Mandatory Safety & Hazard Framework -->
+  <div class="sc-section">
+    <h2>3. Mandatory Safety, PPE & Regulatory Sign-Off Framework</h2>
+    <div class="sc-card">
+      <span class="sc-badge sc-badge-safety">Mandatory Across All Technical Tracks</span>
+      <p style="margin-top:0.65rem;">
+        Every technical course enforces a non-skippable safety layer covering <strong>Workplace Hazard Identification, PPE Selection, Electrical/Mechanical Lockout-Tagout (LOTO), and Emergency First Aid</strong>. Heavy plant, marine, aeronautics, high-voltage, and mini-hydro tracks require formal OEM or regulatory review before issuing competence credentials.
+      </p>
+    </div>
+  </div>
+
+  <!-- 4. Phased Course Sponsorship Preview -->
+  <div class="sc-section">
+    <h2>4. One-Page Course Sponsorships (Priority & Pipeline Tracks)</h2>
+    <div class="sc-grid-2">
+      {% for c in seeking_sponsor_courses %}
+      <div class="sc-card">
+        <span class="sc-badge sc-badge-sponsor">{{ c.get_development_status_display }}</span>
+        <h3 style="margin-top:0.5rem;">{{ c.title }}</h3>
+        <p>{{ c.summary }}</p>
+        <p><strong>1-Page Track Budget:</strong> ₦{{ c.sponsorship_budget_ngn }} (${{ c.sponsorship_budget_usd }})</p>
+        <a href="{% url 'partnerships:course_prospectus' c.slug %}" class="sc-btn sc-btn-primary">View Prospectus & Sponsor</a>
+      </div>
+      {% endfor %}
+    </div>
+    <p style="margin-top:1rem;"><a href="{% url 'partnerships:roadmap' %}"><strong>View all cataloged courses, filters & budgets →</strong></a></p>
+  </div>
+
+  <!-- 5. Direct Institutional Inquiry Form -->
+  <div class="sc-section" id="partner-inquiry">
+    <h2>5. Initiate a Partnership, Equipment Donation, or Cohort Grant</h2>
+    <form method="post" class="sc-card">
+      {% csrf_token %}
+      <div class="sc-form-grid">
+        <div>
+          <label><strong>Organization / Company Name *</strong></label>
+          <input type="text" name="organization_name" class="sc-input" required>
+        </div>
+        <div>
+          <label><strong>Contact Person & Role *</strong></label>
+          <input type="text" name="contact_name" class="sc-input" required>
+        </div>
+        <div>
+          <label><strong>Official Email *</strong></label>
+          <input type="email" name="email" class="sc-input" required>
+        </div>
+        <div>
+          <label><strong>Phone / WhatsApp</strong></label>
+          <input type="text" name="phone_whatsapp" class="sc-input">
+        </div>
+        <div>
+          <label><strong>Organization Type</strong></label>
+          <select name="partner_type" class="sc-input">
+            <option value="oem">Equipment / Machinery Manufacturer (OEM)</option>
+            <option value="distributor">Marketer / Regional Distributor</option>
+            <option value="donor">Donor / Foundation / Gov TVET</option>
+            <option value="safety_body">Safety / Health / Insurer Body</option>
+            <option value="training_hub">Physical Training Hub / Polytechnic</option>
+            <option value="employer">Employer / Fleet Operator</option>
+          </select>
+        </div>
+        <div>
+          <label><strong>Partnership Model</strong></label>
+          <select name="contribution_model" class="sc-input">
+            <option value="course_sponsorship">Sponsor a Course Track (1-Page Budget)</option>
+            <option value="equipment_donation">Donate Demo Kit / Sponsor Tool Slots</option>
+            <option value="distributor_listing">Authorized Distributor / Starter Kit Bundle</option>
+            <option value="donor_cohort_grant">Fund a 100+ Learner Cohort</option>
+            <option value="safety_review">Co-Review Safety & Hazard Modules</option>
+            <option value="physical_hub_host">Host a Tier 2 Practical Hub</option>
+          </select>
+        </div>
+        <div>
+          <label><strong>Target Track (Optional)</strong></label>
+          <select name="target_course" class="sc-input">
+            <option value="">-- General / Multi-Track Partnership --</option>
+            {% for rc in all_roadmap_courses %}
+              <option value="{{ rc.id }}" {% if selected_course and selected_course.id == rc.id %}selected{% endif %}>
+                {{ rc.title }} (₦{{ rc.sponsorship_budget_ngn }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label><strong>Estimated Budget or Equipment Scope</strong></label>
+          <input type="text" name="budget_or_scope" class="sc-input" placeholder="e.g., ₦2.5M Solar Track or 20 Diagnostic Kits">
+        </div>
+      </div>
+      <div style="margin-top:1rem;">
+        <label><strong>Partnership Objectives & Regions of Interest *</strong></label>
+        <textarea name="message" rows="4" class="sc-input" required></textarea>
+      </div>
+      <button type="submit" class="sc-btn sc-btn-primary" style="margin-top:1rem;">Submit Institutional Proposal</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

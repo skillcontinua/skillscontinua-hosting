@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'village',
     'assessments',
     'commerce',
+    'partnerships',
 ]
 
 MIDDLEWARE = [

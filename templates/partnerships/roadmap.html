@@ -1,0 +1,142 @@
+<!-- C:\hosting\skillscontinua_hosting\templates\partnerships\roadmap.html -->
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+  .sc-cat-wrap { max-width: 1180px; margin: 0 auto; padding: 2rem 1rem 4rem; font-family: system-ui, -apple-system, sans-serif; }
+  .sc-pillar-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
+  .sc-pill { padding: 0.5rem 0.95rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+  .sc-pill.active { background: #0b1f3a; color: #fff; border-color: #0b1f3a; }
+  .sc-filter-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.15rem; margin-bottom: 1.5rem; }
+  .sc-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
+  .sc-input { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; background: #fff; }
+  .sc-course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.15rem; }
+  .sc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .sc-tag { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; margin-right: 0.35rem; margin-bottom: 0.35rem; }
+  .sc-tag-live { background: #dcfce7; color: #166534; }
+  .sc-tag-prio { background: #dbeafe; color: #1e40af; }
+  .sc-tag-seek { background: #fef3c7; color: #92400e; }
+  .sc-btn { display: inline-block; padding: 0.55rem 0.9rem; border-radius: 8px; font-weight: 600; font-size: 0.86rem; text-decoration: none; text-align: center; }
+  .sc-btn-dark { background: #0f172a; color: #fff; }
+  .sc-btn-green { background: #10b981; color: #062118; }
+</style>
+
+<div class="sc-cat-wrap">
+  <h1>318-Course Master Catalog & Phased Sponsorship Roadmap</h1>
+  <p>Browse by our 5 pedagogical pillars, filter by language and startup tool cost, or sponsor a technical track.</p>
+
+  <!-- Step 1: Five Pillars Hierarchy -->
+  <div class="sc-pillar-bar">
+    <a href="{% url 'partnerships:roadmap' %}" class="sc-pill {% if not selected.pillar %}active{% endif %}">All 5 Pillars</a>
+    {% for code, label in pillar_choices %}
+      <a href="?pillar={{ code }}" class="sc-pill {% if selected.pillar == code %}active{% endif %}">
+        {{ label }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <!-- Featured Collections -->
+  <div class="sc-pillar-bar">
+    <span style="font-weight:700; align-self:center; font-size:0.88rem;">Collections:</span>
+    <a href="?collection=under-50k" class="sc-pill {% if selected.collection == 'under-50k' %}active{% endif %}">Start a Business Under ₦50,000</a>
+    <a href="?collection=solar-careers" class="sc-pill {% if selected.collection == 'solar-careers' %}active{% endif %}">Clean Energy & Solar Careers</a>
+    <a href="?collection=new-operator" class="sc-pill {% if selected.collection == 'new-operator' %}active{% endif %}">New Machine & Plant Operator Tracks</a>
+  </div>
+
+  <!-- Step 2 & 3: Decision Filters (Language First) + Synonym Search -->
+  <form method="get" class="sc-filter-box">
+    {% if selected.pillar %}<input type="hidden" name="pillar" value="{{ selected.pillar }}">{% endif %}
+    <div class="sc-filter-grid">
+      <div>
+        <label><small><strong>1. Language (7 Active)</strong></small></label>
+        <select name="lang_filter" class="sc-input">
+          <option value="">All 7 Languages</option>
+          {% for code, name in language_options %}
+            <option value="{{ code }}" {% if selected.lang_filter == code %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label><small><strong>2. Build / Sponsor Status</strong></small></label>
+        <select name="status" class="sc-input">
+          <option value="">All Statuses</option>
+          <option value="live" {% if selected.status == 'live' %}selected{% endif %}>Live & Enrolling</option>
+          <option value="priority_build" {% if selected.status == 'priority_build' %}selected{% endif %}>Priority Build (Phase 1)</option>
+          <option value="seeking_sponsor" {% if selected.status == 'seeking_sponsor' %}selected{% endif %}>Seeking Sponsor</option>
+        </select>
+      </div>
+      <div>
+        <label><small><strong>3. Startup Tools Needed</strong></small></label>
+        <select name="tool_cost" class="sc-input">
+          <option value="">Any Tool Cost</option>
+          <option value="low" {% if selected.tool_cost == 'low' %}selected{% endif %}>Low (Under ₦50,000)</option>
+          <option value="medium" {% if selected.tool_cost == 'medium' %}selected{% endif %}>Medium (₦50k–₦250k)</option>
+          <option value="high" {% if selected.tool_cost == 'high' %}selected{% endif %}>Industrial / Hub Kit</option>
+        </select>
+      </div>
+      <div>
+        <label><small><strong>4. Access & Data</strong></small></label>
+        <select name="pricing" class="sc-input">
+          <option value="">Free Theory + Paid Practical</option>
+          <option value="free" {% if selected.pricing == 'free' %}selected{% endif %}>Free Tier 1 Available</option>
+        </select>
+      </div>
+      <div>
+        <label><small><strong>5. Search Trade or Local Term</strong></small></label>
+        <input type="text" name="q" value="{{ selected.q }}" class="sc-input" placeholder="e.g. generator mechanic, phone repair">
+      </div>
+    </div>
+    <div style="margin-top:0.85rem; display:flex; gap:0.6rem; align-items:center;">
+      <button type="submit" class="sc-btn sc-btn-dark">Apply Filters ({{ total_filtered }})</button>
+      <a href="{% url 'partnerships:roadmap' %}" style="font-size:0.86rem;">Reset</a>
+    </div>
+  </form>
+
+  <!-- Course Cards (12 per page) -->
+  <div class="sc-course-grid">
+    {% for course in page_obj %}
+    <div class="sc-card">
+      <div>
+        <div>
+          {% if course.development_status == 'live' %}
+            <span class="sc-tag sc-tag-live">Live</span>
+          {% elif course.development_status == 'priority_build' %}
+            <span class="sc-tag sc-tag-prio">Priority Phase 1</span>
+          {% else %}
+            <span class="sc-tag sc-tag-seek">Seeking Sponsor</span>
+          {% endif %}
+          <span class="sc-tag" style="background:#f1f5f9; color:#334155;">{{ course.get_pillar_display }}</span>
+        </div>
+        <h3 style="margin:0.4rem 0; font-size:1.12rem;">{{ course.title }}</h3>
+        <p style="font-size:0.9rem; color:#475569;">{{ course.summary }}</p>
+        <p style="font-size:0.84rem; margin:0.5rem 0;">
+          <strong>Outcome:</strong> {{ course.trade_outcome }}<br>
+          <strong>Duration:</strong> {{ course.duration_hours }} Hours • <strong>Tools:</strong> {{ course.startup_capital_estimate }}<br>
+          <strong>Sponsor Budget:</strong> ₦{{ course.sponsorship_budget_ngn }} (${{ course.sponsorship_budget_usd }})
+        </p>
+      </div>
+      <div style="display:flex; gap:0.5rem; margin-top:0.85rem;">
+        <a href="{% url 'partnerships:course_prospectus' course.slug %}" class="sc-btn sc-btn-dark" style="flex:1;">Specs & Safety</a>
+        <a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" class="sc-btn sc-btn-green" style="flex:1;">Sponsor Track</a>
+      </div>
+    </div>
+    {% empty %}
+      <p>No tracks matched your current filter combination.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Pagination -->
+  {% if page_obj.has_other_pages %}
+  <div style="margin-top:2rem; display:flex; gap:0.75rem; justify-content:center; align-items:center;">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}&pillar={{ selected.pillar }}&q={{ selected.q }}" class="sc-pill">← Previous</a>
+    {% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}&pillar={{ selected.pillar }}&q={{ selected.q }}" class="sc-pill">Next →</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+<!-- C:\hosting\skillscontinua_hosting\templates\partnerships\course_prospectus.html -->
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div style="max-width:980px; margin:0 auto; padding:2rem 1rem 4rem; font-family:system-ui,-apple-system,sans-serif;">
+  <p><a href="{% url 'partnerships:roadmap' %}">← Back to 318-Course Master Catalog</a></p>
+  <span style="background:#fef3c7; color:#92400e; padding:0.25rem 0.65rem; border-radius:999px; font-weight:700; font-size:0.82rem;">
+    {{ course.get_development_status_display }} • {{ course.get_pillar_display }} / {{ course.sub_category }}
+  </span>
+  <h1 style="margin:0.65rem 0;">{{ course.title }}</h1>
+  <p style="font-size:1.05rem; color:#334155;">{{ course.summary }}</p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.25rem; margin:1.5rem 0;">
+    <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1.25rem; background:#fff;">
+      <h3>Course & Credential Specs</h3>
+      <p><strong>Career / Enterprise Outcome:</strong> {{ course.trade_outcome }}</p>
+      <p><strong>Structure:</strong> {{ course.tier_scope }}</p>
+      <p><strong>Duration:</strong> {{ course.duration_hours }} Practical Hours</p>
+      <p><strong>OEM Manual Reference:</strong> {{ course.oem_manual_reference|default:"Standard Industry Curriculum" }}</p>
+      <p><strong>Native-Speaker Reviewed Languages:</strong> {{ course.native_reviewed_languages|join:", "|upper }}</p>
+      {% if course.linked_trade_course %}
+        <a href="{% url 'vocational:course_detail' course.linked_trade_course.slug %}" style="display:inline-block; margin-top:0.5rem; padding:0.6rem 1rem; background:#0b1f3a; color:#fff; border-radius:8px; text-decoration:none; font-weight:600;">Start Free Tier 1 Lessons →</a>
+      {% endif %}
+    </div>
+
+    <div style="border:1px solid #10b981; border-radius:12px; padding:1.25rem; background:#f0fdf4;">
+      <h3>1-Page Track Sponsorship Budget</h3>
+      <p style="font-size:1.4rem; font-weight:800; color:#065f46; margin:0.4rem 0;">
+        ₦{{ course.sponsorship_budget_ngn }} / ${{ course.sponsorship_budget_usd }}
+      </p>
+      <pre style="white-space:pre-wrap; font-family:inherit; font-size:0.9rem;">{{ course.sponsorship_deliverables }}</pre>
+      <a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" style="display:inline-block; margin-top:0.65rem; padding:0.65rem 1.1rem; background:#10b981; color:#062118; border-radius:8px; text-decoration:none; font-weight:700;">Sponsor This Track</a>
+    </div>
+  </div>
+
+  <!-- Mandatory Safety & Hazard Layer -->
+  <div style="border:1px solid #fecaca; background:#fef2f2; border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+    <h3 style="color:#991b1b; margin-top:0;">Mandatory Safety, PPE & Lockout/Tagout Layer</h3>
+    <p>{{ course.safety_framework_summary }}</p>
+    <p><strong>Safety Co-Review Status:</strong> {{ course.safety_endorsed_by.name|default:"Open for Safety Body / Red Cross / Insurer Co-Review" }}</p>
+  </div>
+
+  <!-- Sponsorable Recommended Equipment & Tools Slots -->
+  <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1.25rem; background:#fff;">
+    <h3>Recommended Tools, Diagnostic Gear & Sponsorable Product Slots</h3>
+    {% if equipment_slots %}
+      <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
+        <thead>
+          <tr style="background:#f8fafc; text-align:left;">
+            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">Equipment / Tool</th>
+            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">Specification</th>
+            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">Est. Cost</th>
+            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">Brand / Sponsor Slot</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for slot in equipment_slots %}
+          <tr>
+            <td style="padding:0.65rem; border-bottom:1px solid #e2e8f0;"><strong>{{ slot.equipment_name }}</strong></td>
+            <td style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">{{ slot.technical_spec }}</td>
+            <td style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">{{ slot.estimated_price_display }}</td>
+            <td style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">
+              {{ slot.sponsor_brand.name|default:"Available Brand Slot" }}
+              {% if slot.partner_outlet_url %} — <a href="{{ slot.partner_outlet_url }}" target="_blank" rel="noopener">Distributor Link</a>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>Equipment slots for this track are open for OEM and regional distributor sponsorship.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
