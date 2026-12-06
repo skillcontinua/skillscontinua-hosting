@@ -76,7 +76,7 @@ def partners_hub_view(request):
         "metrics": {
             "addressable_population": "3B+",
             "target_regions_count": 5,
-            "total_target_courses": 318,
+            "total_target_courses": RoadmapCourse.objects.count() or 318,
             "languages_count": 7,
             "sponsored_seats": DonorCohortVoucher.objects.aggregate(
                 total=Sum("seats_funded")
