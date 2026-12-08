@@ -7,6 +7,17 @@ from django.utils import translation
 
 register = template.Library()
 
+SUPPORTED_PARTNER_LANGS = [
+    ("en", "English"),
+    ("fr", "Français"),
+    ("es", "Español"),
+    ("pt", "Português"),
+    ("sw", "Kiswahili"),
+    ("ar", "العربية"),
+    ("ig", "Igbo"),
+]
+VALID_LANG_CODES = {code for code, _ in SUPPORTED_PARTNER_LANGS}
+
 _CACHE = None
 _DATA_FILE = Path(__file__).resolve().parents[1] / "data" / "offline_translations.json"
 
@@ -24,11 +35,31 @@ def _get_translations() -> dict:
     return _CACHE
 
 
+def resolve_active_lang(request) -> str:
+    requested = (request.GET.get("lang") or "").split("-")[0].lower().strip()
+    if requested in VALID_LANG_CODES:
+        request.session["partnerships_lang"] = requested
+        request.session["_language"] = requested
+        return requested
+
+    for candidate in (
+        request.session.get("partnerships_lang"),
+        request.session.get("_language"),
+        request.COOKIES.get("django_language"),
+        translation.get_language(),
+    ):
+        if candidate:
+            code = str(candidate).split("-")[0].lower().strip()
+            if code in VALID_LANG_CODES:
+                return code
+    return "en"
+
+
 def translate_text(text: str, lang_code: str | None = None) -> str:
     if not text:
         return ""
     raw_lang = lang_code or translation.get_language() or "en"
-    lang = raw_lang.split("-")[0].lower().strip()
+    lang = str(raw_lang).split("-")[0].lower().strip()
     if lang == "en":
         return text
     catalog = _get_translations()

@@ -17,9 +17,14 @@ from .models import (
     RoadmapCourse,
     TrainingHub,
 )
+from .templatetags.partnership_i18n import (
+    SUPPORTED_PARTNER_LANGS,
+    resolve_active_lang,
+)
 
 
 def partners_hub_view(request):
+    active_lang = resolve_active_lang(request)
     selected_course_slug = request.GET.get("sponsor_course", "").strip()
     selected_course = None
     if selected_course_slug:
@@ -62,6 +67,8 @@ def partners_hub_view(request):
     )
 
     context = {
+        "active_lang": active_lang,
+        "partner_langs": SUPPORTED_PARTNER_LANGS,
         "partners": PartnerOrganization.objects.filter(is_verified_active=True)[:12],
         "training_hubs": TrainingHub.objects.filter(is_active=True),
         "priority_courses": RoadmapCourse.objects.filter(
@@ -90,6 +97,7 @@ def partners_hub_view(request):
 
 
 def roadmap_catalog_view(request):
+    active_lang = resolve_active_lang(request)
     qs = RoadmapCourse.objects.select_related(
         "lead_sponsor", "safety_endorsed_by", "linked_trade_course"
     )
@@ -149,6 +157,8 @@ def roadmap_catalog_view(request):
     )
 
     context = {
+        "active_lang": active_lang,
+        "partner_langs": SUPPORTED_PARTNER_LANGS,
         "page_obj": page_obj,
         "total_filtered": len(items),
         "pillar_choices": RoadmapCourse.PILLAR_CHOICES,
@@ -179,6 +189,7 @@ def roadmap_catalog_view(request):
 
 
 def course_prospectus_view(request, slug):
+    active_lang = resolve_active_lang(request)
     course = get_object_or_404(
         RoadmapCourse.objects.select_related(
             "lead_sponsor",
@@ -189,6 +200,8 @@ def course_prospectus_view(request, slug):
         slug=slug,
     )
     context = {
+        "active_lang": active_lang,
+        "partner_langs": SUPPORTED_PARTNER_LANGS,
         "course": course,
         "blueprint": getattr(course, "blueprint", None),
         "equipment_slots": course.equipment_slots.all(),
@@ -198,6 +211,7 @@ def course_prospectus_view(request, slug):
 
 @login_required
 def redeem_voucher_view(request):
+    active_lang = resolve_active_lang(request)
     trade_courses = TradeCourse.objects.all().order_by("title")
     if request.method == "POST":
         code = request.POST.get("voucher_code", "").strip().upper()
@@ -237,5 +251,9 @@ def redeem_voucher_view(request):
     return render(
         request,
         "partnerships/redeem_voucher.html",
-        {"trade_courses": trade_courses},
+        {
+            "active_lang": active_lang,
+            "partner_langs": SUPPORTED_PARTNER_LANGS,
+            "trade_courses": trade_courses,
+        },
     )

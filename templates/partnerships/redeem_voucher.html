@@ -1,12 +1,16 @@
 <!-- C:\hosting\skillscontinua_hosting\templates\partnerships\redeem_voucher.html -->
 {% extends "base.html" %}
-{% load i18n partnership_i18n %}
-{% get_current_language as LANGUAGE_CODE %}
+{% load partnership_i18n %}
 
 {% block content %}
-<div style="max-width:620px; margin:2.5rem auto; padding:1.75rem; background:#fff; border:1px solid #e2e8f0; border-radius:14px; font-family:system-ui, sans-serif;" dir="{% if LANGUAGE_CODE|slice:':2' == 'ar' %}rtl{% else %}ltr{% endif %}">
-  <p><a href="{% url 'partnerships:hub' %}">&larr; {% ptrans "Back to Partners & Sponsors Hub" %}</a></p>
-  <h1>{% ptrans "Redeem Donor Cohort Scholarship Voucher" %}</h1>
+<div style="max-width:620px; margin:2rem auto; padding:1.75rem; background:#fff; border:1px solid #e2e8f0; border-radius:14px; font-family:system-ui, sans-serif;" dir="{% if active_lang == 'ar' %}rtl{% else %}ltr{% endif %}">
+  <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1rem;">
+    {% for code, name in partner_langs %}
+      <a href="?lang={{ code }}" style="padding:0.25rem 0.6rem; border-radius:999px; font-size:0.8rem; font-weight:600; text-decoration:none; border:1px solid #cbd5e1; {% if active_lang == code %}background:#0b1f3a; color:#fff;{% else %}background:#fff; color:#0f172a;{% endif %}">{{ name }}</a>
+    {% endfor %}
+  </div>
+  <p><a href="{% url 'partnerships:hub' %}">&larr; {% ptrans "Back to Partners & Sponsors Hub" active_lang %}</a></p>
+  <h1>{% ptrans "Redeem Donor Cohort Scholarship Voucher" active_lang %}</h1>
   <p style="color:#475569;">Enter your institutional donor grant code (e.g., <code>GLOBAL100</code>) and select your target trade course to activate your sponsored seat.</p>
   <form method="post">
     {% csrf_token %}
@@ -24,7 +28,7 @@
       </select>
     </div>
     <button type="submit" style="background:#10b981; color:#062118; font-weight:700; padding:0.75rem 1.25rem; border:none; border-radius:8px; cursor:pointer;">
-      {% ptrans "Activate Scholarship Seat" %}
+      {% ptrans "Activate Scholarship Seat" active_lang %}
     </button>
   </form>
 </div>

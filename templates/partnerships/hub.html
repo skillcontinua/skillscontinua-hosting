@@ -1,11 +1,13 @@
 <!-- C:\hosting\skillscontinua_hosting\templates\partnerships\hub.html -->
 {% extends "base.html" %}
-{% load i18n partnership_i18n %}
-{% get_current_language as LANGUAGE_CODE %}
+{% load partnership_i18n %}
 
 {% block content %}
 <style>
-  .sc-partner-wrap { max-width: 1180px; margin: 0 auto; padding: 2rem 1rem 4rem; font-family: system-ui, -apple-system, sans-serif; }
+  .sc-partner-wrap { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1rem 4rem; font-family: system-ui, -apple-system, sans-serif; }
+  .sc-lang-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 1rem; padding: 0.6rem 0.85rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
+  .sc-lang-chip { padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; text-decoration: none; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; }
+  .sc-lang-chip.active { background: #0b1f3a; color: #fff; border-color: #0b1f3a; }
   .sc-hero { background: linear-gradient(135deg, #0b1f3a 0%, #123b2d 100%); color: #fff; border-radius: 16px; padding: 2.5rem 2rem; margin-bottom: 2rem; }
   .sc-hero h1 { font-size: 2rem; margin-bottom: 0.75rem; line-height: 1.25; }
   .sc-hero p { font-size: 1.05rem; opacity: 0.94; max-width: 860px; }
@@ -35,113 +37,117 @@
   .sc-input { width: 100%; padding: 0.65rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
 </style>
 
-<div class="sc-partner-wrap" dir="{% if LANGUAGE_CODE|slice:':2' == 'ar' %}rtl{% else %}ltr{% endif %}">
+<div class="sc-partner-wrap" dir="{% if active_lang == 'ar' %}rtl{% else %}ltr{% endif %}">
+  <div class="sc-lang-bar">
+    <strong style="font-size:0.84rem; color:#334155;">{% ptrans "Language" active_lang %}:</strong>
+    {% for code, name in partner_langs %}
+      <a href="?lang={{ code }}" class="sc-lang-chip {% if active_lang == code %}active{% endif %}">{{ name }}</a>
+    {% endfor %}
+  </div>
+
   <div class="sc-hero">
-    <span class="sc-badge sc-badge-live">{% ptrans "Global Technical Workforce Infrastructure • 7+ Languages • QR-Verified Credentials" %}</span>
-    <h1>{% ptrans "International OEM Sponsorships, Donor Cohorts & Multi-Regional Workforce Hubs" %}</h1>
+    <span class="sc-badge sc-badge-live">{% ptrans "Global Technical Workforce Infrastructure • 7+ Languages • QR-Verified Credentials" active_lang %}</span>
+    <h1>{% ptrans "International OEM Sponsorships, Donor Cohorts & Multi-Regional Workforce Hubs" active_lang %}</h1>
     <p>
-      {% ptrans "Built to serve an addressable population of over 3 billion people across emerging economies, SkillsContinua trains and certifies equipment operators, maintenance technicians, clean-energy installers, and agro-entrepreneurs. Partner with us globally to eliminate warranty failures, equip regional training hubs, co-review safety standards, or sponsor multi-country cohorts." %}
+      {% ptrans "Built to serve an addressable population of over 3 billion people across emerging economies, SkillsContinua trains and certifies equipment operators, maintenance technicians, clean-energy installers, and agro-entrepreneurs. Partner with us globally to eliminate warranty failures, equip regional training hubs, co-review safety standards, or sponsor multi-country cohorts." active_lang %}
     </p>
     <div class="sc-region-strip">
-      <span class="sc-region-pill">🌍 {% ptrans "Africa" %}</span>
-      <span class="sc-region-pill">🌎 {% ptrans "Latin America" %}</span>
-      <span class="sc-region-pill">🕌 {% ptrans "Middle East (MENA)" %}</span>
-      <span class="sc-region-pill">🌏 {% ptrans "Asia" %}</span>
-      <span class="sc-region-pill">🌊 {% ptrans "Oceania" %}</span>
+      <span class="sc-region-pill">🌍 {% ptrans "Africa" active_lang %}</span>
+      <span class="sc-region-pill">🌎 {% ptrans "Latin America" active_lang %}</span>
+      <span class="sc-region-pill">🕌 {% ptrans "Middle East (MENA)" active_lang %}</span>
+      <span class="sc-region-pill">🌏 {% ptrans "Asia" active_lang %}</span>
+      <span class="sc-region-pill">🌊 {% ptrans "Oceania" active_lang %}</span>
     </div>
     <div class="sc-cta-row">
-      <a href="#partner-inquiry" class="sc-btn sc-btn-primary">{% ptrans "Initiate Global Partnership" %}</a>
-      <a href="{% url 'partnerships:roadmap' %}" class="sc-btn sc-btn-outline">{% ptrans "Explore 318-Course Roadmap & Budgets" %}</a>
-      <a href="{% url 'partnerships:redeem_voucher' %}" class="sc-btn sc-btn-outline">{% ptrans "Redeem Donor Cohort Voucher" %}</a>
+      <a href="#partner-inquiry" class="sc-btn sc-btn-primary">{% ptrans "Initiate Global Partnership" active_lang %}</a>
+      <a href="{% url 'partnerships:roadmap' %}" class="sc-btn sc-btn-outline">{% ptrans "Explore 318-Course Roadmap & Budgets" active_lang %}</a>
+      <a href="{% url 'partnerships:redeem_voucher' %}" class="sc-btn sc-btn-outline">{% ptrans "Redeem Donor Cohort Voucher" active_lang %}</a>
     </div>
   </div>
 
-  <!-- Global Reach & Telemetry Counters -->
   <div class="sc-kpi-grid">
     <div class="sc-kpi">
       <div class="sc-kpi-num">{{ metrics.addressable_population }}</div>
-      <div class="sc-kpi-lbl">{% ptrans "Addressable Emerging-Market Population" %}</div>
+      <div class="sc-kpi-lbl">{% ptrans "Addressable Emerging-Market Population" active_lang %}</div>
     </div>
     <div class="sc-kpi">
       <div class="sc-kpi-num">{{ metrics.target_regions_count }}</div>
-      <div class="sc-kpi-lbl">{% ptrans "Target Global Regions (Africa, LATAM, MENA, Asia, Oceania)" %}</div>
+      <div class="sc-kpi-lbl">{% ptrans "Target Global Regions (Africa, LATAM, MENA, Asia, Oceania)" active_lang %}</div>
     </div>
     <div class="sc-kpi">
       <div class="sc-kpi-num">{{ metrics.total_target_courses }}</div>
-      <div class="sc-kpi-lbl">{% ptrans "Phased Master Courses Across 5 Pillars" %}</div>
+      <div class="sc-kpi-lbl">{% ptrans "Phased Master Courses Across 5 Pillars" active_lang %}</div>
     </div>
     <div class="sc-kpi">
       <div class="sc-kpi-num">{{ metrics.languages_count }}+</div>
-      <div class="sc-kpi-lbl">{% ptrans "Active Languages (EN, FR, ES, PT, SW, AR, IG + Expansion)" %}</div>
+      <div class="sc-kpi-lbl">{% ptrans "Active Languages (EN, FR, ES, PT, SW, AR, IG + Expansion)" active_lang %}</div>
     </div>
     <div class="sc-kpi">
       <div class="sc-kpi-num">{{ metrics.sponsored_seats }}</div>
-      <div class="sc-kpi-lbl">{% ptrans "Donor-Funded Scholarship Seats" %}</div>
+      <div class="sc-kpi-lbl">{% ptrans "Donor-Funded Scholarship Seats" active_lang %}</div>
     </div>
   </div>
 
-  <!-- 1. International Partner Value Matrix -->
   <div class="sc-section">
-    <h2>{% ptrans "1. How Global Manufacturers, Marketers, Donors & Safety Bodies Partner With Us" %}</h2>
+    <h2>{% ptrans "1. How Global Manufacturers, Marketers, Donors & Safety Bodies Partner With Us" active_lang %}</h2>
     <div class="sc-table-wrap">
       <table class="sc-table">
         <thead>
           <tr>
-            <th>{% ptrans "Institutional Partner" %}</th>
-            <th>{% ptrans "Core Market Bottleneck" %}</th>
-            <th>{% ptrans "What SkillsContinua Delivers" %}</th>
-            <th>{% ptrans "Global Co-Investment & Funding Model" %}</th>
+            <th>{% ptrans "Institutional Partner" active_lang %}</th>
+            <th>{% ptrans "Core Market Bottleneck" active_lang %}</th>
+            <th>{% ptrans "What SkillsContinua Delivers" active_lang %}</th>
+            <th>{% ptrans "Global Co-Investment & Funding Model" active_lang %}</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>{% ptrans "Equipment & Machinery Makers (OEMs)" %}</strong></td>
-            <td>{% ptrans "Equipment misuse, costly warranty claims, and shortage of certified field service crews across emerging markets." %}</td>
-            <td>{% ptrans "Co-branded operator & maintenance courses built from official OEM manuals + verified technicians." %}</td>
-            <td>{% ptrans "Single-track sponsorship ($800–$3,600 / ₦1.2M–₦5.5M) + donated hub demo units." %}</td>
+            <td><strong>{% ptrans "Equipment & Machinery Makers (OEMs)" active_lang %}</strong></td>
+            <td>{% ptrans "Equipment misuse, costly warranty claims, and shortage of certified field service crews across emerging markets." active_lang %}</td>
+            <td>{% ptrans "Co-branded operator & maintenance courses built from official OEM manuals + verified technicians." active_lang %}</td>
+            <td>{% ptrans "Single-track sponsorship ($800–$3,600 / ₦1.2M–₦5.5M) + donated hub demo units." active_lang %}</td>
           </tr>
           <tr>
-            <td><strong>{% ptrans "Marketers, Importers & Regional Distributors" %}</strong></td>
-            <td>{% ptrans "Customers struggle to install or service purchased solar, CCTV, electronics, or agro equipment." %}</td>
-            <td>{% ptrans "In-lesson Recommended Product slots, graduate starter toolkits & authorized dealer referrals." %}</td>
-            <td>{% ptrans "Equipment slot sponsorship, starter-kit bundles & regional product demos." %}</td>
+            <td><strong>{% ptrans "Marketers, Importers & Regional Distributors" active_lang %}</strong></td>
+            <td>{% ptrans "Customers struggle to install or service purchased solar, CCTV, electronics, or agro equipment." active_lang %}</td>
+            <td>{% ptrans "In-lesson Recommended Product slots, graduate starter toolkits & authorized dealer referrals." active_lang %}</td>
+            <td>{% ptrans "Equipment slot sponsorship, starter-kit bundles & regional product demos." active_lang %}</td>
           </tr>
           <tr>
-            <td><strong>{% ptrans "International Donors, Foundations & TVET Agencies" %}</strong></td>
-            <td>{% ptrans "Need auditable youth employment, clean-energy transition, and food-security impact across regions." %}</td>
-            <td>{% ptrans "Multi-country cohort vouchers + live completion, practical assessment & QR credential telemetry." %}</td>
-            <td>{% ptrans "100–5,000 learner cohort grants & new regional language localizations." %}</td>
+            <td><strong>{% ptrans "International Donors, Foundations & TVET Agencies" active_lang %}</strong></td>
+            <td>{% ptrans "Need auditable youth employment, clean-energy transition, and food-security impact across regions." active_lang %}</td>
+            <td>{% ptrans "Multi-country cohort vouchers + live completion, practical assessment & QR credential telemetry." active_lang %}</td>
+            <td>{% ptrans "100–5,000 learner cohort grants & new regional language localizations." active_lang %}</td>
           </tr>
           <tr>
-            <td><strong>{% ptrans "Safety, Health & Hazard Regulators" %}</strong></td>
-            <td>{% ptrans "Industrial, electrical, marine, and agricultural accidents due to weak PPE and lockout compliance." %}</td>
-            <td>{% ptrans "Mandatory Hazards, PPE, First Aid & Lockout/Tagout (LOTO) module embedded in every technical track." %}</td>
-            <td>{% ptrans "Safety co-review endorsement & compliance grants (Red Cross, insurers, standards bodies)." %}</td>
+            <td><strong>{% ptrans "Safety, Health & Hazard Regulators" active_lang %}</strong></td>
+            <td>{% ptrans "Industrial, electrical, marine, and agricultural accidents due to weak PPE and lockout compliance." active_lang %}</td>
+            <td>{% ptrans "Mandatory Hazards, PPE, First Aid & Lockout/Tagout (LOTO) module embedded in every technical track." active_lang %}</td>
+            <td>{% ptrans "Safety co-review endorsement & compliance grants (Red Cross, insurers, standards bodies)." active_lang %}</td>
           </tr>
           <tr>
-            <td><strong>{% ptrans "Multinational Employers & Fleet Operators" %}</strong></td>
-            <td>{% ptrans "Unverified technical resumes and expensive plant, vehicle, or infrastructure downtime." %}</td>
-            <td>{% ptrans "Instant QR credential verification (SC-CERT / SC-TRN) + regional technician talent pool." %}</td>
-            <td>{% ptrans "Custom fleet/plant SOP modules & verified technician recruitment access." %}</td>
+            <td><strong>{% ptrans "Multinational Employers & Fleet Operators" active_lang %}</strong></td>
+            <td>{% ptrans "Unverified technical resumes and expensive plant, vehicle, or infrastructure downtime." active_lang %}</td>
+            <td>{% ptrans "Instant QR credential verification (SC-CERT / SC-TRN) + regional technician talent pool." active_lang %}</td>
+            <td>{% ptrans "Custom fleet/plant SOP modules & verified technician recruitment access." active_lang %}</td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <!-- 2. Three-Tier Competency Model & Multi-Regional Hub Network -->
   <div class="sc-section">
-    <h2>{% ptrans "2. Three-Tier Competency Architecture & Multi-Regional Hub Network" %}</h2>
+    <h2>{% ptrans "2. Three-Tier Competency Architecture & Multi-Regional Hub Network" active_lang %}</h2>
     <div class="sc-grid-2">
       <div class="sc-card">
-        <h3>{% ptrans "Scalable Tier 1 → Tier 2 → Tier 3 Model" %}</h3>
+        <h3>{% ptrans "Scalable Tier 1 → Tier 2 → Tier 3 Model" active_lang %}</h3>
         <p><strong>Tier 1:</strong> Low-bandwidth lessons, technical diagrams, glossaries, and safety protocols in 7+ international languages.</p>
         <p><strong>Tier 2:</strong> Hands-on bench testing at accredited workshops, polytechnics, and trade centers—funded by learners or donor vouchers.</p>
         <p><strong>Tier 3:</strong> Cryptographically QR-verifiable Certificate &amp; Competency Transcript.</p>
       </div>
       <div class="sc-card">
-        <span class="sc-badge sc-badge-live">{% ptrans "Multi-Continental Hub Replication" %}</span>
-        <h3>{% ptrans "Anchor Hub & Global Regional Expansion Nodes" %}</h3>
+        <span class="sc-badge sc-badge-live">{% ptrans "Multi-Continental Hub Replication" active_lang %}</span>
+        <h3>{% ptrans "Anchor Hub & Global Regional Expansion Nodes" active_lang %}</h3>
         {% for hub in training_hubs %}
           <p style="margin-bottom:0.75rem;">
             <strong>{{ hub.name }}</strong> ({{ hub.city }} — {{ hub.state_or_region }})<br>
@@ -152,20 +158,18 @@
     </div>
   </div>
 
-  <!-- 3. Mandatory Safety & Hazard Framework -->
   <div class="sc-section">
-    <h2>{% ptrans "3. International Safety, PPE & Regulatory Compliance Layer" %}</h2>
+    <h2>{% ptrans "3. International Safety, PPE & Regulatory Compliance Layer" active_lang %}</h2>
     <div class="sc-card">
-      <span class="sc-badge sc-badge-safety">{% ptrans "Mandatory Across All Technical Tracks" %}</span>
+      <span class="sc-badge sc-badge-safety">{% ptrans "Mandatory Across All Technical Tracks" active_lang %}</span>
       <p style="margin-top:0.65rem;">
         Every technical course enforces a mandatory safety module covering <strong>Workplace Hazard Identification, International PPE Standards, Electrical/Mechanical Lockout-Tagout (LOTO), and Emergency First Aid</strong>. Heavy plant, marine, aeronautics, high-voltage, and mini-hydro tracks require formal OEM or regulatory review prior to issuing competence credentials.
       </p>
     </div>
   </div>
 
-  <!-- 4. One-Page Course Sponsorships -->
   <div class="sc-section">
-    <h2>{% ptrans "4. One-Page Course Sponsorships (Global Pipeline Tracks)" %}</h2>
+    <h2>{% ptrans "4. One-Page Course Sponsorships (Global Pipeline Tracks)" active_lang %}</h2>
     <div class="sc-grid-2">
       {% for c in seeking_sponsor_courses %}
       <div class="sc-card">
@@ -173,16 +177,15 @@
         <h3 style="margin-top:0.5rem;">{{ c.title }}</h3>
         <p>{{ c.summary }}</p>
         <p><strong>Budget:</strong> ${{ c.sponsorship_budget_usd }} USD (₦{{ c.sponsorship_budget_ngn }})</p>
-        <a href="{% url 'partnerships:course_prospectus' c.slug %}" class="sc-btn sc-btn-primary">{% ptrans "View Prospectus & Sponsor" %}</a>
+        <a href="{% url 'partnerships:course_prospectus' c.slug %}" class="sc-btn sc-btn-primary">{% ptrans "View Prospectus & Sponsor" active_lang %}</a>
       </div>
       {% endfor %}
     </div>
-    <p style="margin-top:1rem;"><a href="{% url 'partnerships:roadmap' %}"><strong>{% ptrans "Browse all 318-course tracks, language filters & budgets →" %}</strong></a></p>
+    <p style="margin-top:1rem;"><a href="{% url 'partnerships:roadmap' %}"><strong>{% ptrans "Browse all 318-course tracks, language filters & budgets →" active_lang %}</strong></a></p>
   </div>
 
-  <!-- 5. Direct Institutional Inquiry Form -->
   <div class="sc-section" id="partner-inquiry">
-    <h2>{% ptrans "5. Initiate an International Partnership, Equipment Sponsorship, or Donor Grant" %}</h2>
+    <h2>{% ptrans "5. Initiate an International Partnership, Equipment Sponsorship, or Donor Grant" active_lang %}</h2>
     <form method="post" class="sc-card">
       {% csrf_token %}
       <div class="sc-form-grid">
@@ -244,7 +247,7 @@
         <label><strong>Partnership Goals &amp; Target Regions (Africa, Latin America, Middle East, Asia, Oceania) *</strong></label>
         <textarea name="message" rows="4" class="sc-input" required></textarea>
       </div>
-      <button type="submit" class="sc-btn sc-btn-primary" style="margin-top:1rem;">{% ptrans "Submit International Proposal" %}</button>
+      <button type="submit" class="sc-btn sc-btn-primary" style="margin-top:1rem;">{% ptrans "Submit International Proposal" active_lang %}</button>
     </form>
   </div>
 </div>

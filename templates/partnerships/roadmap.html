@@ -1,11 +1,13 @@
 <!-- C:\hosting\skillscontinua_hosting\templates\partnerships\roadmap.html -->
 {% extends "base.html" %}
-{% load i18n partnership_i18n %}
-{% get_current_language as LANGUAGE_CODE %}
+{% load partnership_i18n %}
 
 {% block content %}
 <style>
-  .sc-rm-wrap { max-width: 1180px; margin: 0 auto; padding: 2rem 1rem 4rem; font-family: system-ui, -apple-system, sans-serif; }
+  .sc-rm-wrap { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1rem 4rem; font-family: system-ui, -apple-system, sans-serif; }
+  .sc-lang-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 1rem; padding: 0.6rem 0.85rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
+  .sc-lang-chip { padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; text-decoration: none; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; }
+  .sc-lang-chip.active { background: #0b1f3a; color: #fff; border-color: #0b1f3a; }
   .sc-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
   .sc-pill { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; text-decoration: none; font-size: 0.86rem; font-weight: 600; }
   .sc-pill.active { background: #0b1f3a; color: #fff; border-color: #0b1f3a; }
@@ -18,34 +20,39 @@
   .sc-btn { display: inline-block; padding: 0.55rem 0.95rem; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 0.88rem; }
 </style>
 
-<div class="sc-rm-wrap" dir="{% if LANGUAGE_CODE|slice:':2' == 'ar' %}rtl{% else %}ltr{% endif %}">
-  <p><a href="{% url 'partnerships:hub' %}">&larr; {% ptrans "Back to Partners & Sponsors Hub" %}</a></p>
-  <h1>{% ptrans "Master Phased Course Catalog & Sponsorship Budgets" %}</h1>
+<div class="sc-rm-wrap" dir="{% if active_lang == 'ar' %}rtl{% else %}ltr{% endif %}">
+  <div class="sc-lang-bar">
+    <strong style="font-size:0.84rem; color:#334155;">{% ptrans "Language" active_lang %}:</strong>
+    {% for code, name in partner_langs %}
+      <a href="?{% if selected.pillar %}pillar={{ selected.pillar }}&{% endif %}{% if selected.q %}q={{ selected.q }}&{% endif %}lang={{ code }}" class="sc-lang-chip {% if active_lang == code %}active{% endif %}">{{ name }}</a>
+    {% endfor %}
+  </div>
+
+  <p><a href="{% url 'partnerships:hub' %}">&larr; {% ptrans "Back to Partners & Sponsors Hub" active_lang %}</a></p>
+  <h1>{% ptrans "Master Phased Course Catalog & Sponsorship Budgets" active_lang %}</h1>
   <p style="color:#475569;">
     {{ total_filtered }} tracks matched across Africa, Latin America, Middle East, Asia &amp; Oceania.
   </p>
 
-  <!-- Pillar Pills -->
   <div class="sc-pills">
-    <a href="{% url 'partnerships:roadmap' %}" class="sc-pill {% if not selected.pillar %}active{% endif %}">{% ptrans "All Pillars" %}</a>
+    <a href="{% url 'partnerships:roadmap' %}" class="sc-pill {% if not selected.pillar %}active{% endif %}">{% ptrans "All Pillars" active_lang %}</a>
     {% for key, label in pillar_choices %}
       <a href="?pillar={{ key }}" class="sc-pill {% if selected.pillar == key %}active{% endif %}">
-        {{ label }} ({{ pillar_counts|default_if_none:"" }}{% for pk, pc in pillar_counts.items %}{% if pk == key %}{{ pc }}{% endif %}{% endfor %})
+        {{ label }} ({% for pk, pc in pillar_counts.items %}{% if pk == key %}{{ pc }}{% endif %}{% endfor %})
       </a>
     {% endfor %}
     <a href="?collection=under-50k" class="sc-pill {% if selected.collection == 'under-50k' %}active{% endif %}">Start a Business Under $35 (₦50,000)</a>
   </div>
 
-  <!-- Search & Multi-Variable Filter Bar -->
   <form method="get" class="sc-filter-box">
     {% if selected.pillar %}<input type="hidden" name="pillar" value="{{ selected.pillar }}">{% endif %}
     <div class="sc-filter-row">
       <div>
-        <label><strong>{% ptrans "Search Trade, Tool, or Local Term" %}</strong></label>
+        <label><strong>{% ptrans "Search Trade, Tool, or Local Term" active_lang %}</strong></label>
         <input type="text" name="q" value="{{ selected.q }}" class="sc-input" placeholder="e.g. solar, generator mechanic, phone repair">
       </div>
       <div>
-        <label><strong>{% ptrans "Language" %}</strong></label>
+        <label><strong>{% ptrans "Language" active_lang %}</strong></label>
         <select name="lang_filter" class="sc-input">
           <option value="">All 7+ Languages</option>
           {% for code, name in language_options %}
@@ -54,22 +61,21 @@
         </select>
       </div>
       <div>
-        <label><strong>{% ptrans "Startup Tool Cost" %}</strong></label>
+        <label><strong>{% ptrans "Startup Tool Cost" active_lang %}</strong></label>
         <select name="tool_cost" class="sc-input">
-          <option value="">{% ptrans "All Budget Levels" %}</option>
+          <option value="">{% ptrans "All Budget Levels" active_lang %}</option>
           <option value="low" {% if selected.tool_cost == 'low' %}selected{% endif %}>Low (Under $35 / ₦50,000)</option>
           <option value="medium" {% if selected.tool_cost == 'medium' %}selected{% endif %}>Medium ($35–$135)</option>
           <option value="high" {% if selected.tool_cost == 'high' %}selected{% endif %}>High ($200+ / Hub Demo Kit)</option>
         </select>
       </div>
       <div>
-        <button type="submit" class="sc-btn" style="background:#0b1f3a; color:#fff; border:none; cursor:pointer;">{% ptrans "Apply Filters" %}</button>
-        <a href="{% url 'partnerships:roadmap' %}" class="sc-btn" style="background:#e2e8f0; color:#0f172a;">{% ptrans "Reset" %}</a>
+        <button type="submit" class="sc-btn" style="background:#0b1f3a; color:#fff; border:none; cursor:pointer;">{% ptrans "Apply Filters" active_lang %}</button>
+        <a href="{% url 'partnerships:roadmap' %}" class="sc-btn" style="background:#e2e8f0; color:#0f172a;">{% ptrans "Reset" active_lang %}</a>
       </div>
     </div>
   </form>
 
-  <!-- Course Grid -->
   <div class="sc-course-grid">
     {% for course in page_obj %}
     <div class="sc-course-card">
@@ -91,14 +97,13 @@
         </p>
       </div>
       <div style="margin-top:0.85rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <a href="{% url 'partnerships:course_prospectus' course.slug %}" class="sc-btn" style="background:#0b1f3a; color:#fff;">{% ptrans "Specs & Safety" %}</a>
-        <a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" class="sc-btn" style="background:#10b981; color:#062118;">{% ptrans "Sponsor Track" %}</a>
+        <a href="{% url 'partnerships:course_prospectus' course.slug %}" class="sc-btn" style="background:#0b1f3a; color:#fff;">{% ptrans "Specs & Safety" active_lang %}</a>
+        <a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" class="sc-btn" style="background:#10b981; color:#062118;">{% ptrans "Sponsor Track" active_lang %}</a>
       </div>
     </div>
     {% endfor %}
   </div>
 
-  <!-- Pagination -->
   {% if page_obj.has_other_pages %}
   <div style="margin-top:2rem; display:flex; gap:0.75rem; align-items:center;">
     {% if page_obj.has_previous %}
