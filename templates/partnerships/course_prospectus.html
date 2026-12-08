@@ -1,6 +1,7 @@
 <!-- C:\hosting\skillscontinua_hosting\templates\partnerships\course_prospectus.html -->
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n partnership_i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 
 {% block content %}
 <style>
@@ -18,8 +19,8 @@
   .sc-btn { display: inline-block; padding: 0.65rem 1.1rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
 </style>
 
-<div class="sc-pros-wrap">
-  <p><a href="{% url 'partnerships:roadmap' %}">&larr; Back to 318-Course Master Catalog</a></p>
+<div class="sc-pros-wrap" dir="{% if LANGUAGE_CODE|slice:':2' == 'ar' %}rtl{% else %}ltr{% endif %}">
+  <p><a href="{% url 'partnerships:roadmap' %}">&larr; {% ptrans "Back to 318-Course Master Catalog" %}</a></p>
   <span style="background:#fef3c7; color:#92400e; padding:0.25rem 0.65rem; border-radius:999px; font-weight:700; font-size:0.82rem;">
     {{ course.get_development_status_display }} &bull; {{ course.get_pillar_display }} / {{ course.sub_category }}
   </span>
@@ -29,119 +30,111 @@
   <!-- Core Track & 1-Page Sponsorship Overview -->
   <div class="sc-top-grid">
     <div class="sc-box">
-      <h3>Course &amp; Credential Specs</h3>
-      <p><strong>Career / Enterprise Outcome:</strong> {{ course.trade_outcome }}</p>
+      <h3>{% ptrans "Course & Credential Specs" %}</h3>
+      <p><strong>Outcome:</strong> {{ course.trade_outcome }}</p>
       <p><strong>Progression:</strong> {{ course.tier_scope }}</p>
-      <p><strong>Duration:</strong> {{ course.duration_hours }} Practical Hours</p>
+      <p><strong>Duration:</strong> {{ course.duration_hours }} Hours</p>
       <p><strong>OEM Standard:</strong> {{ course.oem_manual_reference|default:"Standard Industry Curriculum" }}</p>
-      <p><strong>Native-Reviewed Languages:</strong> {{ course.native_reviewed_languages|join:", "|upper }}</p>
+      <p><strong>Languages:</strong> {{ course.native_reviewed_languages|join:", "|upper }}</p>
       {% if course.linked_trade_course %}
-        <a href="{% url 'vocational:course_detail' course.linked_trade_course.slug %}" class="sc-btn" style="background:#0b1f3a; color:#fff; margin-top:0.5rem;">Start Free Tier 1 Lessons &rarr;</a>
+        <a href="{% url 'vocational:course_detail' course.linked_trade_course.slug %}" class="sc-btn" style="background:#0b1f3a; color:#fff; margin-top:0.5rem;">{% ptrans "Start Free Tier 1 Lessons →" %}</a>
       {% endif %}
     </div>
 
     <div class="sc-box sc-box-green">
-      <h3>1-Page Global Track Sponsorship</h3>
+      <h3>{% ptrans "1-Page Global Track Sponsorship" %}</h3>
       <p style="font-size:1.4rem; font-weight:800; color:#065f46; margin:0.4rem 0;">
         ${{ course.sponsorship_budget_usd }} USD / ₦{{ course.sponsorship_budget_ngn }}
       </p>
       <pre style="white-space:pre-wrap; font-family:inherit; font-size:0.9rem;">{{ course.sponsorship_deliverables }}</pre>
-      <a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" class="sc-btn" style="background:#10b981; color:#062118; margin-top:0.65rem;">Sponsor This Track</a>
+      <a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" class="sc-btn" style="background:#10b981; color:#062118; margin-top:0.65rem;">{% ptrans "Sponsor This Track" %}</a>
     </div>
   </div>
 
   <!-- 8-Stakeholder Interactive Filter Bar -->
-  <h2 style="margin-top:2rem; margin-bottom:0.25rem;">8-Stakeholder Course Architecture</h2>
-  <p style="color:#475569; margin-top:0;">Select your department or partner role to inspect exact operational, technical, safety, and commercial specifications.</p>
+  <h2 style="margin-top:2rem; margin-bottom:0.25rem;">{% ptrans "8-Stakeholder Course Architecture" %}</h2>
+  <p style="color:#475569; margin-top:0;">{% ptrans "Select your department or partner role to inspect exact operational, technical, safety, and commercial specifications." %}</p>
 
   <div class="sc-stake-bar" id="stakeholderFilterBar">
-    <button type="button" class="sc-stake-btn active" data-group="all">All 8 Groups</button>
-    <button type="button" class="sc-stake-btn" data-group="operators">1. Operators</button>
-    <button type="button" class="sc-stake-btn" data-group="maintenance">2. Maintenance</button>
-    <button type="button" class="sc-stake-btn" data-group="safety">3. Safety Dept</button>
-    <button type="button" class="sc-stake-btn" data-group="oems">4. Manufacturers (OEMs)</button>
-    <button type="button" class="sc-stake-btn" data-group="toolmakers">5. Tool Makers</button>
-    <button type="button" class="sc-stake-btn" data-group="marketers">6. Marketers &amp; Distributors</button>
-    <button type="button" class="sc-stake-btn" data-group="trainers">7. Trainers &amp; Hubs</button>
-    <button type="button" class="sc-stake-btn" data-group="employers">8. Employers &amp; QA</button>
+    <button type="button" class="sc-stake-btn active" data-group="all">{% ptrans "All 8 Groups" %}</button>
+    <button type="button" class="sc-stake-btn" data-group="operators">{% ptrans "1. Operators" %}</button>
+    <button type="button" class="sc-stake-btn" data-group="maintenance">{% ptrans "2. Maintenance" %}</button>
+    <button type="button" class="sc-stake-btn" data-group="safety">{% ptrans "3. Safety Dept" %}</button>
+    <button type="button" class="sc-stake-btn" data-group="oems">{% ptrans "4. Manufacturers (OEMs)" %}</button>
+    <button type="button" class="sc-stake-btn" data-group="toolmakers">{% ptrans "5. Tool Makers" %}</button>
+    <button type="button" class="sc-stake-btn" data-group="marketers">{% ptrans "6. Marketers & Distributors" %}</button>
+    <button type="button" class="sc-stake-btn" data-group="trainers">{% ptrans "7. Trainers & Hubs" %}</button>
+    <button type="button" class="sc-stake-btn" data-group="employers">{% ptrans "8. Employers & QA" %}</button>
   </div>
 
   {% if blueprint %}
   <div class="sc-stake-grid" id="stakeholderCards">
-    <!-- 1. Operators -->
     <div class="sc-stake-card" data-group="operators">
-      <span class="sc-stake-tag" style="background:#dbeafe; color:#1e40af;">1. Operators</span>
-      <h3>Daily Operation &amp; Safe Limits</h3>
-      <p><strong>Daily SOP:</strong> {{ blueprint.operator_daily_sop }}</p>
-      <p><strong>Operating Limits:</strong> {{ blueprint.operator_operating_limits }}</p>
+      <span class="sc-stake-tag" style="background:#dbeafe; color:#1e40af;">{% ptrans "1. Operators" %}</span>
+      <h3>{% ptrans "Daily Operation & Safe Limits" %}</h3>
+      <p><strong>SOP:</strong> {{ blueprint.operator_daily_sop|ptrans }}</p>
+      <p><strong>Limits:</strong> {{ blueprint.operator_operating_limits|ptrans }}</p>
     </div>
 
-    <!-- 2. Maintenance -->
     <div class="sc-stake-card" data-group="maintenance">
-      <span class="sc-stake-tag" style="background:#e0e7ff; color:#3730a3;">2. Maintenance &amp; Diagnostics</span>
-      <h3>Preventive Servicing &amp; Fault Isolation</h3>
-      <p><strong>Service Schedule:</strong> {{ blueprint.maintenance_preventive_schedule }}</p>
-      <p><strong>Diagnostic Workflow:</strong> {{ blueprint.maintenance_diagnostic_workflow }}</p>
+      <span class="sc-stake-tag" style="background:#e0e7ff; color:#3730a3;">{% ptrans "2. Maintenance" %}</span>
+      <h3>{% ptrans "Preventive Servicing & Fault Isolation" %}</h3>
+      <p><strong>Schedule:</strong> {{ blueprint.maintenance_preventive_schedule|ptrans }}</p>
+      <p><strong>Diagnostics:</strong> {{ blueprint.maintenance_diagnostic_workflow|ptrans }}</p>
     </div>
 
-    <!-- 3. Safety Department -->
     <div class="sc-stake-card" data-group="safety" style="border-color:#fecaca; background:#fef2f2;">
-      <span class="sc-stake-tag" style="background:#fee2e2; color:#991b1b;">3. Safety, Health &amp; Hazards</span>
-      <h3>PPE Matrix, LOTO &amp; Emergency Protocol</h3>
-      <p><strong>Mandatory PPE:</strong> {{ blueprint.safety_ppe_matrix }}</p>
-      <p><strong>Lockout/Tagout &amp; First Aid:</strong> {{ blueprint.safety_loto_and_emergency }}</p>
-      <p><small><strong>Co-Review Body:</strong> {{ course.safety_endorsed_by.name|default:"Open for Safety Regulator / Red Cross Co-Review" }}</small></p>
+      <span class="sc-stake-tag" style="background:#fee2e2; color:#991b1b;">{% ptrans "3. Safety Dept" %}</span>
+      <h3>{% ptrans "PPE Matrix, LOTO & Emergency Protocol" %}</h3>
+      <p><strong>PPE:</strong> {{ blueprint.safety_ppe_matrix|ptrans }}</p>
+      <p><strong>LOTO &amp; First Aid:</strong> {{ blueprint.safety_loto_and_emergency|ptrans }}</p>
+      <p><small><strong>Co-Review:</strong> {{ course.safety_endorsed_by.name|default:"Safety Regulator / Red Cross Co-Review" }}</small></p>
     </div>
 
-    <!-- 4. Manufacturers (OEMs) -->
     <div class="sc-stake-card" data-group="oems">
-      <span class="sc-stake-tag" style="background:#dcfce7; color:#166534;">4. Manufacturers (OEMs)</span>
-      <h3>Official Manual Alignment &amp; Warranty Protection</h3>
-      <p><strong>Standards &amp; Manuals:</strong> {{ blueprint.oem_engineering_standards }}</p>
-      <p><strong>Warranty &amp; Co-Branding:</strong> {{ blueprint.oem_warranty_and_co_branding }}</p>
+      <span class="sc-stake-tag" style="background:#dcfce7; color:#166534;">{% ptrans "4. Manufacturers (OEMs)" %}</span>
+      <h3>{% ptrans "Official Manual Alignment & Warranty Protection" %}</h3>
+      <p><strong>Standards:</strong> {{ blueprint.oem_engineering_standards }}</p>
+      <p><strong>Warranty:</strong> {{ blueprint.oem_warranty_and_co_branding|ptrans }}</p>
     </div>
 
-    <!-- 5. Tool Makers -->
     <div class="sc-stake-card" data-group="toolmakers">
-      <span class="sc-stake-tag" style="background:#fef3c7; color:#92400e;">5. Tool Makers &amp; Calibration</span>
-      <h3>Diagnostic Instrumentation &amp; Tolerances</h3>
-      <p><strong>Required Instruments:</strong> {{ blueprint.toolmaker_instrument_specs }}</p>
-      <p><strong>Calibration &amp; Care:</strong> {{ blueprint.toolmaker_calibration_rules }}</p>
+      <span class="sc-stake-tag" style="background:#fef3c7; color:#92400e;">{% ptrans "5. Tool Makers" %}</span>
+      <h3>{% ptrans "Diagnostic Instrumentation & Tolerances" %}</h3>
+      <p><strong>Instruments:</strong> {{ blueprint.toolmaker_instrument_specs|ptrans }}</p>
+      <p><strong>Calibration:</strong> {{ blueprint.toolmaker_calibration_rules|ptrans }}</p>
     </div>
 
-    <!-- 6. Marketers & Distributors -->
     <div class="sc-stake-card" data-group="marketers">
-      <span class="sc-stake-tag" style="background:#fae8ff; color:#86198f;">6. Marketers &amp; Distributors</span>
-      <h3>Spare-Parts BOM &amp; Graduate Starter Kits</h3>
-      <p><strong>Fast-Moving Spare Parts:</strong> {{ blueprint.marketer_spare_parts_bom }}</p>
-      <p><strong>Starter Kit &amp; Channel Model:</strong> {{ blueprint.marketer_starter_kit_bundle }}</p>
+      <span class="sc-stake-tag" style="background:#fae8ff; color:#86198f;">{% ptrans "6. Marketers & Distributors" %}</span>
+      <h3>{% ptrans "Spare-Parts BOM & Graduate Starter Kits" %}</h3>
+      <p><strong>Spare Parts:</strong> {{ blueprint.marketer_spare_parts_bom|ptrans }}</p>
+      <p><strong>Starter Kit:</strong> {{ blueprint.marketer_starter_kit_bundle|ptrans }}</p>
     </div>
 
-    <!-- 7. Trainers & Physical Hubs -->
     <div class="sc-stake-card" data-group="trainers">
-      <span class="sc-stake-tag" style="background:#ccfbf1; color:#115e59;">7. Trainers &amp; Physical Hubs</span>
-      <h3>Workshop Lab Setup &amp; Tier 2 Grading Rubric</h3>
-      <p><strong>Hub Lab Requirements:</strong> {{ blueprint.trainer_hub_lab_requirements }}</p>
-      <p><strong>Practical Exam Rubric:</strong> {{ blueprint.trainer_practical_grading_rubric }}</p>
+      <span class="sc-stake-tag" style="background:#ccfbf1; color:#115e59;">{% ptrans "7. Trainers & Hubs" %}</span>
+      <h3>{% ptrans "Workshop Lab Setup & Tier 2 Grading Rubric" %}</h3>
+      <p><strong>Hub Lab:</strong> {{ blueprint.trainer_hub_lab_requirements|ptrans }}</p>
+      <p><strong>Exam Rubric:</strong> {{ blueprint.trainer_practical_grading_rubric|ptrans }}</p>
     </div>
 
-    <!-- 8. Employers & QA -->
     <div class="sc-stake-card" data-group="employers">
-      <span class="sc-stake-tag" style="background:#f1f5f9; color:#0f172a;">8. Employers &amp; Quality Assurance</span>
-      <h3>Verified Workforce KPIs &amp; QR Audit</h3>
-      <p><strong>Measured Outcomes:</strong> {{ blueprint.employer_verified_kpis }}</p>
-      <p><a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" style="font-weight:700;">Partner or Hire Verified Graduates &rarr;</a></p>
+      <span class="sc-stake-tag" style="background:#f1f5f9; color:#0f172a;">{% ptrans "8. Employers & QA" %}</span>
+      <h3>{% ptrans "Verified Workforce KPIs & QR Audit" %}</h3>
+      <p><strong>KPIs:</strong> {{ blueprint.employer_verified_kpis|ptrans }}</p>
+      <p><a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" style="font-weight:700;">{% ptrans "Initiate Global Partnership" %} &rarr;</a></p>
     </div>
   </div>
   {% endif %}
 
   <!-- Sponsorable Recommended Equipment & Tools Slots -->
   <div class="sc-box">
-    <h3>Recommended Tools, Diagnostic Gear &amp; Sponsorable Product Slots (Tool Makers &amp; Distributors)</h3>
+    <h3>{% ptrans "Recommended Tools, Diagnostic Gear & Sponsorable Product Slots (Tool Makers & Distributors)" %}</h3>
     {% if equipment_slots %}
       <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
         <thead>
-          <tr style="background:#f8fafc; text-align:left;">
+          <tr style="background:#f8fafc; text-align:start;">
             <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">Equipment / Tool</th>
             <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">Specification</th>
             <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">Est. Cost</th>

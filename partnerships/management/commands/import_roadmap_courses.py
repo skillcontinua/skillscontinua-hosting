@@ -134,7 +134,7 @@ class Command(BaseCommand):
                     updated_count += 1                    
         
         call_command("build_stakeholder_blueprints")
-
+        
         self.stdout.write(
             self.style.SUCCESS(
                 f"Roadmap import complete: {created_count} created, {updated_count} updated "
