@@ -2,13 +2,14 @@ from django.conf import settings
 from django.contrib import messages
 from django.core.mail import send_mail
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponseForbidden
 from django.core.paginator import Paginator
 from django.db.models import Count, Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 
-from assessments.models import Certificate, CompetencyTranscript
+from assessments.models import Certificate, CompetencyTranscript, UserProgress
 from commerce.models import Enrollment
 from vocational.models import TradeCourse
 
@@ -17,6 +18,7 @@ from .models import (
     PartnerInquiry,
     PartnerOrganization,
     RoadmapCourse,
+    SponsoredEquipmentSlot,
     TrainingHub,
 )
 from .templatetags.partnership_i18n import (
@@ -331,4 +333,127 @@ def redeem_voucher_view(request):
             "trade_courses": trade_courses,
         },
     )
+    return apply_lang_cookie(response, active_lang)
+
+def partner_impact_telemetry_view(request, slug):
+    active_lang = resolve_active_lang(request)
+    org = get_object_or_404(PartnerOrganization, slug=slug)
+    provided_token = (request.GET.get("token") or "").strip()
+
+    is_authorized = bool(
+        (request.user.is_authenticated and request.user.is_staff)
+        or (provided_token and provided_token == str(org.impact_access_token))
+    )
+    if not is_authorized:
+        return HttpResponseForbidden(
+            "Valid partner telemetry access token required. Contact partnerships@skillscontinua.com for your organization's dashboard link."
+        )
+
+    vouchers = list(
+        DonorCohortVoucher.objects.filter(funder=org).order_by("-created_at")
+    )
+    total_seats_funded = sum(v.seats_funded for v in vouchers)
+    total_seats_used = sum(v.seats_used for v in vouchers)
+    redemption_rate = (
+        round((total_seats_used / total_seats_funded) * 100, 1)
+        if total_seats_funded > 0
+        else 0.0
+    )
+
+    sponsored_courses = list(
+        RoadmapCourse.objects.filter(lead_sponsor=org).select_related("linked_trade_course")
+    )
+    endorsed_courses = list(
+        RoadmapCourse.objects.filter(safety_endorsed_by=org).select_related("linked_trade_course")
+    )
+    equipment_slots = list(
+        SponsoredEquipmentSlot.objects.filter(sponsor_brand=org).select_related("roadmap_course")
+    )
+
+    voucher_q = Q()
+    for v in vouchers:
+        voucher_q |= Q(payment_reference__startswith=f"GRANT-{v.code}-")
+
+    linked_trade_ids = [
+        c.linked_trade_course_id
+        for c in (sponsored_courses + endorsed_courses)
+        if c.linked_trade_course_id
+    ]
+
+    cohort_enrollments = Enrollment.objects.none()
+    if vouchers or linked_trade_ids:
+        combined_q = Q()
+        if vouchers:
+            combined_q |= voucher_q
+        if linked_trade_ids:
+            combined_q |= Q(trade_course_id__in=linked_trade_ids, status="paid")
+        cohort_enrollments = (
+            Enrollment.objects.filter(combined_q)
+            .select_related("user", "trade_course")
+            .distinct()
+        )
+
+    enrolled_user_ids = list(cohort_enrollments.values_list("user_id", flat=True).distinct())
+    enrolled_course_ids = list(
+        set(list(cohort_enrollments.values_list("trade_course_id", flat=True)) + linked_trade_ids)
+    )
+
+    progress_qs = UserProgress.objects.filter(
+        user_id__in=enrolled_user_ids,
+        trade_course_id__in=enrolled_course_ids,
+    ) if (enrolled_user_ids and enrolled_course_ids) else UserProgress.objects.none()
+
+    tier_1_completed_count = progress_qs.filter(tier_1_completed=True).count()
+    tier_2_completed_count = progress_qs.filter(tier_2_completed=True).count()
+    tier_3_completed_count = progress_qs.filter(tier_3_completed=True).count()
+
+    certificates = list(
+        Certificate.objects.filter(
+            is_revoked=False,
+            user_id__in=enrolled_user_ids,
+            trade_course_id__in=enrolled_course_ids,
+        )
+        .select_related("user", "trade_course")
+        .order_by("-issued_at")[:50]
+    ) if (enrolled_user_ids and enrolled_course_ids) else []
+
+    transcripts_count = (
+        CompetencyTranscript.objects.filter(
+            user_id__in=enrolled_user_ids,
+            trade_course_id__in=enrolled_course_ids,
+        ).count()
+        if (enrolled_user_ids and enrolled_course_ids)
+        else 0
+    )
+
+    avg_score = (
+        round(sum(c.final_score for c in certificates) / len(certificates), 1)
+        if certificates
+        else 0.0
+    )
+
+    context = {
+        "active_lang": active_lang,
+        "partner_langs": SUPPORTED_PARTNER_LANGS,
+        "org": org,
+        "vouchers": vouchers,
+        "sponsored_courses": sponsored_courses,
+        "endorsed_courses": endorsed_courses,
+        "equipment_slots": equipment_slots,
+        "certificates": certificates,
+        "telemetry": {
+            "total_seats_funded": total_seats_funded,
+            "total_seats_used": total_seats_used,
+            "redemption_rate": redemption_rate,
+            "active_learners": len(enrolled_user_ids),
+            "tier_1_completed": tier_1_completed_count,
+            "tier_2_completed": tier_2_completed_count,
+            "tier_3_completed": tier_3_completed_count,
+            "certificates_issued": len(certificates),
+            "transcripts_issued": transcripts_count,
+            "avg_score": avg_score,
+            "equipment_slots_count": len(equipment_slots),
+        },
+    }
+    response = render(request, "partnerships/impact_telemetry.html", context)
     return apply_lang_cookie(response, active_lang)

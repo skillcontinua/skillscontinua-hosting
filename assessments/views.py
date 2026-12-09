@@ -1,6 +1,7 @@
-# File path: C:\hosting\skillscontinua_hosting\assessments\views.py
 from django.contrib.auth.decorators import login_required
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
+from vocational.models import TradeCategory, TradeCourse
 from .models import Quiz, Certificate, CompetencyTranscript
 from .services import grade_quiz_submission
 
@@ -44,20 +45,57 @@ def quiz_submit_view(request, quiz_id: int):
     )
 
 
+def _filtered_verified_directory(request):
+    qs = Certificate.objects.filter(is_revoked=False).select_related(
+        "user", "trade_course", "trade_course__category"
+    ).order_by("-issued_at")
+
+    category_slug = (request.GET.get("category") or "").strip()
+    course_slug = (request.GET.get("course") or "").strip()
+    tier = (request.GET.get("tier") or "").strip()
+    q = (request.GET.get("q") or "").strip()
+
+    if category_slug:
+        qs = qs.filter(trade_course__category__slug=category_slug)
+    if course_slug:
+        qs = qs.filter(trade_course__slug=course_slug)
+    if tier:
+        qs = qs.filter(tier=tier)
+    if q:
+        qs = qs.filter(
+            Q(certificate_code__icontains=q)
+            | Q(trade_course__title__icontains=q)
+            | Q(grade_classification__icontains=q)
+            | Q(user__username__icontains=q)
+            | Q(user__first_name__icontains=q)
+            | Q(user__last_name__icontains=q)
+        )
+
+    return {
+        "directory_certs": qs[:30],
+        "categories": TradeCategory.objects.all().order_by("name"),
+        "tier_choices": TradeCourse.TIER_CHOICES,
+        "dir_filters": {
+            "category": category_slug,
+            "course": course_slug,
+            "tier": tier,
+            "q": q,
+        },
+    }
+
+
 def verify_lookup_view(request):
     code = (request.GET.get("code") or "").strip().upper()
     if code:
         return redirect("assessments:verify_credential", code=code)
-    return render(
-        request,
-        "assessments/verify_credential.html",
-        {
-            "code": "",
-            "certificate": None,
-            "transcript": None,
-            "is_valid": False,
-        },
-    )
+    context = {
+        "code": "",
+        "certificate": None,
+        "transcript": None,
+        "is_valid": False,
+    }
+    context.update(_filtered_verified_directory(request))
+    return render(request, "assessments/verify_credential.html", context)
 
 
 def verify_credential_view(request, code: str):
@@ -82,13 +120,11 @@ def verify_credential_view(request, code: str):
 
     is_valid = bool(certificate and not certificate.is_revoked) or bool(transcript and not certificate)
 
-    return render(
-        request,
-        "assessments/verify_credential.html",
-        {
-            "code": normalized_code,
-            "certificate": certificate,
-            "transcript": transcript,
-            "is_valid": is_valid,
-        },
-    )
+    context = {
+        "code": normalized_code,
+        "certificate": certificate,
+        "transcript": transcript,
+        "is_valid": is_valid,
+    }
+    context.update(_filtered_verified_directory(request))
+    return render(request, "assessments/verify_credential.html", context)

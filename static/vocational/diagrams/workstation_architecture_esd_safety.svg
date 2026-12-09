@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="100%" height="auto">
+  <rect width="860" height="420" rx="14" fill="#0f172a"/>
+  <text x="30" y="38" fill="#f8fafc" font-family="Arial, sans-serif" font-size="18" font-weight="bold">ATX Workstation Architecture, PSU Rails &amp; ESD Grounding Topology</text>
+  <rect x="30" y="62" width="460" height="320" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="50" y="90" fill="#38bdf8" font-family="Arial, sans-serif" font-size="14" font-weight="bold">ATX Motherboard Subsystems</text>
+  <rect x="55" y="110" width="145" height="105" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+  <text x="72" y="138" fill="#22c55e" font-family="Arial, sans-serif" font-size="13" font-weight="bold">CPU Socket + VRM</text>
+  <text x="72" y="160" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">8-Pin EPS +12V</text>
+  <text x="72" y="178" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Thermal Paste &amp; Torque</text>
+  <text x="72" y="196" fill="#94a3b8" font-family="Arial, sans-serif" font-size="10">Zero-Insertion Force</text>
+  <rect x="220" y="110" width="245" height="105" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="236" y="138" fill="#f59e0b" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Dual/Quad Channel DDR4/DDR5</text>
+  <text x="236" y="160" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Slots A2 + B2 Primary Population</text>
+  <text x="236" y="178" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">XMP/EXPO Profile &amp; MemTest86</text>
+  <text x="236" y="196" fill="#94a3b8" font-family="Arial, sans-serif" font-size="10">1.1V (DDR5) / 1.2V–1.35V (DDR4)</text>
+  <rect x="55" y="235" width="200" height="125" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="2"/>
+  <text x="72" y="262" fill="#c084fc" font-family="Arial, sans-serif" font-size="13" font-weight="bold">PCIe x16 &amp; M.2 NVMe</text>
+  <text x="72" y="284" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">PCIe Gen4/Gen5 Lanes</text>
+  <text x="72" y="302" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">NVMe Thermal Heatsink</text>
+  <text x="72" y="320" fill="#94a3b8" font-family="Arial, sans-serif" font-size="10">6+2 Pin PCIe Aux Power</text>
+  <rect x="275" y="235" width="190" height="125" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+  <text x="290" y="262" fill="#f87171" font-family="Arial, sans-serif" font-size="13" font-weight="bold">24-Pin ATX &amp; Front I/O</text>
+  <text x="290" y="284" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">+12V (±5%: 11.4–12.6V)</text>
+  <text x="290" y="302" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">+5V (±5%: 4.75–5.25V)</text>
+  <text x="290" y="320" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">+3.3V (±5%: 3.14–3.47V)</text>
+  <rect x="515" y="62" width="315" height="320" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="535" y="90" fill="#22c55e" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Mandatory Bench ESD &amp; LOTO Protocol</text>
+  <text x="535" y="122" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">1. AC Mains Isolation (LOTO)</text>
+  <text x="535" y="140" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Unplug IEC C13 cord &amp; discharge PSU caps</text>
+  <text x="535" y="172" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">2. 1-Megaohm ESD Wrist Strap</text>
+  <text x="535" y="190" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Bonded to grounded ESD bench mat</text>
+  <text x="535" y="222" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">3. Standoff &amp; Short Verification</text>
+  <text x="535" y="240" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Align brass standoffs to ATX mounting holes</text>
+  <text x="535" y="272" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">4. Multimeter Rail Verification</text>
+  <text x="535" y="290" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Verify PWR_OK (PG) 100–500ms +5V signal</text>
+  <rect x="535" y="315" width="275" height="48" rx="6" fill="#7f1d1d" stroke="#ef4444"/>
+  <text x="548" y="336" fill="#fecaca" font-family="Arial, sans-serif" font-size="11" font-weight="bold">WARNING: Never open PSU casing!</text>
+  <text x="548" y="352" fill="#fee2e2" font-family="Arial, sans-serif" font-size="10">Bulk capacitors retain lethal 320–400V DC.</text>
+</svg>

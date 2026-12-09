@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="100%" height="auto">
+  <rect width="860" height="420" rx="14" fill="#0f172a"/>
+  <text x="30" y="38" fill="#f8fafc" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Enterprise Rack Server Airflow, ECC RAM &amp; Hardware RAID 10 Diagnostics</text>
+  <rect x="30" y="62" width="420" height="320" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="50" y="90" fill="#38bdf8" font-family="Arial, sans-serif" font-size="14" font-weight="bold">2U Rack Server Front-to-Rear Thermal Zone</text>
+  <rect x="50" y="110" width="110" height="245" rx="6" fill="#0284c7" fill-opacity="0.25" stroke="#38bdf8"/>
+  <text x="64" y="136" fill="#7dd3fc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Cold Aisle In</text>
+  <text x="64" y="162" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="11">8x SAS/NVMe</text>
+  <text x="64" y="180" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="11">Hot-Swap Bays</text>
+  <text x="64" y="212" fill="#38bdf8" font-family="Arial, sans-serif" font-size="11">18°C – 24°C</text>
+  <rect x="175" y="110" width="150" height="245" rx="6" fill="#0f172a" stroke="#22c55e"/>
+  <text x="190" y="136" fill="#4ade80" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Dual Xeon/EPYC</text>
+  <text x="190" y="162" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">16x RDIMM ECC</text>
+  <text x="190" y="180" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">N+1 PWM Fan Wall</text>
+  <text x="190" y="204" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Air Baffle Shroud</text>
+  <text x="190" y="226" fill="#facc15" font-family="Arial, sans-serif" font-size="10">BMC / IPMI Telemetry</text>
+  <rect x="340" y="110" width="90" height="245" rx="6" fill="#dc2626" fill-opacity="0.25" stroke="#f87171"/>
+  <text x="352" y="136" fill="#fca5a5" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Hot Exhaust</text>
+  <text x="352" y="164" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="11">Redundant</text>
+  <text x="352" y="182" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="11">1+1 PSUs</text>
+  <rect x="475" y="62" width="355" height="320" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="495" y="90" fill="#f59e0b" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Hardware RAID &amp; No-POST Triage Tree</text>
+  <text x="495" y="122" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">RAID 1 (Mirror): 50% capacity, 1-drive fault</text>
+  <text x="495" y="148" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">RAID 5 (Parity): (N-1)/N capacity, 1-drive fault</text>
+  <text x="495" y="174" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">RAID 10 (Stripe+Mirror): 50% cap, high IOPS</text>
+  <line x1="495" y1="194" x2="810" y2="194" stroke="#475569"/>
+  <text x="495" y="220" fill="#38bdf8" font-family="Arial, sans-serif" font-size="12" font-weight="bold">No-POST / Debug LED Isolation Sequence:</text>
+  <text x="495" y="244" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">1. Check BMC SEL (System Event Log) via IPMI</text>
+  <text x="495" y="266" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">2. Strip to Minimum Boot (CPU0 + 1x DIMM A1)</text>
+  <text x="495" y="288" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">3. Inspect Q-Code / Beep Codes (CPU/DRAM/VGA)</text>
+  <text x="495" y="310" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">4. Verify CMOS RTC Cell (3.0V–3.3V CR2032)</text>
+  <text x="495" y="332" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">5. Re-seat Risers &amp; Check HBA Cache Battery</text>
+</svg>
