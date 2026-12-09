@@ -203,7 +203,7 @@
         </div>
         <div>
           <label><strong>{% ptrans "Phone / WhatsApp (Include Country Code)" active_lang %}</strong></label>
-          <input type="text" name="phone_whatsapp" class="sc-input" placeholder="e.g., +1..., +44..., +234..., +55...">
+          <input type="text" name="phone_whatsapp" class="sc-input" placeholder="{% ptrans 'e.g., +1..., +44..., +234..., +55...' active_lang %}">
         </div>
         <div>
           <label><strong>{% ptrans "Organization Category" active_lang %}</strong></label>
@@ -240,7 +240,7 @@
         </div>
         <div>
           <label><strong>{% ptrans "Estimated Budget or Equipment Scope" active_lang %}</strong></label>
-          <input type="text" name="budget_or_scope" class="sc-input" placeholder="e.g., $1,650 Solar Track, 500-Learner Grant, or 25 Demo Kits">
+          <input type="text" name="budget_or_scope" class="sc-input" placeholder="{% ptrans 'e.g., $1,650 Solar Track, 500-Learner Grant, or 25 Demo Kits' active_lang %}">
         </div>
       </div>
       <div style="margin-top:1rem;">

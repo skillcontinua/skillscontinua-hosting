@@ -24,7 +24,7 @@
   <div class="sc-lang-bar">
     <strong style="font-size:0.84rem; color:#334155;">{% ptrans "Language" active_lang %}:</strong>
     {% for code, name in partner_langs %}
-      <a href="?{% if selected.pillar %}pillar={{ selected.pillar }}&{% endif %}{% if selected.q %}q={{ selected.q }}&{% endif %}lang={{ code }}" class="sc-lang-chip {% if active_lang == code %}active{% endif %}">{{ name }}</a>
+      <a href="?{% if selected.pillar %}pillar={{ selected.pillar }}&{% endif %}{% if selected.collection %}collection={{ selected.collection }}&{% endif %}{% if selected.q %}q={{ selected.q }}&{% endif %}{% if selected.lang_filter %}lang_filter={{ selected.lang_filter }}&{% endif %}{% if selected.tool_cost %}tool_cost={{ selected.tool_cost }}&{% endif %}lang={{ code }}" class="sc-lang-chip {% if active_lang == code %}active{% endif %}">{{ name }}</a>
     {% endfor %}
   </div>
 
@@ -35,7 +35,7 @@
   </p>
 
   <div class="sc-pills">
-    <a href="{% url 'partnerships:roadmap' %}?lang={{ active_lang }}" class="sc-pill {% if not selected.pillar %}active{% endif %}">{% ptrans "All Pillars" active_lang %}</a>
+    <a href="{% url 'partnerships:roadmap' %}?lang={{ active_lang }}" class="sc-pill {% if not selected.pillar and not selected.collection %}active{% endif %}">{% ptrans "All Pillars" active_lang %}</a>
     {% for key, label in pillar_choices %}
       <a href="?pillar={{ key }}&lang={{ active_lang }}" class="sc-pill {% if selected.pillar == key %}active{% endif %}">
         {{ label|ptrans:active_lang }} ({% for pk, pc in pillar_counts.items %}{% if pk == key %}{{ pc }}{% endif %}{% endfor %})
@@ -47,10 +47,11 @@
   <form method="get" class="sc-filter-box">
     <input type="hidden" name="lang" value="{{ active_lang }}">
     {% if selected.pillar %}<input type="hidden" name="pillar" value="{{ selected.pillar }}">{% endif %}
+    {% if selected.collection %}<input type="hidden" name="collection" value="{{ selected.collection }}">{% endif %}
     <div class="sc-filter-row">
       <div>
         <label><strong>{% ptrans "Search Trade, Tool, or Local Term" active_lang %}</strong></label>
-        <input type="text" name="q" value="{{ selected.q }}" class="sc-input" placeholder="e.g. solar, generator mechanic, phone repair">
+        <input type="text" name="q" value="{{ selected.q }}" class="sc-input" placeholder="{% ptrans 'e.g. solar, generator mechanic, phone repair' active_lang %}">
       </div>
       <div>
         <label><strong>{% ptrans "Language" active_lang %}</strong></label>
@@ -108,11 +109,11 @@
   {% if page_obj.has_other_pages %}
   <div style="margin-top:2rem; display:flex; gap:0.75rem; align-items:center;">
     {% if page_obj.has_previous %}
-      <a href="?page={{ page_obj.previous_page_number }}{% if selected.pillar %}&pillar={{ selected.pillar }}{% endif %}{% if selected.q %}&q={{ selected.q }}{% endif %}&lang={{ active_lang }}" class="sc-btn" style="background:#e2e8f0; color:#0f172a;">&laquo; {% ptrans "Previous" active_lang %}</a>
+      <a href="?page={{ page_obj.previous_page_number }}{% if selected.pillar %}&pillar={{ selected.pillar }}{% endif %}{% if selected.collection %}&collection={{ selected.collection }}{% endif %}{% if selected.q %}&q={{ selected.q }}{% endif %}{% if selected.lang_filter %}&lang_filter={{ selected.lang_filter }}{% endif %}{% if selected.tool_cost %}&tool_cost={{ selected.tool_cost }}{% endif %}&lang={{ active_lang }}" class="sc-btn" style="background:#e2e8f0; color:#0f172a;">&laquo; {% ptrans "Previous" active_lang %}</a>
     {% endif %}
     <span>{% ptrans "Page" active_lang %} {{ page_obj.number }} {% ptrans "of" active_lang %} {{ page_obj.paginator.num_pages }}</span>
     {% if page_obj.has_next %}
-      <a href="?page={{ page_obj.next_page_number }}{% if selected.pillar %}&pillar={{ selected.pillar }}{% endif %}{% if selected.q %}&q={{ selected.q }}{% endif %}&lang={{ active_lang }}" class="sc-btn" style="background:#e2e8f0; color:#0f172a;">{% ptrans "Next" active_lang %} &raquo;</a>
+      <a href="?page={{ page_obj.next_page_number }}{% if selected.pillar %}&pillar={{ selected.pillar }}{% endif %}{% if selected.collection %}&collection={{ selected.collection }}{% endif %}{% if selected.q %}&q={{ selected.q }}{% endif %}{% if selected.lang_filter %}&lang_filter={{ selected.lang_filter }}{% endif %}{% if selected.tool_cost %}&tool_cost={{ selected.tool_cost }}{% endif %}&lang={{ active_lang }}" class="sc-btn" style="background:#e2e8f0; color:#0f172a;">{% ptrans "Next" active_lang %} &raquo;</a>
     {% endif %}
   </div>
   {% endif %}
