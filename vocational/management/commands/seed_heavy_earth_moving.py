@@ -298,18 +298,24 @@ class Command(BaseCommand):
                 },
             )
 
+        valid_fields = {f.name for f in RoadmapCourse._meta.get_fields() if getattr(f, "concrete", False) and not f.many_to_many}
+        raw_defaults = {
+            "title": "Heavy Earth-Moving Equipment: Operations, Mobile Hydraulics & Fleet Maintenance (12 Modules)",
+            "pillar": "heavy_plant",
+            "category": "Construction, Mining & Heavy Plant",
+            "sector": "Construction, Mining & Heavy Plant",
+            "phase": 1,
+            "development_status": "live",
+            "status": "live",
+            "linked_trade_course": created_courses["tier_1"],
+            "summary": "12 x 48-hour modules modelled on NCCER, Skilled Trades Ontario, and Australian MEM standards across Operator, Repair Technician, Maintenance Technician, and Safety Crew pathways.",
+            "description": "12 x 48-hour modules modelled on NCCER, Skilled Trades Ontario, and Australian MEM standards across Operator, Repair Technician, Maintenance Technician, and Safety Crew pathways.",
+            "target_audience": "Heavy plant operators, hydraulic mechanics, fleet technicians, and site safety supervisors.",
+            "tools_and_equipment": "OEM manuals & cutaways, partner yard excavators/dozers/loaders/graders/rollers, and pre-yard simulators.",
+        }
         RoadmapCourse.objects.update_or_create(
             slug="heavy-earth-moving-equipment-operations-hydraulics",
-            defaults={
-                "title": "Heavy Earth-Moving Equipment: Operations, Mobile Hydraulics & Fleet Maintenance (12 Modules)",
-                "sector_pillar": "Construction, Mining & Heavy Plant",
-                "phase": "phase_1",
-                "development_status": "live",
-                "linked_trade_course": created_courses["tier_1"],
-                "summary": "12 x 48-hour modules modelled on NCCER, Skilled Trades Ontario, and Australian MEM standards across Operator, Repair Technician, Maintenance Technician, and Safety Crew pathways.",
-                "target_beneficiaries": "Heavy plant operators, hydraulic mechanics, fleet technicians, and site safety supervisors across construction, mining, and infrastructure projects.",
-                "equipment_requirements": "OEM manuals & cutaways (Manufacturers), partner yard excavators/dozers/loaders/graders/rollers (Distributors), and low-cost simulators + 60-second rehearsal reels (Donors).",
-            },
+            defaults={k: v for k, v in raw_defaults.items() if k in valid_fields},
         )
 
         self.stdout.write(

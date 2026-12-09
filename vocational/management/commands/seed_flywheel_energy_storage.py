@@ -352,18 +352,24 @@ class Command(BaseCommand):
                 },
             )
 
+        valid_fields = {f.name for f in RoadmapCourse._meta.get_fields() if getattr(f, "concrete", False) and not f.many_to_many}
+        raw_defaults = {
+            "title": "Flywheel Kinetic Energy Storage, Hybrid Microgrids & EaaS (5-Course Track)",
+            "pillar": "clean_energy",
+            "category": "Clean Energy & Microgrids",
+            "sector": "Clean Energy & Microgrids",
+            "phase": 1,
+            "development_status": "live",
+            "status": "live",
+            "linked_trade_course": created_courses[1],
+            "summary": "5 x 48-hour courses: Energy Storage Basics (Flywheel vs Battery), Flywheel Technician (OEM-safe), Solar + Flywheel Microgrid Design, Build & Simulator Lab, and EaaS Financing.",
+            "description": "5 x 48-hour courses: Energy Storage Basics (Flywheel vs Battery), Flywheel Technician (OEM-safe), Solar + Flywheel Microgrid Design, Build & Simulator Lab, and EaaS Financing.",
+            "target_audience": "Electricians, solar installers, engineering students, microgrid operators, and clean-energy entrepreneurs.",
+            "tools_and_equipment": "Courses 1 & 5: zero hardware required. Courses 2-4: OEM sealed flywheel training units, vibration meter, thermal camera, and contained low-speed bench rig.",
+        }
         RoadmapCourse.objects.update_or_create(
             slug="flywheel-kinetic-energy-storage-microgrids",
-            defaults={
-                "title": "Flywheel Kinetic Energy Storage, Hybrid Microgrids & EaaS (5-Course Track)",
-                "sector_pillar": "Clean Energy & Microgrids",
-                "phase": "phase_1",
-                "development_status": "live",
-                "linked_trade_course": created_courses[1],
-                "summary": "5 x 48-hour courses: Energy Storage Basics (Flywheel vs Battery), Flywheel Technician (OEM-safe), Solar + Flywheel Microgrid Design, Build & Simulator Lab, and EaaS Financing.",
-                "target_beneficiaries": "Electricians, solar installers, engineering students, microgrid operators, and clean-energy entrepreneurs (pilot Courses 1 & 5 immediately; Courses 2-4 at Umuahia Hub).",
-                "equipment_requirements": "Courses 1 & 5: zero hardware required. Courses 2-4: OEM sealed flywheel training units (Energiestro/ABB/Amber Kinetics), vibration meter, thermal camera, and contained low-speed bench rig.",
-            },
+            defaults={k: v for k, v in raw_defaults.items() if k in valid_fields},
         )
 
         self.stdout.write(
