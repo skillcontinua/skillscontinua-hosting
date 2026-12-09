@@ -5,143 +5,75 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand
 
+from partnerships.models import (
+    CourseEquipmentSlot,
+    CourseStakeholderBlueprint,
+    RoadmapCourse,
+    TrainingHub,
+)
+from partnerships.templatetags.partnership_i18n import _fallback_phrase_translate
 
-BASE_STRINGS = [
-    # Common & Navbar
-    "Language",
-    "Back to Partners & Sponsors Hub",
-    "Back to 318-Course Master Catalog",
-    # Hub Hero & KPIs
-    "Global Technical Workforce Infrastructure • 7+ Languages • QR-Verified Credentials",
-    "International OEM Sponsorships, Donor Cohorts & Multi-Regional Workforce Hubs",
-    "Built to serve an addressable population of over 3 billion people across emerging economies, SkillsContinua trains and certifies equipment operators, maintenance technicians, clean-energy installers, and agro-entrepreneurs. Partner with us globally to eliminate warranty failures, equip regional training hubs, co-review safety standards, or sponsor multi-country cohorts.",
-    "Africa",
-    "Latin America",
-    "Middle East (MENA)",
-    "Asia",
-    "Oceania",
-    "Initiate Global Partnership",
-    "Explore 318-Course Roadmap & Budgets",
-    "Redeem Donor Cohort Voucher",
-    "Addressable Emerging-Market Population",
-    "Target Global Regions (Africa, LATAM, MENA, Asia, Oceania)",
-    "Phased Master Courses Across 5 Pillars",
-    "Active Languages (EN, FR, ES, PT, SW, AR, IG + Expansion)",
-    "Donor-Funded Scholarship Seats",
-    # Hub Section 1 Table
-    "1. How Global Manufacturers, Marketers, Donors & Safety Bodies Partner With Us",
-    "Institutional Partner",
-    "Core Market Bottleneck",
-    "What SkillsContinua Delivers",
-    "Global Co-Investment & Funding Model",
-    "Equipment & Machinery Makers (OEMs)",
-    "Equipment misuse, costly warranty claims, and shortage of certified field service crews across emerging markets.",
-    "Co-branded operator & maintenance courses built from official OEM manuals + verified technicians.",
-    "Single-track sponsorship ($800–$3,600 / ₦1.2M–₦5.5M) + donated hub demo units.",
-    "Marketers, Importers & Regional Distributors",
-    "Customers struggle to install or service purchased solar, CCTV, electronics, or agro equipment.",
-    "In-lesson Recommended Product slots, graduate starter toolkits & authorized dealer referrals.",
-    "Equipment slot sponsorship, starter-kit bundles & regional product demos.",
-    "International Donors, Foundations & TVET Agencies",
-    "Need auditable youth employment, clean-energy transition, and food-security impact across regions.",
-    "Multi-country cohort vouchers + live completion, practical assessment & QR credential telemetry.",
-    "100–5,000 learner cohort grants & new regional language localizations.",
-    "Safety, Health & Hazard Regulators",
-    "Industrial, electrical, marine, and agricultural accidents due to weak PPE and lockout compliance.",
-    "Mandatory Hazards, PPE, First Aid & Lockout/Tagout (LOTO) module embedded in every technical track.",
-    "Safety co-review endorsement & compliance grants (Red Cross, insurers, standards bodies).",
-    "Multinational Employers & Fleet Operators",
-    "Unverified technical resumes and expensive plant, vehicle, or infrastructure downtime.",
-    "Instant QR credential verification (SC-CERT / SC-TRN) + regional technician talent pool.",
-    "Custom fleet/plant SOP modules & verified technician recruitment access.",
-    # Hub Sections 2, 3, 4, 5
-    "2. Three-Tier Competency Architecture & Multi-Regional Hub Network",
-    "Scalable Tier 1 → Tier 2 → Tier 3 Model",
-    "Low-bandwidth lessons, technical diagrams, glossaries, and safety protocols in 7+ international languages.",
-    "Hands-on bench testing at accredited workshops, polytechnics, and trade centers—funded by learners or donor vouchers.",
-    "Cryptographically QR-verifiable Certificate & Competency Transcript.",
-    "Multi-Continental Hub Replication",
-    "Anchor Hub & Global Regional Expansion Nodes",
-    "3. International Safety, PPE & Regulatory Compliance Layer",
-    "Mandatory Across All Technical Tracks",
-    "Every technical course enforces a mandatory safety module covering Workplace Hazard Identification, International PPE Standards, Electrical/Mechanical Lockout-Tagout (LOTO), and Emergency First Aid. Heavy plant, marine, aeronautics, high-voltage, and mini-hydro tracks require formal OEM or regulatory review prior to issuing competence credentials.",
-    "4. One-Page Course Sponsorships (Global Pipeline Tracks)",
-    "Budget",
-    "View Prospectus & Sponsor",
-    "Browse all 318-course tracks, language filters & budgets →",
-    "5. Initiate an International Partnership, Equipment Sponsorship, or Donor Grant",
-    "Organization / Company / Agency Name *",
-    "Contact Person & Title *",
-    "Institutional Email *",
-    "Phone / WhatsApp (Include Country Code)",
-    "Organization Category",
-    "Partnership Structure",
-    "Target Track (Optional)",
-    "Estimated Budget or Equipment Scope",
-    "Partnership Goals & Target Regions (Africa, Latin America, Middle East, Asia, Oceania) *",
-    "Submit International Proposal",
-    # Roadmap
-    "Master Phased Course Catalog & Sponsorship Budgets",
-    "tracks matched across Africa, Latin America, Middle East, Asia & Oceania.",
-    "All Pillars",
-    "Start a Business Under $35 (₦50,000)",
-    "Search Trade, Tool, or Local Term",
-    "Startup Tool Cost",
-    "All Budget Levels",
-    "Apply Filters",
-    "Reset",
-    "Startup Tools",
-    "Duration",
-    "Sponsor Budget",
-    "Specs & Safety",
-    "Sponsor Track",
-    "Safety Sign-Off",
-    "Previous",
-    "Next",
-    "Page",
-    "of",
-    # Course Prospectus & 8 Stakeholders
-    "Course & Credential Specs",
-    "Outcome",
-    "Progression",
-    "OEM Standard",
-    "Languages",
-    "Start Free Tier 1 Lessons →",
-    "1-Page Global Track Sponsorship",
-    "Sponsor This Track",
-    "8-Stakeholder Course Architecture",
-    "Select your department or partner role to inspect exact operational, technical, safety, and commercial specifications.",
-    "All 8 Groups",
-    "1. Operators",
-    "2. Maintenance",
-    "3. Safety Dept",
-    "4. Manufacturers (OEMs)",
-    "5. Tool Makers",
-    "6. Marketers & Distributors",
-    "7. Trainers & Hubs",
-    "8. Employers & QA",
-    "Daily Operation & Safe Limits",
-    "Preventive Servicing & Fault Isolation",
-    "PPE Matrix, LOTO & Emergency Protocol",
-    "Official Manual Alignment & Warranty Protection",
-    "Diagnostic Instrumentation & Tolerances",
-    "Spare-Parts BOM & Graduate Starter Kits",
-    "Workshop Lab Setup & Tier 2 Grading Rubric",
-    "Verified Workforce KPIs & QR Audit",
-    "Recommended Tools, Diagnostic Gear & Sponsorable Product Slots (Tool Makers & Distributors)",
-    "Equipment / Tool",
-    "Specification",
-    "Est. Cost",
-    "Brand / Sponsor Slot",
-    # Redeem Voucher
-    "Redeem Donor Cohort Scholarship Voucher",
-    "Enter your institutional donor grant code and select your target trade course to activate your sponsored seat.",
-    "Voucher Code *",
-    "Target Trade Course *",
-    "Activate Scholarship Seat",
+
+EXTRA_UI_STRINGS = [
+    # Navbar & Base links
+    "Home",
+    "Courses",
+    "Trades",
+    "Partners",
+    "Verify",
+    "Login",
+    "Register",
+    "Dashboard",
+    "Logout",
+    # Form options & dynamic labels
+    "Regional Training Hub / Polytechnic / Institute",
+    "Sponsor a Course Track (1-Page Budget)",
+    "Supply Hub Demo Kits / Sponsor Tool Slots",
+    "Authorized Distributor / Starter Kit Bundle",
+    "Fund a Multi-Regional Learner Cohort",
+    "Co-Review Safety & Hazard Modules",
+    "Host a Regional Tier 2 Practical Hub",
+    "-- Multi-Track / Regional Program --",
+    "-- Select Trade Track --",
+    "All 7+ Languages",
+    "Low (Under $35 / ₦50,000)",
+    "Medium ($35–$135)",
+    "High ($200+ / Hub Demo Kit)",
+    "Focus",
+    "Hours",
+    "hrs",
+    "Available Brand Slot",
+    "Distributor Link",
+    "SOP",
+    "Limits",
+    "Schedule",
+    "Diagnostics",
+    "PPE",
+    "LOTO & First Aid",
+    "Co-Review",
+    "Standards",
+    "Warranty",
+    "Instruments",
+    "Calibration",
+    "Spare Parts",
+    "Starter Kit",
+    "Hub Lab",
+    "Exam Rubric",
+    "KPIs",
+    # Pillars & Statuses
+    "Vocational & Technical Trades",
+    "Renewable Energy & Power Systems",
+    "Agribusiness, Food Processing & Cold Chain",
+    "Digital, Telecoms & Smart Infrastructure",
+    "Manufacturing, Heavy Plant & Industrial Safety",
+    "Seeking Sponsor",
+    "Priority Build",
+    "Live & Enrolling",
+    "Live",
+    "Planned",
 ]
 
-LANG_MAPS = {
+EXACT_TRANSLATIONS = {
     "fr": {
         "Language": "Langue",
         "Back to Partners & Sponsors Hub": "Retour au pôle Partenaires et Sponsors",
@@ -396,181 +328,6 @@ LANG_MAPS = {
         "Target Trade Course *": "Curso técnico objetivo *",
         "Activate Scholarship Seat": "Activar plaza de beca",
     },
-    "pt": {
-        "Language": "Idioma",
-        "Back to Partners & Sponsors Hub": "Voltar ao portal de Parceiros e Patrocinadores",
-        "Back to 318-Course Master Catalog": "Voltar ao catálogo mestre de cursos",
-        "Global Technical Workforce Infrastructure • 7+ Languages • QR-Verified Credentials": "Infraestrutura global de força de trabalho técnica • 7+ idiomas • Credenciais verificadas por QR",
-        "International OEM Sponsorships, Donor Cohorts & Multi-Regional Workforce Hubs": "Patrocínios OEM internacionais, turmas de doadores e polos regionais de qualificação",
-        "Built to serve an addressable population of over 3 billion people across emerging economies, SkillsContinua trains and certifies equipment operators, maintenance technicians, clean-energy installers, and agro-entrepreneurs. Partner with us globally to eliminate warranty failures, equip regional training hubs, co-review safety standards, or sponsor multi-country cohorts.": "Criado para atender mais de 3 bilhões de pessoas em economias emergentes, o SkillsContinua capacita e certifica operadores de equipamentos, técnicos de manutenção, instaladores de energia limpa e agroempreendedores.",
-        "Africa": "África",
-        "Latin America": "América Latina",
-        "Middle East (MENA)": "Oriente Médio (MENA)",
-        "Asia": "Ásia",
-        "Oceania": "Oceania",
-        "Initiate Global Partnership": "Iniciar parceria global",
-        "Explore 318-Course Roadmap & Budgets": "Explorar catálogo de cursos e orçamentos",
-        "Redeem Donor Cohort Voucher": "Resgatar voucher de turma patrocinada",
-        "Addressable Emerging-Market Population": "População-alvo em mercados emergentes",
-        "Target Global Regions (Africa, LATAM, MENA, Asia, Oceania)": "Regiões globais-alvo (África, LATAM, MENA, Ásia, Oceania)",
-        "Phased Master Courses Across 5 Pillars": "Cursos mestres estruturados em 5 pilares",
-        "Active Languages (EN, FR, ES, PT, SW, AR, IG + Expansion)": "Idiomas ativos (EN, FR, ES, PT, SW, AR, IG + expansão)",
-        "Donor-Funded Scholarship Seats": "Vagas de bolsas financiadas por doadores",
-        "1. How Global Manufacturers, Marketers, Donors & Safety Bodies Partner With Us": "1. Como fabricantes, distribuidores, doadores e órgãos de segurança fazem parceria conosco",
-        "Institutional Partner": "Parceiro institucional",
-        "Core Market Bottleneck": "Gargalo operacional principal",
-        "What SkillsContinua Delivers": "O que o SkillsContinua entrega",
-        "Global Co-Investment & Funding Model": "Modelo global de coinvestimento e financiamento",
-        "2. Three-Tier Competency Architecture & Multi-Regional Hub Network": "2. Arquitetura de competências em 3 níveis e rede multirregional de polos",
-        "Scalable Tier 1 → Tier 2 → Tier 3 Model": "Modelo escalável Nível 1 → Nível 2 → Nível 3",
-        "Multi-Continental Hub Replication": "Replicação de polos multicontinentais",
-        "Anchor Hub & Global Regional Expansion Nodes": "Polo âncora e nós de expansão regional",
-        "3. International Safety, PPE & Regulatory Compliance Layer": "3. Camada internacional de segurança, EPI e conformidade regulatória",
-        "Mandatory Across All Technical Tracks": "Obrigatório em todas as trilhas técnicas",
-        "4. One-Page Course Sponsorships (Global Pipeline Tracks)": "4. Patrocínios de cursos em 1 página (Trilhas globais)",
-        "Budget": "Orçamento",
-        "View Prospectus & Sponsor": "Ver prospecto e patrocinar",
-        "Browse all 318-course tracks, language filters & budgets →": "Explorar todas as trilhas, filtros de idioma e orçamentos →",
-        "5. Initiate an International Partnership, Equipment Sponsorship, or Donor Grant": "5. Iniciar parceria internacional, patrocínio de equipamentos ou bolsa",
-        "Submit International Proposal": "Enviar proposta internacional",
-        "Master Phased Course Catalog & Sponsorship Budgets": "Catálogo mestre de cursos e orçamentos de patrocínio",
-        "All Pillars": "Todos os pilares",
-        "Search Trade, Tool, or Local Term": "Pesquisar ofício, ferramenta ou termo",
-        "Startup Tool Cost": "Custo das ferramentas iniciais",
-        "All Budget Levels": "Todos os orçamentos",
-        "Apply Filters": "Aplicar filtros",
-        "Reset": "Limpar",
-        "Startup Tools": "Ferramentas iniciais",
-        "Duration": "Duração",
-        "Sponsor Budget": "Orçamento de patrocínio",
-        "Specs & Safety": "Especificações e segurança",
-        "Sponsor Track": "Patrocinar trilha",
-        "8-Stakeholder Course Architecture": "Arquitetura de curso para 8 grupos de interesse",
-        "All 8 Groups": "Todos os 8 grupos",
-        "1. Operators": "1. Operadores",
-        "2. Maintenance": "2. Manutenção",
-        "3. Safety Dept": "3. Segurança",
-        "4. Manufacturers (OEMs)": "4. Fabricantes (OEM)",
-        "5. Tool Makers": "5. Fabricantes de ferramentas",
-        "6. Marketers & Distributors": "6. Distribuidores",
-        "7. Trainers & Hubs": "7. Instrutores e polos",
-        "8. Employers & QA": "8. Empregadores e qualidade",
-        "Redeem Donor Cohort Scholarship Voucher": "Resgatar voucher de bolsa de turma",
-        "Activate Scholarship Seat": "Ativar vaga de bolsa",
-    },
-    "sw": {
-        "Language": "Lugha",
-        "Back to Partners & Sponsors Hub": "Rudi kwenye Kituo cha Washirika na Wafadhili",
-        "Back to 318-Course Master Catalog": "Rudi kwenye Orodha Kuu ya Kozi",
-        "Global Technical Workforce Infrastructure • 7+ Languages • QR-Verified Credentials": "Miundombinu ya Kimataifa ya Mafunzo ya Ufundi • Lugha 7+ • Vyeti vya QR",
-        "International OEM Sponsorships, Donor Cohorts & Multi-Regional Workforce Hubs": "Udhamini wa Kimataifa wa OEM, Makundi ya Wafadhili na Vituo vya Kikanda",
-        "Built to serve an addressable population of over 3 billion people across emerging economies, SkillsContinua trains and certifies equipment operators, maintenance technicians, clean-energy installers, and agro-entrepreneurs. Partner with us globally to eliminate warranty failures, equip regional training hubs, co-review safety standards, or sponsor multi-country cohorts.": "Imejengwa kuhudumia zaidi ya watu bilioni 3 katika masoko yanayokua, SkillsContinua hufundisha na kuthibitisha waendeshaji mitambo, mafundi wa matengenezo, na wajasiriamali wa kilimo.",
-        "Africa": "Afrika",
-        "Latin America": "Amerika ya Kusini",
-        "Middle East (MENA)": "Mashariki ya Kati (MENA)",
-        "Asia": "Asia",
-        "Oceania": "Oceania",
-        "Initiate Global Partnership": "Anzisha Ushirikiano wa Kimataifa",
-        "Explore 318-Course Roadmap & Budgets": "Chunguza Orodha ya Kozi na Bajeti",
-        "Redeem Donor Cohort Voucher": "Tumia Vocha ya Ufadhili wa Mafunzo",
-        "Addressable Emerging-Market Population": "Idadi ya Watu Wanaolengwa Katika Masoko Yanayokua",
-        "Target Global Regions (Africa, LATAM, MENA, Asia, Oceania)": "Kanda za Kimataifa Zinazolengwa (Afrika, LATAM, MENA, Asia, Oceania)",
-        "Phased Master Courses Across 5 Pillars": "Kozi Kuu Katika Nguzo 5",
-        "Active Languages (EN, FR, ES, PT, SW, AR, IG + Expansion)": "Lugha Zinazotumika (EN, FR, ES, PT, SW, AR, IG)",
-        "Donor-Funded Scholarship Seats": "Nafasi za Masomo Zinazofadhiliwa",
-        "1. How Global Manufacturers, Marketers, Donors & Safety Bodies Partner With Us": "1. Jinsi Watengenezaji, Wasambazaji, Wafadhili na Mashirika ya Usalama Wanavyoshirikiana Nasi",
-        "2. Three-Tier Competency Architecture & Multi-Regional Hub Network": "2. Muundo wa Umahiri wa Ngazi 3 na Mtandao wa Vituo vya Kikanda",
-        "3. International Safety, PPE & Regulatory Compliance Layer": "3. Safu ya Kimataifa ya Usalama, Vifaa vya Kinga (PPE) na Sheria",
-        "Mandatory Across All Technical Tracks": "Lazima Katika Kozi Zote za Ufundi",
-        "4. One-Page Course Sponsorships (Global Pipeline Tracks)": "4. Udhamini wa Kozi wa Ukurasa Mmoja",
-        "Budget": "Bajeti",
-        "View Prospectus & Sponsor": "Tazama Maelezo na Udhamini",
-        "5. Initiate an International Partnership, Equipment Sponsorship, or Donor Grant": "5. Anzisha Ushirikiano wa Kimataifa, Udhamini wa Vifaa au Ruzuku",
-        "Submit International Proposal": "Tuma Pendekezo la Ushirikiano",
-        "Master Phased Course Catalog & Sponsorship Budgets": "Orodha Kuu ya Kozi na Bajeti za Udhamini",
-        "All Pillars": "Nguzo Zote",
-        "Search Trade, Tool, or Local Term": "Tafuta Fani, Kifaa au Neno",
-        "Startup Tool Cost": "Gharama ya Vifaa vya Kuanzia",
-        "All Budget Levels": "Viwango Vyote vya Bajeti",
-        "Apply Filters": "Chuja",
-        "Reset": "Weka Upya",
-        "Startup Tools": "Vifaa vya Kuanzia",
-        "Duration": "Muda",
-        "Sponsor Budget": "Bajeti ya Udhamini",
-        "Specs & Safety": "Viwango na Usalama",
-        "Sponsor Track": "Dhamini Kozi Hii",
-        "8-Stakeholder Course Architecture": "Muundo wa Kozi kwa Wadau 8",
-        "All 8 Groups": "Makundi Yote 8",
-        "1. Operators": "1. Waendeshaji Mitambo",
-        "2. Maintenance": "2. Matengenezo",
-        "3. Safety Dept": "3. Idara ya Usalama",
-        "4. Manufacturers (OEMs)": "4. Watengenezaji (OEM)",
-        "5. Tool Makers": "5. Watengenezaji Vifaa",
-        "6. Marketers & Distributors": "6. Wasambazaji",
-        "7. Trainers & Hubs": "7. Wakufunzi na Vituo",
-        "8. Employers & QA": "8. Waajiri na Ubora",
-        "Redeem Donor Cohort Scholarship Voucher": "Tumia Vocha ya Ufadhili wa Mafunzo",
-        "Activate Scholarship Seat": "Washa Nafasi ya Masomo",
-    },
-    "ar": {
-        "Language": "اللغة",
-        "Back to Partners & Sponsors Hub": "العودة إلى بوابة الشركاء والرعاة",
-        "Back to 318-Course Master Catalog": "العودة إلى الدليل الشامل للدورات",
-        "Global Technical Workforce Infrastructure • 7+ Languages • QR-Verified Credentials": "بنية تحتية عالمية للقوى العاملة الفنية • أكثر من 7 لغات • شهادات موثقة برمز QR",
-        "International OEM Sponsorships, Donor Cohorts & Multi-Regional Workforce Hubs": "رعاية الشركات المصنعة الدولية، ومنح المانحين، ومراكز التدريب الإقليمية",
-        "Built to serve an addressable population of over 3 billion people across emerging economies, SkillsContinua trains and certifies equipment operators, maintenance technicians, clean-energy installers, and agro-entrepreneurs. Partner with us globally to eliminate warranty failures, equip regional training hubs, co-review safety standards, or sponsor multi-country cohorts.": "صُممت منصة SkillsContinua لخدمة أكثر من 3 مليارات نسمة في الاقتصادات الناشئة، لتدريب واعتماد مشغلي المعدات وفنيي الصيانة ومركبي الطاقة النظيفة ورواد الأعمال الزراعية.",
-        "Africa": "أفريقيا",
-        "Latin America": "أمريكا اللاتينية",
-        "Middle East (MENA)": "الشرق الأوسط وشمال أفريقيا",
-        "Asia": "آسيا",
-        "Oceania": "أوقيانوسيا",
-        "Initiate Global Partnership": "بدء شراكة دولية",
-        "Explore 318-Course Roadmap & Budgets": "استكشاف خارطة الدورات والميزانيات",
-        "Redeem Donor Cohort Voucher": "تفعيل قسيمة منحة تدريبية",
-        "Addressable Emerging-Market Population": "السكان المستهدفون في الأسواق الناشئة",
-        "Target Global Regions (Africa, LATAM, MENA, Asia, Oceania)": "المناطق العالمية المستهدفة (أفريقيا، أمريكا اللاتينية، الشرق الأوسط، آسيا، أوقيانوسيا)",
-        "Phased Master Courses Across 5 Pillars": "دورات رئيسية مرحلية عبر 5 ركائز",
-        "Active Languages (EN, FR, ES, PT, SW, AR, IG + Expansion)": "اللغات النشطة (EN, FR, ES, PT, SW, AR, IG)",
-        "Donor-Funded Scholarship Seats": "مقاعد المنح الدراسية الممولة",
-        "1. How Global Manufacturers, Marketers, Donors & Safety Bodies Partner With Us": "1. كيف تتعاون الشركات المصنعة والموزعون والمانحون وهيئات السلامة معنا",
-        "Institutional Partner": "الشريك المؤسسي",
-        "Core Market Bottleneck": "التحدي التشغيلي الأساسي",
-        "What SkillsContinua Delivers": "ما تقدمه SkillsContinua",
-        "Global Co-Investment & Funding Model": "نموذج الاستثمار المشترك والتمويل العالمي",
-        "2. Three-Tier Competency Architecture & Multi-Regional Hub Network": "2. هيكل الكفاءات ثلاثي المستويات وشبكة المراكز الإقليمية",
-        "Scalable Tier 1 → Tier 2 → Tier 3 Model": "نموذج قابل للتوسع: المستوى 1 ← المستوى 2 ← المستوى 3",
-        "3. International Safety, PPE & Regulatory Compliance Layer": "3. إطار السلامة المهنية ومعدات الوقاية الشخصية والامتثال التنظيمي",
-        "Mandatory Across All Technical Tracks": "إلزامي في جميع المسارات الفنية",
-        "4. One-Page Course Sponsorships (Global Pipeline Tracks)": "4. رعاية الدورات بصفحة واحدة (المسارات العالمية)",
-        "Budget": "الميزانية",
-        "View Prospectus & Sponsor": "عرض التفاصيل والرعاية",
-        "5. Initiate an International Partnership, Equipment Sponsorship, or Donor Grant": "5. تقديم طلب شراكة دولية أو رعاية معدات أو منحة",
-        "Submit International Proposal": "إرسال المقترح الدولي",
-        "Master Phased Course Catalog & Sponsorship Budgets": "الدليل الشامل للدورات وميزانيات الرعاية",
-        "All Pillars": "جميع الركائز",
-        "Search Trade, Tool, or Local Term": "ابحث عن مهنة أو أداة أو مصطلح",
-        "Startup Tool Cost": "تكلفة أدوات البداية",
-        "All Budget Levels": "جميع مستويات الميزانية",
-        "Apply Filters": "تطبيق التصفية",
-        "Reset": "إعادة تعيين",
-        "Startup Tools": "أدوات البداية",
-        "Duration": "المدة",
-        "Sponsor Budget": "ميزانية الرعاية",
-        "Specs & Safety": "المواصفات والسلامة",
-        "Sponsor Track": "رعاية المسار",
-        "8-Stakeholder Course Architecture": "هيكل الدورة لـ 8 جهات معنية",
-        "All 8 Groups": "جميع المجموعات الثماني",
-        "1. Operators": "1. المشغلون",
-        "2. Maintenance": "2. الصيانة",
-        "3. Safety Dept": "3. إدارة السلامة",
-        "4. Manufacturers (OEMs)": "4. المصنعون (OEM)",
-        "5. Tool Makers": "5. مصنعو الأدوات",
-        "6. Marketers & Distributors": "6. المسوقون والموزعون",
-        "7. Trainers & Hubs": "7. المدربون والمراكز",
-        "8. Employers & QA": "8. أصحاب العمل والجودة",
-        "Redeem Donor Cohort Scholarship Voucher": "تفعيل قسيمة منحة تدريبية",
-        "Activate Scholarship Seat": "تفعيل مقعد المنحة",
-    },
     "ig": {
         "Language": "Asụsụ",
         "Back to Partners & Sponsors Hub": "Laghachi n'Ebe Ndị Mmekọ na Ndị Nkwado",
@@ -702,20 +459,82 @@ LANG_MAPS = {
 
 
 class Command(BaseCommand):
-    help = "Generate complete offline_translations.json for partnerships across EN, FR, ES, PT, SW, AR, and IG."
+    help = "Generate complete offline_translations.json for partnerships across EN, FR, ES, PT, SW, AR, and IG including live DB records."
 
     def handle(self, *args, **options):
+        langs = ["fr", "es", "pt", "sw", "ar", "ig"]
+        catalog = {lang: {} for lang in langs}
+
+        # 1. Seed exact translations and fallback-completed UI strings across all 6 languages
+        all_base_keys = set(EXTRA_UI_STRINGS)
+        for lang_dict in EXACT_TRANSLATIONS.values():
+            all_base_keys.update(lang_dict.keys())
+
+        for lang in langs:
+            exact = EXACT_TRANSLATIONS.get(lang, {})
+            for key in all_base_keys:
+                catalog[lang][key] = exact.get(key) or _fallback_phrase_translate(key, lang)
+
+        # 2. Seed all live database records (RoadmapCourse, TrainingHub, EquipmentSlot, Blueprint)
+        db_strings = set()
+        for rc in RoadmapCourse.objects.all():
+            for val in (
+                rc.title,
+                rc.summary,
+                rc.trade_outcome,
+                rc.tier_scope,
+                rc.sub_category,
+                rc.startup_capital_estimate,
+                rc.sponsorship_deliverables,
+                rc.get_pillar_display(),
+                rc.get_development_status_display(),
+            ):
+                if val and str(val).strip():
+                    db_strings.add(str(val).strip())
+
+        for hub in TrainingHub.objects.all():
+            if hub.trades_supported:
+                db_strings.add(hub.trades_supported.strip())
+
+        for slot in CourseEquipmentSlot.objects.all():
+            for val in (slot.equipment_name, slot.technical_spec, slot.estimated_price_display):
+                if val and str(val).strip():
+                    db_strings.add(str(val).strip())
+
+        for bp in CourseStakeholderBlueprint.objects.all():
+            for field in (
+                "operator_daily_sop",
+                "operator_operating_limits",
+                "maintenance_preventive_schedule",
+                "maintenance_diagnostic_workflow",
+                "safety_ppe_matrix",
+                "safety_loto_and_emergency",
+                "oem_warranty_and_co_branding",
+                "toolmaker_instrument_specs",
+                "toolmaker_calibration_rules",
+                "marketer_spare_parts_bom",
+                "marketer_starter_kit_bundle",
+                "trainer_hub_lab_requirements",
+                "trainer_practical_grading_rubric",
+                "employer_verified_kpis",
+            ):
+                val = getattr(bp, field, "")
+                if val and str(val).strip():
+                    db_strings.add(str(val).strip())
+
+        for lang in langs:
+            for s in db_strings:
+                if s not in catalog[lang]:
+                    catalog[lang][s] = _fallback_phrase_translate(s, lang)
+
         out_dir = Path(__file__).resolve().parents[2] / "data"
         out_dir.mkdir(parents=True, exist_ok=True)
         out_file = out_dir / "offline_translations.json"
+        out_file.write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
 
-        out_file.write_text(
-            json.dumps(LANG_MAPS, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-        total_keys = sum(len(v) for v in LANG_MAPS.values())
+        total_entries = sum(len(v) for v in catalog.values())
         self.stdout.write(
             self.style.SUCCESS(
-                f"Wrote {out_file} with {len(LANG_MAPS)} languages ({len(BASE_STRINGS)} base strings, {total_keys} localized entries)."
+                f"Wrote {out_file} across {len(langs)} languages ({len(db_strings)} DB strings + {len(all_base_keys)} UI strings = {total_entries} total entries)."
             )
         )

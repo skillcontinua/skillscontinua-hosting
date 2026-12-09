@@ -38,7 +38,7 @@
     <a href="{% url 'partnerships:roadmap' %}?lang={{ active_lang }}" class="sc-pill {% if not selected.pillar %}active{% endif %}">{% ptrans "All Pillars" active_lang %}</a>
     {% for key, label in pillar_choices %}
       <a href="?pillar={{ key }}&lang={{ active_lang }}" class="sc-pill {% if selected.pillar == key %}active{% endif %}">
-        {{ label }} ({% for pk, pc in pillar_counts.items %}{% if pk == key %}{{ pc }}{% endif %}{% endfor %})
+        {{ label|ptrans:active_lang }} ({% for pk, pc in pillar_counts.items %}{% if pk == key %}{{ pc }}{% endif %}{% endfor %})
       </a>
     {% endfor %}
     <a href="?collection=under-50k&lang={{ active_lang }}" class="sc-pill {% if selected.collection == 'under-50k' %}active{% endif %}">{% ptrans "Start a Business Under $35 (₦50,000)" active_lang %}</a>
@@ -55,7 +55,7 @@
       <div>
         <label><strong>{% ptrans "Language" active_lang %}</strong></label>
         <select name="lang_filter" class="sc-input">
-          <option value="">All 7+ Languages</option>
+          <option value="">{% ptrans "All 7+ Languages" active_lang %}</option>
           {% for code, name in language_options %}
             <option value="{{ code }}" {% if selected.lang_filter == code %}selected{% endif %}>{{ name }}</option>
           {% endfor %}
@@ -65,9 +65,9 @@
         <label><strong>{% ptrans "Startup Tool Cost" active_lang %}</strong></label>
         <select name="tool_cost" class="sc-input">
           <option value="">{% ptrans "All Budget Levels" active_lang %}</option>
-          <option value="low" {% if selected.tool_cost == 'low' %}selected{% endif %}>Low (Under $35 / ₦50,000)</option>
-          <option value="medium" {% if selected.tool_cost == 'medium' %}selected{% endif %}>Medium ($35–$135)</option>
-          <option value="high" {% if selected.tool_cost == 'high' %}selected{% endif %}>High ($200+ / Hub Demo Kit)</option>
+          <option value="low" {% if selected.tool_cost == 'low' %}selected{% endif %}>{% ptrans "Low (Under $35 / ₦50,000)" active_lang %}</option>
+          <option value="medium" {% if selected.tool_cost == 'medium' %}selected{% endif %}>{% ptrans "Medium ($35–$135)" active_lang %}</option>
+          <option value="high" {% if selected.tool_cost == 'high' %}selected{% endif %}>{% ptrans "High ($200+ / Hub Demo Kit)" active_lang %}</option>
         </select>
       </div>
       <div>
@@ -82,16 +82,16 @@
     <div class="sc-course-card">
       <div>
         <div style="margin-bottom:0.5rem;">
-          <span class="sc-tag" style="background:#e0f2fe; color:#075985;">{{ course.get_pillar_display }}</span>
-          <span class="sc-tag" style="background:#fef3c7; color:#92400e;">{{ course.get_development_status_display }}</span>
+          <span class="sc-tag" style="background:#e0f2fe; color:#075985;">{{ course.get_pillar_display|ptrans:active_lang }}</span>
+          <span class="sc-tag" style="background:#fef3c7; color:#92400e;">{{ course.get_development_status_display|ptrans:active_lang }}</span>
           {% if course.requires_regulator_signoff %}
             <span class="sc-tag" style="background:#fee2e2; color:#991b1b;">{% ptrans "Safety Sign-Off" active_lang %}</span>
           {% endif %}
         </div>
-        <h3 style="margin:0.35rem 0;">{{ course.title }}</h3>
-        <p style="font-size:0.9rem; color:#475569;">{{ course.summary }}</p>
+        <h3 style="margin:0.35rem 0;">{{ course.title|ptrans:active_lang }}</h3>
+        <p style="font-size:0.9rem; color:#475569;">{{ course.summary|ptrans:active_lang }}</p>
         <p style="font-size:0.86rem; margin:0.4rem 0;">
-          <strong>{% ptrans "Startup Tools" active_lang %}:</strong> {{ course.startup_capital_estimate }} &bull; <strong>{% ptrans "Duration" active_lang %}:</strong> {{ course.duration_hours }} hrs
+          <strong>{% ptrans "Startup Tools" active_lang %}:</strong> {{ course.startup_capital_estimate|ptrans:active_lang }} &bull; <strong>{% ptrans "Duration" active_lang %}:</strong> {{ course.duration_hours }} {% ptrans "hrs" active_lang %}
         </p>
         <p style="font-size:0.86rem; margin:0.4rem 0;">
           <strong>{% ptrans "Sponsor Budget" active_lang %}:</strong> ${{ course.sponsorship_budget_usd }} USD (₦{{ course.sponsorship_budget_ngn }})

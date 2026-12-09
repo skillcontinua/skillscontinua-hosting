@@ -21,9 +21,9 @@
     <div style="margin-bottom:1.25rem;">
       <label><strong>{% ptrans "Target Trade Course *" active_lang %}</strong></label>
       <select name="trade_course_id" required style="width:100%; padding:0.65rem; border:1px solid #cbd5e1; border-radius:8px;">
-        <option value="">-- Select Trade Track --</option>
+        <option value="">{% ptrans "-- Select Trade Track --" active_lang %}</option>
         {% for tc in trade_courses %}
-          <option value="{{ tc.id }}">{{ tc.title }}</option>
+          <option value="{{ tc.id }}">{{ tc.title|ptrans:active_lang }}</option>
         {% endfor %}
       </select>
     </div>

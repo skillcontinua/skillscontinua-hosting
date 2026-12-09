@@ -151,7 +151,7 @@
         {% for hub in training_hubs %}
           <p style="margin-bottom:0.75rem;">
             <strong>{{ hub.name }}</strong> ({{ hub.city }} — {{ hub.state_or_region }})<br>
-            <small><em>Focus:</em> {{ hub.trades_supported }}</small>
+            <small><em>{% ptrans "Focus" active_lang %}:</em> {{ hub.trades_supported|ptrans:active_lang }}</small>
           </p>
         {% endfor %}
       </div>
@@ -173,9 +173,9 @@
     <div class="sc-grid-2">
       {% for c in seeking_sponsor_courses %}
       <div class="sc-card">
-        <span class="sc-badge sc-badge-sponsor">{{ c.get_development_status_display }}</span>
-        <h3 style="margin-top:0.5rem;">{{ c.title }}</h3>
-        <p>{{ c.summary }}</p>
+        <span class="sc-badge sc-badge-sponsor">{{ c.get_development_status_display|ptrans:active_lang }}</span>
+        <h3 style="margin-top:0.5rem;">{{ c.title|ptrans:active_lang }}</h3>
+        <p>{{ c.summary|ptrans:active_lang }}</p>
         <p><strong>{% ptrans "Budget" active_lang %}:</strong> ${{ c.sponsorship_budget_usd }} USD (₦{{ c.sponsorship_budget_ngn }})</p>
         <a href="{% url 'partnerships:course_prospectus' c.slug %}?lang={{ active_lang }}" class="sc-btn sc-btn-primary">{% ptrans "View Prospectus & Sponsor" active_lang %}</a>
       </div>
@@ -212,28 +212,28 @@
             <option value="distributor">{% ptrans "Marketers, Importers & Regional Distributors" active_lang %}</option>
             <option value="donor">{% ptrans "International Donors, Foundations & TVET Agencies" active_lang %}</option>
             <option value="safety_body">{% ptrans "Safety, Health & Hazard Regulators" active_lang %}</option>
-            <option value="training_hub">Regional Training Hub / Polytechnic / Institute</option>
+            <option value="training_hub">{% ptrans "Regional Training Hub / Polytechnic / Institute" active_lang %}</option>
             <option value="employer">{% ptrans "Multinational Employers & Fleet Operators" active_lang %}</option>
           </select>
         </div>
         <div>
           <label><strong>{% ptrans "Partnership Structure" active_lang %}</strong></label>
           <select name="contribution_model" class="sc-input">
-            <option value="course_sponsorship">Sponsor a Course Track (1-Page Budget)</option>
-            <option value="equipment_donation">Supply Hub Demo Kits / Sponsor Tool Slots</option>
-            <option value="distributor_listing">Authorized Distributor / Starter Kit Bundle</option>
-            <option value="donor_cohort_grant">Fund a Multi-Regional Learner Cohort</option>
-            <option value="safety_review">Co-Review Safety &amp; Hazard Modules</option>
-            <option value="physical_hub_host">Host a Regional Tier 2 Practical Hub</option>
+            <option value="course_sponsorship">{% ptrans "Sponsor a Course Track (1-Page Budget)" active_lang %}</option>
+            <option value="equipment_donation">{% ptrans "Supply Hub Demo Kits / Sponsor Tool Slots" active_lang %}</option>
+            <option value="distributor_listing">{% ptrans "Authorized Distributor / Starter Kit Bundle" active_lang %}</option>
+            <option value="donor_cohort_grant">{% ptrans "Fund a Multi-Regional Learner Cohort" active_lang %}</option>
+            <option value="safety_review">{% ptrans "Co-Review Safety & Hazard Modules" active_lang %}</option>
+            <option value="physical_hub_host">{% ptrans "Host a Regional Tier 2 Practical Hub" active_lang %}</option>
           </select>
         </div>
         <div>
           <label><strong>{% ptrans "Target Track (Optional)" active_lang %}</strong></label>
           <select name="target_course" class="sc-input">
-            <option value="">-- Multi-Track / Regional Program --</option>
+            <option value="">{% ptrans "-- Multi-Track / Regional Program --" active_lang %}</option>
             {% for rc in all_roadmap_courses %}
               <option value="{{ rc.id }}" {% if selected_course and selected_course.id == rc.id %}selected{% endif %}>
-                {{ rc.title }} (${{ rc.sponsorship_budget_usd }} USD)
+                {{ rc.title|ptrans:active_lang }} (${{ rc.sponsorship_budget_usd }} USD)
               </option>
             {% endfor %}
           </select>
