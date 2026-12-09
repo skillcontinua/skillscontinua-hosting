@@ -1,9 +1,9 @@
-# C:\hosting\skillscontinua_hosting\partnerships\views.py
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Count, Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 
 from assessments.models import Certificate, CompetencyTranscript
@@ -21,6 +21,7 @@ from .templatetags.partnership_i18n import (
     SUPPORTED_PARTNER_LANGS,
     apply_lang_cookie,
     resolve_active_lang,
+    translate_text,
 )
 
 
@@ -56,10 +57,19 @@ def partners_hub_view(request):
             )
             messages.success(
                 request,
-                "Thank you. Your international partnership proposal has been logged for our global curriculum and hub team.",
+                translate_text(
+                    "Thank you. Your international partnership proposal has been logged for our global curriculum and hub team.",
+                    active_lang,
+                ),
             )
-            return redirect("partnerships:hub")
-        messages.error(request, "Please complete all required organization and contact fields.")
+            return redirect(f"{reverse('partnerships:hub')}?lang={active_lang}")
+        messages.error(
+            request,
+            translate_text(
+                "Please complete all required organization and contact fields.",
+                active_lang,
+            ),
+        )
 
     pillar_summary = (
         RoadmapCourse.objects.values("pillar")
@@ -224,9 +234,21 @@ def redeem_voucher_view(request):
         trade_course = TradeCourse.objects.filter(id=trade_course_id).first()
 
         if not voucher or not voucher.can_redeem():
-            messages.error(request, "Invalid, expired, or fully allocated donor voucher code.")
+            messages.error(
+                request,
+                translate_text(
+                    "Invalid, expired, or fully allocated donor voucher code.",
+                    active_lang,
+                ),
+            )
         elif not trade_course:
-            messages.error(request, "Please select a valid trade track to enroll in.")
+            messages.error(
+                request,
+                translate_text(
+                    "Please select a valid trade track to enroll in.",
+                    active_lang,
+                ),
+            )
         else:
             enrollment, created = Enrollment.objects.get_or_create(
                 user=request.user,
@@ -246,10 +268,16 @@ def redeem_voucher_view(request):
                 voucher.save(update_fields=["seats_used"])
                 messages.success(
                     request,
-                    f"Scholarship seat activated under {voucher.cohort_name} ({voucher.funder.name})!",
+                    f"{translate_text('Scholarship seat activated under', active_lang)} {voucher.cohort_name} ({voucher.funder.name})!",
                 )
             else:
-                messages.info(request, "You already have active access to this course tier.")
+                messages.info(
+                    request,
+                    translate_text(
+                        "You already have active access to this course tier.",
+                        active_lang,
+                    ),
+                )
             return redirect("vocational:course_detail", slug=trade_course.slug)
 
     response = render(
