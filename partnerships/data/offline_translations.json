@@ -1524,16 +1524,19 @@
     "Laptop & PC Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "Formation pratique : ordinateurs portables — réparation — sécurité",
     "Off-Grid Solar & Inverter Systems — Tier 1: Foundation & Site Audit": "Formation pratique : énergie solaire — onduleurs — systèmes",
     "Smartphone Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "Formation pratique : smartphones — réparation — sécurité",
+    "Workshop Instructor Methodology — Tier 1: Bench Safety Supervision, LOTO & 4-Stage Demos": "Formation pratique : atelier pratique — formateur d'atelier — sécurité",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 2: Hands-On Craft Mastery": "Formation technique et professionnelle certifiée",
     "CCTV, Intercom & Network Installation — Tier 2: Camera, Intercom & LAN Setup": "Formation pratique : vidéosurveillance CCTV — installation",
     "Desktop Workstation & Server Hardware — Tier 2: Precision Assembly, ECC Memory & RAID Storage": "Formation technique et professionnelle certifiée",
     "Off-Grid Solar & Inverter Systems — Tier 2: System Sizing, Mounting & DC Wiring": "Formation pratique : énergie solaire — onduleurs — systèmes — câblage",
     "Smartphone Repair — Tier 2: Displays, Batteries, Charging & Software": "Formation pratique : smartphones — réparation",
+    "Workshop Instructor Methodology — Tier 2: Objective Practical Rubrics & Competency Grading": "Formation pratique : atelier pratique — formateur d'atelier",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 3: Client Care, Pricing & Business": "Formation pratique : entrepreneuriat",
     "CCTV, Intercom & Network Installation — Tier 3: Diagnostics, Surge & Contracts": "Formation pratique : vidéosurveillance CCTV — installation — diagnostic",
     "Desktop Workstation & Server Hardware — Tier 3: No-POST Diagnostics, BMC/IPMI & Enterprise Contracts": "Formation pratique : diagnostic",
     "Off-Grid Solar & Inverter Systems — Tier 3: Commissioning, Faults & Business": "Formation pratique : énergie solaire — onduleurs — systèmes — entrepreneuriat",
-    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "Formation pratique : smartphones — réparation — diagnostic"
+    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "Formation pratique : smartphones — réparation — diagnostic",
+    "Workshop Instructor Methodology — Tier 3: Hub Quality Assurance, Moderation & Donor Audits": "Formation pratique : atelier pratique — formateur d'atelier — centre de formation — contrôle qualité"
   },
   "es": {
     "Language": "Idioma",
@@ -3060,16 +3063,19 @@
     "Laptop & PC Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "Capacitación técnica: laptops — reparación — seguridad",
     "Off-Grid Solar & Inverter Systems — Tier 1: Foundation & Site Audit": "Capacitación técnica: energía solar — inversores — sistemas",
     "Smartphone Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "Capacitación técnica: smartphones — reparación — seguridad",
+    "Workshop Instructor Methodology — Tier 1: Bench Safety Supervision, LOTO & 4-Stage Demos": "Capacitación técnica: taller práctico — instructor de taller — seguridad",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 2: Hands-On Craft Mastery": "Capacitación técnica y profesional certificada",
     "CCTV, Intercom & Network Installation — Tier 2: Camera, Intercom & LAN Setup": "Capacitación técnica: videovigilancia CCTV — instalación",
     "Desktop Workstation & Server Hardware — Tier 2: Precision Assembly, ECC Memory & RAID Storage": "Capacitación técnica y profesional certificada",
     "Off-Grid Solar & Inverter Systems — Tier 2: System Sizing, Mounting & DC Wiring": "Capacitación técnica: energía solar — inversores — sistemas — cableado",
     "Smartphone Repair — Tier 2: Displays, Batteries, Charging & Software": "Capacitación técnica: smartphones — reparación",
+    "Workshop Instructor Methodology — Tier 2: Objective Practical Rubrics & Competency Grading": "Capacitación técnica: taller práctico — instructor de taller",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 3: Client Care, Pricing & Business": "Capacitación técnica: negocios",
     "CCTV, Intercom & Network Installation — Tier 3: Diagnostics, Surge & Contracts": "Capacitación técnica: videovigilancia CCTV — instalación — diagnóstico",
     "Desktop Workstation & Server Hardware — Tier 3: No-POST Diagnostics, BMC/IPMI & Enterprise Contracts": "Capacitación técnica: diagnóstico",
     "Off-Grid Solar & Inverter Systems — Tier 3: Commissioning, Faults & Business": "Capacitación técnica: energía solar — inversores — sistemas — negocios",
-    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "Capacitación técnica: smartphones — reparación — diagnóstico"
+    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "Capacitación técnica: smartphones — reparación — diagnóstico",
+    "Workshop Instructor Methodology — Tier 3: Hub Quality Assurance, Moderation & Donor Audits": "Capacitación técnica: taller práctico — instructor de taller — centro de formación — control de calidad"
   },
   "pt": {
     "Language": "Idioma",
@@ -4596,16 +4602,19 @@
     "Laptop & PC Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "Formação técnica: notebooks — reparo — segurança",
     "Off-Grid Solar & Inverter Systems — Tier 1: Foundation & Site Audit": "Formação técnica: energia solar — inversores — sistemas",
     "Smartphone Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "Formação técnica: smartphones — reparo — segurança",
+    "Workshop Instructor Methodology — Tier 1: Bench Safety Supervision, LOTO & 4-Stage Demos": "Formação técnica: oficina prática — instrutor de oficina — segurança",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 2: Hands-On Craft Mastery": "Formação técnica e profissional certificada",
     "CCTV, Intercom & Network Installation — Tier 2: Camera, Intercom & LAN Setup": "Formação técnica: videomonitoramento CFTV — instalação",
     "Desktop Workstation & Server Hardware — Tier 2: Precision Assembly, ECC Memory & RAID Storage": "Formação técnica e profissional certificada",
     "Off-Grid Solar & Inverter Systems — Tier 2: System Sizing, Mounting & DC Wiring": "Formação técnica: energia solar — inversores — sistemas — cabeamento",
     "Smartphone Repair — Tier 2: Displays, Batteries, Charging & Software": "Formação técnica: smartphones — reparo",
+    "Workshop Instructor Methodology — Tier 2: Objective Practical Rubrics & Competency Grading": "Formação técnica: oficina prática — instrutor de oficina",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 3: Client Care, Pricing & Business": "Formação técnica: negócios",
     "CCTV, Intercom & Network Installation — Tier 3: Diagnostics, Surge & Contracts": "Formação técnica: videomonitoramento CFTV — instalação — diagnóstico",
     "Desktop Workstation & Server Hardware — Tier 3: No-POST Diagnostics, BMC/IPMI & Enterprise Contracts": "Formação técnica: diagnóstico",
     "Off-Grid Solar & Inverter Systems — Tier 3: Commissioning, Faults & Business": "Formação técnica: energia solar — inversores — sistemas — negócios",
-    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "Formação técnica: smartphones — reparo — diagnóstico"
+    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "Formação técnica: smartphones — reparo — diagnóstico",
+    "Workshop Instructor Methodology — Tier 3: Hub Quality Assurance, Moderation & Donor Audits": "Formação técnica: oficina prática — instrutor de oficina — polo de formação — controle de qualidade"
   },
   "sw": {
     "Language": "Lugha",
@@ -6132,16 +6141,19 @@
     "Laptop & PC Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "Mafunzo ya Ufundi: kompyuta mpakato — ukarabati — usalama",
     "Off-Grid Solar & Inverter Systems — Tier 1: Foundation & Site Audit": "Mafunzo ya Ufundi: nishati ya jua — vibadilishaji umeme — mifumo",
     "Smartphone Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "Mafunzo ya Ufundi: simu janja — ukarabati — usalama",
+    "Workshop Instructor Methodology — Tier 1: Bench Safety Supervision, LOTO & 4-Stage Demos": "Mafunzo ya Ufundi: karakana — mkufunzi wa karakana — usalama",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 2: Hands-On Craft Mastery": "Mafunzo ya Ufundi na Taaluma Yaliyothibitishwa",
     "CCTV, Intercom & Network Installation — Tier 2: Camera, Intercom & LAN Setup": "Mafunzo ya Ufundi: kamera za ulinzi CCTV — ufungaji",
     "Desktop Workstation & Server Hardware — Tier 2: Precision Assembly, ECC Memory & RAID Storage": "Mafunzo ya Ufundi na Taaluma Yaliyothibitishwa",
     "Off-Grid Solar & Inverter Systems — Tier 2: System Sizing, Mounting & DC Wiring": "Mafunzo ya Ufundi: nishati ya jua — vibadilishaji umeme — mifumo — uunganishaji nyaya",
     "Smartphone Repair — Tier 2: Displays, Batteries, Charging & Software": "Mafunzo ya Ufundi: simu janja — ukarabati",
+    "Workshop Instructor Methodology — Tier 2: Objective Practical Rubrics & Competency Grading": "Mafunzo ya Ufundi: karakana — mkufunzi wa karakana",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 3: Client Care, Pricing & Business": "Mafunzo ya Ufundi: biashara",
     "CCTV, Intercom & Network Installation — Tier 3: Diagnostics, Surge & Contracts": "Mafunzo ya Ufundi: kamera za ulinzi CCTV — ufungaji — uchunguzi wa hitilafu",
     "Desktop Workstation & Server Hardware — Tier 3: No-POST Diagnostics, BMC/IPMI & Enterprise Contracts": "Mafunzo ya Ufundi: uchunguzi wa hitilafu",
     "Off-Grid Solar & Inverter Systems — Tier 3: Commissioning, Faults & Business": "Mafunzo ya Ufundi: nishati ya jua — vibadilishaji umeme — mifumo — biashara",
-    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "Mafunzo ya Ufundi: simu janja — ukarabati — uchunguzi wa hitilafu"
+    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "Mafunzo ya Ufundi: simu janja — ukarabati — uchunguzi wa hitilafu",
+    "Workshop Instructor Methodology — Tier 3: Hub Quality Assurance, Moderation & Donor Audits": "Mafunzo ya Ufundi: karakana — mkufunzi wa karakana — kituo cha mafunzo — ubora"
   },
   "ar": {
     "Language": "اللغة",
@@ -7668,16 +7680,19 @@
     "Laptop & PC Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "التدريب المهني في الحواسيب المحمولة — الإصلاح — السلامة المهنية",
     "Off-Grid Solar & Inverter Systems — Tier 1: Foundation & Site Audit": "التدريب المهني في الطاقة الشمسية — العاكسات الكهربائية — الأنظمة",
     "Smartphone Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "التدريب المهني في الهواتف الذكية — الإصلاح — السلامة المهنية",
+    "Workshop Instructor Methodology — Tier 1: Bench Safety Supervision, LOTO & 4-Stage Demos": "التدريب المهني في الورشة الفنية — مدرب الورشة — السلامة المهنية",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 2: Hands-On Craft Mastery": "دورة تدريبية مهنية وفنية معتمدة",
     "CCTV, Intercom & Network Installation — Tier 2: Camera, Intercom & LAN Setup": "التدريب المهني في كاميرات المراقبة الأمنية — التركيب والتشغيل",
     "Desktop Workstation & Server Hardware — Tier 2: Precision Assembly, ECC Memory & RAID Storage": "دورة تدريبية مهنية وفنية معتمدة",
     "Off-Grid Solar & Inverter Systems — Tier 2: System Sizing, Mounting & DC Wiring": "التدريب المهني في الطاقة الشمسية — العاكسات الكهربائية — الأنظمة — التمديدات الكهربائية",
     "Smartphone Repair — Tier 2: Displays, Batteries, Charging & Software": "التدريب المهني في الهواتف الذكية — الإصلاح",
+    "Workshop Instructor Methodology — Tier 2: Objective Practical Rubrics & Competency Grading": "التدريب المهني في الورشة الفنية — مدرب الورشة",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 3: Client Care, Pricing & Business": "التدريب المهني في ريادة الأعمال",
     "CCTV, Intercom & Network Installation — Tier 3: Diagnostics, Surge & Contracts": "التدريب المهني في كاميرات المراقبة الأمنية — التركيب والتشغيل — التشخيص والفحص",
     "Desktop Workstation & Server Hardware — Tier 3: No-POST Diagnostics, BMC/IPMI & Enterprise Contracts": "التدريب المهني في التشخيص والفحص",
     "Off-Grid Solar & Inverter Systems — Tier 3: Commissioning, Faults & Business": "التدريب المهني في الطاقة الشمسية — العاكسات الكهربائية — الأنظمة — ريادة الأعمال",
-    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "التدريب المهني في الهواتف الذكية — الإصلاح — التشخيص والفحص"
+    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "التدريب المهني في الهواتف الذكية — الإصلاح — التشخيص والفحص",
+    "Workshop Instructor Methodology — Tier 3: Hub Quality Assurance, Moderation & Donor Audits": "التدريب المهني في الورشة الفنية — مدرب الورشة — مركز التدريب — ضبط الجودة"
   },
   "ig": {
     "Language": "Asụsụ",
@@ -9204,15 +9219,18 @@
     "Laptop & PC Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "Ọzụzụ Aka Ọrụ: kọmputa laptop — ndozi — nchekwa ọrụ",
     "Off-Grid Solar & Inverter Systems — Tier 1: Foundation & Site Audit": "Ọzụzụ Aka Ọrụ: ike anyanwụ — igwe inverter — sistemụ",
     "Smartphone Repair — Tier 1: Bench Safety, Intake Triage & Core Terminology": "Ọzụzụ Aka Ọrụ: ekwentị smartphone — ndozi — nchekwa ọrụ",
+    "Workshop Instructor Methodology — Tier 1: Bench Safety Supervision, LOTO & 4-Stage Demos": "Ọzụzụ Aka Ọrụ: ụlọ ọrụ nka — onye nkuzi ụlọ ọrụ — nchekwa ọrụ",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 2: Hands-On Craft Mastery": "Ọzụzụ Aka Ọrụ na Nka A Kwadoro",
     "CCTV, Intercom & Network Installation — Tier 2: Camera, Intercom & LAN Setup": "Ọzụzụ Aka Ọrụ: igwe nche CCTV — itinye ngwá ọrụ",
     "Desktop Workstation & Server Hardware — Tier 2: Precision Assembly, ECC Memory & RAID Storage": "Ọzụzụ Aka Ọrụ na Nka A Kwadoro",
     "Off-Grid Solar & Inverter Systems — Tier 2: System Sizing, Mounting & DC Wiring": "Ọzụzụ Aka Ọrụ: ike anyanwụ — igwe inverter — sistemụ — njikọ waya ọkụ",
     "Smartphone Repair — Tier 2: Displays, Batteries, Charging & Software": "Ọzụzụ Aka Ọrụ: ekwentị smartphone — ndozi",
+    "Workshop Instructor Methodology — Tier 2: Objective Practical Rubrics & Competency Grading": "Ọzụzụ Aka Ọrụ: ụlọ ọrụ nka — onye nkuzi ụlọ ọrụ",
     "Barbing, Hairdressing, Makeup & Nail Art — Tier 3: Client Care, Pricing & Business": "Ọzụzụ Aka Ọrụ: azụmahịa",
     "CCTV, Intercom & Network Installation — Tier 3: Diagnostics, Surge & Contracts": "Ọzụzụ Aka Ọrụ: igwe nche CCTV — itinye ngwá ọrụ — nnyocha nsogbu",
     "Desktop Workstation & Server Hardware — Tier 3: No-POST Diagnostics, BMC/IPMI & Enterprise Contracts": "Ọzụzụ Aka Ọrụ: nnyocha nsogbu",
     "Off-Grid Solar & Inverter Systems — Tier 3: Commissioning, Faults & Business": "Ọzụzụ Aka Ọrụ: ike anyanwụ — igwe inverter — sistemụ — azụmahịa",
-    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "Ọzụzụ Aka Ọrụ: ekwentị smartphone — ndozi — nnyocha nsogbu"
+    "Smartphone Repair — Tier 3: Liquid/Board Diagnostics & Shop / Partner Mastery": "Ọzụzụ Aka Ọrụ: ekwentị smartphone — ndozi — nnyocha nsogbu",
+    "Workshop Instructor Methodology — Tier 3: Hub Quality Assurance, Moderation & Donor Audits": "Ọzụzụ Aka Ọrụ: ụlọ ọrụ nka — onye nkuzi ụlọ ọrụ — ebe ọzụzụ — ịdị mma"
   }
 }

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="100%" height="auto">
+  <rect width="860" height="420" rx="14" fill="#0f172a"/>
+  <text x="30" y="38" fill="#f8fafc" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Workshop Safety Supervision, Zone Control &amp; LOTO Gatekeeping</text>
+  <rect x="30" y="62" width="440" height="320" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="50" y="90" fill="#22c55e" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Training Hub Bay Zoning &amp; Hazard Boundaries</text>
+  <rect x="52" y="110" width="185" height="115" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="66" y="136" fill="#38bdf8" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Zone A: Cold Bench</text>
+  <text x="66" y="158" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">ESD Mats &amp; Multimeters</text>
+  <text x="66" y="176" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">De-energized Triage</text>
+  <text x="66" y="194" fill="#94a3b8" font-family="Arial, sans-serif" font-size="10">Max 4 Trainees / Instructor</text>
+  <rect x="255" y="110" width="195" height="115" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="270" y="136" fill="#f59e0b" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Zone B: Live Test Bay</text>
+  <text x="270" y="158" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">RCD / GFCI Protected Mains</text>
+  <text x="270" y="176" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Insulated 1000V Tools</text>
+  <text x="270" y="194" fill="#94a3b8" font-family="Arial, sans-serif" font-size="10">Instructor Sign-Off Required</text>
+  <rect x="52" y="242" width="398" height="120" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+  <text x="70" y="268" fill="#f87171" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Mandatory Pre-Energization Instructor Gate (4-Point Check)</text>
+  <text x="70" y="292" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">1. PPE Audit: Eye protection, insulated footwear, zero loose jewelry/sleeves</text>
+  <text x="70" y="312" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">2. LOTO Verification: Personal padlock &amp; tag applied during wiring</text>
+  <text x="70" y="332" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">3. Continuity &amp; Polarity Test: Multimeter check before breaker closure</text>
+  <text x="70" y="352" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">4. Emergency Stop &amp; CO2/ABC Extinguisher unobstructed within 5m</text>
+  <rect x="495" y="62" width="335" height="320" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="515" y="90" fill="#38bdf8" font-family="Arial, sans-serif" font-size="14" font-weight="bold">4-Stage Practical Demonstration Cycle</text>
+  <text x="515" y="124" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Stage 1: Hazard &amp; Outcome Briefing (5 min)</text>
+  <text x="515" y="142" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">State tolerance specs &amp; automatic-fail safety rules</text>
+  <text x="515" y="176" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Stage 2: Silent Real-Time Demo</text>
+  <text x="515" y="194" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Show full pace &amp; posture without interruption</text>
+  <text x="515" y="228" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Stage 3: Step-by-Step Annotated Breakdown</text>
+  <text x="515" y="246" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Explain "why" behind torque, polarity &amp; sequence</text>
+  <text x="515" y="280" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Stage 4: Supervised Trainee Return-Demo</text>
+  <text x="515" y="298" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Trainee narrates safety checks before tool contact</text>
+  <rect x="515" y="320" width="295" height="44" rx="6" fill="#7f1d1d" stroke="#ef4444"/>
+  <text x="528" y="340" fill="#fecaca" font-family="Arial, sans-serif" font-size="11" font-weight="bold">ZERO-TOLERANCE HALT RULE:</text>
+  <text x="528" y="356" fill="#fee2e2" font-family="Arial, sans-serif" font-size="10">Any bypassed LOTO or live short triggers immediate stop.</text>
+</svg>
