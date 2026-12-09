@@ -584,6 +584,178 @@ UI_TRANSLATIONS = {
     },
 }
 
+
+UI_TRANSLATIONS.update({
+    "Self-Directed Fault Reverse-Engineering & Spare-Part Prototyping": {
+        "fr": "Rétro-ingénierie autonome des pannes et prototypage de pièces de rechange",
+        "es": "Ingeniería inversa autónoma de fallas y prototipado de repuestos",
+        "pt": "Engenharia reversa autônoma de falhas e prototipagem de peças de reposição",
+        "sw": "Uchunguzi wa Kina wa Hitilafu na Utengenezaji wa Vipuri Mbadala",
+        "ar": "الهندسة العكسية للأعطال والنماذج الأولية لقطع الغيار",
+        "ig": "Nnyocha Nsogbu Igwe n'Onwe Gị na Ịkpụ Akụkụ Igwe Nnọchi",
+    },
+    "Capstone track for senior technicians diagnosing imported machinery and fabricating durable mechanical/electronic spare parts.": {
+        "fr": "Parcours avancé pour techniciens expérimentés diagnostiquant des machines importées et fabriquant des pièces mécaniques et électroniques durables.",
+        "es": "Curso avanzado para técnicos sénior que diagnostican maquinaria importada y fabrican repuestos mecánicos y electrónicos duraderos.",
+        "pt": "Trilha avançada para técnicos sênior no diagnóstico de máquinas importadas e fabricação de peças mecânicas e eletrônicas duráveis.",
+        "sw": "Kozi ya juu kwa mafundi wazoefu wanaochunguza mashine zilizoagizwa na kutengeneza vipuri imara vya mitambo na elektroniki.",
+        "ar": "مسار تطبيقي متقدم لكبار الفنيين لتشخيص الآلات المستوردة وتصنيع قطع الغيار الميكانيكية والإلكترونية المتينة.",
+        "ig": "Ọmụmụ dị elu maka ndị ọrụ nka maara ọrụ nke ọma na-achọpụta nsogbu igwe si mba ọzọ ma na-akpụ akụkụ igwe siri ike.",
+    },
+    "CAN-bus fault code diagnostics, diesel common-rail inspection, earthmover/plant hydraulic safety, and preventive fleet care.": {
+        "fr": "Diagnostic des codes défauts CAN-bus, inspection diesel common-rail, sécurité hydraulique des engins de chantier et maintenance préventive de flotte.",
+        "es": "Diagnóstico de códigos de falla CAN-bus, inspección diésel common-rail, seguridad hidráulica de maquinaria pesada y mantenimiento preventivo de flotas.",
+        "pt": "Diagnóstico de códigos de falha CAN-bus, inspeção diesel common-rail, segurança hidráulica de máquinas pesadas e manutenção preventiva de frotas.",
+        "sw": "Uchunguzi wa misimbo ya hitilafu ya CAN-bus, ukaguzi wa injini za dizeli za common-rail, usalama wa haideroliki na matengenezo ya meli ya magari.",
+        "ar": "تشخيص رموز أعطال ناقل CAN-bus، وفحص أنظمة الديزل common-rail، وسلامة الأنظمة الهيدروليكية للمعدات الثقيلة، والصيانة الوقائية للأساطيل.",
+        "ig": "Nnyocha koodu nsogbu CAN-bus, nlele injin dizel common-rail, nchekwa haịdrọliks igwe ukwu na nlekọta ụgbọala.",
+    },
+    "Marine Propulsion & Unmanned/Light Aeronautics Maintenance Basics": {
+        "fr": "Bases de la propulsion marine et de la maintenance des drones et aéronefs légers",
+        "es": "Fundamentos de propulsión marina y mantenimiento de drones y aeronaves ligeras",
+        "pt": "Fundamentos de propulsão marítima e manutenção de drones e aeronaves leves",
+        "sw": "Misingi ya Mitambo ya Majini na Matengenezo ya Ndege Zisizo na Rubani (Drones)",
+        "ar": "أساسيات الدفع البحري وصيانة الطائرات المسيرة والطيران الخفيف",
+        "ig": "Ntọala Igwe Ụgbọ Mmiri na Ndozi Ụgbọelu Drone na Obere Ụgbọelu",
+    },
+    "Marine outboard/inboard cooling & corrosion servicing, UAV/drone airframe & ESC diagnostics, and aviation safety compliance.": {
+        "fr": "Entretien du refroidissement et anticorrosion des moteurs marins, diagnostic cellule/ESC de drones et conformité à la sécurité aéronautique.",
+        "es": "Servicio de enfriamiento y anticorrosión en motores marinos, diagnóstico de estructura y ESC de drones y cumplimiento de seguridad aérea.",
+        "pt": "Manutenção de arrefecimento e anticorrosão em motores marítimos, diagnóstico de estrutura e ESC de drones e conformidade de segurança aérea.",
+        "sw": "Huduma ya kupoza na kuzuia kutu kwa injini za boti, uchunguzi wa fremu na ESC za drone, na kuzingatia usalama wa anga.",
+        "ar": "صيانة أنظمة التبريد ومقاومة التآكل للمحركات البحرية، وتشخيص هيكل الطائرات المسيرة ووحدات التحكم، والامتثال لسلامة الطيران.",
+        "ig": "Nlekọta igwe oyi na mgbochi nchara n'igwe ụgbọ mmiri, nnyocha ahụ drone na ESC, na idebe iwu nchekwa ụgbọelu.",
+    },
+    "Run-of-river penstock & Pelton/Crossflow turbine maintenance, flywheel kinetic storage balancing, and microgrid protection.": {
+        "fr": "Maintenance des conduites forcées et turbines Pelton/Crossflow au fil de l'eau, équilibrage du stockage cinétique à volant d'inertie et protection des micro-réseaux.",
+        "es": "Mantenimiento de tuberías forzadas y turbinas Pelton/Crossflow de pasada, balanceo de almacenamiento cinético por volante y protección de microrredes.",
+        "pt": "Manutenção de condutos forçados e turbinas Pelton/Crossflow a fio d'água, balanceamento de volante cinético e proteção de microrredes.",
+        "sw": "Matengenezo ya mabomba ya maji na mitambo ya Pelton/Crossflow, usawazishaji wa hifadhi ya nishati na ulinzi wa gridi ndogo za umeme.",
+        "ar": "صيانة أنابيب التغذية وتوربينات بيلتون والتدفق المتقاطع لمحطات المياه الجارية، وموازنة التخزين الحركي، وحماية الشبكات الكهربائية المصغرة.",
+        "ig": "Nlekọta pọmpụ mmiri na igwe ọkụ mmiri Pelton/Crossflow, nhazi nchekwa ike na nchedo netwọk ọkụ obere obodo.",
+    },
+    "East & Southern Africa Regional Partner Hub (Swahili / English Track)": {
+        "fr": "Pôle partenaire régional Afrique de l'Est et australe (filière Swahili / Anglais)",
+        "es": "Centro socio regional de África Oriental y Austral (ruta Suajili / Inglés)",
+        "pt": "Polo parceiro regional da África Oriental e Austral (trilha Suaíli / Inglês)",
+        "sw": "Kituo Kikuu cha Afrika Mashariki na Kusini (Mtaala wa Kiswahili / Kiingereza)",
+        "ar": "المركز الإقليمي الشريك لشرق وجنوب أفريقيا (مسار السواحيلية / الإنجليزية)",
+        "ig": "Ebe Ọzụzụ Mpaghara Ọwụwa Anyanwụ na Ndịda Afrịka (Asụsụ Swahili / Bekee)",
+    },
+    "East & Southern Africa": {
+        "fr": "Afrique de l'Est et australe",
+        "es": "África Oriental y Austral",
+        "pt": "África Oriental e Austral",
+        "sw": "Afrika Mashariki na Kusini",
+        "ar": "شرق وجنوب أفريقيا",
+        "ig": "Ọwụwa Anyanwụ na Ndịda Afrịka",
+    },
+    "Nairobi / Dar es Salaam / Lusaka": {
+        "fr": "Nairobi / Dar es Salaam / Lusaka",
+        "es": "Nairobi / Dar es Salaam / Lusaka",
+        "pt": "Nairóbi / Dar es Salaam / Lusaka",
+        "sw": "Nairobi / Dar es Salaam / Lusaka",
+        "ar": "نيروبي / دار السلام / لوساكا",
+        "ig": "Nairobi / Dar es Salaam / Lusaka",
+    },
+    "Off-Grid Solar, Mini-Hydro, Agro-Processing, Mobile/PC Repair & Automotive Diagnostics": {
+        "fr": "Solaire autonome, mini-hydroélectricité, transformation agricole, réparation mobile/PC et diagnostic automobile",
+        "es": "Solar aislado, minihidráulica, agroindustria, reparación móvil/PC y diagnóstico automotriz",
+        "pt": "Solar isolado, mini-hidrelétrica, agroindústria, reparo de celular/PC e diagnóstico automotivo",
+        "sw": "Sola inayojitegemea, umeme mdogo wa maji, usindikaji wa mazao, ukarabati wa simu/PC na uchunguzi wa magari",
+        "ar": "الطاقة الشمسية المستقلة، والطاقة الكهرومائية المصغرة، والتصنيع الزراعي، وإصلاح الهواتف والحواسيب، وتشخيص أعطال السيارات",
+        "ig": "Ike anyanwụ sola, ọkụ mmiri obere, nhazi nri ugbo, ndozi ekwentị/kọmputa na nnyocha ụgbọala",
+    },
+    "Latin America & Caribbean Partner Hub (Español / Português Track)": {
+        "fr": "Pôle partenaire Amérique latine et Caraïbes (filière Espagnol / Portugais)",
+        "es": "Centro socio de América Latina y el Caribe (ruta Español / Portugués)",
+        "pt": "Polo parceiro da América Latina e Caribe (trilha Espanhol / Português)",
+        "sw": "Kituo cha Amerika ya Kusini na Karibiani (Mtaala wa Kihispania / Kireno)",
+        "ar": "المركز الشريك لأمريكا اللاتينية ومنطقة الكاريبي (مسار الإسبانية / البرتغالية)",
+        "ig": "Ebe Ọzụzụ Latịn Amerịka na Karịbịan (Asụsụ Spanish / Portuguese)",
+    },
+    "Bogotá / Lima / São Paulo": {
+        "fr": "Bogotá / Lima / São Paulo",
+        "es": "Bogotá / Lima / São Paulo",
+        "pt": "Bogotá / Lima / São Paulo",
+        "sw": "Bogotá / Lima / São Paulo",
+        "ar": "بوغوتا / ليما / ساو باولو",
+        "ig": "Bogotá / Lima / São Paulo",
+    },
+    "Solar PV & Inverters, Drones & CCTV, Marine Outboard & Small Engine Maintenance, Aquaculture": {
+        "fr": "Solaire PV et onduleurs, drones et CCTV, maintenance moteurs marins et petits moteurs, aquaculture",
+        "es": "Solar fotovoltaica e inversores, drones y CCTV, motores marinos y pequeños motores, acuicultura",
+        "pt": "Solar fotovoltaica e inversores, drones e CFTV, motores marítimos e pequenos motores, aquicultura",
+        "sw": "Sola PV na vibadilishaji umeme, drone na CCTV, injini za boti na injini ndogo, ufugaji wa samaki",
+        "ar": "أنظمة الطاقة الشمسية والعاكسات، والطائرات المسيرة وكاميرات المراقبة، وصيانة المحركات البحرية والصغيرة، والاستزراع السمكي",
+        "ig": "Ike anyanwụ sola na inverter, drone na CCTV, ndozi igwe ụgbọ mmiri na obere injin, ịzụ azụ",
+    },
+    "MENA, Asia & Oceania Partner Hub (Arabic / English / Regional Tracks)": {
+        "fr": "Pôle partenaire MENA, Asie et Océanie (filières Arabe / Anglais / Régionales)",
+        "es": "Centro socio MENA, Asia y Oceanía (rutas Árabe / Inglés / Regionales)",
+        "pt": "Polo parceiro MENA, Ásia e Oceania (trilhas Árabe / Inglês / Regionais)",
+        "sw": "Kituo cha Mashariki ya Kati, Asia na Oceania (Mitaala ya Kiarabu / Kiingereza / Kikanda)",
+        "ar": "المركز الشريك للشرق الأوسط وشمال أفريقيا وآسيا وأوقيانوسيا (مسارات العربية / الإنجليزية / الإقليمية)",
+        "ig": "Ebe Ọzụzụ MENA, Eshia na Oshinia (Asụsụ Arabic / Bekee / Mpaghara)",
+    },
+    "Amman / Manila / Jakarta / Suva": {
+        "fr": "Amman / Manille / Jakarta / Suva",
+        "es": "Amán / Manila / Yakarta / Suva",
+        "pt": "Amã / Manila / Jacarta / Suva",
+        "sw": "Amman / Manila / Jakarta / Suva",
+        "ar": "عمّان / مانيلا / جاكرتا / سوفا",
+        "ig": "Amman / Manila / Jakarta / Suva",
+    },
+    "Middle East, Asia & Oceania": {
+        "fr": "Moyen-Orient, Asie et Océanie",
+        "es": "Medio Oriente, Asia y Oceanía",
+        "pt": "Oriente Médio, Ásia e Oceania",
+        "sw": "Mashariki ya Kati, Asia na Oceania",
+        "ar": "الشرق الأوسط وآسيا وأوقيانوسيا",
+        "ig": "Etiti Ọwụwa Anyanwụ, Eshia na Oshinia",
+    },
+    "Hybrid Solar & Cooling, Marine Propulsion, Micro-Hydro, ICT Hardware & Commercial Poultry/Fishery": {
+        "fr": "Solaire hybride et réfrigération, propulsion marine, micro-hydroélectricité, matériel TIC et aviculture/pisciculture commerciale",
+        "es": "Solar híbrida y refrigeración, propulsión marina, microhidráulica, hardware TIC y avicultura/piscicultura comercial",
+        "pt": "Solar híbrida e refrigeração, propulsão marítima, micro-hidrelétrica, hardware de TIC e avicultura/piscicultura comercial",
+        "sw": "Sola mseto na majokofu, mitambo ya majini, umeme mdogo wa maji, vifaa vya TEHAMA na ufugaji wa kuku/samaki",
+        "ar": "الطاقة الشمسية الهجينة والتبريد، والدفع البحري، والطاقة الكهرومائية المصغرة، وأجهزة تقنية المعلومات، والدواجن والاستزراع السمكي التجاري",
+        "ig": "Ike sola ngwakọta na igwe oyi, igwe ụgbọ mmiri, ọkụ mmiri obere, ngwá kọmputa ICT na ịzụ ọkụkọ/azụ azụmahịa",
+    },
+    "West Africa Anchor Hub — Aba & Umuahia Industrial Corridor": {
+        "fr": "Pôle d'ancrage Afrique de l'Ouest — Corridor industriel d'Aba et Umuahia",
+        "es": "Centro ancla de África Occidental — Corredor industrial de Aba y Umuahia",
+        "pt": "Polo âncora da África Ocidental — Corredor industrial de Aba e Umuahia",
+        "sw": "Kituo Kikuu cha Afrika Magharibi — Ukanda wa Viwanda wa Aba na Umuahia",
+        "ar": "المركز الرئيسي لغرب أفريقيا — الممر الصناعي أبا وأومواهيا",
+        "ig": "Ebe Ọzụzụ Isi Ọdịda Anyanwụ Afrịka — Mpaghara Ụlọ Ọrụ Aba na Umuahia",
+    },
+    "Aba / Umuahia": {
+        "fr": "Aba / Umuahia",
+        "es": "Aba / Umuahia",
+        "pt": "Aba / Umuahia",
+        "sw": "Aba / Umuahia",
+        "ar": "أبا / أومواهيا",
+        "ig": "Aba / Umuahia",
+    },
+    "West Africa": {
+        "fr": "Afrique de l'Ouest",
+        "es": "África Occidental",
+        "pt": "África Ocidental",
+        "sw": "Afrika Magharibi",
+        "ar": "غرب أفريقيا",
+        "ig": "Ọdịda Anyanwụ Afrịka",
+    },
+    "Solar & Inverters, CCTV & Networking, Phone & Laptop Repair, Generator & Motorcycle Maintenance, Agro-Tech": {
+        "fr": "Solaire et onduleurs, CCTV et réseaux, réparation téléphones et laptops, maintenance générateurs et motos, agro-technologie",
+        "es": "Solar e inversores, CCTV y redes, reparación de teléfonos y laptops, mantenimiento de generadores y motos, agrotecnología",
+        "pt": "Solar e inversores, CFTV e redes, reparo de celulares e notebooks, manutenção de geradores e motos, agrotecnologia",
+        "sw": "Sola na vibadilishaji umeme, CCTV na mitandao, ukarabati wa simu na kompyuta, matengenezo ya jenereta na pikipiki, kilimo cha kisasa",
+        "ar": "الطاقة الشمسية والعاكسات، وكاميرات المراقبة والشبكات، وإصلاح الهواتف والحواسيب المحمولة، وصيانة المولدات والدراجات النارية، والتقنيات الزراعية",
+        "ig": "Ike sola na inverter, CCTV na netwọk, ndozi ekwentị na laptop, ndozi jeneretọ na ọgba tum tum, teknụzụ ugbo",
+    },
+})
+
 COURSE_DESC_PREFIX = {
     "fr": "Programme professionnel certifié axé sur les normes techniques, la sécurité opérationnelle et la pratique sur le terrain en :",
     "es": "Programa técnico certificado enfocado en normas industriales, seguridad operativa y práctica profesional en:",
@@ -1000,7 +1172,7 @@ class Command(BaseCommand):
 
         TrainingHub = apps.get_model("partnerships", "TrainingHub")
         for hub in TrainingHub.objects.all():
-            for raw_field in (hub.name, hub.state_or_region, hub.trades_supported):
+            for raw_field in (hub.name, hub.city, hub.state_or_region, hub.trades_supported):
                 val = (raw_field or "").strip()
                 if val:
                     for lang in langs:

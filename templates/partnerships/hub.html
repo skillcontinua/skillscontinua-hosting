@@ -141,7 +141,7 @@
         <h3>{% ptrans "Anchor Hub & Global Regional Expansion Nodes" active_lang %}</h3>
         {% for hub in training_hubs %}
           <p style="margin-bottom:0.75rem;">
-            <strong>{{ hub.name|ptrans:active_lang }}</strong> ({{ hub.city }} — {{ hub.state_or_region|ptrans:active_lang }})<br>
+            <strong>{{ hub.name|ptrans:active_lang }}</strong> ({{ hub.city|ptrans:active_lang }} — {{ hub.state_or_region|ptrans:active_lang }})<br>
             <small><em>{% ptrans "Focus" active_lang %}:</em> {{ hub.trades_supported|ptrans:active_lang }}</small>
           </p>
         {% endfor %}
