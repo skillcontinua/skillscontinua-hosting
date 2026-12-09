@@ -1,13 +1,11 @@
-<!-- C:\hosting\skillscontinua_hosting\templates\partnerships\course_prospectus.html -->
 {% extends "base.html" %}
 {% load partnership_i18n %}
+
+{% block title %}{{ course.title|ptrans:active_lang }} — SkillsContinua{% endblock %}
 
 {% block content %}
 <style>
   .sc-pros-wrap { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 4rem; font-family: system-ui, -apple-system, sans-serif; }
-  .sc-lang-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 1rem; padding: 0.6rem 0.85rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
-  .sc-lang-chip { padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; text-decoration: none; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; }
-  .sc-lang-chip.active { background: #0b1f3a; color: #fff; border-color: #0b1f3a; }
   .sc-top-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
   .sc-box { border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; background: #fff; }
   .sc-box-green { border: 1px solid #10b981; background: #f0fdf4; }
@@ -22,13 +20,6 @@
 </style>
 
 <div class="sc-pros-wrap" dir="{% if active_lang == 'ar' %}rtl{% else %}ltr{% endif %}">
-  <div class="sc-lang-bar">
-    <strong style="font-size:0.84rem; color:#334155;">{% ptrans "Language" active_lang %}:</strong>
-    {% for code, name in partner_langs %}
-      <a href="?lang={{ code }}" class="sc-lang-chip {% if active_lang == code %}active{% endif %}">{{ name }}</a>
-    {% endfor %}
-  </div>
-
   <p><a href="{% url 'partnerships:roadmap' %}?lang={{ active_lang }}">&larr; {% ptrans "Back to 318-Course Master Catalog" active_lang %}</a></p>
   <span style="background:#fef3c7; color:#92400e; padding:0.25rem 0.65rem; border-radius:999px; font-weight:700; font-size:0.82rem;">
     {{ course.get_development_status_display|ptrans:active_lang }} &bull; {{ course.get_pillar_display|ptrans:active_lang }} / {{ course.sub_category|ptrans:active_lang }}
@@ -42,7 +33,7 @@
       <p><strong>{% ptrans "Outcome" active_lang %}:</strong> {{ course.trade_outcome|ptrans:active_lang }}</p>
       <p><strong>{% ptrans "Progression" active_lang %}:</strong> {{ course.tier_scope|ptrans:active_lang }}</p>
       <p><strong>{% ptrans "Duration" active_lang %}:</strong> {{ course.duration_hours }} {% ptrans "Hours" active_lang %}</p>
-      <p><strong>{% ptrans "OEM Standard" active_lang %}:</strong> {{ course.oem_manual_reference|default:"Standard Industry Curriculum" }}</p>
+      <p><strong>{% ptrans "OEM Standard" active_lang %}:</strong> {{ course.oem_manual_reference|default:"Standard Industry Curriculum"|ptrans:active_lang }}</p>
       <p><strong>{% ptrans "Languages" active_lang %}:</strong> {{ course.native_reviewed_languages|join:", "|upper }}</p>
       {% if course.linked_trade_course %}
         <a href="{% url 'vocational:course_detail' course.linked_trade_course.slug %}" class="sc-btn" style="background:#0b1f3a; color:#fff; margin-top:0.5rem;">{% ptrans "Start Free Tier 1 Lessons →" active_lang %}</a>
@@ -95,13 +86,13 @@
       <h3>{% ptrans "PPE Matrix, LOTO & Emergency Protocol" active_lang %}</h3>
       <p><strong>{% ptrans "PPE" active_lang %}:</strong> {{ blueprint.safety_ppe_matrix|ptrans:active_lang }}</p>
       <p><strong>{% ptrans "LOTO & First Aid" active_lang %}:</strong> {{ blueprint.safety_loto_and_emergency|ptrans:active_lang }}</p>
-      <p><small><strong>{% ptrans "Co-Review" active_lang %}:</strong> {{ course.safety_endorsed_by.name|default:"Safety Regulator / Red Cross Co-Review" }}</small></p>
+      <p><small><strong>{% ptrans "Co-Review" active_lang %}:</strong> {{ course.safety_endorsed_by.name|default:"Safety Regulator / Red Cross Co-Review"|ptrans:active_lang }}</small></p>
     </div>
 
     <div class="sc-stake-card" data-group="oems">
       <span class="sc-stake-tag" style="background:#dcfce7; color:#166534;">{% ptrans "4. Manufacturers (OEMs)" active_lang %}</span>
       <h3>{% ptrans "Official Manual Alignment & Warranty Protection" active_lang %}</h3>
-      <p><strong>{% ptrans "Standards" active_lang %}:</strong> {{ blueprint.oem_engineering_standards }}</p>
+      <p><strong>{% ptrans "Standards" active_lang %}:</strong> {{ blueprint.oem_engineering_standards|ptrans:active_lang }}</p>
       <p><strong>{% ptrans "Warranty" active_lang %}:</strong> {{ blueprint.oem_warranty_and_co_branding|ptrans:active_lang }}</p>
     </div>
 
@@ -179,25 +170,6 @@
         });
       });
     });
-
-    const activeLang = "{{ active_lang }}";
-    const navSelect = document.querySelector("select.sc-lang-select");
-    if (navSelect) {
-      if (!navSelect.querySelector('option[value="ig"]')) {
-        const opt = document.createElement("option");
-        opt.value = "ig";
-        opt.textContent = "IG — Igbo";
-        navSelect.appendChild(opt);
-      }
-      navSelect.value = activeLang;
-      navSelect.addEventListener("change", function (e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        const url = new URL(window.location.href);
-        url.searchParams.set("lang", navSelect.value);
-        window.location.href = url.toString();
-      }, true);
-    }
   })();
 </script>
 {% endblock %}

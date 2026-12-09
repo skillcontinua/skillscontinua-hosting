@@ -1,13 +1,11 @@
-<!-- C:\hosting\skillscontinua_hosting\templates\partnerships\hub.html -->
 {% extends "base.html" %}
 {% load partnership_i18n %}
+
+{% block title %}{% ptrans "Partners & Sponsors" active_lang %} — SkillsContinua{% endblock %}
 
 {% block content %}
 <style>
   .sc-partner-wrap { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1rem 4rem; font-family: system-ui, -apple-system, sans-serif; }
-  .sc-lang-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 1rem; padding: 0.6rem 0.85rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
-  .sc-lang-chip { padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; text-decoration: none; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; }
-  .sc-lang-chip.active { background: #0b1f3a; color: #fff; border-color: #0b1f3a; }
   .sc-hero { background: linear-gradient(135deg, #0b1f3a 0%, #123b2d 100%); color: #fff; border-radius: 16px; padding: 2.5rem 2rem; margin-bottom: 2rem; }
   .sc-hero h1 { font-size: 2rem; margin-bottom: 0.75rem; line-height: 1.25; }
   .sc-hero p { font-size: 1.05rem; opacity: 0.94; max-width: 860px; }
@@ -38,13 +36,6 @@
 </style>
 
 <div class="sc-partner-wrap" dir="{% if active_lang == 'ar' %}rtl{% else %}ltr{% endif %}">
-  <div class="sc-lang-bar">
-    <strong style="font-size:0.84rem; color:#334155;">{% ptrans "Language" active_lang %}:</strong>
-    {% for code, name in partner_langs %}
-      <a href="?lang={{ code }}" class="sc-lang-chip {% if active_lang == code %}active{% endif %}">{{ name }}</a>
-    {% endfor %}
-  </div>
-
   <div class="sc-hero">
     <span class="sc-badge sc-badge-live">{% ptrans "Global Technical Workforce Infrastructure • 7+ Languages • QR-Verified Credentials" active_lang %}</span>
     <h1>{% ptrans "International OEM Sponsorships, Donor Cohorts & Multi-Regional Workforce Hubs" active_lang %}</h1>
@@ -150,7 +141,7 @@
         <h3>{% ptrans "Anchor Hub & Global Regional Expansion Nodes" active_lang %}</h3>
         {% for hub in training_hubs %}
           <p style="margin-bottom:0.75rem;">
-            <strong>{{ hub.name }}</strong> ({{ hub.city }} — {{ hub.state_or_region }})<br>
+            <strong>{{ hub.name|ptrans:active_lang }}</strong> ({{ hub.city }} — {{ hub.state_or_region|ptrans:active_lang }})<br>
             <small><em>{% ptrans "Focus" active_lang %}:</em> {{ hub.trades_supported|ptrans:active_lang }}</small>
           </p>
         {% endfor %}
@@ -251,27 +242,4 @@
     </form>
   </div>
 </div>
-
-<script>
-  (function () {
-    const activeLang = "{{ active_lang }}";
-    const navSelect = document.querySelector("select.sc-lang-select");
-    if (navSelect) {
-      if (!navSelect.querySelector('option[value="ig"]')) {
-        const opt = document.createElement("option");
-        opt.value = "ig";
-        opt.textContent = "IG — Igbo";
-        navSelect.appendChild(opt);
-      }
-      navSelect.value = activeLang;
-      navSelect.addEventListener("change", function (e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        const url = new URL(window.location.href);
-        url.searchParams.set("lang", navSelect.value);
-        window.location.href = url.toString();
-      }, true);
-    }
-  })();
-</script>
 {% endblock %}

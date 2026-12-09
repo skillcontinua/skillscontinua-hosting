@@ -1,100 +1,121 @@
 {% load i18n static partnership_i18n %}
-<!-- C:\hosting\skillscontinua_hosting\templates\base.html -->
 {% get_current_language as DJANGO_LANG %}
 {% firstof active_lang request.LANGUAGE_CODE DJANGO_LANG "en" as ACTIVE_LANG %}
 <!DOCTYPE html>
 <html lang="{{ ACTIVE_LANG }}" dir="{% if ACTIVE_LANG == 'ar' %}rtl{% else %}ltr{% endif %}">
-	<head>
-	  <meta charset="utf-8">
-	  <meta name="viewport" content="width=device-width, initial-scale=1">
-	  <title>{% block title %}SkillsContinua{% endblock %}</title>
-	  {% if ACTIVE_LANG == 'ar' %}
-	    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
-	  {% else %}
-	    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-	  {% endif %}
-	  {% block extra_head %}{% endblock %}
-	</head>
-	<body class="bg-light">
-	  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top px-3 py-2">
-		<div class="container-fluid">
-		  <a class="navbar-brand fw-bold" href="{% url 'core:home' %}">SkillsContinua</a>
-		  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-			<span class="navbar-toggler-icon"></span>
-		  </button>
-		  <div class="collapse navbar-collapse" id="mainNav">
-			<ul class="navbar-nav me-auto">
-			  <li class="nav-item"><a class="nav-link" href="{% url 'vocational:course_list' %}">{% ptrans "Courses" ACTIVE_LANG %}</a></li>
-			  <li class="nav-item"><a class="nav-link" href="{% url 'articulation:home' %}">{% ptrans "Articulation" ACTIVE_LANG %}</a></li>
-			  <li class="nav-item"><a class="nav-link" href="{% url 'village:home' %}">{% ptrans "The Village" ACTIVE_LANG %}</a></li>
-			  <li class="nav-item"><a class="nav-link" href="{% url 'partnerships:hub' %}?lang={{ ACTIVE_LANG }}">{% ptrans "Partners & Sponsors" ACTIVE_LANG %}</a></li>
-			  <li class="nav-item"><a class="nav-link" href="{% url 'partnerships:roadmap' %}?lang={{ ACTIVE_LANG }}">{% ptrans "318-Course Roadmap" ACTIVE_LANG %}</a></li>
-			  <li class="nav-item"><a class="nav-link" href="{% url 'commerce:index' %}">{% ptrans "Pricing" ACTIVE_LANG %}</a></li>
-			  <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">{% ptrans "Account" ACTIVE_LANG %}</a></li>
-			</ul>
-			<div class="d-flex align-items-center gap-2 flex-wrap">
-			  {% block nav_extra %}{% endblock %}
-			  <form action="{% url 'set_language' %}" method="post" class="d-flex align-items-center mb-0 sc-lang-switcher-form">
-				{% csrf_token %}
-				<input name="next" type="hidden" value="{{ request.get_full_path }}">
-				<select name="language" class="form-select form-select-sm bg-dark text-white border-secondary sc-lang-select" aria-label="{% ptrans 'Language' ACTIVE_LANG %}">
-				  {% get_available_languages as LANGUAGES %}
-				  {% for lang_code, lang_name in LANGUAGES %}
-					<option value="{{ lang_code }}" {% if lang_code == ACTIVE_LANG %}selected{% endif %}>
-					  {{ lang_code|upper }} — {{ lang_name }}
-					</option>
-				  {% endfor %}
-				</select>
-			  </form>
-			</div>
-		  </div>
-		</div>
-	  </nav>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SkillsContinua{% endblock %}</title>
+  {% if ACTIVE_LANG == 'ar' %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  {% else %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  {% endif %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top px-3 py-2">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="{% url 'core:home' %}">SkillsContinua</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="{% url 'vocational:course_list' %}">{% ptrans "Courses" ACTIVE_LANG %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'articulation:home' %}">{% ptrans "Articulation" ACTIVE_LANG %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'village:home' %}">{% ptrans "The Village" ACTIVE_LANG %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'partnerships:hub' %}?lang={{ ACTIVE_LANG }}">{% ptrans "Partners & Sponsors" ACTIVE_LANG %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'partnerships:roadmap' %}?lang={{ ACTIVE_LANG }}">{% ptrans "318-Course Roadmap" ACTIVE_LANG %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'commerce:index' %}">{% ptrans "Pricing" ACTIVE_LANG %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">{% ptrans "Account" ACTIVE_LANG %}</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          {% block nav_extra %}{% endblock %}
+          <form action="{% url 'set_language' %}" method="post" class="d-flex align-items-center mb-0 sc-lang-switcher-form">
+            {% csrf_token %}
+            <input name="next" type="hidden" value="{{ request.get_full_path }}">
+            <select name="language" class="form-select form-select-sm bg-dark text-white border-secondary sc-lang-select" aria-label="{% ptrans 'Language' ACTIVE_LANG %}">
+              {% get_available_languages as LANGUAGES %}
+              {% for lang_code, lang_name in LANGUAGES %}
+                <option value="{{ lang_code }}" {% if lang_code == ACTIVE_LANG %}selected{% endif %}>
+                  {{ lang_code|upper }} — {{ lang_name }}
+                </option>
+              {% endfor %}
+            </select>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
 
-	  <main>
-		{% block content %}{% endblock %}
-	  </main>
+  {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
 
-	  <footer class="bg-dark text-white-50 py-4 mt-5">
-		<div class="container text-center">
-		  <p class="mb-0">{% ptrans "© 2026 SkillsContinua. Built for scalable global impact." ACTIVE_LANG %}</p>
-		</div>
-	  </footer>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
 
-	  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-	  <script>
-	  (function() {
-		const activeLang = "{{ ACTIVE_LANG }}";
-		document.querySelectorAll("form.sc-lang-switcher-form").forEach(function(form) {
-		  const sel = form.querySelector("select[name='language']");
-		  const nextInput = form.querySelector("input[name='next']");
-		  if (!sel || !nextInput) return;
+  <footer class="bg-dark text-white-50 py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-0">{% ptrans "© 2026 SkillsContinua. Built for scalable global impact." ACTIVE_LANG %}</p>
+    </div>
+  </footer>
 
-		  if (!sel.querySelector('option[value="ig"]')) {
-			const opt = document.createElement("option");
-			opt.value = "ig";
-			opt.textContent = "IG — Igbo";
-			sel.appendChild(opt);
-		  }
-		  if (activeLang) {
-			sel.value = activeLang;
-		  }
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  (function() {
+    const activeLang = "{{ ACTIVE_LANG }}";
+    const isPartnershipPage = window.location.pathname.indexOf("/partnerships") !== -1 || Boolean("{{ active_lang|default:'' }}");
 
-		  function normalizeNext() {
-			const raw = nextInput.value || window.location.pathname + window.location.search;
-			const stripped = raw.replace(/^\/(en|fr|es|pt|sw|ar|ig)(?=\/|$)/, "") || "/";
-			nextInput.value = stripped;
-		  }
+    document.querySelectorAll("form.sc-lang-switcher-form").forEach(function(form) {
+      const sel = form.querySelector("select[name='language']");
+      const nextInput = form.querySelector("input[name='next']");
+      if (!sel || !nextInput) return;
 
-		  normalizeNext();
-		  sel.addEventListener("change", function() {
-			normalizeNext();
-			form.submit();
-		  });
-		  form.addEventListener("submit", normalizeNext);
-		});
-	  })();
-	  </script>
-	  {% block extra_js %}{% endblock %}
-	</body>
+      if (!sel.querySelector('option[value="ig"]')) {
+        const opt = document.createElement("option");
+        opt.value = "ig";
+        opt.textContent = "IG — Igbo";
+        sel.appendChild(opt);
+      }
+      if (activeLang) {
+        sel.value = activeLang;
+      }
+
+      function normalizeNext() {
+        const raw = nextInput.value || (window.location.pathname + window.location.search);
+        const stripped = raw.replace(/^\/(en|fr|es|pt|sw|ar|ig)(?=\/|$)/, "") || "/";
+        const url = new URL(stripped, window.location.origin);
+        url.searchParams.delete("lang");
+        nextInput.value = url.pathname + url.search + url.hash;
+      }
+
+      normalizeNext();
+      sel.addEventListener("change", function(e) {
+        if (isPartnershipPage) {
+          e.preventDefault();
+          const url = new URL(window.location.href);
+          url.searchParams.set("lang", sel.value);
+          window.location.href = url.toString();
+          return;
+        }
+        normalizeNext();
+        form.submit();
+      });
+      form.addEventListener("submit", normalizeNext);
+    });
+  })();
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
 </html>

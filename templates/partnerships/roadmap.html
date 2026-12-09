@@ -1,13 +1,11 @@
-<!-- C:\hosting\skillscontinua_hosting\templates\partnerships\roadmap.html -->
 {% extends "base.html" %}
 {% load partnership_i18n %}
+
+{% block title %}{% ptrans "318-Course Roadmap" active_lang %} — SkillsContinua{% endblock %}
 
 {% block content %}
 <style>
   .sc-rm-wrap { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1rem 4rem; font-family: system-ui, -apple-system, sans-serif; }
-  .sc-lang-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 1rem; padding: 0.6rem 0.85rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
-  .sc-lang-chip { padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; text-decoration: none; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; }
-  .sc-lang-chip.active { background: #0b1f3a; color: #fff; border-color: #0b1f3a; }
   .sc-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
   .sc-pill { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; text-decoration: none; font-size: 0.86rem; font-weight: 600; }
   .sc-pill.active { background: #0b1f3a; color: #fff; border-color: #0b1f3a; }
@@ -21,13 +19,6 @@
 </style>
 
 <div class="sc-rm-wrap" dir="{% if active_lang == 'ar' %}rtl{% else %}ltr{% endif %}">
-  <div class="sc-lang-bar">
-    <strong style="font-size:0.84rem; color:#334155;">{% ptrans "Language" active_lang %}:</strong>
-    {% for code, name in partner_langs %}
-      <a href="?{% if selected.pillar %}pillar={{ selected.pillar }}&{% endif %}{% if selected.collection %}collection={{ selected.collection }}&{% endif %}{% if selected.q %}q={{ selected.q }}&{% endif %}{% if selected.lang_filter %}lang_filter={{ selected.lang_filter }}&{% endif %}{% if selected.tool_cost %}tool_cost={{ selected.tool_cost }}&{% endif %}lang={{ code }}" class="sc-lang-chip {% if active_lang == code %}active{% endif %}">{{ name }}</a>
-    {% endfor %}
-  </div>
-
   <p><a href="{% url 'partnerships:hub' %}?lang={{ active_lang }}">&larr; {% ptrans "Back to Partners & Sponsors Hub" active_lang %}</a></p>
   <h1>{% ptrans "Master Phased Course Catalog & Sponsorship Budgets" active_lang %}</h1>
   <p style="color:#475569;">
@@ -58,7 +49,7 @@
         <select name="lang_filter" class="sc-input">
           <option value="">{% ptrans "All 7+ Languages" active_lang %}</option>
           {% for code, name in language_options %}
-            <option value="{{ code }}" {% if selected.lang_filter == code %}selected{% endif %}>{{ name }}</option>
+            <option value="{{ code }}" {% if selected.lang_filter == code %}selected{% endif %}>{{ name|ptrans:active_lang }}</option>
           {% endfor %}
         </select>
       </div>
@@ -118,27 +109,4 @@
   </div>
   {% endif %}
 </div>
-
-<script>
-  (function () {
-    const activeLang = "{{ active_lang }}";
-    const navSelect = document.querySelector("select.sc-lang-select");
-    if (navSelect) {
-      if (!navSelect.querySelector('option[value="ig"]')) {
-        const opt = document.createElement("option");
-        opt.value = "ig";
-        opt.textContent = "IG — Igbo";
-        navSelect.appendChild(opt);
-      }
-      navSelect.value = activeLang;
-      navSelect.addEventListener("change", function (e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        const url = new URL(window.location.href);
-        url.searchParams.set("lang", navSelect.value);
-        window.location.href = url.toString();
-      }, true);
-    }
-  })();
-</script>
 {% endblock %}

@@ -1,5 +1,3 @@
-# C:\hosting\skillscontinua_hosting\partnerships\management\commands\
-# populate_partnerships_translations.py
 import json
 import re
 from pathlib import Path
@@ -32,14 +30,6 @@ UI_TRANSLATIONS = {
     },
     "Pricing": {"fr": "Tarifs", "es": "Precios", "pt": "Preços", "sw": "Gharama", "ar": "الأسعار والباقات", "ig": "Ọnụ Ahịa"},
     "Account": {"fr": "Compte", "es": "Cuenta", "pt": "Conta", "sw": "Akaunti", "ar": "الحساب", "ig": "Akaụntụ"},
-    "Partners & Sponsors 318-Course Roadmap": {
-        "fr": "Partenaires et sponsors — Catalogue de 318 cours",
-        "es": "Socios y patrocinadores — Catálogo de 318 cursos",
-        "pt": "Parceiros e patrocinadores — Catálogo de 318 cursos",
-        "sw": "Washirika na Wafadhili — Orodha ya Kozi 318",
-        "ar": "الشركاء والرعاة — خارطة طريق 318 دورة تدريبية",
-        "ig": "Ndị Mmekọ na Ndị Nkwado — Ndepụta Ọmụmụ 318",
-    },
     "© 2026 SkillsContinua. Built for scalable global impact.": {
         "fr": "© 2026 SkillsContinua. Conçu pour un impact mondial évolutif.",
         "es": "© 2026 SkillsContinua. Creado para un impacto global escalable.",
@@ -433,6 +423,13 @@ UI_TRANSLATIONS = {
     "Search Trade, Tool, or Local Term": {"fr": "Rechercher un métier, outil ou terme", "es": "Buscar oficio, herramienta o término", "pt": "Pesquisar ofício, ferramenta ou termo", "sw": "Tafuta Fani, Kifaa au Neno", "ar": "ابحث عن مهنة أو أداة أو مصطلح", "ig": "Chọọ Aka Ọrụ, Ngwá Ọrụ ma ọ bụ Okwu Obodo"},
     "e.g. solar, generator mechanic, phone repair": {"fr": "ex. solaire, mécanicien générateur, réparation téléphone", "es": "ej. solar, mecánico de generadores, reparación de teléfonos", "pt": "ex. solar, mecânico de gerador, reparo de celular", "sw": "mf. sola, fundi jenereta, ukarabati wa simu", "ar": "مثال: الطاقة الشمسية، صيانة المولدات، إصلاح الهواتف", "ig": "dịka: sola, ndozi jeneretọ, ndozi ekwentị"},
     "All 7+ Languages": {"fr": "Toutes les 7+ langues", "es": "Todos los 7+ idiomas", "pt": "Todos os 7+ idiomas", "sw": "Lugha Zote 7+", "ar": "جميع اللغات السبع+", "ig": "Asụsụ Niile 7+"},
+    "English (Global / Africa / Asia / Oceania)": {"fr": "Anglais (Monde / Afrique / Asie / Océanie)", "es": "Inglés (Global / África / Asia / Oceanía)", "pt": "Inglês (Global / África / Ásia / Oceania)", "sw": "Kiingereza (Dunia / Afrika / Asia / Oceania)", "ar": "الإنجليزية (عالمي / أفريقيا / آسيا / أوقيانوسيا)", "ig": "Bekee (Zuru Ụwa / Afrịka / Eshia / Oshinia)"},
+    "Français (West & Central Africa / MENA)": {"fr": "Français (Afrique de l'Ouest et centrale / MENA)", "es": "Francés (África Occidental y Central / MENA)", "pt": "Francês (África Ocidental e Central / MENA)", "sw": "Kifaransa (Afrika Magharibi na Kati / MENA)", "ar": "الفرنسية (غرب ووسط أفريقيا / الشرق الأوسط)", "ig": "French (Ọdịda Anyanwụ na Etiti Afrịka / MENA)"},
+    "Español (Latin America)": {"fr": "Espagnol (Amérique latine)", "es": "Español (América Latina)", "pt": "Espanhol (América Latina)", "sw": "Kihispania (Amerika ya Kusini)", "ar": "الإسبانية (أمريكا اللاتينية)", "ig": "Spanish (Latịn Amerịka)"},
+    "Português (Brazil / Lusophone Africa)": {"fr": "Portugais (Brésil / Afrique lusophone)", "es": "Portugués (Brasil / África lusófona)", "pt": "Português (Brasil / África Lusófona)", "sw": "Kireno (Brazili / Afrika inayozungumza Kireno)", "ar": "البرتغالية (البرازيل / أفريقيا الناطقة بالبرتغالية)", "ig": "Portuguese (Brazil / Afrịka Na-asụ Portuguese)"},
+    "Kiswahili (East & Central Africa)": {"fr": "Kiswahili (Afrique de l'Est et centrale)", "es": "Kiswahili (África Oriental y Central)", "pt": "Kiswahili (África Oriental e Central)", "sw": "Kiswahili (Afrika Mashariki na Kati)", "ar": "السواحيلية (شرق ووسط أفريقيا)", "ig": "Kiswahili (Ọwụwa Anyanwụ na Etiti Afrịka)"},
+    "العربية (Middle East & North Africa)": {"fr": "Arabe (Moyen-Orient et Afrique du Nord)", "es": "Árabe (Medio Oriente y Norte de África)", "pt": "Árabe (Oriente Médio e Norte da África)", "sw": "Kiarabu (Mashariki ya Kati na Afrika Kaskazini)", "ar": "العربية (الشرق الأوسط وشمال أفريقيا)", "ig": "Arabic (Etiti Ọwụwa Anyanwụ na Ugwu Afrịka)"},
+    "Igbo (West Africa Hub)": {"fr": "Igbo (Pôle Afrique de l'Ouest)", "es": "Igbo (Centro de África Occidental)", "pt": "Igbo (Polo da África Ocidental)", "sw": "Kiigbo (Kituo cha Afrika Magharibi)", "ar": "الإيغبو (مركز غرب أفريقيا)", "ig": "Igbo (Ebe Ọzụzụ Ọdịda Anyanwụ Afrịka)"},
     "Startup Tool Cost": {"fr": "Coût des outils de démarrage", "es": "Costo de herramientas iniciales", "pt": "Custo das ferramentas iniciais", "sw": "Gharama ya Vifaa vya Kuanzia", "ar": "تكلفة أدوات البداية", "ig": "Ọnụ Ego Ngwá Ọrụ Mbido"},
     "All Budget Levels": {"fr": "Tous les niveaux de budget", "es": "Todos los niveles de presupuesto", "pt": "Todos os níveis de orçamento", "sw": "Viwango Vyote vya Bajeti", "ar": "جميع مستويات الميزانية", "ig": "Ọkwa Ego Niile"},
     "Low (Under $35 / ₦50,000)": {"fr": "Faible (moins de 35 $ / ₦50 000)", "es": "Bajo (menos de $35 / ₦50,000)", "pt": "Baixo (abaixo de $35 / ₦50.000)", "sw": "Chini (Chini ya $35 / ₦50,000)", "ar": "منخفض (أقل من 35 دولاراً / ₦50,000)", "ig": "Dị Ala (N'okpuru $35 / ₦50,000)"},
@@ -463,6 +460,8 @@ UI_TRANSLATIONS = {
     "Outcome": {"fr": "Débouché métier", "es": "Salida laboral", "pt": "Resultado profissional", "sw": "Matokeo ya Kazi", "ar": "المخرج المهني", "ig": "Ọrụ Ga-esi na Ya Pụta"},
     "Progression": {"fr": "Progression", "es": "Progresión", "pt": "Progressão", "sw": "Hatua za Mafunzo", "ar": "التدرج التدريبي", "ig": "Nzọụkwụ Ọzụzụ"},
     "OEM Standard": {"fr": "Norme OEM", "es": "Norma OEM", "pt": "Padrão OEM", "sw": "Kiwango cha OEM", "ar": "معيار الشركة المصنعة", "ig": "Ụkpụrụ OEM"},
+    "Standard Industry Curriculum": {"fr": "Programme industriel standard", "es": "Currículo industrial estándar", "pt": "Currículo industrial padrão", "sw": "Mtaala wa Kawaida wa Viwanda", "ar": "المنهج الصناعي القياسي", "ig": "Usoro Ọmụmụ Ụlọ Ọrụ"},
+    "Safety Regulator / Red Cross Co-Review": {"fr": "Co-validation régulateur sécurité / Croix-Rouge", "es": "Co-revisión regulador de seguridad / Cruz Roja", "pt": "Co-revisão regulador de segurança / Cruz Vermelha", "sw": "Ukaguzi wa Pamoja wa Usalama / Msalaba Mwekundu", "ar": "المراجعة المشتركة لهيئة السلامة / الصليب الأحمر", "ig": "Nyocha Nchekwa nke Ngalaba Nchekwa / Red Cross"},
     "Languages": {"fr": "Langues", "es": "Idiomas", "pt": "Idiomas", "sw": "Lugha", "ar": "اللغات", "ig": "Asụsụ"},
     "Start Free Tier 1 Lessons →": {"fr": "Commencer les leçons gratuites Niveau 1 →", "es": "Iniciar lecciones gratuitas Nivel 1 →", "pt": "Iniciar aulas gratuitas Nível 1 →", "sw": "Anza Masomo ya Bure ya Ngazi 1 →", "ar": "ابدأ دروس المستوى الأول المجانية ←", "ig": "Malite Nkuzi Nzọụkwụ 1 n'Efu →"},
     "1-Page Global Track Sponsorship": {"fr": "Parrainage mondial de la filière (1 page)", "es": "Patrocinio global del curso (1 página)", "pt": "Patrocínio global da trilha (1 página)", "sw": "Udhamini wa Kimataifa wa Kozi (Ukurasa 1)", "ar": "رعاية المسار العالمي (صفحة واحدة)", "ig": "Nkwado Mba Ụwa nke Ọmụmụ A (Otu Peeji)"},
@@ -486,13 +485,29 @@ UI_TRANSLATIONS = {
     "7. Trainers & Hubs": {"fr": "7. Formateurs et centres", "es": "7. Instructores y centros", "pt": "7. Instrutores e polos", "sw": "7. Wakufunzi na Vituo", "ar": "7. المدربون والمراكز", "ig": "7. Ndị Nkuzi na Ebe Ọzụzụ"},
     "8. Employers & QA": {"fr": "8. Employeurs et qualité", "es": "8. Empleadores y calidad", "pt": "8. Empregadores e qualidade", "sw": "8. Waajiri na Ubora", "ar": "8. أصحاب العمل والجودة", "ig": "8. Ndị Na-ewe Ọrụ na Nnyocha"},
     "Daily Operation & Safe Limits": {"fr": "Exploitation quotidienne et limites de sécurité", "es": "Operación diaria y límites seguros", "pt": "Operação diária e limites seguros", "sw": "Uendeshaji wa Kila Siku na Mipaka Salama", "ar": "التشغيل اليومي والحدود الآمنة", "ig": "Ọrụ Kwa Ụbọchị na Oke Nchekwa"},
+    "SOP": {"fr": "Procédure SOP", "es": "Procedimiento SOP", "pt": "Procedimento SOP", "sw": "Utaratibu wa SOP", "ar": "إجراءات التشغيل", "ig": "Usoro Ọrụ SOP"},
+    "Limits": {"fr": "Limites", "es": "Límites", "pt": "Limites", "sw": "Mipaka", "ar": "الحدود الآمنة", "ig": "Oke Nchekwa"},
     "Preventive Servicing & Fault Isolation": {"fr": "Maintenance préventive et diagnostic de pannes", "es": "Mantenimiento preventivo y diagnóstico de fallas", "pt": "Manutenção preventiva e diagnóstico de fallas", "sw": "Matengenezo ya Kinga na Utambuzi wa Hitilafu", "ar": "الصيانة الوقائية وعزل الأعطال", "ig": "Nlekọta Mgbochi Mmebi na Ịchọpụta Nsogbu"},
+    "Schedule": {"fr": "Calendrier", "es": "Programa", "pt": "Cronograma", "sw": "Ratiba", "ar": "الجدول الزمني", "ig": "Oge Nlekọta"},
+    "Diagnostics": {"fr": "Diagnostic", "es": "Diagnóstico", "pt": "Diagnóstico", "sw": "Uchunguzi", "ar": "التشخيص", "ig": "Nnyocha Nsogbu"},
     "PPE Matrix, LOTO & Emergency Protocol": {"fr": "Matrice EPI, consignation LOTO et protocole d'urgence", "es": "Matriz EPP, bloqueo LOTO y protocolo de emergencia", "pt": "Matriz de EPI, bloqueio LOTO e protocolo de emergência", "sw": "Vifaa vya Kinga (PPE), LOTO na Dharura", "ar": "مصفوفة معدات الوقاية والعزل الآمن والطوارئ", "ig": "Ngwá Nchekwa PPE, Mkpọchi LOTO na Enyemaka Mberede"},
+    "PPE": {"fr": "EPI", "es": "EPP", "pt": "EPI", "sw": "Vifaa vya Kinga (PPE)", "ar": "معدات الوقاية", "ig": "Ngwá Nchekwa PPE"},
+    "LOTO & First Aid": {"fr": "Consignation LOTO et premiers secours", "es": "Bloqueo LOTO y primeros auxilios", "pt": "Bloqueio LOTO e primeiros socorros", "sw": "LOTO na Huduma ya Kwanza", "ar": "العزل الآمن والإسعافات الأولية", "ig": "Mkpọchi LOTO na Enyemaka Mbụ"},
+    "Co-Review": {"fr": "Co-validation", "es": "Co-revisión", "pt": "Co-revisão", "sw": "Ukaguzi wa Pamoja", "ar": "المراجعة المشتركة", "ig": "Nyocha Nchekwa"},
     "Official Manual Alignment & Warranty Protection": {"fr": "Conformité manuels officiels et protection garantie", "es": "Alineación con manuales oficiales y protección de garantía", "pt": "Alinhamento com manuais oficiais e proteção de garantia", "sw": "Uwiano wa Miongozo Rasmi na Ulinzi wa Udhamini", "ar": "المطابقة مع كتيبات المصنع وحماية الضمان", "ig": "Nkwekọrịta Akwụkwọ OEM na Nchedo Akwụkwọ Ikike"},
+    "Standards": {"fr": "Normes", "es": "Normas", "pt": "Normas", "sw": "Viwango", "ar": "المعايير", "ig": "Ụkpụrụ Nka"},
+    "Warranty": {"fr": "Garantie", "es": "Garantía", "pt": "Garantia", "sw": "Udhamini", "ar": "الضمان", "ig": "Akwụkwọ Ikike"},
     "Diagnostic Instrumentation & Tolerances": {"fr": "Instruments de diagnostic et tolérances", "es": "Instrumentación de diagnóstico y tolerancias", "pt": "Instrumentação de diagnóstico e tolerâncias", "sw": "Vifaa vya Upimaji na Viwango", "ar": "أجهزة الفحص والتشخيص والمعايرة", "ig": "Ngwá Nnyocha Nsogbu na Nha Ziri Ezi"},
+    "Instruments": {"fr": "Instruments", "es": "Instrumentos", "pt": "Instrumentos", "sw": "Vifaa", "ar": "الأجهزة", "ig": "Ngwá Nnyocha"},
+    "Calibration": {"fr": "Calibration", "es": "Calibración", "pt": "Calibração", "sw": "Urekebishaji", "ar": "المعايرة", "ig": "Nhazi Nha"},
     "Spare-Parts BOM & Graduate Starter Kits": {"fr": "Nomenclature pièces de rechange et kits de démarrage", "es": "Lista de repuestos y kits iniciales para graduados", "pt": "Lista de peças de reposição e kits iniciais", "sw": "Orodha ya Vipuri na Vifaa vya Kuanzia", "ar": "قائمة قطع الغيار وحقائب أدوات الخريجين", "ig": "Ndepụta Akụkụ Igwe na Igbe Ngwá Ọrụ Mbido"},
+    "Spare Parts": {"fr": "Pièces de rechange", "es": "Repuestos", "pt": "Peças de reposição", "sw": "Vipuri", "ar": "قطع الغيار", "ig": "Akụkụ Igwe"},
+    "Starter Kit": {"fr": "Kit de démarrage", "es": "Kit inicial", "pt": "Kit inicial", "sw": "Kifaa cha Kuanzia", "ar": "حقيبة البداية", "ig": "Igbe Mbido"},
     "Workshop Lab Setup & Tier 2 Grading Rubric": {"fr": "Configuration atelier et grille d'évaluation Niveau 2", "es": "Configuración de taller y rúbrica práctica Nivel 2", "pt": "Configuração de oficina e rubrica prática Nível 2", "sw": "Mpangilio wa Karakana na Tathmini ya Ngazi 2", "ar": "تجهيز الورشة ومعايير التقييم العملي للمستوى الثاني", "ig": "Nhazi Ụlọ Ọrụ Nka na Ule Aka Ọrụ Nzọụkwụ 2"},
+    "Hub Lab": {"fr": "Atelier du centre", "es": "Taller del centro", "pt": "Oficina do polo", "sw": "Karakana ya Kituo", "ar": "ورشة المركز", "ig": "Ụlọ Ọrụ Nka"},
+    "Exam Rubric": {"fr": "Grille d'examen", "es": "Rúbrica de examen", "pt": "Rubrica de exame", "sw": "Vigezo vya Mtihani", "ar": "معايير الاختبار", "ig": "Usoro Ule"},
     "Verified Workforce KPIs & QR Audit": {"fr": "Indicateurs KPI vérifiés et audit QR", "es": "KPIs verificados y auditoría QR", "pt": "KPIs verificados e auditoria QR", "sw": "Vipimo vya Utendaji (KPI) na Ukaguzi wa QR", "ar": "مؤشرات الأداء المعتمدة والتدقيق عبر رمز QR", "ig": "Nsonaazụ Ndị Ọrụ Enyochara na Nlele QR"},
+    "KPIs": {"fr": "Indicateurs KPI", "es": "Indicadores KPI", "pt": "Indicadores KPI", "sw": "Vipimo (KPI)", "ar": "مؤشرات الأداء", "ig": "Nsonaazụ KPI"},
     "Recommended Tools, Diagnostic Gear & Sponsorable Product Slots (Tool Makers & Distributors)": {
         "fr": "Outils recommandés, équipements de diagnostic et emplacements sponsorisables",
         "es": "Herramientas recomendadas, equipos de diagnóstico y espacios patrocinables",
@@ -519,6 +534,54 @@ UI_TRANSLATIONS = {
     "Voucher Code *": {"fr": "Code du bon *", "es": "Código del cupón *", "pt": "Código do voucher *", "sw": "Msimbo wa Vocha *", "ar": "رمز القسيمة *", "ig": "Koodu Enyemaka *"},
     "Target Trade Course *": {"fr": "Filière ciblée *", "es": "Curso técnico objetivo *", "pt": "Trilha técnica-alvo *", "sw": "Kozi ya Ufundi *", "ar": "المسار المهني المطلوب *", "ig": "Ọmụmụ Aka Ọrụ *"},
     "Activate Scholarship Seat": {"fr": "Activer la place de bourse", "es": "Activar plaza de beca", "pt": "Ativar vaga de bolsa", "sw": "Washa Nafasi ya Masomo", "ar": "تفعيل مقعد المنحة", "ig": "Mepee Oche Ọmụmụ"},
+    "Thank you. Your international partnership proposal has been logged for our global curriculum and hub team.": {
+        "fr": "Merci. Votre proposition de partenariat international a bien été enregistrée pour notre équipe mondiale.",
+        "es": "Gracias. Su propuesta de alianza internacional ha sido registrada para nuestro equipo global.",
+        "pt": "Obrigado. Sua proposta de parceria internacional foi registrada para nossa equipe global.",
+        "sw": "Asante. Pendekezo lako la ushirikiano wa kimataifa limesajiliwa kwa timu yetu ya kimataifa.",
+        "ar": "شكراً لك. تم تسجيل مقترح الشراكة الدولية الخاص بك لدى فريق المناهج والمراكز العالمية.",
+        "ig": "Daalụ. Edebanyela atụmatụ mmekọrịta mba ụwa gị maka ndị otu anyị.",
+    },
+    "Please complete all required organization and contact fields.": {
+        "fr": "Veuillez remplir tous les champs obligatoires de l'organisation et du contact.",
+        "es": "Por favor complete todos los campos obligatorios de organización y contacto.",
+        "pt": "Por favor, preencha todos os campos obrigatórios da organização e contato.",
+        "sw": "Tafadhali jaza sehemu zote za lazima za shirika na mawasiliano.",
+        "ar": "يرجى إكمال جميع الحقول المطلوبة الخاصة بالمؤسسة وبيانات الاتصال.",
+        "ig": "Biko dejupụta ebe niile achọrọ maka ụlọ ọrụ na onye nkwukọrịta.",
+    },
+    "Invalid, expired, or fully allocated donor voucher code.": {
+        "fr": "Code de bon donateur invalide, expiré ou entièrement attribué.",
+        "es": "Código de cupón de donante inválido, vencido o agotado.",
+        "pt": "Código de voucher de doador inválido, expirado ou esgotado.",
+        "sw": "Msimbo wa vocha ya mfadhili si sahihi, muda wake umeisha au umejaa.",
+        "ar": "رمز قسيمة المانح غير صالح أو منتهي الصلاحية أو تم استنفاد مقاعده.",
+        "ig": "Koodu enyemaka adịghị irè, agwụla oge ya ma ọ bụ oche ya ejuola.",
+    },
+    "Please select a valid trade track to enroll in.": {
+        "fr": "Veuillez sélectionner une filière technique valide pour vous inscrire.",
+        "es": "Por favor seleccione un curso técnico válido para inscribirse.",
+        "pt": "Por favor, selecione uma trilha técnica válida para se inscrever.",
+        "sw": "Tafadhali chagua kozi sahihi ya ufundi ili kujiandikisha.",
+        "ar": "يرجى اختيار مسار مهني صالح للتسجيل فيه.",
+        "ig": "Biko họrọ ọmụmụ aka ọrụ ziri ezi iji debanye aha.",
+    },
+    "Scholarship seat activated under": {
+        "fr": "Place de bourse activée dans le cadre de",
+        "es": "Plaza de beca activada bajo",
+        "pt": "Vaga de bolsa ativada sob",
+        "sw": "Nafasi ya masomo imewezeshwa chini ya",
+        "ar": "تم تفعيل مقعد المنحة ضمن",
+        "ig": "Emepeela oche ọmụmụ n'okpuru",
+    },
+    "You already have active access to this course tier.": {
+        "fr": "Vous disposez déjà d'un accès actif à ce niveau de cours.",
+        "es": "Ya tienes acceso activo a este nivel del curso.",
+        "pt": "Você já possui acesso ativo a este nível de curso.",
+        "sw": "Tayari una ufikiaji hai wa ngazi hii ya kozi.",
+        "ar": "لديك بالفعل وصول نشط إلى هذا المستوى التدريبي.",
+        "ig": "Ị nweburu ohere ịmụ ọkwa ọmụmụ a.",
+    },
 }
 
 COURSE_DESC_PREFIX = {
@@ -530,154 +593,6 @@ COURSE_DESC_PREFIX = {
     "ig": "Mmemme ọzụzụ aka ọrụ a kwadoro nke gbadoro ụkwụ n'ụkpụrụ nka, nchekwa ọrụ na omume aka ọrụ n'ihe gbasara:",
 }
 
-# Ordered longest-first so multi-word technical terms translate cleanly with zero English leftovers
-TERM_GLOSSARY = [
-    ("Desktop Workstation & Server Hardware Assembly & Diagnostics", {
-        "fr": "Assemblage et diagnostic de stations de travail et serveurs",
-        "es": "Ensamblaje y diagnóstico de estaciones de trabajo y servidores",
-        "pt": "Montagem e diagnóstico de estações de trabalho e servidores",
-        "sw": "Uunganishaji na Uchunguzi wa Kompyuta za Kazi na Seva",
-        "ar": "تجميع وتشخيص أعطال محطات العمل المكتبية والخوادم",
-        "ig": "Njikọ na Nnyocha Kọmputa Ọrụ na Seva",
-    }),
-    ("Laptop & Desktop PC Diagnostics, Board Repair & OS Recovery", {
-        "fr": "Diagnostic PC et ordinateurs portables, réparation de cartes et récupération OS",
-        "es": "Diagnóstico de laptops y PC, reparación de placas y recuperación de sistema",
-        "pt": "Diagnóstico de notebooks e PCs, reparo de placas e recuperação de sistema",
-        "sw": "Uchunguzi wa Kompyuta Mpakato na PC, Ukarabati wa Bodi na Mfumo",
-        "ar": "تشخيص أعطال الحواسيب المحمولة والمكتبية وإصلاح اللوحات واستعادة النظام",
-        "ig": "Nnyocha Kọmputa Laptop na PC, Ndozi Bọọdụ na Weghachite Sistemụ",
-    }),
-    ("Smartphone, Tablet & Motherboard Micro-Soldering Repair", {
-        "fr": "Réparation de smartphones, tablettes et micro-soudure de cartes mères",
-        "es": "Reparación de smartphones, tabletas y microsoldadura de placas base",
-        "pt": "Reparo de smartphones, tablets e microssoldagem de placas-mãe",
-        "sw": "Ukarabati wa Simu Janja, Tableti na Uungaji Mdogo wa Bodi Kuu",
-        "ar": "إصلاح الهواتف الذكية والأجهزة اللوحية واللحام الدقيق للوحات الأم",
-        "ig": "Ndozi Ekwentị Smartphone, Tableti na Ịgbado Obere Bọọdụ",
-    }),
-    ("Workshop Instructor Methodology, Practical Grading & Safety Supervision", {
-        "fr": "Méthodologie des formateurs d'atelier, évaluation pratique et supervision sécurité",
-        "es": "Metodología de instructores de taller, evaluación práctica y supervisión de seguridad",
-        "pt": "Metodologia de instrutores de oficina, avaliação prática e supervisão de segurança",
-        "sw": "Mbinu za Wakufunzi wa Karakana, Tathmini ya Vitendo na Usimamizi wa Usalama",
-        "ar": "منهجية مدربي الورش والتقييم العملي والإشراف على السلامة المهنية",
-        "ig": "Ụzọ Nkuzi Ndị Nkuzi Ụlọ Ọrụ Nka, Nlele Aka Ọrụ na Nchekwa",
-    }),
-    ("Commercial Drone Piloting Aerial Mapping & Agricultural Spraying", {
-        "fr": "Pilotage de drones commerciaux, cartographie aérienne et pulvérisation agricole",
-        "es": "Pilotaje de drones comerciales, mapeo aéreo y fumigación agrícola",
-        "pt": "Pilotagem de drones comerciais, mapeamento aéreo e pulverização agrícola",
-        "sw": "Uendeshaji wa Ndege Zisizo na Rubani (Drone), Ramani na Unyunyiziaji Mashambani",
-        "ar": "قيادة الطائرات المسيرة التجارية والمسح الجوي والرش الزراعي",
-        "ig": "Ịkwọ Ụgbọelu Drone Azụmahịa, Ese Mapụ Elu na Ịfesa Ọgwụ Ugbo",
-    }),
-    ("Self-Directed Fault Reverse-Engineering & Local Spare-Part Prototyping", {
-        "fr": "Rétro-ingénierie autonome des pannes et prototypage local de pièces de rechange",
-        "es": "Ingeniería inversa autónoma de fallas y prototipado local de repuestos",
-        "pt": "Engenharia reversa autônoma de falhas e prototipagem local de peças",
-        "sw": "Ubunifu Huru wa Utatuzi wa Hitilafu na Utengenezaji wa Vipuri",
-        "ar": "الهندسة العكسية الذاتية للأعطال وتصنيع نماذج قطع الغيار محلياً",
-        "ig": "Nchọpụta Nsogbu Igwe n'Onwe Gị na Imepụta Akụkụ Igwe n'Obodo",
-    }),
-    ("Earthmoving & Agricultural Tractor Hydraulics & Powertrain Maintenance", {
-        "fr": "Maintenance hydraulique et transmission d'engins de terrassement et tracteurs agricoles",
-        "es": "Mantenimiento hidráulico y de tren motriz de maquinaria pesada y tractores agrícolas",
-        "pt": "Manutenção hidráulica e de trem de força de máquinas pesadas e tratores agrícolas",
-        "sw": "Matengenezo ya Mifumo ya Haideroliki na Nguvu ya Matrekta na Mitambo Mizito",
-        "ar": "صيانة الأنظمة الهيدروليكية ونقل الحركة للجرارات الزراعية ومعدات الحفر الثقيلة",
-        "ig": "Nlekọta Sistemụ Haịdrọliks na Njikọ Ike nke Igwe Ugbo Tractor",
-    }),
-    ("Modern OBD-II Automotive Diagnostics, Heavy Plant & Hydraulic Maintenance", {
-        "fr": "Diagnostic automobile moderne OBD-II, engins lourds et maintenance hydraulique",
-        "es": "Diagnóstico automotriz moderno OBD-II, maquinaria pesada y mantenimiento hidráulico",
-        "pt": "Diagnóstico automotivo moderno OBD-II, máquinas pesadas e manutenção hidráulica",
-        "sw": "Uchunguzi wa Kisasa wa Magari OBD-II, Mitambo Mizito na Haideroliki",
-        "ar": "تشخيص أعطال السيارات الحديث OBD-II وصيانة المعدات الثقيلة والأنظمة الهيدروليكية",
-        "ig": "Nnyocha Ụgbọala Ọgbara Ọhụrụ OBD-II, Igwe Ibu Arọ na Haịdrọliks",
-    }),
-    ("Marine Outboard/Inboard Propulsion & Unmanned/Light Aeronautics Basics", {
-        "fr": "Propulsion marine hors-bord/in-bord et bases de l'aéronautique légère et drones",
-        "es": "Propulsión marina fuera/dentro de borda y fundamentos de aeronáutica ligera y drones",
-        "pt": "Propulsão marítima de popa/centro e fundamentos de aeronáutica leve e drones",
-        "sw": "Mitambo ya Boti za Majini na Misingi ya Ndege Nyepesi na Drone",
-        "ar": "أنظمة الدفع البحرية الخارجية والداخلية وأساسيات الطيران الخفيف والمسير",
-        "ig": "Igwe Ụgbọ Mmiri na Ntọala Ụgbọelu Dị Mfe na Drone",
-    }),
-    ("Micro/Mini-Hydro Turbine & Flywheel Kinetic Power Plant Operation", {
-        "fr": "Exploitation de micro-turbines hydroélectriques et centrales cinétiques à volant d'inertie",
-        "es": "Operación de microturbinas hidroeléctricas y plantas cinéticas de volante de inercia",
-        "pt": "Operação de microturbinas hidrelétricas e usinas cinéticas com volante de inércia",
-        "sw": "Uendeshaji wa Mitambo Midogo ya Umeme wa Maji na Hifadhi ya Nishati",
-        "ar": "تشغيل توربينات الطاقة الكهرومائية الصغيرة ومحطات تخزين الطاقة الحركية",
-        "ig": "Ịrụ Igwe Ọkụ Mmiri Obere na Nchekwa Ike Igwe Na-agbagharị",
-    }),
-    ("Advanced Beekeeping and Apiary Management", {
-        "fr": "Apiculture avancée et gestion de ruchers commerciaux",
-        "es": "Apicultura avanzada y gestión de apiarios",
-        "pt": "Apicultura avançada e gestão de apiários",
-        "sw": "Ufugaji Nyuki wa Kisasa na Usimamizi wa Mizinga",
-        "ar": "تربية النحل المتقدمة وإدارة المناحل التجارية",
-        "ig": "Ịkpa Aṅụ nke Elu na Nlekọta Ebe Ịkpa Aṅụ",
-    }),
-    ("Agribusiness Export and Market Access", {
-        "fr": "Exportation agroalimentaire et accès aux marchés",
-        "es": "Exportación agroindustrial y acceso a mercados",
-        "pt": "Exportação do agronegócio e acesso a mercados",
-        "sw": "Usafirishaji wa Mazao Nje ya Nchi na Upatikanaji wa Masoko",
-        "ar": "تصدير المنتجات الزراعية والوصول إلى الأسواق الدولية",
-        "ig": "Mbupụ Ngwá Ugbo n'Mba Ọzọ na Ohere Ahịa",
-    }),
-    ("Agricultural Business Management", {
-        "fr": "Gestion d'entreprise agricole et agrobusiness",
-        "es": "Gestión de empresas agrícolas y agronegocios",
-        "pt": "Gestão de negócios agrícolas e agronegócio",
-        "sw": "Usimamizi wa Biashara ya Kilimo",
-        "ar": "إدارة الأعمال والمشاريع الزراعية",
-        "ig": "Nlekọta Azụmahịa Ọrụ Ugbo",
-    }),
-    ("Agriculture and Agribusiness", {
-        "fr": "Agriculture moderne et agrobusiness",
-        "es": "Agricultura moderna y agronegocios",
-        "pt": "Agricultura moderna e agronegócio",
-        "sw": "Kilimo cha Kisasa na Kilimo Biashara",
-        "ar": "الزراعة الحديثة والأعمال الزراعية",
-        "ig": "Ọrụ Ugbo na Azụmahịa Ugbo",
-    }),
-    ("Apiculture & Beekeeping - Honey Production & Processing", {
-        "fr": "Apiculture — Production et transformation du miel",
-        "es": "Apicultura — Producción y procesamiento de miel",
-        "pt": "Apicultura — Produção e processamento de mel",
-        "sw": "Ufugaji Nyuki — Uzalishaji na Usindikaji wa Asali",
-        "ar": "تربية النحل — إنتاج العسل وتصنيعه وتعبئته",
-        "ig": "Ịkpa Aṅụ — Mmepụta na Nhazi Mmanụ Aṅụ",
-    }),
-    ("Aquaculture and Fish Processing", {
-        "fr": "Aquaculture et transformation du poisson",
-        "es": "Acuicultura y procesamiento de pescado",
-        "pt": "Aquicultura e processamento de pescado",
-        "sw": "Ufugaji wa Samaki na Usindikaji wa Mazao ya Samaki",
-        "ar": "الاستزراع السمكي وتصنيع وحفظ الأسماك",
-        "ig": "Ịzụ Azụ na Nhazi Azụ Maka Ahịa",
-    }),
-    ("Aquaponics - Sustainable Food Production", {
-        "fr": "Aquaponie — Production alimentaire durable",
-        "es": "Acuaponía — Producción sostenible de alimentos",
-        "pt": "Aquaponia — Produção sustentável de alimentos",
-        "sw": "Kilimo Mseto cha Samaki na Mimea (Aquaponics) — Uzalishaji Endelevu wa Chakula",
-        "ar": "الزراعة المائية والسمكية المتكاملة — الإنتاج الغذائي المستدام",
-        "ig": "Ọrụ Ugbo Mmiri na Azụ — Mmepụta Nri Na-adịgide Adịgide",
-    }),
-    ("Beekeeping and Honey Production", {
-        "fr": "Apiculture et production de miel",
-        "es": "Apicultura y producción de miel",
-        "pt": "Apicultura e produção de mel",
-        "sw": "Ufugaji Nyuki na Uzalishaji wa Asali",
-        "ar": "تربية النحل وإنتاج العسل الطبيعي",
-        "ig": "Ịkpa Aṅụ na Mmepụta Mmanụ Aṅụ",
-    }),
-]
-
 WORD_TRANSLATIONS = {
     "advanced": {"fr": "avancé", "es": "avanzado", "pt": "avançado", "sw": "ya juu", "ar": "المتقدمة", "ig": "nke elu"},
     "modern": {"fr": "moderne", "es": "moderno", "pt": "moderno", "sw": "ya kisasa", "ar": "الحديثة", "ig": "ọgbara ọhụrụ"},
@@ -688,36 +603,60 @@ WORD_TRANSLATIONS = {
     "inverter": {"fr": "onduleurs", "es": "inversores", "pt": "inversores", "sw": "vibadilishaji umeme", "ar": "العاكسات الكهربائية", "ig": "igwe inverter"},
     "inverters": {"fr": "onduleurs", "es": "inversores", "pt": "inversores", "sw": "vibadilishaji umeme", "ar": "العاكسات الكهربائية", "ig": "igwe inverter"},
     "battery": {"fr": "batteries", "es": "baterías", "pt": "baterias", "sw": "betri", "ar": "البطاريات", "ig": "batrị"},
+    "lithium": {"fr": "batteries lithium", "es": "baterías de litio", "pt": "baterias de lítio", "sw": "betri za lithiamu", "ar": "بطاريات الليثيوم", "ig": "batrị lithium"},
     "electrical": {"fr": "électricité", "es": "electricidad", "pt": "eletricidade", "sw": "umeme", "ar": "الأعمال الكهربائية", "ig": "ọrụ ọkụ eletrik"},
     "wiring": {"fr": "câblage", "es": "cableado", "pt": "cabeamento", "sw": "uunganishaji nyaya", "ar": "التمديدات الكهربائية", "ig": "njikọ waya ọkụ"},
     "plumbing": {"fr": "plomberie", "es": "plomería", "pt": "encanamento", "sw": "ufundi bomba", "ar": "السباكة والتمديدات الصحية", "ig": "ọrụ pọmpụ mmiri"},
+    "borehole": {"fr": "forage d'eau", "es": "perforación de pozos", "pt": "perfuração de poços", "sw": "uchimbaji visima", "ar": "حفر الآبار والمضخات", "ig": "igwu olulu mmiri"},
+    "pump": {"fr": "pompes", "es": "bombas", "pt": "bombas", "sw": "pampu", "ar": "المضخات", "ig": "pọmpụ"},
     "welding": {"fr": "soudage", "es": "soldadura", "pt": "soldagem", "sw": "uchomeleaji", "ar": "اللحام وتشكيل المعادن", "ig": "ịgbado ígwè"},
     "fabrication": {"fr": "fabrication métallique", "es": "fabricación metálica", "pt": "fabricação metálica", "sw": "utengenezaji wa vyuma", "ar": "تصنيع الهياكل المعدنية", "ig": "ịkpụ ígwè"},
     "carpentry": {"fr": "menuiserie", "es": "carpintería", "pt": "carpintaria", "sw": "useremala", "ar": "النجارة والأعمال الخشبية", "ig": "ọrụ kapịnta"},
+    "furniture": {"fr": "ameublement", "es": "mueblería", "pt": "marcenaria de móveis", "sw": "samani", "ar": "صناعة الأثاث", "ig": "ịrụ oche na tebụl"},
     "woodworking": {"fr": "travail du bois", "es": "carpintería en madera", "pt": "marcenaria", "sw": "ufundi wa mbao", "ar": "صناعة الأثاث والخشب", "ig": "ọrụ osisi"},
     "masonry": {"fr": "maçonnerie", "es": "albañilería", "pt": "alvenaria", "sw": "uashi", "ar": "البناء وأعمال الخرسانة", "ig": "ọrụ ịkwa brik"},
+    "tiling": {"fr": "carrelage", "es": "alicatado", "pt": "assentamento de pisos", "sw": "uwekaji vigae", "ar": "تركيب البلاط والسيراميك", "ig": "itinye taịlị"},
+    "painting": {"fr": "peinture bâtiment", "es": "pintura arquitectónica", "pt": "pintura predial", "sw": "upakaji rangi", "ar": "الدهانات والديكور", "ig": "ite agba ụlọ"},
     "construction": {"fr": "construction", "es": "construcción", "pt": "construção", "sw": "ujenzi", "ar": "البناء والتشييد", "ig": "ịrụ ụlọ"},
     "refrigeration": {"fr": "réfrigération", "es": "refrigeración", "pt": "refrigeração", "sw": "majokofu", "ar": "التبريد", "ig": "igwe oyi"},
     "hvac": {"fr": "climatisation et ventilation", "es": "climatización y HVAC", "pt": "climatização e HVAC", "sw": "viyoyozi na HVAC", "ar": "التكييف والتبريد", "ig": "igwe ikuku oyi HVAC"},
     "generator": {"fr": "générateurs", "es": "generadores", "pt": "geradores", "sw": "jenereta", "ar": "المولدات الكهربائية", "ig": "jeneretọ"},
+    "diesel": {"fr": "moteurs diesel", "es": "motores diésel", "pt": "motores a diesel", "sw": "injini za dizeli", "ar": "محركات الديزل", "ig": "igwe dizel"},
     "motorcycle": {"fr": "motos", "es": "motocicletas", "pt": "motocicletas", "sw": "pikipiki", "ar": "الدراجات النارية", "ig": "ọgba tum tum"},
+    "tricycle": {"fr": "tricycles motorisés", "es": "motocarros", "pt": "triciclos motorizados", "sw": "bajaji na pikipiki za magurudumu matatu", "ar": "الدراجات ثلاثية العجلات", "ig": "keke"},
     "automotive": {"fr": "automobile", "es": "automotriz", "pt": "automotiva", "sw": "magari", "ar": "السيارات", "ig": "ụgbọala"},
+    "tractor": {"fr": "tracteurs agricoles", "es": "tractores agrícolas", "pt": "tratores agrícolas", "sw": "matrekta ya kilimo", "ar": "الجرارات الزراعية", "ig": "igwe ugbo tractor"},
+    "hydraulics": {"fr": "systèmes hydrauliques", "es": "sistemas hidráulicos", "pt": "sistemas hidráulicos", "sw": "mifumo ya haideroliki", "ar": "الأنظمة الهيدروليكية", "ig": "sistemụ haịdrọliks"},
+    "marine": {"fr": "propulsion marine", "es": "propulsión marina", "pt": "propulsão marítima", "sw": "mitambo ya majini", "ar": "المعدات البحرية", "ig": "igwe ụgbọ mmiri"},
+    "drone": {"fr": "drones professionnels", "es": "drones comerciales", "pt": "drones comerciais", "sw": "ndege zisizo na rubani (drone)", "ar": "الطائرات المسيرة", "ig": "ụgbọelu drone"},
     "electronics": {"fr": "électronique", "es": "electrónica", "pt": "eletrônica", "sw": "elektroniki", "ar": "الإلكترونيات", "ig": "elektrọniks"},
+    "smartphone": {"fr": "smartphones", "es": "smartphones", "pt": "smartphones", "sw": "simu janja", "ar": "الهواتف الذكية", "ig": "ekwentị smartphone"},
+    "laptop": {"fr": "ordinateurs portables", "es": "laptops", "pt": "notebooks", "sw": "kompyuta mpakato", "ar": "الحواسيب المحمولة", "ig": "kọmputa laptop"},
+    "computer": {"fr": "informatique", "es": "computación", "pt": "informática", "sw": "kompyuta", "ar": "الحاسوب", "ig": "kọmputa"},
     "cctv": {"fr": "vidéosurveillance CCTV", "es": "videovigilancia CCTV", "pt": "videomonitoramento CFTV", "sw": "kamera za ulinzi CCTV", "ar": "كاميرات المراقبة الأمنية", "ig": "igwe nche CCTV"},
     "security": {"fr": "systèmes de sécurité", "es": "sistemas de seguridad", "pt": "sistemas de segurança", "sw": "mifumo ya usalama", "ar": "أنظمة الأمن والحماية", "ig": "ngwá nchekwa"},
     "networking": {"fr": "réseaux informatiques", "es": "redes informáticas", "pt": "redes de computadores", "sw": "mitandao ya kompyuta", "ar": "شبكات الحاسوب", "ig": "netwọk kọmputa"},
     "tailoring": {"fr": "couture et confection", "es": "sastrería y confección", "pt": "alfaiataria e costura", "sw": "ushonaji", "ar": "الخياطة والتفصيل", "ig": "ịkwa ákwà"},
     "fashion": {"fr": "mode et design", "es": "moda y diseño", "pt": "moda e design", "sw": "ubunifu wa mavazi", "ar": "تصميم الأزياء", "ig": "ịmepụta uwe"},
+    "leather": {"fr": "maroquinerie et chaussures", "es": "marroquinería y calzado", "pt": "couro e calçados", "sw": "ufundi wa ngozi na viatu", "ar": "المصنوعات الجلدية والأحذية", "ig": "ịrụ akpụkpọ ụkwụ na akpa"},
     "baking": {"fr": "boulangerie et pâtisserie", "es": "panadería y pastelería", "pt": "panificação e confeitaria", "sw": "uokaji mikate", "ar": "المخبوزات والحلويات", "ig": "ịsa achịcha"},
     "catering": {"fr": "restauration et traiteur", "es": "gastronomía y catering", "pt": "gastronomia e buffet", "sw": "upishi wa hafla", "ar": "الضيافة وفنون الطهي", "ig": "isi nri azụmahịa"},
     "cosmetology": {"fr": "cosmétologie et soins", "es": "cosmetología y estética", "pt": "cosmetologia e estética", "sw": "urembo na vipodozi", "ar": "التجميل والعناية بالبشرة", "ig": "ịma mma na nlekọta ahụ"},
     "soap": {"fr": "fabrication de savon", "es": "fabricación de jabón", "pt": "fabricação de sabão", "sw": "utengenezaji wa sabuni", "ar": "صناعة الصابون والمنظفات", "ig": "ịme ncha"},
     "poultry": {"fr": "aviculture", "es": "avicultura", "pt": "avicultura", "sw": "ufugaji wa kuku", "ar": "تربية الدواجن", "ig": "ịzụ ọkụkọ"},
+    "fish": {"fr": "pisciculture", "es": "piscicultura", "pt": "piscicultura", "sw": "ufugaji wa samaki", "ar": "الاستزراع السمكي", "ig": "ịzụ azụ"},
+    "aquaculture": {"fr": "aquaculture", "es": "acuicultura", "pt": "aquicultura", "sw": "ufugaji wa samaki", "ar": "الاستزراع السمكي", "ig": "ịzụ azụ"},
+    "beekeeping": {"fr": "apiculture", "es": "apicultura", "pt": "apicultura", "sw": "ufugaji nyuki", "ar": "تربية النحل", "ig": "ịkpa aṅụ"},
+    "snail": {"fr": "héliciculture", "es": "helicicultura", "pt": "helicicultura", "sw": "ufugaji wa konokono", "ar": "تربية الحلزون", "ig": "ịzụ eju"},
     "livestock": {"fr": "élevage", "es": "ganadería", "pt": "pecuária", "sw": "ufugaji wa mifugo", "ar": "تربية الماشية", "ig": "ịzụ anụmanụ"},
     "crop": {"fr": "cultures agricoles", "es": "cultivos agrícolas", "pt": "culturas agrícolas", "sw": "kilimo cha mazao", "ar": "إنتاج المحاصيل", "ig": "ịkọ ugbo"},
+    "cassava": {"fr": "transformation du manioc", "es": "procesamiento de yuca", "pt": "processamento de mandioca", "sw": "usindikaji wa muhogo", "ar": "تصنيع الكسافا", "ig": "nhazi akpụ"},
+    "palm": {"fr": "huile de palme", "es": "aceite de palma", "pt": "óleo de dendê", "sw": "mawese", "ar": "زيت النخيل", "ig": "mmanụ nkwụ"},
     "irrigation": {"fr": "irrigation", "es": "riego agrícola", "pt": "irrigação", "sw": "umwagiliaji", "ar": "أنظمة الري الحديث", "ig": "ịgba mmiri n'ugbo"},
+    "greenhouse": {"fr": "serres agricoles", "es": "invernaderos", "pt": "estufas agrícolas", "sw": "kilimo cha bustani", "ar": "البيوت المحمية", "ig": "ugbo greenhouse"},
     "food": {"fr": "agroalimentaire", "es": "alimentos", "pt": "alimentos", "sw": "chakula", "ar": "الأغذية", "ig": "nri"},
     "processing": {"fr": "transformation", "es": "procesamiento", "pt": "processamento", "sw": "usindikaji", "ar": "التصنيع والتعبئة", "ig": "nhazi ngwá ahịa"},
+    "packaging": {"fr": "emballage", "es": "empaque", "pt": "embalagem", "sw": "ufungashaji", "ar": "التعبئة والتغليف", "ig": "ngwugwu ngwá ahịa"},
     "production": {"fr": "production", "es": "producción", "pt": "produção", "sw": "uzalishaji", "ar": "الإنتاج", "ig": "mmepụta"},
     "management": {"fr": "gestion", "es": "gestión", "pt": "gestão", "sw": "usimamizi", "ar": "الإدارة", "ig": "nlekọta"},
     "maintenance": {"fr": "maintenance", "es": "mantenimiento", "pt": "manutenção", "sw": "matengenezo", "ar": "الصيانة", "ig": "nlekọta na ndozi"},
@@ -726,6 +665,8 @@ WORD_TRANSLATIONS = {
     "diagnostics": {"fr": "diagnostic", "es": "diagnóstico", "pt": "diagnóstico", "sw": "uchunguzi wa hitilafu", "ar": "التشخيص والفحص", "ig": "nnyocha nsogbu"},
     "safety": {"fr": "sécurité", "es": "seguridad", "pt": "segurança", "sw": "usalama", "ar": "السلامة المهنية", "ig": "nchekwa ọrụ"},
     "business": {"fr": "entrepreneuriat", "es": "negocios", "pt": "negócios", "sw": "biashara", "ar": "ريادة الأعمال", "ig": "azụmahịa"},
+    "accounting": {"fr": "comptabilité", "es": "contabilidad", "pt": "contabilidade", "sw": "uhasibu", "ar": "المحاسبة", "ig": "ndekọ ego"},
+    "bookkeeping": {"fr": "tenue de livres", "es": "contabilidad básica", "pt": "escrituração", "sw": "utunzaji wa hesabu", "ar": "مسك الدفاتر", "ig": "idekọ ego ahịa"},
     "entrepreneurship": {"fr": "entrepreneuriat", "es": "emprendimiento", "pt": "empreendedorismo", "sw": "ujasiriamali", "ar": "ريادة الأعمال", "ig": "ịmalite azụmahịa"},
     "marketing": {"fr": "marketing et vente", "es": "marketing y ventas", "pt": "marketing e vendas", "sw": "masoko na mauzo", "ar": "التسويق والمبيعات", "ig": "ire ahịa"},
     "export": {"fr": "exportation", "es": "exportación", "pt": "exportação", "sw": "usafirishaji nje", "ar": "التصدير", "ig": "mbupụ ahịa"},
@@ -737,6 +678,24 @@ WORD_TRANSLATIONS = {
     "design": {"fr": "conception", "es": "diseño", "pt": "design", "sw": "ubunifu", "ar": "التصميم", "ig": "nhazi"},
     "quality": {"fr": "contrôle qualité", "es": "control de calidad", "pt": "controle de qualidade", "sw": "ubora", "ar": "ضبط الجودة", "ig": "ịdị mma"},
     "digital": {"fr": "numérique", "es": "digital", "pt": "digital", "sw": "kidijitali", "ar": "الرقمية", "ig": "dijitalụ"},
+    "instructor": {"fr": "formateur d'atelier", "es": "instructor de taller", "pt": "instrutor de oficina", "sw": "mkufunzi wa karakana", "ar": "مدرب الورشة", "ig": "onye nkuzi ụlọ ọrụ"},
+    "teaching": {"fr": "pédagogie pratique", "es": "enseñanza práctica", "pt": "ensino prático", "sw": "ufundishaji wa vitendo", "ar": "التدريس العملي", "ig": "nkuzi aka ọrụ"},
+    "anchor": {"fr": "principal", "es": "ancla", "pt": "âncora", "sw": "kikuu", "ar": "الرئيسي", "ig": "isi"},
+    "hub": {"fr": "centre de formation", "es": "centro de formación", "pt": "polo de formação", "sw": "kituo cha mafunzo", "ar": "مركز التدريب", "ig": "ebe ọzụzụ"},
+    "vocational": {"fr": "formation professionnelle", "es": "formación profesional", "pt": "formação profissional", "sw": "mafunzo ya ufundi", "ar": "التدريب المهني", "ig": "ọzụzụ aka ọrụ"},
+    "innovation": {"fr": "innovation", "es": "innovación", "pt": "inovação", "sw": "ubunifu", "ar": "الابتكار", "ig": "ihe ọhụrụ"},
+    "center": {"fr": "centre", "es": "centro", "pt": "centro", "sw": "kituo", "ar": "مركز", "ig": "ebe"},
+    "centre": {"fr": "centre", "es": "centro", "pt": "centro", "sw": "kituo", "ar": "مركز", "ig": "ebe"},
+    "polytechnic": {"fr": "institut polytechnique", "es": "instituto politécnico", "pt": "instituto politécnico", "sw": "chuo cha ufundi", "ar": "المعهد التقني", "ig": "kọleji teknụzụ"},
+    "workshop": {"fr": "atelier pratique", "es": "taller práctico", "pt": "oficina prática", "sw": "karakana", "ar": "الورشة الفنية", "ig": "ụlọ ọrụ nka"},
+    "africa": {"fr": "Afrique", "es": "África", "pt": "África", "sw": "Afrika", "ar": "أفريقيا", "ig": "Afrịka"},
+    "west": {"fr": "Ouest", "es": "Occidental", "pt": "Ocidental", "sw": "Magharibi", "ar": "غرب", "ig": "Ọdịda Anyanwụ"},
+    "east": {"fr": "Est", "es": "Oriental", "pt": "Oriental", "sw": "Mashariki", "ar": "شرق", "ig": "Ọwụwa Anyanwụ"},
+    "north": {"fr": "Nord", "es": "Norte", "pt": "Norte", "sw": "Kaskazini", "ar": "شمال", "ig": "Ugwu"},
+    "south": {"fr": "Sud", "es": "Sur", "pt": "Sul", "sw": "Kusini", "ar": "جنوب", "ig": "Ndịda"},
+    "nigeria": {"fr": "Nigeria", "es": "Nigeria", "pt": "Nigéria", "sw": "Nigeria", "ar": "نيجيريا", "ig": "Naịjirịa"},
+    "state": {"fr": "État", "es": "Estado", "pt": "Estado", "sw": "Jimbo", "ar": "ولاية", "ig": "Steeti"},
+    "regulator": {"fr": "régulateur", "es": "regulador", "pt": "regulador", "sw": "mdhibiti", "ar": "هيئة الرقابة", "ig": "ngalaba nlekọta"},
 }
 
 GENERIC_FALLBACK_LABEL = {
@@ -748,14 +707,137 @@ GENERIC_FALLBACK_LABEL = {
     "ig": "Ọzụzụ Aka Ọrụ na Nka A Kwadoro",
 }
 
+BLUEPRINT_FIELD_TEMPLATES = {
+    "operator_daily_sop": {
+        "fr": "Inspection pré-démarrage, vérification des niveaux et séquence de mise en marche conforme au manuel OEM pour : {title}.",
+        "es": "Inspección previa al arranque, verificación de niveles y secuencia de encendido según manual OEM para: {title}.",
+        "pt": "Inspeção pré-partida, verificação de níveis e sequência de operação conforme manual OEM para: {title}.",
+        "sw": "Ukaguzi wa kabla ya kuwasha, kuhakiki viwango na mpangilio wa uendeshaji kwa mujibu wa mwongozo wa OEM kwa: {title}.",
+        "ar": "الفحص قبل التشغيل والتحقق من المستويات وتسلسل التشغيل القياسي وفق كتيب الشركة المصنعة لمسار: {title}.",
+        "ig": "Nlele tupu ịmalite igwe, nlele ọkwa mmanụ/ọkụ na usoro ịrụ ọrụ dịka akwụkwọ OEM si kwuo maka: {title}.",
+    },
+    "operator_operating_limits": {
+        "fr": "Respect strict des charges nominales, températures admissibles et cycles de service continus.",
+        "es": "Cumplimiento estricto de cargas nominales, temperaturas permitidas y ciclos de trabajo continuo.",
+        "pt": "Cumprimento rigoroso das cargas nominais, temperaturas permitidas e ciclos de operação contínua.",
+        "sw": "Kuzingatia kikamilifu viwango vya mzigo, joto linaloruhusiwa na muda wa uendeshaji.",
+        "ar": "الالتزام الصارم بالأحمال الاسمية ودرجات الحرارة المسموح بها ودورات التشغيل المستمر.",
+        "ig": "Idebe oke ibu igwe, oke okpomọkụ na oge ọrụ igwe n'emeghị ka ọ rụọ ọrụ karịa ike ya.",
+    },
+    "maintenance_preventive_schedule": {
+        "fr": "Entretien préventif planifié (50 h / 250 h / 1 000 h) : nettoyage, serrage, filtration et lubrification.",
+        "es": "Mantenimiento preventivo programado (50 h / 250 h / 1,000 h): limpieza, ajuste, filtración y lubricación.",
+        "pt": "Manutenção preventiva programada (50 h / 250 h / 1.000 h): limpeza, aperto, filtragem e lubrificação.",
+        "sw": "Matengenezo ya kinga yaliyopangwa (saa 50 / 250 / 1,000): usafi, kukaza viungio na ulainishaji.",
+        "ar": "جدول الصيانة الوقائية الدورية (50 / 250 / 1,000 ساعة): التنظيف والربط والفلاتر والتشحيم.",
+        "ig": "Oge nlekọta mgbochi mmebi (awa 50 / 250 / 1,000): ihicha, ịgbachi nkịrịka na itinye mmanụ.",
+    },
+    "maintenance_diagnostic_workflow": {
+        "fr": "Isolation méthodique des pannes par contrôle visuel, mesure électrique/mécanique et test sous charge.",
+        "es": "Aislamiento metódico de fallas mediante inspección visual, medición eléctrica/mecánica y prueba bajo carga.",
+        "pt": "Isolamento metódico de falhas por inspeção visual, medição elétrica/mecânica e teste sob carga.",
+        "sw": "Utambuzi wa hatua kwa hatua wa hitilafu kwa ukaguzi wa macho, vipimo na majaribio ya mzigo.",
+        "ar": "عزل الأعطال المنهجي عبر الفحص البصري والقياس الكهربائي والميكانيكي والاختبار تحت الحمل.",
+        "ig": "Ịchọpụta nsogbu igwe site n'ile anya, iji ngwá nnyocha tụọ ya na ịnwale ya n'ọrụ.",
+    },
+    "safety_ppe_matrix": {
+        "fr": "Équipements de protection individuelle obligatoires : gants isolants/anti-coupure, lunettes, chaussures de sécurité et protection auditive.",
+        "es": "Equipo de protección personal obligatorio: guantes dieléctricos/anticorte, gafas, calzado de seguridad y protección auditiva.",
+        "pt": "Equipamento de proteção individual obrigatório: luvas isolantes/anticorte, óculos, calçado de segurança e protetor auricular.",
+        "sw": "Vifaa vya lazima vya kujikinga (PPE): glavu za usalama, miwani ya kinga, buti ngumu na viziba masikio.",
+        "ar": "معدات الوقاية الشخصية الإلزامية: قفازات عازلة ومقاومة للقطع، نظارات واقية، أحذية سلامة، وحماية السمع.",
+        "ig": "Ngwá nchekwa PPE iwu: uwe aka nchekwa, enyo anya nchekwa, akpụkpọ ụkwụ siri ike na ihe nche ntị.",
+    },
+    "safety_loto_and_emergency": {
+        "fr": "Consignation électrique et mécanique (LOTO) obligatoire avant intervention + trousse de premiers secours et extinction incendie.",
+        "es": "Bloqueo y etiquetado (LOTO) obligatorio antes de intervenir + botiquín de primeros auxilios y extintor.",
+        "pt": "Bloqueio e etiquetagem (LOTO) obrigatório antes da manutenção + kit de primeiros socorros e extintor.",
+        "sw": "Kuzima na kufunga chanzo cha nishati (LOTO) kabla ya ukarabati + huduma ya kwanza na kizima moto.",
+        "ar": "تطبيق إجراءات العزل الآمن (LOTO) قبل الصيانة وتوفير حقيبة الإسعافات الأولية وطفايات الحريق.",
+        "ig": "Mkpọchi ọkụ na igwe (LOTO) tupu ndozi ọ bụla + igbe enyemaka mbụ na ngwá mgbanyụ ọkụ.",
+    },
+    "oem_engineering_standards": {
+        "fr": "Aligné sur les manuels techniques officiels OEM, normes IEC/ISO et tolérances constructeur.",
+        "es": "Alineado con manuales técnicos oficiales OEM, normas IEC/ISO y tolerancias del fabricante.",
+        "pt": "Alinhado aos manuais técnicos oficiais OEM, normas IEC/ISO e tolerâncias do fabricante.",
+        "sw": "Imeunganishwa na miongozo rasmi ya kiufundi ya OEM, viwango vya IEC/ISO na vipimo vya kiwanda.",
+        "ar": "متوافق مع كتيبات الهندسة الرسمية للشركات المصنعة ومعايير IEC/ISO الدولية.",
+        "ig": "Kwekọrọ n'akwụkwọ ntuziaka OEM, ụkpụrụ IEC/ISO na nha ndị mmepụta igwe.",
+    },
+    "oem_warranty_and_co_branding": {
+        "fr": "Préservation de la garantie constructeur grâce à la certification officielle des techniciens et au co-marquage des modules.",
+        "es": "Preservación de la garantía del fabricante mediante certificación oficial de técnicos y co-marca curricular.",
+        "pt": "Preservação da garantia do fabricante por meio da certificação oficial de técnicos e co-branding.",
+        "sw": "Kulinda udhamini wa mtengenezaji kupitia mafundi walioidhinishwa na ushirikiano wa chapa.",
+        "ar": "حماية ضمان الشركة المصنعة عبر اعتماد الفنيين رسمياً ووضع العلامة المشتركة على الوحدات التدريبية.",
+        "ig": "Chebe akwụkwọ ikike OEM site n'inye ndị ọrụ nka asambodo na itinye akara ụlọ ọrụ unu.",
+    },
+    "toolmaker_instrument_specs": {
+        "fr": "Multimètre True-RMS, pince ampèremétrique, clé dynamométrique calibrée et manomètres de précision.",
+        "es": "Multímetro True-RMS, pinza amperimétrica, llave dinamométrica calibrada y manómetros de precisión.",
+        "pt": "Multímetro True-RMS, alicate amperímetro, torquímetro calibrado e manômetros de precisão.",
+        "sw": "Multimita ya True-RMS, kipima mkondo, spana ya kipimo na vipima shinikizo sahihi.",
+        "ar": "جهاز قياس متعدد True-RMS، وبنسة أمبير، ومفتاح عزم معاير، ومقاييس ضغط دقيقة.",
+        "ig": "Ngwá tụọ ọkụ True-RMS, clamp meter, spana nha ike na ngwá tụọ nrụgide.",
+    },
+    "toolmaker_calibration_rules": {
+        "fr": "Vérification du zéro avant mesure, certificat d'étalonnage annuel et stockage protégé contre l'humidité.",
+        "es": "Verificación de cero antes de medir, certificado de calibración anual y almacenamiento protegido.",
+        "pt": "Verificação de zero antes da medição, certificado de calibração anual e armazenamento protegido.",
+        "sw": "Kuhakiki kipimo kabla ya matumizi, urekebishaji wa kila mwaka na uhifadhi salama.",
+        "ar": "التصفير قبل القياس وشهادة معايرة سنوية وتخزين محمي من الرطوبة والصدمات.",
+        "ig": "Nlele nha tupu e jiri ya tụọ ihe, nhazi nha kwa afọ na nchekwa pụọ na mmiri.",
+    },
+    "marketer_spare_parts_bom": {
+        "fr": "Nomenclature des pièces d'usure courante, joints, capteurs, fusibles et consommables d'origine.",
+        "es": "Lista de repuestos de desgaste frecuente, sellos, sensores, fusibles y consumibles originales.",
+        "pt": "Lista de peças de desgaste comum, vedações, sensores, fusíveis e consumíveis originais.",
+        "sw": "Orodha ya vipuri vinavyotumika mara kwa mara, mihuri, vihisi, fyuzi na vifaa asili.",
+        "ar": "قائمة قطع الغيار الاستهلاكية الشائعة والحشوات والحساسات والمصهرات المعتمدة.",
+        "ig": "Ndepụta akụkụ igwe na-agwụ ngwa ngwa, rọba mkpọchi, sensọ na fụzụ.",
+    },
+    "marketer_starter_kit_bundle": {
+        "fr": "Kit de démarrage diplômé disponible via les distributeurs agréés avec référence directe dans les leçons.",
+        "es": "Kit inicial para graduados disponible mediante distribuidores autorizados con enlace directo en clase.",
+        "pt": "Kit inicial para graduados disponível via distribuidores autorizados com referência direta nas aulas.",
+        "sw": "Kifurushi cha vifaa vya kuanzia kwa wahitimu kinachopatikana kupitia mawakala walioidhinishwa.",
+        "ar": "حقيبة أدوات البداية للخريجين متوفرة عبر الموزعين المعتمدين مع إحالة مباشرة داخل الدروس.",
+        "ig": "Igbe ngwá ọrụ mbido maka ndị gụsịrị akwụkwọ dị n'aka ndị nkesa a kwadoro.",
+    },
+    "trainer_hub_lab_requirements": {
+        "fr": "Établi de démonstration fonctionnel, alimentation sécurisée, outillage complet et espace pour 12 à 20 stagiaires.",
+        "es": "Banco de demostración funcional, alimentación segura, herramientas completas y espacio para 12–20 alumnos.",
+        "pt": "Bancada funcional de demonstração, alimentação segura, ferramentas completas e espaço para 12–20 alunos.",
+        "sw": "Meza ya majaribio ya vitendo, umeme salama, zana kamili na nafasi ya wanafunzi 12–20.",
+        "ar": "منصة تدريب عملية متكاملة وتغذية كهربائية آمنة وأدوات كاملة تتسع لـ 12 إلى 20 متدرباً.",
+        "ig": "Ụlọ ọrụ nnwale zuru oke, ọkụ dị nchebe, ngwá ọrụ zuru ezu na ohere maka ụmụ akwụkwọ 12–20.",
+    },
+    "trainer_practical_grading_rubric": {
+        "fr": "Évaluation pratique Niveau 2 notée sur 100 : sécurité/LOTO (25 %), diagnostic (35 %), exécution et essais (40 %).",
+        "es": "Evaluación práctica Nivel 2 sobre 100 puntos: seguridad/LOTO (25%), diagnóstico (35%), ejecución y pruebas (40%).",
+        "pt": "Avaliação prática Nível 2 de 100 pontos: segurança/LOTO (25%), diagnóstico (35%), execução e testes (40%).",
+        "sw": "Tathmini ya vitendo ya Ngazi 2 (alama 100): usalama/LOTO (25%), uchunguzi (35%), utekelezaji (40%).",
+        "ar": "معيار التقييم العملي للمستوى الثاني من 100 درجة: السلامة (25%)، التشخيص (35%)، التنفيذ والاختبار (40%).",
+        "ig": "Ule aka ọrụ Nzọụkwụ 2 n'ime 100: nchekwa/LOTO (25%), nnyocha nsogbu (35%), ịrụ ọrụ na nnwale (40%).",
+    },
+    "employer_verified_kpis": {
+        "fr": "Réduction des pannes répétitives, respect des délais d'intervention et vérification instantanée du certificat QR.",
+        "es": "Reducción de fallas recurrentes, cumplimiento de tiempos de servicio y verificación instantánea por QR.",
+        "pt": "Redução de falhas recorrentes, cumprimento de prazos de atendimento e verificação instantânea por QR.",
+        "sw": "Kupunguza hitilafu zinazojirudia, muda mfupi wa matengenezo na uthibitishaji wa cheti cha QR.",
+        "ar": "تقليل الأعطال المتكررة والالتزام بزمن الاستجابة والتحقق الفوري من الشهادة عبر رمز QR.",
+        "ig": "Ibelata mmebi igwe ugboro ugboro, ịrụ ọrụ n'oge na nyocha asambodo QR ozugbo.",
+    },
+}
 
-def _pure_translate_title(title: str, lang: str) -> str:
-    clean = title.strip()
-    exact_map = dict(TERM_GLOSSARY)
-    if clean in exact_map and lang in exact_map[clean]:
-        return exact_map[clean][lang]
 
-    # Token-level translation across known technical terms so zero English words remain
+def _pure_translate_phrase(text: str, lang: str) -> str:
+    clean = re.sub(r"\s+", " ", (text or "").strip())
+    if not clean:
+        return ""
+    if clean in UI_TRANSLATIONS and lang in UI_TRANSLATIONS[clean]:
+        return UI_TRANSLATIONS[clean][lang]
+
     words = re.findall(r"[A-Za-z]+", clean.lower())
     translated_parts = []
     seen = set()
@@ -784,8 +866,54 @@ def _pure_translate_title(title: str, lang: str) -> str:
     return GENERIC_FALLBACK_LABEL[lang]
 
 
-def _pure_translate_summary(translated_title: str, lang: str) -> str:
-    return f"{COURSE_DESC_PREFIX[lang]} {translated_title}."
+def _translate_outcome(tr_title: str, lang: str) -> str:
+    prefixes = {
+        "fr": f"Technicien certifié et entrepreneur opérationnel en {tr_title}",
+        "es": f"Técnico certificado y emprendedor operativo en {tr_title}",
+        "pt": f"Técnico certificado e empreendedor operacional em {tr_title}",
+        "sw": f"Fundi aliyeidhinishwa na mjasiriamali katika {tr_title}",
+        "ar": f"فني معتمد ورائد أعمال مؤهل في مجال {tr_title}",
+        "ig": f"Ọkachamara nwere asambodo na onye ọchụnta ego na {tr_title}",
+    }
+    return prefixes[lang]
+
+
+def _translate_tier_scope(lang: str) -> str:
+    scopes = {
+        "fr": "Niveau 1 (Gratuit en ligne) → Niveau 2 (Atelier pratique) → Niveau 3 (Certificat QR)",
+        "es": "Nivel 1 (Gratis en línea) → Nivel 2 (Taller práctico) → Nivel 3 (Certificado QR)",
+        "pt": "Nível 1 (Gratuito online) → Nível 2 (Oficina prática) → Nível 3 (Certificado QR)",
+        "sw": "Ngazi 1 (Bure Mtandaoni) → Ngazi 2 (Vitendo Karakanani) → Ngazi 3 (Cheti cha QR)",
+        "ar": "المستوى 1 (مجاني عبر الإنترنت) ← المستوى 2 (تطبيق عملي) ← المستوى 3 (شهادة موثقة QR)",
+        "ig": "Nzọụkwụ 1 (N'efu n'ịntanetị) → Nzọụkwụ 2 (Ọzụzụ aka ọrụ) → Nzọụkwụ 3 (Asambodo QR)",
+    }
+    return scopes[lang]
+
+
+def _translate_deliverables(tr_title: str, lang: str) -> str:
+    deliverables = {
+        "fr": f"• Conception du programme complet & normes sécurité/LOTO ({tr_title})\n• Traduction et révision technique en 7+ langues\n• Équipement d'ateliers pilotes et certification QR des diplômés",
+        "es": f"• Diseño curricular completo y protocolos de seguridad/LOTO ({tr_title})\n• Localización y revisión técnica en 7+ idiomas\n• Equipamiento de talleres piloto y certificación QR de graduados",
+        "pt": f"• Desenvolvimento curricular completo e protocolos de segurança/LOTO ({tr_title})\n• Localização e revisão técnica em 7+ idiomas\n• Equipamento de oficinas piloto e certificação QR de graduados",
+        "sw": f"• Ubunifu wa mtaala kamili na itifaki za usalama/LOTO ({tr_title})\n• Tafsiri na ukaguzi wa kiufundi katika lugha 7+\n• Vifaa vya karakana za majaribio na vyeti vya QR",
+        "ar": f"• إعداد المنهج التدريبي الكامل ووحدات السلامة والعزل الآمن ({tr_title})\n• الترجمة والمراجعة الفنية بأكثر من 7 لغات\n• تجهيز الورش التجريبية وإصدار شهادات QR للخريجين",
+        "ig": f"• Nhazi usoro ọmụmụ zuru oke na nkuzi nchekwa/LOTO ({tr_title})\n• Ntụgharị na nyocha nka n'asụsụ 7+\n• Ngwá ọrụ nnwale na asambodo QR maka ndị gụsịrị akwụkwọ",
+    }
+    return deliverables[lang]
+
+
+def _translate_capital(raw: str, lang: str) -> str:
+    m = re.search(r"(\$[\d,.\-–]+\s*(?:\([^)]+\))?)", raw or "")
+    amount = m.group(1).strip() if m else ""
+    labels = {
+        "fr": f"{amount} — Kit d'outils essentiels de démarrage".strip(" —"),
+        "es": f"{amount} — Kit esencial de herramientas iniciales".strip(" —"),
+        "pt": f"{amount} — Kit essencial de ferramentas iniciais".strip(" —"),
+        "sw": f"{amount} — Kifurushi cha msingi cha zana za kuanzia".strip(" —"),
+        "ar": f"{amount} — حقيبة أدوات البداية الأساسية".strip(" —"),
+        "ig": f"{amount} — Igbe ngwá ọrụ mbido dị mkpa".strip(" —"),
+    }
+    return labels[lang]
 
 
 class Command(BaseCommand):
@@ -825,16 +953,72 @@ class Command(BaseCommand):
 
         RoadmapCourse = apps.get_model("partnerships", "RoadmapCourse")
         db_count = 0
-        for rc in RoadmapCourse.objects.all():
+        for rc in RoadmapCourse.objects.select_related("blueprint").prefetch_related("equipment_slots").all():
             db_count += 1
             title = (rc.title or "").strip()
             summary = (rc.summary or "").strip()
+            sub_cat = (rc.sub_category or "").strip()
+            outcome = (rc.trade_outcome or "").strip()
+            tier_scope = (rc.tier_scope or "").strip()
+            cap_est = (rc.startup_capital_estimate or "").strip()
+            deliverables = (rc.sponsorship_deliverables or "").strip()
+            oem_ref = (rc.oem_manual_reference or "").strip()
+
             for lang in langs:
-                tr_title = harvested[lang].get(title) or _pure_translate_title(title, lang)
+                tr_title = harvested[lang].get(title) or _pure_translate_phrase(title, lang)
                 if title:
                     catalog[lang][title] = tr_title
                 if summary:
-                    catalog[lang][summary] = harvested[lang].get(summary) or _pure_translate_summary(tr_title, lang)
+                    catalog[lang][summary] = harvested[lang].get(summary) or f"{COURSE_DESC_PREFIX[lang]} {tr_title}."
+                if sub_cat:
+                    catalog[lang][sub_cat] = _pure_translate_phrase(sub_cat, lang)
+                if outcome:
+                    catalog[lang][outcome] = _translate_outcome(tr_title, lang)
+                if tier_scope:
+                    catalog[lang][tier_scope] = _translate_tier_scope(lang)
+                if cap_est:
+                    catalog[lang][cap_est] = _translate_capital(cap_est, lang)
+                if deliverables:
+                    catalog[lang][deliverables] = _translate_deliverables(tr_title, lang)
+                if oem_ref:
+                    catalog[lang][oem_ref] = UI_TRANSLATIONS["Standard Industry Curriculum"][lang]
+
+                bp = getattr(rc, "blueprint", None)
+                if bp:
+                    for field_name, tpl_map in BLUEPRINT_FIELD_TEMPLATES.items():
+                        raw_val = (getattr(bp, field_name, "") or "").strip()
+                        if raw_val:
+                            catalog[lang][raw_val] = tpl_map[lang].format(title=tr_title)
+
+                for slot in rc.equipment_slots.all():
+                    eq_name = (slot.equipment_name or "").strip()
+                    eq_spec = (slot.technical_spec or "").strip()
+                    if eq_name:
+                        catalog[lang][eq_name] = _pure_translate_phrase(eq_name, lang)
+                    if eq_spec:
+                        catalog[lang][eq_spec] = BLUEPRINT_FIELD_TEMPLATES["toolmaker_instrument_specs"][lang]
+
+        TrainingHub = apps.get_model("partnerships", "TrainingHub")
+        for hub in TrainingHub.objects.all():
+            for raw_field in (hub.name, hub.state_or_region, hub.trades_supported):
+                val = (raw_field or "").strip()
+                if val:
+                    for lang in langs:
+                        catalog[lang][val] = _pure_translate_phrase(val, lang)
+
+        PartnerOrganization = apps.get_model("partnerships", "PartnerOrganization")
+        for org in PartnerOrganization.objects.all():
+            org_name = (org.name or "").strip()
+            if org_name:
+                for lang in langs:
+                    catalog[lang][org_name] = _pure_translate_phrase(org_name, lang)
+
+        TradeCourse = apps.get_model("vocational", "TradeCourse")
+        for tc in TradeCourse.objects.all():
+            tc_title = (tc.title or "").strip()
+            if tc_title:
+                for lang in langs:
+                    catalog[lang][tc_title] = harvested[lang].get(tc_title) or _pure_translate_phrase(tc_title, lang)
 
         out_dir = Path(__file__).resolve().parents[2] / "data"
         out_dir.mkdir(parents=True, exist_ok=True)
