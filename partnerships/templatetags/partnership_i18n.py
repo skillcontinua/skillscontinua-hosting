@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from django import template
+from django.conf import settings
 from django.utils import translation
 
 register = template.Library()
@@ -38,21 +39,35 @@ def _get_translations() -> dict:
 def resolve_active_lang(request) -> str:
     requested = (request.GET.get("lang") or "").split("-")[0].lower().strip()
     if requested in VALID_LANG_CODES:
-        request.session["partnerships_lang"] = requested
-        request.session["_language"] = requested
-        return requested
+        lang = requested
+    else:
+        lang = "en"
+        for candidate in (
+            request.session.get("partnerships_lang"),
+            request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME),
+            request.COOKIES.get("django_language"),
+            translation.get_language(),
+        ):
+            if candidate:
+                code = str(candidate).split("-")[0].lower().strip()
+                if code in VALID_LANG_CODES:
+                    lang = code
+                    break
 
-    for candidate in (
-        request.session.get("partnerships_lang"),
-        request.session.get("_language"),
-        request.COOKIES.get("django_language"),
-        translation.get_language(),
-    ):
-        if candidate:
-            code = str(candidate).split("-")[0].lower().strip()
-            if code in VALID_LANG_CODES:
-                return code
-    return "en"
+    request.session["partnerships_lang"] = lang
+    request.LANGUAGE_CODE = lang
+    translation.activate(lang)
+    return lang
+
+
+def apply_lang_cookie(response, lang_code: str):
+    response.set_cookie(
+        settings.LANGUAGE_COOKIE_NAME,
+        lang_code,
+        max_age=365 * 24 * 60 * 60,
+        samesite="Lax",
+    )
+    return response
 
 
 def translate_text(text: str, lang_code: str | None = None) -> str:

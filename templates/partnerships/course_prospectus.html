@@ -29,7 +29,7 @@
     {% endfor %}
   </div>
 
-  <p><a href="{% url 'partnerships:roadmap' %}">&larr; {% ptrans "Back to 318-Course Master Catalog" active_lang %}</a></p>
+  <p><a href="{% url 'partnerships:roadmap' %}?lang={{ active_lang }}">&larr; {% ptrans "Back to 318-Course Master Catalog" active_lang %}</a></p>
   <span style="background:#fef3c7; color:#92400e; padding:0.25rem 0.65rem; border-radius:999px; font-weight:700; font-size:0.82rem;">
     {{ course.get_development_status_display }} &bull; {{ course.get_pillar_display }} / {{ course.sub_category }}
   </span>
@@ -39,11 +39,11 @@
   <div class="sc-top-grid">
     <div class="sc-box">
       <h3>{% ptrans "Course & Credential Specs" active_lang %}</h3>
-      <p><strong>Outcome:</strong> {{ course.trade_outcome }}</p>
-      <p><strong>Progression:</strong> {{ course.tier_scope }}</p>
-      <p><strong>Duration:</strong> {{ course.duration_hours }} Hours</p>
-      <p><strong>OEM Standard:</strong> {{ course.oem_manual_reference|default:"Standard Industry Curriculum" }}</p>
-      <p><strong>Languages:</strong> {{ course.native_reviewed_languages|join:", "|upper }}</p>
+      <p><strong>{% ptrans "Outcome" active_lang %}:</strong> {{ course.trade_outcome }}</p>
+      <p><strong>{% ptrans "Progression" active_lang %}:</strong> {{ course.tier_scope }}</p>
+      <p><strong>{% ptrans "Duration" active_lang %}:</strong> {{ course.duration_hours }} Hours</p>
+      <p><strong>{% ptrans "OEM Standard" active_lang %}:</strong> {{ course.oem_manual_reference|default:"Standard Industry Curriculum" }}</p>
+      <p><strong>{% ptrans "Languages" active_lang %}:</strong> {{ course.native_reviewed_languages|join:", "|upper }}</p>
       {% if course.linked_trade_course %}
         <a href="{% url 'vocational:course_detail' course.linked_trade_course.slug %}" class="sc-btn" style="background:#0b1f3a; color:#fff; margin-top:0.5rem;">{% ptrans "Start Free Tier 1 Lessons →" active_lang %}</a>
       {% endif %}
@@ -55,7 +55,7 @@
         ${{ course.sponsorship_budget_usd }} USD / ₦{{ course.sponsorship_budget_ngn }}
       </p>
       <pre style="white-space:pre-wrap; font-family:inherit; font-size:0.9rem;">{{ course.sponsorship_deliverables }}</pre>
-      <a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" class="sc-btn" style="background:#10b981; color:#062118; margin-top:0.65rem;">{% ptrans "Sponsor This Track" active_lang %}</a>
+      <a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}&lang={{ active_lang }}#partner-inquiry" class="sc-btn" style="background:#10b981; color:#062118; margin-top:0.65rem;">{% ptrans "Sponsor This Track" active_lang %}</a>
     </div>
   </div>
 
@@ -130,7 +130,7 @@
       <span class="sc-stake-tag" style="background:#f1f5f9; color:#0f172a;">{% ptrans "8. Employers & QA" active_lang %}</span>
       <h3>{% ptrans "Verified Workforce KPIs & QR Audit" active_lang %}</h3>
       <p><strong>KPIs:</strong> {{ blueprint.employer_verified_kpis|ptrans:active_lang }}</p>
-      <p><a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}#partner-inquiry" style="font-weight:700;">{% ptrans "Initiate Global Partnership" active_lang %} &rarr;</a></p>
+      <p><a href="{% url 'partnerships:hub' %}?sponsor_course={{ course.slug }}&lang={{ active_lang }}#partner-inquiry" style="font-weight:700;">{% ptrans "Initiate Global Partnership" active_lang %} &rarr;</a></p>
     </div>
   </div>
   {% endif %}
@@ -141,10 +141,10 @@
       <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
         <thead>
           <tr style="background:#f8fafc; text-align:start;">
-            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">Equipment / Tool</th>
-            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">Specification</th>
-            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">Est. Cost</th>
-            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">Brand / Sponsor Slot</th>
+            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">{% ptrans "Equipment / Tool" active_lang %}</th>
+            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">{% ptrans "Specification" active_lang %}</th>
+            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">{% ptrans "Est. Cost" active_lang %}</th>
+            <th style="padding:0.65rem; border-bottom:1px solid #e2e8f0;">{% ptrans "Brand / Sponsor Slot" active_lang %}</th>
           </tr>
         </thead>
         <tbody>
@@ -179,6 +179,25 @@
         });
       });
     });
+
+    const activeLang = "{{ active_lang }}";
+    const navSelect = document.querySelector("select.sc-lang-select");
+    if (navSelect) {
+      if (!navSelect.querySelector('option[value="ig"]')) {
+        const opt = document.createElement("option");
+        opt.value = "ig";
+        opt.textContent = "IG — Igbo";
+        navSelect.appendChild(opt);
+      }
+      navSelect.value = activeLang;
+      navSelect.addEventListener("change", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", navSelect.value);
+        window.location.href = url.toString();
+      }, true);
+    }
   })();
 </script>
 {% endblock %}

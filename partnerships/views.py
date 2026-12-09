@@ -19,6 +19,7 @@ from .models import (
 )
 from .templatetags.partnership_i18n import (
     SUPPORTED_PARTNER_LANGS,
+    apply_lang_cookie,
     resolve_active_lang,
 )
 
@@ -93,7 +94,8 @@ def partners_hub_view(request):
             "transcripts_issued": CompetencyTranscript.objects.count(),
         },
     }
-    return render(request, "partnerships/hub.html", context)
+    response = render(request, "partnerships/hub.html", context)
+    return apply_lang_cookie(response, active_lang)
 
 
 def roadmap_catalog_view(request):
@@ -185,7 +187,8 @@ def roadmap_catalog_view(request):
             ("ig", "Igbo (West Africa Hub)"),
         ],
     }
-    return render(request, "partnerships/roadmap.html", context)
+    response = render(request, "partnerships/roadmap.html", context)
+    return apply_lang_cookie(response, active_lang)
 
 
 def course_prospectus_view(request, slug):
@@ -206,7 +209,8 @@ def course_prospectus_view(request, slug):
         "blueprint": getattr(course, "blueprint", None),
         "equipment_slots": course.equipment_slots.all(),
     }
-    return render(request, "partnerships/course_prospectus.html", context)
+    response = render(request, "partnerships/course_prospectus.html", context)
+    return apply_lang_cookie(response, active_lang)
 
 
 @login_required
@@ -248,7 +252,7 @@ def redeem_voucher_view(request):
                 messages.info(request, "You already have active access to this course tier.")
             return redirect("vocational:course_detail", slug=trade_course.slug)
 
-    return render(
+    response = render(
         request,
         "partnerships/redeem_voucher.html",
         {
@@ -257,3 +261,4 @@ def redeem_voucher_view(request):
             "trade_courses": trade_courses,
         },
     )
+    return apply_lang_cookie(response, active_lang)

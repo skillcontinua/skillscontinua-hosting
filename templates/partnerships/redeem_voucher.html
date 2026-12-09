@@ -9,17 +9,17 @@
       <a href="?lang={{ code }}" style="padding:0.25rem 0.6rem; border-radius:999px; font-size:0.8rem; font-weight:600; text-decoration:none; border:1px solid #cbd5e1; {% if active_lang == code %}background:#0b1f3a; color:#fff;{% else %}background:#fff; color:#0f172a;{% endif %}">{{ name }}</a>
     {% endfor %}
   </div>
-  <p><a href="{% url 'partnerships:hub' %}">&larr; {% ptrans "Back to Partners & Sponsors Hub" active_lang %}</a></p>
+  <p><a href="{% url 'partnerships:hub' %}?lang={{ active_lang }}">&larr; {% ptrans "Back to Partners & Sponsors Hub" active_lang %}</a></p>
   <h1>{% ptrans "Redeem Donor Cohort Scholarship Voucher" active_lang %}</h1>
-  <p style="color:#475569;">Enter your institutional donor grant code (e.g., <code>GLOBAL100</code>) and select your target trade course to activate your sponsored seat.</p>
+  <p style="color:#475569;">{% ptrans "Enter your institutional donor grant code and select your target trade course to activate your sponsored seat." active_lang %}</p>
   <form method="post">
     {% csrf_token %}
     <div style="margin-bottom:1rem;">
-      <label><strong>Voucher Code *</strong></label>
+      <label><strong>{% ptrans "Voucher Code *" active_lang %}</strong></label>
       <input type="text" name="voucher_code" placeholder="e.g. GLOBAL100" required style="width:100%; padding:0.65rem; border:1px solid #cbd5e1; border-radius:8px; text-transform:uppercase;">
     </div>
     <div style="margin-bottom:1.25rem;">
-      <label><strong>Target Trade Course *</strong></label>
+      <label><strong>{% ptrans "Target Trade Course *" active_lang %}</strong></label>
       <select name="trade_course_id" required style="width:100%; padding:0.65rem; border:1px solid #cbd5e1; border-radius:8px;">
         <option value="">-- Select Trade Track --</option>
         {% for tc in trade_courses %}

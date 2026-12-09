@@ -60,8 +60,8 @@
     </div>
     <div class="sc-cta-row">
       <a href="#partner-inquiry" class="sc-btn sc-btn-primary">{% ptrans "Initiate Global Partnership" active_lang %}</a>
-      <a href="{% url 'partnerships:roadmap' %}" class="sc-btn sc-btn-outline">{% ptrans "Explore 318-Course Roadmap & Budgets" active_lang %}</a>
-      <a href="{% url 'partnerships:redeem_voucher' %}" class="sc-btn sc-btn-outline">{% ptrans "Redeem Donor Cohort Voucher" active_lang %}</a>
+      <a href="{% url 'partnerships:roadmap' %}?lang={{ active_lang }}" class="sc-btn sc-btn-outline">{% ptrans "Explore 318-Course Roadmap & Budgets" active_lang %}</a>
+      <a href="{% url 'partnerships:redeem_voucher' %}?lang={{ active_lang }}" class="sc-btn sc-btn-outline">{% ptrans "Redeem Donor Cohort Voucher" active_lang %}</a>
     </div>
   </div>
 
@@ -141,9 +141,9 @@
     <div class="sc-grid-2">
       <div class="sc-card">
         <h3>{% ptrans "Scalable Tier 1 → Tier 2 → Tier 3 Model" active_lang %}</h3>
-        <p><strong>Tier 1:</strong> Low-bandwidth lessons, technical diagrams, glossaries, and safety protocols in 7+ international languages.</p>
-        <p><strong>Tier 2:</strong> Hands-on bench testing at accredited workshops, polytechnics, and trade centers—funded by learners or donor vouchers.</p>
-        <p><strong>Tier 3:</strong> Cryptographically QR-verifiable Certificate &amp; Competency Transcript.</p>
+        <p><strong>Tier 1:</strong> {% ptrans "Low-bandwidth lessons, technical diagrams, glossaries, and safety protocols in 7+ international languages." active_lang %}</p>
+        <p><strong>Tier 2:</strong> {% ptrans "Hands-on bench testing at accredited workshops, polytechnics, and trade centers—funded by learners or donor vouchers." active_lang %}</p>
+        <p><strong>Tier 3:</strong> {% ptrans "Cryptographically QR-verifiable Certificate & Competency Transcript." active_lang %}</p>
       </div>
       <div class="sc-card">
         <span class="sc-badge sc-badge-live">{% ptrans "Multi-Continental Hub Replication" active_lang %}</span>
@@ -163,7 +163,7 @@
     <div class="sc-card">
       <span class="sc-badge sc-badge-safety">{% ptrans "Mandatory Across All Technical Tracks" active_lang %}</span>
       <p style="margin-top:0.65rem;">
-        Every technical course enforces a mandatory safety module covering <strong>Workplace Hazard Identification, International PPE Standards, Electrical/Mechanical Lockout-Tagout (LOTO), and Emergency First Aid</strong>. Heavy plant, marine, aeronautics, high-voltage, and mini-hydro tracks require formal OEM or regulatory review prior to issuing competence credentials.
+        {% ptrans "Every technical course enforces a mandatory safety module covering Workplace Hazard Identification, International PPE Standards, Electrical/Mechanical Lockout-Tagout (LOTO), and Emergency First Aid. Heavy plant, marine, aeronautics, high-voltage, and mini-hydro tracks require formal OEM or regulatory review prior to issuing competence credentials." active_lang %}
       </p>
     </div>
   </div>
@@ -176,12 +176,12 @@
         <span class="sc-badge sc-badge-sponsor">{{ c.get_development_status_display }}</span>
         <h3 style="margin-top:0.5rem;">{{ c.title }}</h3>
         <p>{{ c.summary }}</p>
-        <p><strong>Budget:</strong> ${{ c.sponsorship_budget_usd }} USD (₦{{ c.sponsorship_budget_ngn }})</p>
-        <a href="{% url 'partnerships:course_prospectus' c.slug %}" class="sc-btn sc-btn-primary">{% ptrans "View Prospectus & Sponsor" active_lang %}</a>
+        <p><strong>{% ptrans "Budget" active_lang %}:</strong> ${{ c.sponsorship_budget_usd }} USD (₦{{ c.sponsorship_budget_ngn }})</p>
+        <a href="{% url 'partnerships:course_prospectus' c.slug %}?lang={{ active_lang }}" class="sc-btn sc-btn-primary">{% ptrans "View Prospectus & Sponsor" active_lang %}</a>
       </div>
       {% endfor %}
     </div>
-    <p style="margin-top:1rem;"><a href="{% url 'partnerships:roadmap' %}"><strong>{% ptrans "Browse all 318-course tracks, language filters & budgets →" active_lang %}</strong></a></p>
+    <p style="margin-top:1rem;"><a href="{% url 'partnerships:roadmap' %}?lang={{ active_lang }}"><strong>{% ptrans "Browse all 318-course tracks, language filters & budgets →" active_lang %}</strong></a></p>
   </div>
 
   <div class="sc-section" id="partner-inquiry">
@@ -190,34 +190,34 @@
       {% csrf_token %}
       <div class="sc-form-grid">
         <div>
-          <label><strong>Organization / Company / Agency Name *</strong></label>
+          <label><strong>{% ptrans "Organization / Company / Agency Name *" active_lang %}</strong></label>
           <input type="text" name="organization_name" class="sc-input" required>
         </div>
         <div>
-          <label><strong>Contact Person &amp; Title *</strong></label>
+          <label><strong>{% ptrans "Contact Person & Title *" active_lang %}</strong></label>
           <input type="text" name="contact_name" class="sc-input" required>
         </div>
         <div>
-          <label><strong>Institutional Email *</strong></label>
+          <label><strong>{% ptrans "Institutional Email *" active_lang %}</strong></label>
           <input type="email" name="email" class="sc-input" required>
         </div>
         <div>
-          <label><strong>Phone / WhatsApp (Include Country Code)</strong></label>
+          <label><strong>{% ptrans "Phone / WhatsApp (Include Country Code)" active_lang %}</strong></label>
           <input type="text" name="phone_whatsapp" class="sc-input" placeholder="e.g., +1..., +44..., +234..., +55...">
         </div>
         <div>
-          <label><strong>Organization Category</strong></label>
+          <label><strong>{% ptrans "Organization Category" active_lang %}</strong></label>
           <select name="partner_type" class="sc-input">
-            <option value="oem">Equipment / Machinery Manufacturer (OEM)</option>
-            <option value="distributor">Importer / Marketer / Regional Distributor</option>
-            <option value="donor">International Donor / Foundation / Gov TVET</option>
-            <option value="safety_body">Safety, Health, Insurer or Standards Body</option>
+            <option value="oem">{% ptrans "Equipment & Machinery Makers (OEMs)" active_lang %}</option>
+            <option value="distributor">{% ptrans "Marketers, Importers & Regional Distributors" active_lang %}</option>
+            <option value="donor">{% ptrans "International Donors, Foundations & TVET Agencies" active_lang %}</option>
+            <option value="safety_body">{% ptrans "Safety, Health & Hazard Regulators" active_lang %}</option>
             <option value="training_hub">Regional Training Hub / Polytechnic / Institute</option>
-            <option value="employer">Multinational Employer / Fleet Operator</option>
+            <option value="employer">{% ptrans "Multinational Employers & Fleet Operators" active_lang %}</option>
           </select>
         </div>
         <div>
-          <label><strong>Partnership Structure</strong></label>
+          <label><strong>{% ptrans "Partnership Structure" active_lang %}</strong></label>
           <select name="contribution_model" class="sc-input">
             <option value="course_sponsorship">Sponsor a Course Track (1-Page Budget)</option>
             <option value="equipment_donation">Supply Hub Demo Kits / Sponsor Tool Slots</option>
@@ -228,7 +228,7 @@
           </select>
         </div>
         <div>
-          <label><strong>Target Track (Optional)</strong></label>
+          <label><strong>{% ptrans "Target Track (Optional)" active_lang %}</strong></label>
           <select name="target_course" class="sc-input">
             <option value="">-- Multi-Track / Regional Program --</option>
             {% for rc in all_roadmap_courses %}
@@ -239,16 +239,39 @@
           </select>
         </div>
         <div>
-          <label><strong>Estimated Budget or Equipment Scope</strong></label>
+          <label><strong>{% ptrans "Estimated Budget or Equipment Scope" active_lang %}</strong></label>
           <input type="text" name="budget_or_scope" class="sc-input" placeholder="e.g., $1,650 Solar Track, 500-Learner Grant, or 25 Demo Kits">
         </div>
       </div>
       <div style="margin-top:1rem;">
-        <label><strong>Partnership Goals &amp; Target Regions (Africa, Latin America, Middle East, Asia, Oceania) *</strong></label>
+        <label><strong>{% ptrans "Partnership Goals & Target Regions (Africa, Latin America, Middle East, Asia, Oceania) *" active_lang %}</strong></label>
         <textarea name="message" rows="4" class="sc-input" required></textarea>
       </div>
       <button type="submit" class="sc-btn sc-btn-primary" style="margin-top:1rem;">{% ptrans "Submit International Proposal" active_lang %}</button>
     </form>
   </div>
 </div>
+
+<script>
+  (function () {
+    const activeLang = "{{ active_lang }}";
+    const navSelect = document.querySelector("select.sc-lang-select");
+    if (navSelect) {
+      if (!navSelect.querySelector('option[value="ig"]')) {
+        const opt = document.createElement("option");
+        opt.value = "ig";
+        opt.textContent = "IG — Igbo";
+        navSelect.appendChild(opt);
+      }
+      navSelect.value = activeLang;
+      navSelect.addEventListener("change", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", navSelect.value);
+        window.location.href = url.toString();
+      }, true);
+    }
+  })();
+</script>
 {% endblock %}
