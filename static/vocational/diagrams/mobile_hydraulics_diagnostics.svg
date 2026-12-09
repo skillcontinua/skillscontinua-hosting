@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="100%" height="auto">
+  <rect width="860" height="420" rx="14" fill="#0f172a"/>
+  <text x="30" y="38" fill="#f8fafc" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Mobile Hydraulics Circuit Diagnostics &amp; Stored-Energy Isolation (Module 8)</text>
+  <rect x="30" y="64" width="435" height="318" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="50" y="92" fill="#fbbf24" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Closed-Loop / Load-Sensing Hydraulic Test Points</text>
+  <rect x="52" y="114" width="390" height="52" rx="6" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="66" y="136" fill="#7dd3fc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">1. Reservoir, Suction Strainer &amp; Return Filtration</text>
+  <text x="66" y="152" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="10">Check fluid temperature, aeration/foaming &amp; ISO cleanliness code</text>
+  <rect x="52" y="178" width="390" height="52" rx="6" fill="#0f172a" stroke="#22c55e"/>
+  <text x="66" y="200" fill="#86efac" font-family="Arial, sans-serif" font-size="12" font-weight="bold">2. Variable-Displacement Piston Pump &amp; Case Drain</text>
+  <text x="66" y="216" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="10">Measure standby pressure, LS delta-P &amp; case-drain flow rate</text>
+  <rect x="52" y="242" width="390" height="52" rx="6" fill="#0f172a" stroke="#a855f7"/>
+  <text x="66" y="264" fill="#d8b4fe" font-family="Arial, sans-serif" font-size="12" font-weight="bold">3. Main Control Valve (MCV) &amp; Relief Settings</text>
+  <text x="66" y="280" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="10">Verify main relief, port relief &amp; electro-hydraulic proportional coils</text>
+  <rect x="52" y="306" width="390" height="56" rx="6" fill="#7f1d1d" stroke="#ef4444"/>
+  <text x="66" y="328" fill="#fecaca" font-family="Arial, sans-serif" font-size="12" font-weight="bold">PINHOLE INJECTION HAZARD — NEVER USE HANDS</text>
+  <text x="66" y="346" fill="#fee2e2" font-family="Arial, sans-serif" font-size="10">350+ bar fluid penetrates skin; test leaks with cardboard only</text>
+  <rect x="490" y="64" width="340" height="318" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="510" y="92" fill="#22c55e" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Mandatory Depressurization Sequence</text>
+  <text x="510" y="128" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">1. Lower All Booms &amp; Blades to Ground</text>
+  <text x="510" y="146" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Eliminate gravitational cylinder pressure</text>
+  <text x="510" y="180" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">2. Shut Engine Off &amp; Cycle Pilot Levers</text>
+  <text x="510" y="198" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">With key ON (engine off), move joysticks full stroke</text>
+  <text x="510" y="232" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">3. Bleed Accumulator &amp; Tank Cap</text>
+  <text x="510" y="250" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Verify 0 bar on test gauge before loosening fittings</text>
+  <text x="510" y="284" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12" font-weight="bold">4. Apply LOTO Padlock &amp; Cap Open Ports</text>
+  <text x="510" y="302" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Prevent contamination &amp; accidental engine crank</text>
+</svg>

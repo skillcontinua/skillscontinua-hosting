@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="100%" height="auto">
+  <rect width="860" height="420" rx="14" fill="#0f172a"/>
+  <text x="30" y="38" fill="#f8fafc" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Flywheel Energy Storage Architecture (E = 1/2 I w^2) &amp; Sealed Rotor Boundary</text>
+  <rect x="30" y="62" width="430" height="320" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="50" y="90" fill="#38bdf8" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Vacuum Containment Housing (OEM Sealed Zone)</text>
+  <rect x="65" y="112" width="360" height="190" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="82" y="136" fill="#f87171" font-family="Arial, sans-serif" font-size="12" font-weight="bold">OEM-ONLY SEALED CHAMBER — DO NOT OPEN</text>
+  <ellipse cx="245" cy="205" rx="95" ry="26" fill="#334155" stroke="#22c55e" stroke-width="3"/>
+  <rect x="235" y="148" width="20" height="125" rx="4" fill="#94a3b8"/>
+  <text x="155" y="255" fill="#86efac" font-family="Arial, sans-serif" font-size="11" font-weight="bold">High-Inertia Steel / Composite Rotor</text>
+  <text x="165" y="274" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="10">Magnetic / Low-Friction Bearings + Vacuum</text>
+  <rect x="65" y="316" width="360" height="48" rx="6" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="82" y="338" fill="#fbbf24" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Technician Access Zone (External Bay):</text>
+  <text x="82" y="354" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="10">Cooling loop, vacuum pump gauge, controller, inverter &amp; LOTO isolator</text>
+  <rect x="485" y="62" width="345" height="320" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="505" y="90" fill="#22c55e" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Bi-Directional Energy Conversion Cycle</text>
+  <text x="505" y="128" fill="#38bdf8" font-family="Arial, sans-serif" font-size="12" font-weight="bold">1. Charge Mode (Motor Action)</text>
+  <text x="505" y="146" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Surplus PV/Grid AC -&gt; Inverter -&gt; Motor spins rotor up</text>
+  <text x="505" y="182" fill="#f59e0b" font-family="Arial, sans-serif" font-size="12" font-weight="bold">2. Kinetic Storage Mode</text>
+  <text x="505" y="200" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">E = 1/2 I w^2 (Doubling RPM = 4x stored energy)</text>
+  <text x="505" y="236" fill="#22c55e" font-family="Arial, sans-serif" font-size="12" font-weight="bold">3. Discharge Mode (Generator Action)</text>
+  <text x="505" y="254" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Rotor momentum drives generator -&gt; Stabilized AC/DC</text>
+  <rect x="505" y="284" width="305" height="78" rx="6" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="518" y="306" fill="#f8fafc" font-family="Arial, sans-serif" font-size="11" font-weight="bold">Key Rule Taught in Session 1:</text>
+  <text x="518" y="324" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="10">A flywheel does NOT generate electricity; it stores</text>
+  <text x="518" y="340" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="10">kinetic energy and delivers 100,000+ rapid cycles</text>
+  <text x="518" y="356" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="10">without chemical degradation across -10C to +50C.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="100%" height="auto">
+  <rect width="860" height="420" rx="14" fill="#0f172a"/>
+  <text x="30" y="38" fill="#f8fafc" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Solar + Flywheel + Battery Hybrid Microgrid Architecture</text>
+  <rect x="30" y="68" width="230" height="130" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="48" y="96" fill="#fbbf24" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Solar PV / Wind Array</text>
+  <text x="48" y="118" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Cloud transients cause rapid</text>
+  <text x="48" y="136" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">second-by-second power swings</text>
+  <text x="48" y="164" fill="#94a3b8" font-family="Arial, sans-serif" font-size="10">MPPT / Grid-Forming Bus</text>
+  <rect x="310" y="68" width="240" height="130" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="328" y="96" fill="#4ade80" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Flywheel (Fast Power Buffer)</text>
+  <text x="328" y="118" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Sub-second response (&lt;10 ms)</text>
+  <text x="328" y="136" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Absorbs motor inrush &amp; cloud dips</text>
+  <text x="328" y="164" fill="#86efac" font-family="Arial, sans-serif" font-size="10">Protects battery from shallow micro-cycles</text>
+  <rect x="600" y="68" width="230" height="130" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="618" y="96" fill="#7dd3fc" font-family="Arial, sans-serif" font-size="13" font-weight="bold">LiFePO4 Battery (Bulk Energy)</text>
+  <text x="618" y="118" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Multi-hour overnight autonomy</text>
+  <text x="618" y="136" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">Steady C/5 discharge rate</text>
+  <text x="618" y="164" fill="#94a3b8" font-family="Arial, sans-serif" font-size="10">2x-3x longer calendar life in hybrid</text>
+  <rect x="30" y="230" width="800" height="150" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+  <text x="50" y="258" fill="#d8b4fe" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Hybrid Sizing Split Rule (Course 3 Design Standard)</text>
+  <text x="50" y="286" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12">• Size Flywheel for Peak Power (kW) &amp; Synthetic Inertia: Handles 5s–15m transients, compressor starts &amp; frequency ride-through.</text>
+  <text x="50" y="310" fill="#f8fafc" font-family="Arial, sans-serif" font-size="12">• Size Battery / Backup Diesel for Bulk Energy (kWh): Supplies steady multi-hour base load through the night.</text>
+  <text x="50" y="334" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="11">• Field Benchmark: Marsabit-style wind/solar/diesel microgrids eliminate diesel spinning-reserve fuel waste via flywheel stabilization.</text>
+  <text x="50" y="358" fill="#86efac" font-family="Arial, sans-serif" font-size="11" font-weight="bold">Assessment Threshold: &gt;= 70% weighted score (Quizzes 20% + Practical/Project 50% + Final 30%) -&gt; QR SC-CERT</text>
+</svg>

@@ -9,18 +9,17 @@ def _auto_seed_priority_curricula(sender, **kwargs):
         from django.core.management import call_command
         from vocational.models import TradeCourse
 
+        checks = [
+            ("workstation-server-hardware-tier-1-foundation", "seed_workstation_server_hardware"),
+            ("workshop-instructor-tier-1-foundation", "seed_workshop_instructor_methodology"),
+            ("flywheel-energy-storage-basics-t1", "seed_flywheel_energy_storage"),
+            ("heavy-earth-moving-foundation-t1", "seed_heavy_earth_moving"),
+        ]
         seeded_any = False
-        if not TradeCourse.objects.filter(
-            slug="workstation-server-hardware-tier-1-foundation"
-        ).exists():
-            call_command("seed_workstation_server_hardware")
-            seeded_any = True
-
-        if not TradeCourse.objects.filter(
-            slug="workshop-instructor-tier-1-foundation"
-        ).exists():
-            call_command("seed_workshop_instructor_methodology")
-            seeded_any = True
+        for slug, cmd_name in checks:
+            if not TradeCourse.objects.filter(slug=slug).exists():
+                call_command(cmd_name)
+                seeded_any = True
 
         if seeded_any:
             call_command("populate_partnerships_translations")
