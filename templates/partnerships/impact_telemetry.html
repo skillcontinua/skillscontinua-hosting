@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% load partnership_i18n %}
+
+{% block title %}{{ org.name }} — {% ptrans "Partner Impact & Credential Telemetry" active_lang %} | SkillsContinua{% endblock %}
+
+{% block content %}
+<style>
+  .sc-tel-wrap { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .sc-tel-hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; border-radius: 16px; padding: 1.75rem; margin-bottom: 1.5rem; }
+  .sc-tel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.9rem; margin-bottom: 1.75rem; }
+  .sc-tel-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+  .sc-tel-kpi .num { font-size: 1.65rem; font-weight: 800; color: #0f172a; }
+  .sc-tel-kpi .lbl { font-size: 0.82rem; color: #475569; margin-top: 0.2rem; }
+  .sc-tel-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
+  .sc-tel-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .sc-tel-table th, .sc-tel-table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #e2e8f0; text-align: start; }
+  .sc-tel-table th { background: #f8fafc; color: #1e293b; font-weight: 700; }
+</style>
+
+<div class="sc-tel-wrap">
+  <div class="sc-tel-hero">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <span style="background:rgba(255,255,255,0.16); padding:0.25rem 0.75rem; border-radius:999px; font-size:0.8rem; font-weight:700;">
+          {% ptrans "Auditable Donor, OEM & Employer Telemetry" active_lang %} &bull; {{ org.get_partner_type_display|ptrans:active_lang }}
+        </span>
+        <h1 style="margin:0.65rem 0 0.35rem; font-size:1.75rem;">{{ org.name }}</h1>
+        <p style="margin:0; opacity:0.9;">{{ org.country_or_region|ptrans:active_lang }}{% if org.website %} &bull; <a href="{{ org.website }}" target="_blank" style="color:#93c5fd;">{{ org.website }}</a>{% endif %}</p>
+      </div>
+      <a href="{% url 'assessments:verify_lookup' %}" class="btn btn-light btn-sm fw-bold">
+        {% ptrans "Employer Credential & Talent Directory" active_lang %} &rarr;
+      </a>
+    </div>
+  </div>
+
+  <div class="sc-tel-grid">
+    <div class="sc-tel-kpi">
+      <div class="num">{{ telemetry.total_seats_used }} / {{ telemetry.total_seats_funded }}</div>
+      <div class="lbl">{% ptrans "Scholarship Seats Redeemed" active_lang %} ({{ telemetry.redemption_rate }}%)</div>
+    </div>
+    <div class="sc-tel-kpi">
+      <div class="num">{{ telemetry.active_learners }}</div>
+      <div class="lbl">{% ptrans "Enrolled Cohort Learners" active_lang %}</div>
+    </div>
+    <div class="sc-tel-kpi">
+      <div class="num">{{ telemetry.tier_1_completed }}</div>
+      <div class="lbl">{% ptrans "Tier 1 Theory Completions" active_lang %}</div>
+    </div>
+    <div class="sc-tel-kpi">
+      <div class="num">{{ telemetry.tier_2_completed }}</div>
+      <div class="lbl">{% ptrans "Tier 2 Practical Hub Passes" active_lang %}</div>
+    </div>
+    <div class="sc-tel-kpi">
+      <div class="num">{{ telemetry.certificates_issued }}</div>
+      <div class="lbl">{% ptrans "QR Credentials Issued (SC-CERT)" active_lang %}</div>
+    </div>
+    <div class="sc-tel-kpi">
+      <div class="num">{{ telemetry.avg_score }}%</div>
+      <div class="lbl">{% ptrans "Average Assessment Score" active_lang %}</div>
+    </div>
+  </div>
+
+  <div class="sc-tel-card">
+    <h2 class="h5 mb-3">{% ptrans "Funded Scholarship Cohorts & Grant Vouchers" active_lang %}</h2>
+    {% if vouchers %}
+      <div class="table-responsive">
+        <table class="sc-tel-table">
+          <thead>
+            <tr>
+              <th>{% ptrans "Voucher Code" active_lang %}</th>
+              <th>{% ptrans "Cohort Name" active_lang %}</th>
+              <th>{% ptrans "Target Region" active_lang %}</th>
+              <th>{% ptrans "Tier Unlocked" active_lang %}</th>
+              <th>{% ptrans "Seats Used / Funded" active_lang %}</th>
+              <th>{% ptrans "Status" active_lang %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for v in vouchers %}
+            <tr>
+              <td><code>{{ v.code }}</code></td>
+              <td>{{ v.cohort_name }}</td>
+              <td>{{ v.target_region }}</td>
+              <td>{{ v.get_tier_unlocked_display|ptrans:active_lang }}</td>
+              <td><strong>{{ v.seats_used }}</strong> / {{ v.seats_funded }}</td>
+              <td>
+                {% if v.can_redeem %}
+                  <span class="badge bg-success">{% ptrans "Active" active_lang %}</span>
+                {% else %}
+                  <span class="badge bg-secondary">{% ptrans "Completed / Closed" active_lang %}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">{% ptrans "No donor cohort vouchers linked yet." active_lang %}</p>
+    {% endif %}
+  </div>
+
+  <div class="sc-tel-card">
+    <h2 class="h5 mb-3">{% ptrans "Sponsored Curriculum Tracks & Equipment Placements" active_lang %}</h2>
+    {% if sponsored_courses or endorsed_courses %}
+      <ul class="mb-3">
+        {% for c in sponsored_courses %}
+          <li>
+            <strong>{{ c.title|ptrans:active_lang }}</strong> —
+            <span class="badge bg-primary">{% ptrans "Lead Track Sponsor" active_lang %}</span>
+            (<a href="{% url 'partnerships:course_prospectus' c.slug %}?lang={{ active_lang }}">{% ptrans "View Prospectus" active_lang %}</a>)
+          </li>
+        {% endfor %}
+        {% for c in endorsed_courses %}
+          <li>
+            <strong>{{ c.title|ptrans:active_lang }}</strong> —
+            <span class="badge bg-danger">{% ptrans "Safety Co-Review Partner" active_lang %}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if equipment_slots %}
+      <p class="fw-bold mb-2">{% ptrans "Sponsored Bench Tools & Equipment Slots" active_lang %} ({{ telemetry.equipment_slots_count }}):</p>
+      <ul class="mb-0">
+        {% for slot in equipment_slots %}
+          <li>{{ slot.equipment_name|ptrans:active_lang }} — <em>{{ slot.roadmap_course.title|ptrans:active_lang }}</em></li>
+        {% endfor %}
+      </ul>
+    {% elif not sponsored_courses and not endorsed_courses %}
+      <p class="text-muted mb-0">{% ptrans "No direct track or equipment slots assigned yet." active_lang %}</p>
+    {% endif %}
+  </div>
+
+  <div class="sc-tel-card">
+    <h2 class="h5 mb-3">{% ptrans "Verified Cohort Graduates & QR Credentials" active_lang %}</h2>
+    {% if certificates %}
+      <div class="table-responsive">
+        <table class="sc-tel-table">
+          <thead>
+            <tr>
+              <th>{% ptrans "Certificate Code" active_lang %}</th>
+              <th>{% ptrans "Technician" active_lang %}</th>
+              <th>{% ptrans "Trade Track" active_lang %}</th>
+              <th>{% ptrans "Tier" active_lang %}</th>
+              <th>{% ptrans "Score" active_lang %}</th>
+              <th>{% ptrans "Verification" active_lang %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cert in certificates %}
+            <tr>
+              <td><code>{{ cert.certificate_code }}</code></td>
+              <td>{{ cert.user.get_full_name|default:cert.user.username }}</td>
+              <td>{{ cert.trade_course.title }}</td>
+              <td>{{ cert.get_tier_display }}</td>
+              <td>{{ cert.final_score }}%</td>
+              <td><a href="{% url 'assessments:verify_credential' cert.certificate_code %}" target="_blank">{% ptrans "Verify QR" active_lang %} &rarr;</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">{% ptrans "Verified QR certificates issued to cohort learners will appear here automatically." active_lang %}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

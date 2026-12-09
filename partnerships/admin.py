@@ -6,6 +6,7 @@ from django.conf import settings
 from django.contrib import admin, messages
 from django.core.mail import send_mail
 from django.utils import timezone
+from django.utils.html import format_html
 from django.utils.text import slugify
 
 from .models import (
@@ -32,10 +33,18 @@ class SponsoredEquipmentInline(admin.TabularInline):
 
 @admin.register(PartnerOrganization)
 class PartnerOrganizationAdmin(admin.ModelAdmin):
-    list_display = ("name", "partner_type", "country_or_region", "is_verified_active")
+    list_display = ("name", "partner_type", "country_or_region", "is_verified_active", "telemetry_portal_link")
     list_filter = ("partner_type", "is_verified_active")
     search_fields = ("name", "country_or_region")
+    readonly_fields = ("impact_access_token", "telemetry_portal_link")
     prepopulated_fields = {"slug": ("name",)}
+
+    @admin.display(description="Impact Telemetry URL")
+    def telemetry_portal_link(self, obj):
+        if not obj or not obj.slug:
+            return "-"
+        url = f"/partners/impact/{obj.slug}/?token={obj.impact_access_token}"
+        return format_html('<a href="{}" target="_blank">Open Donor / Employer Telemetry &rarr;</a>', url)
 
 
 @admin.register(RoadmapCourse)
