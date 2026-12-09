@@ -754,6 +754,14 @@ UI_TRANSLATIONS.update({
         "ar": "الطاقة الشمسية والعاكسات، وكاميرات المراقبة والشبكات، وإصلاح الهواتف والحواسيب المحمولة، وصيانة المولدات والدراجات النارية، والتقنيات الزراعية",
         "ig": "Ike sola na inverter, CCTV na netwọk, ndozi ekwentị na laptop, ndozi jeneretọ na ọgba tum tum, teknụzụ ugbo",
     },
+    "Sponsored by": {
+        "fr": "Sponsorisé par",
+        "es": "Patrocinado por",
+        "pt": "Patrocinado por",
+        "sw": "Imedhaminiwa na",
+        "ar": "برعاية",
+        "ig": "Ndị Nkwado",
+    },
 })
 
 COURSE_DESC_PREFIX = {

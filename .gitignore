@@ -22,3 +22,7 @@ desktop.ini
 /staticfiles/
 run.cmd
 .env
+project_snapshot.txt
+skillscontinua_snapshot.txt
+skillscontinua_tree.txt
+snapshot_project.ps1

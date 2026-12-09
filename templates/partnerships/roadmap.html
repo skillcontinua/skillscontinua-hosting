@@ -75,7 +75,7 @@
       <div>
         <div style="margin-bottom:0.5rem;">
           <span class="sc-tag" style="background:#e0f2fe; color:#075985;">{{ course.get_pillar_display|ptrans:active_lang }}</span>
-          <span class="sc-tag" style="background:#fef3c7; color:#92400e;">{{ course.get_development_status_display|ptrans:active_lang }}</span>
+          <span class="sc-tag" style="background:#fef3c7; color:#92400e;">{{ course.get_development_status_display|ptrans:active_lang }}</span>{% if course.lead_sponsor %} <span class="sc-tag" style="background:#dcfce7; color:#166534;">{% ptrans "Sponsored by" active_lang %}: {{ course.lead_sponsor.name }}</span>{% endif %}
           {% if course.requires_regulator_signoff %}
             <span class="sc-tag" style="background:#fee2e2; color:#991b1b;">{% ptrans "Safety Sign-Off" active_lang %}</span>
           {% endif %}

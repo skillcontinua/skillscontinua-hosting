@@ -164,7 +164,7 @@
     <div class="sc-grid-2">
       {% for c in seeking_sponsor_courses %}
       <div class="sc-card">
-        <span class="sc-badge sc-badge-sponsor">{{ c.get_development_status_display|ptrans:active_lang }}</span>
+        <span class="sc-badge sc-badge-sponsor">{{ c.get_development_status_display|ptrans:active_lang }}</span>{% if c.lead_sponsor %} <span class="sc-badge" style="background:#dcfce7; color:#166534;">{% ptrans "Sponsored by" active_lang %}: {{ c.lead_sponsor.name }}</span>{% endif %}
         <h3 style="margin-top:0.5rem;">{{ c.title|ptrans:active_lang }}</h3>
         <p>{{ c.summary|ptrans:active_lang }}</p>
         <p><strong>{% ptrans "Budget" active_lang %}:</strong> ${{ c.sponsorship_budget_usd }} USD (₦{{ c.sponsorship_budget_ngn }})</p>

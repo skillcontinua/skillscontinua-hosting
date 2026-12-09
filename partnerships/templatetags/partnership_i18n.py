@@ -110,3 +110,31 @@ def ptrans(text: str, lang_code: str | None = None) -> str:
 @register.filter(name="ptrans")
 def ptrans_filter(text: str, lang_code: str | None = None) -> str:
     return translate_text(text, lang_code)
+
+@register.simple_tag(takes_context=True)
+def render_hreflang_tags(context):
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    from django.utils.safestring import mark_safe
+
+    request = context.get("request")
+    if not request:
+        return ""
+    try:
+        full_url = request.build_absolute_uri()
+    except Exception:
+        return ""
+
+    parts = urlsplit(full_url)
+    base_params = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k != "lang"]
+    lang_codes = ["en", "fr", "es", "pt", "sw", "ar", "ig"]
+    tags = []
+
+    for code in lang_codes:
+        q = urlencode(base_params + [("lang", code)])
+        href = urlunsplit((parts.scheme, parts.netloc, parts.path, q, ""))
+        tags.append(f'<link rel="alternate" hreflang="{code}" href="{href}">')
+
+    en_q = urlencode(base_params + [("lang", "en")])
+    en_href = urlunsplit((parts.scheme, parts.netloc, parts.path, en_q, ""))
+    tags.append(f'<link rel="alternate" hreflang="x-default" href="{en_href}">')
+    return mark_safe("\n  ".join(tags))

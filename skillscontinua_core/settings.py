@@ -169,3 +169,20 @@ PAYSTACK_SECRET_KEY = os.environ.get("PAYSTACK_SECRET_KEY", "")
 PAYSTACK_CALLBACK_BASE_URL = os.environ.get("PAYSTACK_CALLBACK_BASE_URL", "http://127.0.0.1:8000")
 # Trust Render reverse proxy HTTPS header so CSRF Origin checks match https://
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# Automated Partnership & Voucher Email Configuration (SMTP in prod, console fallback locally)
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "True").lower() in ("true", "1", "yes")
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_BACKEND = os.environ.get(
+    "EMAIL_BACKEND",
+    "django.core.mail.backends.smtp.EmailBackend"
+    if EMAIL_HOST_USER
+    else "django.core.mail.backends.console.EmailBackend",
+)
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DEFAULT_FROM_EMAIL", EMAIL_HOST_USER or "partnerships@skillscontinua.com"
+)
+PARTNERSHIP_ADMIN_EMAIL = os.environ.get("PARTNERSHIP_ADMIN_EMAIL", DEFAULT_FROM_EMAIL)

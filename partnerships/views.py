@@ -1,4 +1,6 @@
+from django.conf import settings
 from django.contrib import messages
+from django.core.mail import send_mail
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Count, Q, Sum
@@ -44,7 +46,7 @@ def partners_hub_view(request):
         message_text = request.POST.get("message", "").strip()
 
         if org_name and contact_name and email and message_text:
-            PartnerInquiry.objects.create(
+            inquiry = PartnerInquiry.objects.create(
                 organization_name=org_name,
                 contact_name=contact_name,
                 email=email,
@@ -55,12 +57,52 @@ def partners_hub_view(request):
                 budget_or_scope=budget_or_scope,
                 message=message_text,
             )
+            ref_code = f"SC-INQ-{inquiry.id:04d}"
+            target_label = inquiry.target_course.title if inquiry.target_course else "Multi-Track / Regional Program"
+            try:
+                send_mail(
+                    subject=f"[SkillsContinua] Partnership Proposal Received ({ref_code})",
+                    message=(
+                        f"Hello {contact_name},\n\n"
+                        f"Thank you for submitting an institutional partnership proposal for {org_name}.\n"
+                        f"Reference ID: {ref_code}\n"
+                        f"Contribution Model: {inquiry.get_contribution_model_display()}\n"
+                        f"Target Track: {target_label}\n"
+                        f"Budget / Scope: {budget_or_scope or 'To be scoped'}\n\n"
+                        "Our global curriculum, safety, and training hub team will review your proposal and follow up shortly.\n\n"
+                        "— SkillsContinua Global Partnerships Team"
+                    ),
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[email],
+                    fail_silently=True,
+                )
+                admin_recipient = getattr(settings, "PARTNERSHIP_ADMIN_EMAIL", settings.DEFAULT_FROM_EMAIL)
+                admin_url = request.build_absolute_uri(
+                    f"/admin/partnerships/partnerinquiry/{inquiry.id}/change/"
+                )
+                send_mail(
+                    subject=f"[New Partner Proposal {ref_code}] {org_name} ({inquiry.get_partner_type_display()})",
+                    message=(
+                        f"Reference: {ref_code}\n"
+                        f"Organization: {org_name}\n"
+                        f"Contact: {contact_name} <{email}> | WhatsApp: {phone_whatsapp or 'N/A'}\n"
+                        f"Partner Type: {inquiry.get_partner_type_display()}\n"
+                        f"Model: {inquiry.get_contribution_model_display()}\n"
+                        f"Target Course: {target_label}\n"
+                        f"Budget/Scope: {budget_or_scope or 'N/A'}\n\n"
+                        f"Message:\n{message_text}\n\n"
+                        f"Review & Approve in Admin: {admin_url}"
+                    ),
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[admin_recipient],
+                    fail_silently=True,
+                )
+            except Exception:
+                pass
+
             messages.success(
                 request,
-                translate_text(
-                    "Thank you. Your international partnership proposal has been logged for our global curriculum and hub team.",
-                    active_lang,
-                ),
+                f"{translate_text('Thank you. Your international partnership proposal has been logged for our global curriculum and hub team.', active_lang)} ({ref_code})",
             )
             return redirect(f"{reverse('partnerships:hub')}?lang={active_lang}")
         messages.error(
