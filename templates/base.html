@@ -1,15 +1,18 @@
-{% load i18n static %}
+{% load i18n static partnership_i18n %}
 <!-- C:\hosting\skillscontinua_hosting\templates\base.html -->
-{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language as DJANGO_LANG %}
+{% firstof active_lang request.LANGUAGE_CODE DJANGO_LANG "en" as ACTIVE_LANG %}
 <!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<html lang="{{ ACTIVE_LANG }}" dir="{% if ACTIVE_LANG == 'ar' %}rtl{% else %}ltr{% endif %}">
 	<head>
 	  <meta charset="utf-8">
 	  <meta name="viewport" content="width=device-width, initial-scale=1">
 	  <title>{% block title %}SkillsContinua{% endblock %}</title>
-	  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-	  <a href="{% url 'partnerships:hub' %}">Partners &amp; Sponsors</a>
-	  <a href="{% url 'partnerships:roadmap' %}">318-Course Roadmap</a>
+	  {% if ACTIVE_LANG == 'ar' %}
+	    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+	  {% else %}
+	    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	  {% endif %}
 	  {% block extra_head %}{% endblock %}
 	</head>
 	<body class="bg-light">
@@ -21,21 +24,23 @@
 		  </button>
 		  <div class="collapse navbar-collapse" id="mainNav">
 			<ul class="navbar-nav me-auto">
-			  <li class="nav-item"><a class="nav-link" href="{% url 'vocational:course_list' %}">{% trans "Courses" %}</a></li>
-			  <li class="nav-item"><a class="nav-link" href="{% url 'articulation:home' %}">{% trans "Articulation" %}</a></li>
-			  <li class="nav-item"><a class="nav-link" href="{% url 'village:home' %}">{% trans "The Village" %}</a></li>
-			  <li class="nav-item"><a class="nav-link" href="{% url 'commerce:index' %}">{% trans "Pricing" %}</a></li>
-			  <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">{% trans "Account" %}</a></li>
+			  <li class="nav-item"><a class="nav-link" href="{% url 'vocational:course_list' %}">{% ptrans "Courses" ACTIVE_LANG %}</a></li>
+			  <li class="nav-item"><a class="nav-link" href="{% url 'articulation:home' %}">{% ptrans "Articulation" ACTIVE_LANG %}</a></li>
+			  <li class="nav-item"><a class="nav-link" href="{% url 'village:home' %}">{% ptrans "The Village" ACTIVE_LANG %}</a></li>
+			  <li class="nav-item"><a class="nav-link" href="{% url 'partnerships:hub' %}?lang={{ ACTIVE_LANG }}">{% ptrans "Partners & Sponsors" ACTIVE_LANG %}</a></li>
+			  <li class="nav-item"><a class="nav-link" href="{% url 'partnerships:roadmap' %}?lang={{ ACTIVE_LANG }}">{% ptrans "318-Course Roadmap" ACTIVE_LANG %}</a></li>
+			  <li class="nav-item"><a class="nav-link" href="{% url 'commerce:index' %}">{% ptrans "Pricing" ACTIVE_LANG %}</a></li>
+			  <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">{% ptrans "Account" ACTIVE_LANG %}</a></li>
 			</ul>
 			<div class="d-flex align-items-center gap-2 flex-wrap">
 			  {% block nav_extra %}{% endblock %}
 			  <form action="{% url 'set_language' %}" method="post" class="d-flex align-items-center mb-0 sc-lang-switcher-form">
 				{% csrf_token %}
 				<input name="next" type="hidden" value="{{ request.get_full_path }}">
-				<select name="language" class="form-select form-select-sm bg-dark text-white border-secondary sc-lang-select" aria-label="Language">
+				<select name="language" class="form-select form-select-sm bg-dark text-white border-secondary sc-lang-select" aria-label="{% ptrans 'Language' ACTIVE_LANG %}">
 				  {% get_available_languages as LANGUAGES %}
 				  {% for lang_code, lang_name in LANGUAGES %}
-					<option value="{{ lang_code }}" {% if lang_code == LANGUAGE_CODE %}selected{% endif %}>
+					<option value="{{ lang_code }}" {% if lang_code == ACTIVE_LANG %}selected{% endif %}>
 					  {{ lang_code|upper }} — {{ lang_name }}
 					</option>
 				  {% endfor %}
@@ -52,17 +57,28 @@
 
 	  <footer class="bg-dark text-white-50 py-4 mt-5">
 		<div class="container text-center">
-		  <p class="mb-0">© 2026 SkillsContinua. Built for scalable global impact.</p>
+		  <p class="mb-0">{% ptrans "© 2026 SkillsContinua. Built for scalable global impact." ACTIVE_LANG %}</p>
 		</div>
 	  </footer>
 
 	  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 	  <script>
 	  (function() {
+		const activeLang = "{{ ACTIVE_LANG }}";
 		document.querySelectorAll("form.sc-lang-switcher-form").forEach(function(form) {
 		  const sel = form.querySelector("select[name='language']");
 		  const nextInput = form.querySelector("input[name='next']");
 		  if (!sel || !nextInput) return;
+
+		  if (!sel.querySelector('option[value="ig"]')) {
+			const opt = document.createElement("option");
+			opt.value = "ig";
+			opt.textContent = "IG — Igbo";
+			sel.appendChild(opt);
+		  }
+		  if (activeLang) {
+			sel.value = activeLang;
+		  }
 
 		  function normalizeNext() {
 			const raw = nextInput.value || window.location.pathname + window.location.search;
