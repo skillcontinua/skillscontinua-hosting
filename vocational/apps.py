@@ -17,7 +17,7 @@ def _auto_seed_priority_curricula(sender, **kwargs):
             seeded_any = True
 
         if not TradeCourse.objects.filter(
-            slug="workshop-instructor-methodology-tier-1-foundation"
+            slug="workshop-instructor-tier-1-foundation"
         ).exists():
             call_command("seed_workshop_instructor_methodology")
             seeded_any = True
