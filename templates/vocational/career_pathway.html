@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Self-Employment & Career Pathway Matcher" %} | SkillsContinua{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="p-4 rounded-3 bg-dark text-white mb-4 shadow-sm">
+        <span class="badge bg-warning text-dark mb-2">{% trans "JOB CREATION & SELF-EMPLOYMENT ENGINE" %}</span>
+        <h1 class="h3 fw-bold mb-2">{% trans "Interactive Self-Employment & Career Pathway Matcher" %}</h1>
+        <p class="mb-0 text-light">
+            {% trans "Select your current computer comfort level and your target self-employment trade. We will map your exact Tier 1 to Tier 3 learning sequence, startup toolkit, and paid community services you can launch immediately." %}
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Step 1 & 2 Controls -->
+        <div class="col-lg-5">
+            <div class="card border-primary shadow-sm h-100">
+                <div class="card-header bg-primary text-white fw-bold">
+                    1. {% trans "Configure Your Starting Point & Enterprise Goal" %}
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="sc-pw-comfort" class="form-label fw-semibold">{% trans "Current Computer Comfort Level" %}</label>
+                        <select id="sc-pw-comfort" class="form-select">
+                            <option value="zero">{% trans "Level 0: First-time computer user (Never used a Windows PC)" %}</option>
+                            <option value="basic">{% trans "Level 1: Basic user (Can browse/type, needs husbandry, drivers & malware defense)" %}</option>
+                            <option value="ready">{% trans "Level 2: Confident PC user (Ready directly for technical hardware/energy trades)" %}</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="sc-pw-goal" class="form-label fw-semibold">{% trans "Self-Employment & Micro-Enterprise Goal" %}</label>
+                        <select id="sc-pw-goal" class="form-select">
+                            <option value="pc_support">{% trans "Community PC Setup, Husbandry & Cyber Hygiene Service" %}</option>
+                            <option value="hardware_server">{% trans "Workstation, Laptop & Server Hardware Repair Technician" %}</option>
+                            <option value="solar_microgrid">{% trans "Off-Grid Solar PV & Battery Storage Installer" %}</option>
+                            <option value="flywheel_heavy">{% trans "Flywheel Kinetic Energy Storage & Heavy Equipment Operations" %}</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="sc-pw-budget" class="form-label fw-semibold">{% trans "Available Startup Tool Budget" %}</label>
+                        <select id="sc-pw-budget" class="form-select">
+                            <option value="ultra_low">{% trans "Zero / Minimal ($0 – $50: Software, Diagnostics & Husbandry Kit)" %}</option>
+                            <option value="moderate">{% trans "Workshop Bench ($50 – $350: Multimeter, Precision Drivers, Crimpers)" %}</option>
+                            <option value="sponsored">{% trans "Seeking Donor / Cooperative Lab Sponsorship" %}</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="sc-pw-generate" class="btn btn-primary w-100 fw-bold">
+                        {% trans "Generate My Self-Employment Roadmap" %}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Roadmap Output -->
+        <div class="col-lg-7">
+            <div id="sc-pw-result" class="card border-success shadow-sm h-100">
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">2. {% trans "Your Step-by-Step Self-Employment Sequence" %}</span>
+                    <span id="sc-pw-badge" class="badge bg-light text-dark">3-STAGE PATHWAY</span>
+                </div>
+                <div class="card-body">
+                    <h2 id="sc-pw-title" class="h5 fw-bold text-dark mb-2"></h2>
+                    <p id="sc-pw-summary" class="small text-secondary mb-3"></p>
+
+                    <div class="alert alert-warning py-2 px-3 small mb-3">
+                        <strong>{% trans "Paid Services You Can Offer Clients:" %}</strong>
+                        <span id="sc-pw-services"></span>
+                    </div>
+
+                    <div id="sc-pw-steps" class="list-group mb-3"></div>
+
+                    <div class="d-flex flex-wrap gap-2" id="sc-pw-actions"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const pathways = {
+        pc_support: {
+            title: "Community PC Setup, Husbandry & Cyber Hygiene Micro-Enterprise",
+            summary: "Turn computer literacy into immediate local income: set up brand-new laptops for buyers, clean sluggish PCs, install device drivers, remove malware with Microsoft Defender Offline, and configure 3-2-1 backups.",
+            services: "New-PC Out-of-Box Setup & Bloatware Removal • Printer/Peripheral Driver Installation • Virus & Pop-Up Cleanup • Student & Shop 3-2-1 Backup Setup • 1-on-1 Beginner Orientation.",
+            coreSteps: [
+                {
+                    stage: "STAGE A • TIER 1 FOUNDATION (FREE)",
+                    name: "Windows Basic, Inside & Outside the PC, and Digital Readiness",
+                    detail: "Master ports, internal RAM/SSD anatomy, Desktop/File Explorer, and keyboard shortcuts.",
+                    url: "/vocational/windows-basic-digital-readiness-t1/"
+                },
+                {
+                    stage: "STAGE B • TIER 2 PROFICIENCY",
+                    name: "Computer Husbandry, Safe Software Installation & Device Drivers",
+                    detail: "Deliver preventive airflow/storage care, safe software installs, Device Manager driver updates/rollbacks, and 3-2-1 backups.",
+                    url: "/vocational/windows-computer-husbandry-software-t2/"
+                },
+                {
+                    stage: "STAGE C • TIER 3 QR CREDENTIAL",
+                    name: "Malware Defense, Malfunction Diagnosis & Self-Employed Support",
+                    detail: "Diagnose hardware vs. software faults accurately, run Defender Offline rootkit scans, and earn your QR-verifiable credential.",
+                    url: "/vocational/windows-malware-defense-digital-mastery-t3/"
+                }
+            ],
+            sponsorUrl: "/partners/roadmap/windows-basic-computer-husbandry-digital-readiness/"
+        },
+        hardware_server: {
+            title: "Workstation, Laptop & Enterprise Server Hardware Technician",
+            summary: "Combine Windows software/driver fluency with board-level diagnostics, RAM/NVMe SSD upgrades, ESD-safe assembly, and RAID server maintenance.",
+            services: "Laptop RAM & NVMe SSD Speed Upgrades • Desktop/Workstation Custom Builds • Thermal Repasting & Fan Replacement • Small-Office RAID Server Maintenance.",
+            coreSteps: [
+                {
+                    stage: "CORE TRADE • TIER 1–3",
+                    name: "Workstation & Server Hardware Engineering Track",
+                    detail: "Master ESD protection, ECC memory diagnostics, PSU rail testing, and RAID-10 array rebuilds.",
+                    url: "/vocational/"
+                },
+                {
+                    stage: "COMPANION SKILL • TIER 2",
+                    name: "Windows Drivers, OS Upgrades & Husbandry",
+                    detail: "Complete every hardware repair with clean OEM chipset/GPU drivers and Windows Update verification.",
+                    url: "/vocational/windows-computer-husbandry-software-t2/"
+                }
+            ],
+            sponsorUrl: "/partners/prospectus/dossier/"
+        },
+        solar_microgrid: {
+            title: "Off-Grid Solar PV & LiFePO4 Battery Systems Installer",
+            summary: "Design, size, wire, and commission residential and commercial solar + inverter systems that power homes, clinics, and computer labs.",
+            services: "Load Audits & Inverter Sizing • Roof/Ground PV Array Mounting • LiFePO4 Battery Bank & MPPT Commissioning • Preventive Maintenance Contracts.",
+            coreSteps: [
+                {
+                    stage: "CORE TRADE • TIER 1–3",
+                    name: "Off-Grid Solar & Energy Storage Systems",
+                    detail: "Master PV string Voc/Isc calculations, breaker isolation order, earthing, and inverter commissioning.",
+                    url: "/vocational/"
+                },
+                {
+                    stage: "DIGITAL QUOTING & MONITORING",
+                    name: "Windows File & Spreadsheet Mastery for Client Sizing Quotes",
+                    detail: "Use Windows productivity tools cleanly to generate professional client load audits and maintenance logs.",
+                    url: "/vocational/windows-basic-digital-readiness-t1/"
+                }
+            ],
+            sponsorUrl: "/partners/prospectus/dossier/"
+        },
+        flywheel_heavy: {
+            title: "Flywheel Kinetic Energy Storage & Heavy Earth-Moving Operations",
+            summary: "High-demand industrial and infrastructure specialization covering vacuum-chamber flywheel microgrids and hydraulic earth-moving machinery.",
+            services: "Industrial Microgrid Kinetic Stabilization • Heavy Excavator/Loader Preventive Inspection • Hydraulic Zero-Bar LOTO Safety Audits.",
+            coreSteps: [
+                {
+                    stage: "INDUSTRIAL TRACK • 5 COURSES",
+                    name: "Flywheel Kinetic Energy Storage Engineering",
+                    detail: "Master magnetic bearings, 15,000 RPM governor limits, vacuum containment, and LOTO isolation.",
+                    url: "/vocational/"
+                },
+                {
+                    stage: "HEAVY EQUIPMENT TRACK • 12 MODULES",
+                    name: "Heavy Earth-Moving Equipment Operations & Safety",
+                    detail: "Master pre-start walkarounds, hydraulic depressurization, slope stability, and site safety.",
+                    url: "/vocational/"
+                }
+            ],
+            sponsorUrl: "/partners/prospectus/dossier/"
+        }
+    };
+
+    function renderPathway() {
+        const comfort = document.getElementById('sc-pw-comfort').value;
+        const goal = document.getElementById('sc-pw-goal').value;
+        const budget = document.getElementById('sc-pw-budget').value;
+        const data = pathways[goal];
+
+        document.getElementById('sc-pw-title').textContent = data.title;
+        document.getElementById('sc-pw-summary').textContent = data.summary;
+        document.getElementById('sc-pw-services').textContent = data.services;
+
+        const steps = [];
+        if (comfort === 'zero' && goal !== 'pc_support') {
+            steps.push({
+                stage: "PREREQUISITE GATEWAY • START HERE",
+                name: "Tier 1: Windows Basic, Inside & Outside the PC, and Digital Readiness",
+                detail: "Build complete computer comfort first so you can use diagnostic software, manuals, and client spreadsheets effortlessly.",
+                url: "/vocational/windows-basic-digital-readiness-t1/"
+            });
+        } else if (comfort === 'basic' && goal !== 'pc_support') {
+            steps.push({
+                stage: "RECOMMENDED BOOSTER • TIER 2",
+                name: "Tier 2: Computer Husbandry, Drivers & Safe Software Upgrades",
+                detail: "Learn Device Manager driver installation and 3-2-1 backups before working with diagnostic interfaces.",
+                url: "/vocational/windows-computer-husbandry-software-t2/"
+            });
+        }
+        data.coreSteps.forEach(s => steps.push(s));
+
+        const stepsEl = document.getElementById('sc-pw-steps');
+        stepsEl.innerHTML = '';
+        steps.forEach((st, i) => {
+            const item = document.createElement('a');
+            item.href = st.url;
+            item.className = 'list-group-item list-group-item-action d-flex justify-content-between align-items-start gap-3';
+            item.innerHTML = `
+                <div>
+                    <span class="badge bg-primary mb-1">${st.stage}</span>
+                    <div class="fw-bold text-dark">${i + 1}. ${st.name}</div>
+                    <div class="small text-secondary">${st.detail}</div>
+                </div>
+                <span class="btn btn-sm btn-outline-primary text-nowrap mt-1">Open &rarr;</span>
+            `;
+            stepsEl.appendChild(item);
+        });
+
+        const actionsEl = document.getElementById('sc-pw-actions');
+        actionsEl.innerHTML = `
+            <a href="${steps[0].url}" class="btn btn-success fw-bold">Start Step 1 Now &rarr;</a>
+            <a href="${data.sponsorUrl}" class="btn btn-outline-dark fw-semibold">${budget === 'sponsored' ? 'View Donor Lab Sponsorship Track' : 'View Equipment & Sponsorship Specs'}</a>
+        `;
+    }
+
+    document.getElementById('sc-pw-generate').onclick = renderPathway;
+    document.getElementById('sc-pw-comfort').onchange = renderPathway;
+    document.getElementById('sc-pw-goal').onchange = renderPathway;
+    document.getElementById('sc-pw-budget').onchange = renderPathway;
+    renderPathway();
+})();
+</script>
+{% endblock %}

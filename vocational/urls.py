@@ -10,6 +10,7 @@ from .views import (
 app_name = 'vocational'
 
 urlpatterns = [
+    path("pathway/", views.career_pathway_view, name="career_pathway"),
     path('', course_list_view, name='course_list'),
     path('resources/<str:filename>/', vocational_job_sheet_view, name='job_sheet'),
     path('resources/<str:filename>', vocational_job_sheet_view, name='job_sheet_no_slash'),

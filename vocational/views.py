@@ -405,3 +405,10 @@ def lesson_detail_view(request, course_slug, lesson_id):
         "glossary_terms": glossary_terms,
     }
     return render(request, "vocational/lesson_detail.html", context)
+
+
+def career_pathway_view(request):
+    """Interactive Self-Employment & Career Pathway Matcher (offline-capable)."""
+    return render(request, "vocational/career_pathway.html", {
+        "page_title": "Self-Employment & Career Pathway Matcher | SkillsContinua",
+    })
