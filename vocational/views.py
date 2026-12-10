@@ -431,6 +431,7 @@ def hub_dashboard_view(request):
             'heavy-earth-moving-foundation-t1',
             'digital-bookkeeping-pos-t1',
             'solar-pv-offgrid-t1',
+            'smartphone-hardware-repair-t1',
         ]
     ).order_by('title')
     return render(request, 'vocational/hub_dashboard.html', {

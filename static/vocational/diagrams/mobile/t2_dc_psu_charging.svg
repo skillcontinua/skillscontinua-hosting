@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340">
+  <rect width="820" height="340" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <rect x="0" y="0" width="820" height="44" rx="12" fill="#1e3a8a"/>
+  <text x="20" y="28" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="bold">DC BENCH POWER SUPPLY CURRENT SIGNATURES &amp; CHARGING CIRCUIT DIAGNOSTICS</text>
+  <rect x="24" y="68" width="370" height="190" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <text x="40" y="96" fill="#0369a1" font-family="Arial, sans-serif" font-size="14" font-weight="bold">DC BENCH PSU CURRENT DIAGNOSTICS (4.0V)</text>
+  <text x="40" y="124" fill="#dc2626" font-family="Arial, sans-serif" font-size="12" font-weight="bold">• Immediate High Amps (&gt;1.5A) Pre-Boot: VBAT / VPH_PWR Short</text>
+  <text x="40" y="150" fill="#d97706" font-family="Arial, sans-serif" font-size="12">• 0.00A on Power Key Press: Open Power Button / Dead PMIC</text>
+  <text x="40" y="176" fill="#2563eb" font-family="Arial, sans-serif" font-size="12">• Stuck at 0.08A - 0.15A: CPU / eMMC / UFS Firmware Hang</text>
+  <text x="40" y="206" fill="#059669" font-family="Arial, sans-serif" font-size="12" font-weight="bold">• Rises 0.1A -&gt; 0.4A -&gt; 1.2A: Normal Boot Sequence</text>
+  <rect x="426" y="68" width="370" height="190" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="442" y="96" fill="#15803d" font-family="Arial, sans-serif" font-size="14" font-weight="bold">USB-C / CHARGING PATH CHECKLIST</text>
+  <text x="442" y="124" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">1. Inspect USB-C port for lint &amp; bent CC1/CC2/D+/D- pins</text>
+  <text x="442" y="150" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">2. Verify 5.0V VBUS at sub-board &amp; mainboard FPC</text>
+  <text x="442" y="176" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">3. Test OVP (Over-Voltage Protection) IC &amp; Charging IC</text>
+  <text x="442" y="206" fill="#1d4ed8" font-family="Arial, sans-serif" font-size="12" font-weight="bold">4. Confirm 4.2V-4.4V VBAT charge output at battery terminal</text>
+  <rect x="24" y="276" width="772" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="40" y="303" fill="#1e3a8a" font-family="Arial, sans-serif" font-size="13" font-weight="bold">SHORT-FINDING METHOD: Use Diode Mode (Red probe to Ground) + Rosin vapor or thermal camera to pinpoint shorted caps.</text>
+</svg>
