@@ -333,13 +333,15 @@ class Command(BaseCommand):
                                 "Trap: Installing multiple conflicting third-party antivirus suites simultaneously.",
                             ),
                             (
-                                "2.2 Structured Troubleshooting & Launching Your PC Husbandry Micro-Service",
-                                "Apply the 5-step troubleshooting workflow to solve common user problems and package a paid "
-                                "New-PC Setup, Husbandry & Digital Hygiene service for students, shops, and offices.",
-                                "1. Solve 3 simulated Windows support tickets (slow boot, no audio, suspicious pop-ups).\n"
-                                "2. Build a 10-point New-PC Handover & Husbandry Checklist for paying clients.\n"
-                                "3. Complete the Tier 3 QR-Verified Digital Mastery Assessment.\n"
-                                "Trap: Handing a newly purchased laptop to a beginner without backups, updates, or basic training.",
+                                "2.2 Malfunction Diagnosis, Self-Rectification & Self-Employed PC Support Service",
+                                "Diagnose computer malfunctions accurately from real symptoms—no display/boot, frozen app, "
+                                "slow performance, no audio, no Wi-Fi, USB/printer not recognized, or overheating—separate "
+                                "software/driver issues from hardware faults, rectify user-fixable faults safely, and deliver "
+                                "paid New-PC Setup & Husbandry services in your community.",
+                                "1. Map 7 everyday malfunctions (no power/display, frozen screen, no sound, no Wi-Fi, unrecognized USB/printer, thermal slowdown, pop-up redirects) to their exact root cause.\n"
+                                "2. Rectify software/driver malfunctions (Ctrl+Shift+Esc end task, sound output/driver check, network adapter reset, Device Manager driver reinstall, thermal vent clearing).\n"
+                                "3. Package a 10-point New-PC Setup, Driver Configuration & Husbandry Checklist for paying local clients.\n"
+                                "Trap: Paying for unnecessary hardware replacement when a missing driver, muted output device, or overloaded Startup list is the real cause.",
                             ),
                         ],
                     ),
@@ -377,7 +379,7 @@ class Command(BaseCommand):
                         "category": cat,
                         "title": spec["title"],
                         "tier": spec["tier"],
-                        "estimated_hours": spec["hours"],
+                        "duration_hours": spec["hours"],
                         "description": spec["description"],
                         "safety_guidelines": spec["safety"],
                         "required_tools": spec["tools"],
