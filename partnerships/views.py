@@ -635,6 +635,10 @@ def sync_priority_curricula_view(request):
         "seed_flywheel_energy_storage",
         "seed_heavy_earth_moving",
         "seed_windows_basic_digital_readiness",
+        "seed_digital_bookkeeping_pos",
+        "seed_solar_pv_offgrid",
+        "seed_smartphone_repair",
+        "seed_small_engine_generator",
         "enforce_course_native_standards",
         "populate_partnerships_translations",
     ]:
