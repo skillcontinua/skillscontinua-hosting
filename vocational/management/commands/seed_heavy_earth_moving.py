@@ -199,7 +199,11 @@ class Command(BaseCommand):
             created_courses[spec["tier"]] = course
 
             for g_idx, g_tuple in enumerate(spec["glossary"], start=1):
-                term, exp, grp, d_en, d_fr, d_es, d_pt, d_sw, d_ar, d_ig, f_app = g_tuple
+                if len(g_tuple) == 11:
+                    term, exp, grp, d_en, d_fr, d_es, d_pt, d_sw, d_ar, d_ig, f_app = g_tuple
+                else:
+                    term, exp, d_en, d_fr, d_es, d_pt, d_sw, d_ar, d_ig, f_app = g_tuple
+                    grp = "safety"
                 TradeGlossaryTerm.objects.update_or_create(
                     course=course,
                     term=term,
