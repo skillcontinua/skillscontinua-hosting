@@ -412,3 +412,28 @@ def career_pathway_view(request):
     return render(request, "vocational/career_pathway.html", {
         "page_title": "Self-Employment & Career Pathway Matcher | SkillsContinua",
     })
+
+
+def hub_dashboard_view(request):
+    """Instructor & Village Hub Offline Readiness, Cohort Rubric & Sync Dashboard."""
+    from .models import TradeCourse, TradeCategory
+    categories = TradeCategory.objects.all().order_by('name')
+    featured_courses = TradeCourse.objects.select_related('category').filter(
+        slug__in=[
+            'windows-basic-digital-readiness-t1',
+            'windows-computer-husbandry-software-t2',
+            'windows-malware-defense-digital-mastery-t3',
+            'off-grid-solar-tier-1-foundation',
+            'workstation-server-hardware-tier-1-foundation',
+            'cctv-intercom-network-tier-1-foundation',
+            'smartphone-repair-tier-1-foundation',
+            'flywheel-energy-storage-basics-t1',
+            'heavy-earth-moving-foundation-t1',
+        ]
+    ).order_by('title')
+    return render(request, 'vocational/hub_dashboard.html', {
+        'page_title': 'Instructor & Village Hub Readiness Dashboard | SkillsContinua',
+        'categories': categories,
+        'featured_courses': featured_courses,
+        'total_courses': TradeCourse.objects.count(),
+    })

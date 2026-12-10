@@ -1,3 +1,4 @@
+from .views import hub_dashboard_view
 from .views import career_pathway_view
 # File path: C:\hosting\skillscontinua_hosting\vocational\urls.py
 from django.urls import path
@@ -11,6 +12,7 @@ from .views import (
 app_name = 'vocational'
 
 urlpatterns = [
+    path("hub-dashboard/", hub_dashboard_view, name="hub_dashboard"),
     path("pathway/", career_pathway_view, name="career_pathway"),
     path('', course_list_view, name='course_list'),
     path('resources/<str:filename>/', vocational_job_sheet_view, name='job_sheet'),

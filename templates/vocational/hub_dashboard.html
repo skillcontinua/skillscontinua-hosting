@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Instructor & Village Hub Readiness Dashboard" %} | SkillsContinua{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Hero Banner -->
+    <div class="p-4 rounded-3 bg-dark text-white mb-4 shadow-sm d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <span class="badge bg-info text-dark mb-2">{% trans "FACILITATOR & VILLAGE LAB COMMAND CENTER" %}</span>
+            <h1 class="h3 fw-bold mb-1">{% trans "Instructor & Village Hub Cohort Readiness Dashboard" %}</h1>
+            <p class="mb-0 text-light small">
+                {% trans "Verify local offline cache status, sync queued student completions, print practical assessment rubrics, and verify QR credentials in low-bandwidth hubs." %}
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'vocational:career_pathway' %}" class="btn btn-warning btn-sm fw-bold text-dark">
+                {% trans "Career Pathway & Rate Card" %}
+            </a>
+            <button type="button" id="sc-hub-print" class="btn btn-outline-light btn-sm fw-semibold">
+                {% trans "Print Hub Attendance & Rubric Sheet" %}
+            </button>
+        </div>
+    </div>
+
+    <!-- Live Device & Offline Sync Telemetry -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border-primary h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="small text-muted text-uppercase fw-bold">{% trans "Network State" %}</div>
+                    <div id="sc-hub-net" class="h5 fw-bold text-success mt-1 mb-0">Checking...</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-success h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="small text-muted text-uppercase fw-bold">{% trans "Cached Offline Pages" %}</div>
+                    <div id="sc-hub-cache-count" class="h5 fw-bold text-primary mt-1 mb-0">Scanning...</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-warning h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="small text-muted text-uppercase fw-bold">{% trans "Queued Student Actions" %}</div>
+                    <div id="sc-hub-queue-count" class="h5 fw-bold text-dark mt-1 mb-0">0 queued</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-dark h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="small text-muted text-uppercase fw-bold">{% trans "Active Trade Catalog" %}</div>
+                    <div class="h5 fw-bold text-dark mt-1 mb-0">{{ total_courses }} Courses</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Hub Pre-Cache & Sync Controls -->
+    <div class="card border-primary shadow-sm mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <strong class="small text-uppercase">{% trans "1. Classroom Offline Packager & Transcript Sync" %}</strong>
+            <div class="d-flex gap-2">
+                <button type="button" id="sc-hub-cache-core" class="btn btn-sm btn-warning text-dark fw-bold">
+                    {% trans "Pre-Cache Core Flagship Tracks Now" %}
+                </button>
+                <button type="button" id="sc-hub-refresh" class="btn btn-sm btn-outline-light">
+                    {% trans "Refresh Telemetry" %}
+                </button>
+            </div>
+        </div>
+        <div class="card-body">
+            <p id="sc-hub-sync-msg" class="small text-secondary mb-3">
+                {% trans "Click 'Pre-Cache Core Flagship Tracks Now' while connected to Wi-Fi or mobile hotspot so every student workstation can run lessons and simulators with zero internet." %}
+            </p>
+            <div class="table-responsive">
+                <table class="table table-sm table-bordered align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>{% trans "Flagship Course Track" %}</th>
+                            <th>{% trans "Category" %}</th>
+                            <th>{% trans "Offline Status" %}</th>
+                            <th style="width:140px;">{% trans "Action" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sc-hub-courses-tbody">
+                        {% for c in featured_courses %}
+                        <tr data-course-url="{% url 'vocational:course_detail' c.slug %}">
+                            <td class="fw-semibold text-dark">{{ c.title }}</td>
+                            <td><span class="badge bg-secondary">{{ c.category.name }}</span></td>
+                            <td class="sc-row-cache-status"><span class="badge bg-light text-dark border">Checking cache...</span></td>
+                            <td>
+                                <a href="{% url 'vocational:course_detail' c.slug %}" class="btn btn-sm btn-outline-primary w-100">
+                                    {% trans "Open Track" %}
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Printable Cohort Attendance & Practical Competency Rubric -->
+    <div id="sc-hub-rubric" class="card border-dark shadow-sm">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <strong class="small text-uppercase">{% trans "2. Printable Cohort Attendance & Hands-On Competency Sign-Off Sheet" %}</strong>
+            <span class="badge bg-success">{% trans "OFFLINE & PRINT READY" %}</span>
+        </div>
+        <div class="card-body">
+            <div class="row g-2 mb-3 small">
+                <div class="col-md-4"><strong>Hub / School Name:</strong> ___________________________</div>
+                <div class="col-md-4"><strong>Facilitator:</strong> ___________________________</div>
+                <div class="col-md-4"><strong>Date / Cohort:</strong> ___________________________</div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm align-middle small mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width:40px;">#</th>
+                            <th>Learner Full Name</th>
+                            <th>Trade Track</th>
+                            <th class="text-center">Safety &amp; LOTO Check</th>
+                            <th class="text-center">Simulator / Lab Pass</th>
+                            <th class="text-center">Quiz &ge; 80%</th>
+                            <th>QR Certificate ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in "12345678" %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td style="height:30px;"></td>
+                            <td></td>
+                            <td class="text-center">[ &nbsp; ]</td>
+                            <td class="text-center">[ &nbsp; ]</td>
+                            <td class="text-center">[ &nbsp; ]</td>
+                            <td></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@media print {
+    nav, footer, #sc-hub-print, #sc-hub-cache-core, #sc-hub-refresh { display: none !important; }
+    #sc-hub-rubric { border: 2px solid #000 !important; box-shadow: none !important; }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var netEl = document.getElementById('sc-hub-net');
+    var cacheCountEl = document.getElementById('sc-hub-cache-count');
+    var queueCountEl = document.getElementById('sc-hub-queue-count');
+    var syncMsgEl = document.getElementById('sc-hub-sync-msg');
+
+    async function refreshTelemetry() {
+        if (netEl) {
+            netEl.textContent = navigator.onLine ? 'Online (Sync Ready)' : 'Offline (Local Cache)';
+            netEl.className = navigator.onLine ? 'h5 fw-bold text-success mt-1 mb-0' : 'h5 fw-bold text-warning mt-1 mb-0';
+        }
+        try {
+            var q = JSON.parse(localStorage.getItem('sc_offline_sync_queue_v1') || '[]');
+            if (queueCountEl) queueCountEl.textContent = q.length + ' queued';
+        } catch (e) {}
+
+        if ('caches' in window) {
+            try {
+                var cache = await caches.open('skillscontinua-offline-v1');
+                var keys = await cache.keys();
+                if (cacheCountEl) cacheCountEl.textContent = keys.length + ' cached URLs';
+                var cachedPaths = new Set(keys.map(function(req) {
+                    try { return new URL(req.url).pathname; } catch (e) { return ''; }
+                }));
+                document.querySelectorAll('#sc-hub-courses-tbody tr').forEach(function(tr) {
+                    var u = tr.getAttribute('data-course-url');
+                    var cell = tr.querySelector('.sc-row-cache-status');
+                    if (cell) {
+                        if (cachedPaths.has(u)) {
+                            cell.innerHTML = '<span class="badge bg-success">Cached Offline</span>';
+                        } else {
+                            cell.innerHTML = '<span class="badge bg-light text-dark border">Not Yet Cached</span>';
+                        }
+                    }
+                });
+            } catch (e) {
+                if (cacheCountEl) cacheCountEl.textContent = 'Unavailable';
+            }
+        }
+    }
+
+    var cacheBtn = document.getElementById('sc-hub-cache-core');
+    if (cacheBtn) {
+        cacheBtn.onclick = async function() {
+            if (!('caches' in window)) return;
+            cacheBtn.disabled = true;
+            var rows = Array.from(document.querySelectorAll('#sc-hub-courses-tbody tr'));
+            var cache = await caches.open('skillscontinua-offline-v1');
+            var count = 0;
+            for (var i = 0; i < rows.length; i++) {
+                var u = rows[i].getAttribute('data-course-url');
+                syncMsgEl.textContent = 'Caching flagship track ' + (i + 1) + ' of ' + rows.length + '...';
+                try {
+                    await cache.add(u);
+                    count++;
+                } catch (e) {}
+            }
+            cacheBtn.disabled = false;
+            syncMsgEl.textContent = 'Pre-cached ' + count + ' flagship course hubs for offline classroom access.';
+            refreshTelemetry();
+        };
+    }
+
+    var refreshBtn = document.getElementById('sc-hub-refresh');
+    if (refreshBtn) refreshBtn.onclick = refreshTelemetry;
+
+    var printBtn = document.getElementById('sc-hub-print');
+    if (printBtn) printBtn.onclick = function() { window.print(); };
+
+    window.addEventListener('online', refreshTelemetry);
+    window.addEventListener('offline', refreshTelemetry);
+    refreshTelemetry();
+});
+</script>
+{% endblock %}
