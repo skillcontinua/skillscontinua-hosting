@@ -128,5 +128,95 @@ if ('serviceWorker' in navigator) {
     });
 }
 </script>
+
+<div id="sc-offline-sync-banner" class="position-fixed bottom-0 end-0 m-3 p-2 px-3 rounded shadow bg-dark text-white small d-none" style="z-index: 1080;">
+    <span id="sc-offline-sync-text">Offline Sync Ready</span>
+</div>
+<script id="sc-offline-sync-queue">
+(function() {
+    var QUEUE_KEY = 'sc_offline_sync_queue_v1';
+    var banner = document.getElementById('sc-offline-sync-banner');
+    var bannerText = document.getElementById('sc-offline-sync-text');
+
+    function getQueue() {
+        try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function setQueue(q) {
+        try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) {}
+        updateBanner();
+    }
+    function updateBanner() {
+        var q = getQueue();
+        if (!banner || !bannerText) return;
+        if (!navigator.onLine) {
+            banner.classList.remove('d-none', 'bg-success');
+            banner.classList.add('bg-warning', 'text-dark', 'fw-semibold');
+            bannerText.textContent = 'Offline Mode • ' + q.length + ' action(s) queued for auto-sync';
+        } else if (q.length > 0) {
+            banner.classList.remove('d-none', 'bg-warning', 'text-dark');
+            banner.classList.add('bg-primary', 'text-white');
+            bannerText.textContent = 'Syncing ' + q.length + ' offline completion(s)...';
+        } else {
+            banner.classList.add('d-none');
+        }
+    }
+
+    document.addEventListener('submit', function(ev) {
+        var form = ev.target;
+        if (!form || (form.method || '').toUpperCase() !== 'POST') return;
+        if (navigator.onLine) return;
+        var action = form.getAttribute('action') || window.location.pathname;
+        if (action.indexOf('/vocational/') === -1) return;
+        ev.preventDefault();
+        var fd = new FormData(form);
+        var entries = [];
+        fd.forEach(function(v, k) {
+            if (k !== 'csrfmiddlewaretoken' && typeof v === 'string') entries.push([k, v]);
+        });
+        var q = getQueue();
+        q.push({ url: action, entries: entries, ts: Date.now() });
+        setQueue(q);
+        alert('You are currently offline. Your lesson completion / quiz submission has been saved locally and will automatically sync to your transcript as soon as internet reconnects.');
+    }, true);
+
+    async function flushQueue() {
+        if (!navigator.onLine) { updateBanner(); return; }
+        var q = getQueue();
+        if (!q.length) { updateBanner(); return; }
+        updateBanner();
+        var csrfInput = document.querySelector('input[name="csrfmiddlewaretoken"]');
+        var csrf = csrfInput ? csrfInput.value : '';
+        var remaining = [];
+        for (var i = 0; i < q.length; i++) {
+            var item = q[i];
+            try {
+                var body = new URLSearchParams();
+                if (csrf) body.append('csrfmiddlewaretoken', csrf);
+                (item.entries || []).forEach(function(pair) { body.append(pair[0], pair[1]); });
+                var resp = await fetch(item.url, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: body.toString()
+                });
+                if (!resp.ok && resp.status !== 302) remaining.push(item);
+            } catch (e) {
+                remaining.push(item);
+            }
+        }
+        setQueue(remaining);
+        if (remaining.length === 0 && banner && bannerText) {
+            banner.classList.remove('d-none', 'bg-warning', 'bg-primary', 'text-dark');
+            banner.classList.add('bg-success', 'text-white');
+            bannerText.textContent = 'Offline progress synced to server!';
+            setTimeout(function() { banner.classList.add('d-none'); }, 4000);
+        }
+    }
+
+    window.addEventListener('online', flushQueue);
+    window.addEventListener('offline', updateBanner);
+    window.addEventListener('load', flushQueue);
+})();
+</script>
 </body>
 </html>

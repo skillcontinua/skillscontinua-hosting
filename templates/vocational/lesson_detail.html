@@ -1282,6 +1282,168 @@
             <div class="p-3 rounded border mb-4" style="white-space: pre-line;">{{ lesson.practice_activity }}</div>
 
             <!-- SC_LOW_DATA_SIMULATORS_V1 -->
+            {% if course.category.slug == "cctv-intercom-network-installation" %}
+            <!-- 8B. Low-Data Interactive CCTV PoE, IP Subnet & T568B Crimping Lab -->
+            <div id="sc-cctv-sim" class="card border-primary shadow-sm mb-4">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <span class="badge bg-warning text-dark me-2">CCTV &amp; NETWORK LAB</span>
+                        <strong class="small text-uppercase">Interactive PoE Budget, Static IP &amp; T568B RJ45 Tester</strong>
+                    </div>
+                    <span id="sc-cctv-status" class="badge bg-danger">3 COMMISSIONING CHECKS PENDING</span>
+                </div>
+                <div class="card-body bg-light">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label for="sc-cctv-cams" class="form-label small fw-bold">IP PoE Cameras (802.3af, 12W avg)</label>
+                            <input type="number" id="sc-cctv-cams" class="form-control form-control-sm" value="6" min="1" max="32">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="sc-cctv-switch" class="form-label small fw-bold">PoE Switch Total Power Budget (W)</label>
+                            <select id="sc-cctv-switch" class="form-select form-select-sm">
+                                <option value="65">8-Port PoE Switch (65W Budget)</option>
+                                <option value="120" selected>8-Port PoE+ Switch (120W Budget)</option>
+                                <option value="250">16-Port PoE+ Switch (250W Budget)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">Live PoE Headroom Check</label>
+                            <div id="sc-cctv-poe-readout" class="p-2 bg-white border rounded small fw-bold text-success">72W used / 120W (48W Safe Margin)</div>
+                        </div>
+                    </div>
+                    <div class="list-group mb-2" id="sc-cctv-tasks">
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-task="t568b">
+                            <span><strong>1. T568B RJ45 Pinout &amp; Cable Test:</strong> Verify pins 1–8 continuity (White-Orange, Orange, White-Green, Blue, White-Blue, Green, White-Brown, Brown) with zero split pairs.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-task="ip">
+                            <span><strong>2. Static IP &amp; Subnet Isolation:</strong> Assign NVR to 192.168.10.2 and cameras to 192.168.10.11–.16 (Subnet 255.255.255.0) to prevent DHCP conflicts.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-task="weather">
+                            <span><strong>3. Outdoor Drip Loop &amp; Waterproof Boot:</strong> Form a 15 cm U-shaped drip loop below outdoor junction boxes and seal RJ45 glands against rain ingress.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                    </div>
+                    <div id="sc-cctv-feedback" class="alert alert-secondary py-2 px-3 small mb-0">Field Tester: Complete all 3 network &amp; PoE checks to commission the surveillance link.</div>
+                </div>
+            </div>
+            <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var sim = document.getElementById('sc-cctv-sim');
+                if (!sim) return;
+                var camsEl = document.getElementById('sc-cctv-cams');
+                var swEl = document.getElementById('sc-cctv-switch');
+                var poeOut = document.getElementById('sc-cctv-poe-readout');
+
+                function updatePoe() {
+                    var load = Math.max(1, parseInt(camsEl.value || '6', 10)) * 12;
+                    var budget = parseInt(swEl.value || '120', 10);
+                    var margin = budget - load;
+                    if (margin >= 15) {
+                        poeOut.className = 'p-2 bg-white border rounded small fw-bold text-success';
+                        poeOut.textContent = load + 'W used / ' + budget + 'W (' + margin + 'W Safe Margin)';
+                    } else {
+                        poeOut.className = 'p-2 bg-white border rounded small fw-bold text-danger';
+                        poeOut.textContent = load + 'W used / ' + budget + 'W (OVERLOAD RISK - Upgrade Switch)';
+                    }
+                }
+                camsEl.oninput = updatePoe;
+                swEl.onchange = updatePoe;
+                updatePoe();
+
+                var done = 0;
+                var fb = document.getElementById('sc-cctv-feedback');
+                var st = document.getElementById('sc-cctv-status');
+                var notes = {
+                    t568b: 'Tester LEDs 1–8 lit sequentially: T568B straight-through termination verified with Gigabit link.',
+                    ip: 'Ping 192.168.10.11–.16 < 2ms: All RTSP camera streams locked onto NVR channels.',
+                    weather: 'IP66 junction box sealed and downward drip loop verified against moisture wicking.'
+                };
+                sim.querySelectorAll('#sc-cctv-tasks button').forEach(function(btn) {
+                    btn.onclick = function() {
+                        if (btn.classList.contains('list-group-item-success')) return;
+                        btn.classList.add('list-group-item-success');
+                        var b = btn.querySelector('.badge');
+                        b.className = 'badge bg-success';
+                        b.textContent = 'Verified';
+                        done++;
+                        fb.className = 'alert alert-success py-2 px-3 small mb-0';
+                        fb.textContent = notes[btn.getAttribute('data-task')];
+                        if (done >= 3) {
+                            st.className = 'badge bg-success';
+                            st.textContent = 'CCTV SYSTEM COMMISSIONED (3/3)';
+                        } else {
+                            st.textContent = (3 - done) + ' CHECK(S) REMAINING';
+                        }
+                    };
+                });
+            });
+            </script>
+            {% endif %}
+
+            {% if course.category.slug == "smartphone-repair" %}
+            <!-- 8B. Low-Data Interactive Smartphone Multimeter & Charging Rail Diagnostic Lab -->
+            <div id="sc-phone-sim" class="card border-success shadow-sm mb-4">
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <span class="badge bg-warning text-dark me-2">SMARTPHONE BOARD LAB</span>
+                        <strong class="small text-uppercase">Interactive Multimeter Diode-Mode, Battery &amp; VBUS Charging Bench</strong>
+                    </div>
+                    <span id="sc-ph-status" class="badge bg-danger">3 DIAGNOSTIC TESTS PENDING</span>
+                </div>
+                <div class="card-body bg-light">
+                    <p class="small text-secondary mb-3">Diagnose a dead/no-charge smartphone safely before replacing any IC or battery:</p>
+                    <div class="list-group mb-2" id="sc-ph-tasks">
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-test="bat">
+                            <span><strong>1. Battery OCV &amp; Disconnect First:</strong> Unclip battery FPC with plastic spudger before metal tools; measure Li-ion voltage (3.70V–4.20V healthy; &lt;3.0V requires slow pre-charge).</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-test="vbus">
+                            <span><strong>2. USB-C / Micro-USB VBUS Rail Check:</strong> Clean lint from port, plug 5V charger, and verify 5.05V VBUS reaches the sub-board flex connector before mainboard PMIC.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-test="diode">
+                            <span><strong>3. Diode-Mode Short-to-Ground Test:</strong> Place Red probe on GND shield and Black probe on VBAT/VPH_PWR cap; confirm 0.380V–0.550V drop (0.002V indicates shorted filter cap).</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                    </div>
+                    <div id="sc-ph-readout" class="alert alert-secondary py-2 px-3 small mb-0">Multimeter Display: Execute each step to isolate charging-port vs. motherboard faults.</div>
+                </div>
+            </div>
+            <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var sim = document.getElementById('sc-phone-sim');
+                if (!sim) return;
+                var done = 0;
+                var out = document.getElementById('sc-ph-readout');
+                var st = document.getElementById('sc-ph-status');
+                var readings = {
+                    bat: 'Multimeter DCV: Battery OCV = 3.84V (Healthy cell; no deep-discharge lock).',
+                    vbus: 'Multimeter DCV: VBUS at mainboard FPC = 5.08V (Sub-board & flex ribbon healthy).',
+                    diode: 'Multimeter Diode Mode: VPH_PWR = 0.442V (Zero dead short on main power rail; safe to reassemble).'
+                };
+                sim.querySelectorAll('#sc-ph-tasks button').forEach(function(btn) {
+                    btn.onclick = function() {
+                        if (btn.classList.contains('list-group-item-success')) return;
+                        btn.classList.add('list-group-item-success');
+                        var b = btn.querySelector('.badge');
+                        b.className = 'badge bg-success';
+                        b.textContent = 'Verified';
+                        done++;
+                        out.className = 'alert alert-success py-2 px-3 small mb-0';
+                        out.textContent = readings[btn.getAttribute('data-test')];
+                        if (done >= 3) {
+                            st.className = 'badge bg-success';
+                            st.textContent = 'BOARD DIAGNOSTIC COMPLETE (3/3)';
+                        } else {
+                            st.textContent = (3 - done) + ' TEST(S) REMAINING';
+                        }
+                    };
+                });
+            });
+            </script>
+            {% endif %}
             {% if course.category.slug == "ict-workstation-server-engineering" or course.category.slug == "laptop-pc-hardware-repair" %}
             <!-- 8B. Low-Data Interactive Workstation, Server & Laptop Hardware Diagnostic Bench -->
             <div id="sc-hardware-sim" class="card border-info shadow-sm mb-4">
