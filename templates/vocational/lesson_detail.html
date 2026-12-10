@@ -2,7 +2,133 @@
 {% extends "base.html" %}
 {% load static i18n video_embed %}
 
-{% block title %}{{ lesson.title }} | SkillsContinua{% endblock %}
+{% block title %}{{ lesson.title }} | SkillsContinua<script>
+    (function () {
+        // Flywheel Simulator Logic
+        const rpmSlider = document.getElementById('fw-rpm-slider');
+        if (rpmSlider) {
+            const loadSlider = document.getElementById('fw-load-slider');
+            const rpmVal = document.getElementById('fw-rpm-val');
+            const loadVal = document.getElementById('fw-load-val');
+            const energyOut = document.getElementById('fw-energy-out');
+            const freqOut = document.getElementById('fw-freq-out');
+            const vdcOut = document.getElementById('fw-vdc-out');
+            const govOut = document.getElementById('fw-gov-out');
+            const alertBox = document.getElementById('fw-sim-alert');
+            let lotoApplied = false;
+
+            function updateFw() {
+                let rpm = parseInt(rpmSlider.value, 10);
+                const load = parseInt(loadSlider.value, 10);
+                if (rpm > 15000) {
+                    govOut.textContent = 'GOVERNOR TRIP (>15k)';
+                    govOut.className = 'fw-bold text-danger';
+                } else {
+                    govOut.textContent = 'SEALED / OK';
+                    govOut.className = 'fw-bold text-success';
+                }
+                const effectiveRpm = Math.min(rpm, 15000);
+                const kwh = (14.2 * Math.pow(effectiveRpm / 12000, 2)).toFixed(2);
+                const vdc = lotoApplied && effectiveRpm === 0 ? 12 : Math.round(50 + (effectiveRpm / 15000) * 650);
+                const freq = effectiveRpm >= 3000 ? (50.00 - (load * 0.0008)).toFixed(2) : (50.00 - (load * 0.006)).toFixed(2);
+
+                rpmVal.textContent = rpm.toLocaleString() + ' RPM';
+                loadVal.textContent = load + ' kW';
+                energyOut.textContent = kwh + ' kWh';
+                freqOut.textContent = freq + ' Hz';
+                vdcOut.textContent = vdc + ' V DC';
+                vdcOut.className = vdc < 50 ? 'fw-bold text-success' : 'fw-bold text-danger';
+            }
+
+            rpmSlider.addEventListener('input', function () { lotoApplied = false; updateFw(); });
+            loadSlider.addEventListener('input', updateFw);
+
+            document.getElementById('fw-spindown-btn').addEventListener('click', function () {
+                rpmSlider.value = 0;
+                updateFw();
+                alertBox.className = 'alert alert-info small mt-3 mb-0';
+                alertBox.textContent = 'Step 1 Complete: Rotor coasted down to 0 RPM. Now apply LOTO padlock and bleed DC bus below 50V.';
+            });
+
+            document.getElementById('fw-loto-btn').addEventListener('click', function () {
+                if (parseInt(rpmSlider.value, 10) > 0) {
+                    alertBox.className = 'alert alert-danger small mt-3 mb-0';
+                    alertBox.textContent = 'SAFETY INTERLOCK BLOCKED: Cannot complete LOTO clearance while rotor speed > 0 RPM. Trigger controlled spin-down first.';
+                    return;
+                }
+                lotoApplied = true;
+                updateFw();
+                alertBox.className = 'alert alert-success small mt-3 mb-0';
+                alertBox.textContent = 'Step 2 Complete: LOTO locked, 0 RPM confirmed, and DC bus verified at 12V (< 50V threshold).';
+            });
+
+            document.getElementById('fw-service-btn').addEventListener('click', function () {
+                if (parseInt(rpmSlider.value, 10) === 0 && lotoApplied) {
+                    alertBox.className = 'alert alert-success small mt-3 mb-0';
+                    alertBox.textContent = 'PASS: Safe to service external inverter/busbar terminals. Reminder: Sealed vacuum rotor chamber remains strictly closed (OEM boundary).';
+                } else {
+                    alertBox.className = 'alert alert-danger small mt-3 mb-0';
+                    alertBox.textContent = 'DANGER: Kinetic/Electrical hazard active! Complete 0-RPM spin-down and LOTO <50V DC bus verification first.';
+                }
+            });
+            updateFw();
+        }
+
+        // Heavy Earth-Moving 0-Bar Simulator Logic
+        const hemBtns = document.querySelectorAll('.hem-step-btn');
+        if (hemBtns.length) {
+            let currentStep = 0;
+            const barOut = document.getElementById('hem-bar-out');
+            const fitOut = document.getElementById('hem-fit-out');
+            const hemAlert = document.getElementById('hem-sim-alert');
+
+            hemBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const step = parseInt(btn.dataset.step, 10);
+                    if (step !== currentStep + 1) {
+                        hemAlert.className = 'alert alert-danger small mb-0';
+                        hemAlert.textContent = 'SEQUENCE TRAP: You must execute Step ' + (currentStep + 1) + ' next before Step ' + step + '.';
+                        return;
+                    }
+                    currentStep = step;
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+                    if (step === 1) {
+                        barOut.textContent = '180 bar (Gravitational load relieved)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 1 OK: Implements grounded. Next: Shut engine OFF and engage hydraulic pilot lockout lever.';
+                    } else if (step === 2) {
+                        barOut.textContent = '95 bar (Accumulator trapped pressure)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 2 OK: Engine stopped. Next: Turn key ON (do not crank) and cycle pilot joysticks to bleed accumulator.';
+                    } else if (step === 3) {
+                        barOut.textContent = '2 bar (Residual line pressure)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 3 OK: Pilot circuit bled. Next: Confirm 0 bar on calibrated 600-bar test gauge and pin articulation lock.';
+                    } else if (step === 4) {
+                        barOut.textContent = '0 bar (VERIFIED DEPRESSURIZED)';
+                        barOut.className = 'fw-bold text-success';
+                        fitOut.textContent = 'SAFE TO SERVICE (0 BAR)';
+                        fitOut.className = 'fw-bold text-success';
+                        hemAlert.className = 'alert alert-success small mb-0';
+                        hemAlert.textContent = 'PASS: Zero-Bar Hydraulic Depressurization and Articulation Lock verified. Safe to open fitting.';
+                    }
+                });
+            });
+
+            document.getElementById('hem-open-fitting-btn').addEventListener('click', function () {
+                if (currentStep === 4) {
+                    hemAlert.className = 'alert alert-success small mb-0';
+                    hemAlert.textContent = 'SAFE EXECUTION: Fitting opened at 0 bar with zero fluid injection risk.';
+                } else {
+                    hemAlert.className = 'alert alert-danger small mb-0';
+                    hemAlert.textContent = 'PINHOLE INJECTION HAZARD! Hydraulic line still pressurized. Complete all 4 depressurization steps to reach 0 bar first.';
+                }
+            });
+        }
+    })();
+</script>
+{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -27,10 +153,262 @@
         transition: all 0.15s ease;
     }
 </style>
+<script>
+    (function () {
+        // Flywheel Simulator Logic
+        const rpmSlider = document.getElementById('fw-rpm-slider');
+        if (rpmSlider) {
+            const loadSlider = document.getElementById('fw-load-slider');
+            const rpmVal = document.getElementById('fw-rpm-val');
+            const loadVal = document.getElementById('fw-load-val');
+            const energyOut = document.getElementById('fw-energy-out');
+            const freqOut = document.getElementById('fw-freq-out');
+            const vdcOut = document.getElementById('fw-vdc-out');
+            const govOut = document.getElementById('fw-gov-out');
+            const alertBox = document.getElementById('fw-sim-alert');
+            let lotoApplied = false;
+
+            function updateFw() {
+                let rpm = parseInt(rpmSlider.value, 10);
+                const load = parseInt(loadSlider.value, 10);
+                if (rpm > 15000) {
+                    govOut.textContent = 'GOVERNOR TRIP (>15k)';
+                    govOut.className = 'fw-bold text-danger';
+                } else {
+                    govOut.textContent = 'SEALED / OK';
+                    govOut.className = 'fw-bold text-success';
+                }
+                const effectiveRpm = Math.min(rpm, 15000);
+                const kwh = (14.2 * Math.pow(effectiveRpm / 12000, 2)).toFixed(2);
+                const vdc = lotoApplied && effectiveRpm === 0 ? 12 : Math.round(50 + (effectiveRpm / 15000) * 650);
+                const freq = effectiveRpm >= 3000 ? (50.00 - (load * 0.0008)).toFixed(2) : (50.00 - (load * 0.006)).toFixed(2);
+
+                rpmVal.textContent = rpm.toLocaleString() + ' RPM';
+                loadVal.textContent = load + ' kW';
+                energyOut.textContent = kwh + ' kWh';
+                freqOut.textContent = freq + ' Hz';
+                vdcOut.textContent = vdc + ' V DC';
+                vdcOut.className = vdc < 50 ? 'fw-bold text-success' : 'fw-bold text-danger';
+            }
+
+            rpmSlider.addEventListener('input', function () { lotoApplied = false; updateFw(); });
+            loadSlider.addEventListener('input', updateFw);
+
+            document.getElementById('fw-spindown-btn').addEventListener('click', function () {
+                rpmSlider.value = 0;
+                updateFw();
+                alertBox.className = 'alert alert-info small mt-3 mb-0';
+                alertBox.textContent = 'Step 1 Complete: Rotor coasted down to 0 RPM. Now apply LOTO padlock and bleed DC bus below 50V.';
+            });
+
+            document.getElementById('fw-loto-btn').addEventListener('click', function () {
+                if (parseInt(rpmSlider.value, 10) > 0) {
+                    alertBox.className = 'alert alert-danger small mt-3 mb-0';
+                    alertBox.textContent = 'SAFETY INTERLOCK BLOCKED: Cannot complete LOTO clearance while rotor speed > 0 RPM. Trigger controlled spin-down first.';
+                    return;
+                }
+                lotoApplied = true;
+                updateFw();
+                alertBox.className = 'alert alert-success small mt-3 mb-0';
+                alertBox.textContent = 'Step 2 Complete: LOTO locked, 0 RPM confirmed, and DC bus verified at 12V (< 50V threshold).';
+            });
+
+            document.getElementById('fw-service-btn').addEventListener('click', function () {
+                if (parseInt(rpmSlider.value, 10) === 0 && lotoApplied) {
+                    alertBox.className = 'alert alert-success small mt-3 mb-0';
+                    alertBox.textContent = 'PASS: Safe to service external inverter/busbar terminals. Reminder: Sealed vacuum rotor chamber remains strictly closed (OEM boundary).';
+                } else {
+                    alertBox.className = 'alert alert-danger small mt-3 mb-0';
+                    alertBox.textContent = 'DANGER: Kinetic/Electrical hazard active! Complete 0-RPM spin-down and LOTO <50V DC bus verification first.';
+                }
+            });
+            updateFw();
+        }
+
+        // Heavy Earth-Moving 0-Bar Simulator Logic
+        const hemBtns = document.querySelectorAll('.hem-step-btn');
+        if (hemBtns.length) {
+            let currentStep = 0;
+            const barOut = document.getElementById('hem-bar-out');
+            const fitOut = document.getElementById('hem-fit-out');
+            const hemAlert = document.getElementById('hem-sim-alert');
+
+            hemBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const step = parseInt(btn.dataset.step, 10);
+                    if (step !== currentStep + 1) {
+                        hemAlert.className = 'alert alert-danger small mb-0';
+                        hemAlert.textContent = 'SEQUENCE TRAP: You must execute Step ' + (currentStep + 1) + ' next before Step ' + step + '.';
+                        return;
+                    }
+                    currentStep = step;
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+                    if (step === 1) {
+                        barOut.textContent = '180 bar (Gravitational load relieved)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 1 OK: Implements grounded. Next: Shut engine OFF and engage hydraulic pilot lockout lever.';
+                    } else if (step === 2) {
+                        barOut.textContent = '95 bar (Accumulator trapped pressure)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 2 OK: Engine stopped. Next: Turn key ON (do not crank) and cycle pilot joysticks to bleed accumulator.';
+                    } else if (step === 3) {
+                        barOut.textContent = '2 bar (Residual line pressure)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 3 OK: Pilot circuit bled. Next: Confirm 0 bar on calibrated 600-bar test gauge and pin articulation lock.';
+                    } else if (step === 4) {
+                        barOut.textContent = '0 bar (VERIFIED DEPRESSURIZED)';
+                        barOut.className = 'fw-bold text-success';
+                        fitOut.textContent = 'SAFE TO SERVICE (0 BAR)';
+                        fitOut.className = 'fw-bold text-success';
+                        hemAlert.className = 'alert alert-success small mb-0';
+                        hemAlert.textContent = 'PASS: Zero-Bar Hydraulic Depressurization and Articulation Lock verified. Safe to open fitting.';
+                    }
+                });
+            });
+
+            document.getElementById('hem-open-fitting-btn').addEventListener('click', function () {
+                if (currentStep === 4) {
+                    hemAlert.className = 'alert alert-success small mb-0';
+                    hemAlert.textContent = 'SAFE EXECUTION: Fitting opened at 0 bar with zero fluid injection risk.';
+                } else {
+                    hemAlert.className = 'alert alert-danger small mb-0';
+                    hemAlert.textContent = 'PINHOLE INJECTION HAZARD! Hydraulic line still pressurized. Complete all 4 depressurization steps to reach 0 bar first.';
+                }
+            });
+        }
+    })();
+</script>
 {% endblock %}
 
 {% block nav_extra %}
 <a href="{% url 'vocational:course_detail' course.slug %}" class="btn btn-outline-light btn-sm">{% trans "Back to Course" %}</a>
+<script>
+    (function () {
+        // Flywheel Simulator Logic
+        const rpmSlider = document.getElementById('fw-rpm-slider');
+        if (rpmSlider) {
+            const loadSlider = document.getElementById('fw-load-slider');
+            const rpmVal = document.getElementById('fw-rpm-val');
+            const loadVal = document.getElementById('fw-load-val');
+            const energyOut = document.getElementById('fw-energy-out');
+            const freqOut = document.getElementById('fw-freq-out');
+            const vdcOut = document.getElementById('fw-vdc-out');
+            const govOut = document.getElementById('fw-gov-out');
+            const alertBox = document.getElementById('fw-sim-alert');
+            let lotoApplied = false;
+
+            function updateFw() {
+                let rpm = parseInt(rpmSlider.value, 10);
+                const load = parseInt(loadSlider.value, 10);
+                if (rpm > 15000) {
+                    govOut.textContent = 'GOVERNOR TRIP (>15k)';
+                    govOut.className = 'fw-bold text-danger';
+                } else {
+                    govOut.textContent = 'SEALED / OK';
+                    govOut.className = 'fw-bold text-success';
+                }
+                const effectiveRpm = Math.min(rpm, 15000);
+                const kwh = (14.2 * Math.pow(effectiveRpm / 12000, 2)).toFixed(2);
+                const vdc = lotoApplied && effectiveRpm === 0 ? 12 : Math.round(50 + (effectiveRpm / 15000) * 650);
+                const freq = effectiveRpm >= 3000 ? (50.00 - (load * 0.0008)).toFixed(2) : (50.00 - (load * 0.006)).toFixed(2);
+
+                rpmVal.textContent = rpm.toLocaleString() + ' RPM';
+                loadVal.textContent = load + ' kW';
+                energyOut.textContent = kwh + ' kWh';
+                freqOut.textContent = freq + ' Hz';
+                vdcOut.textContent = vdc + ' V DC';
+                vdcOut.className = vdc < 50 ? 'fw-bold text-success' : 'fw-bold text-danger';
+            }
+
+            rpmSlider.addEventListener('input', function () { lotoApplied = false; updateFw(); });
+            loadSlider.addEventListener('input', updateFw);
+
+            document.getElementById('fw-spindown-btn').addEventListener('click', function () {
+                rpmSlider.value = 0;
+                updateFw();
+                alertBox.className = 'alert alert-info small mt-3 mb-0';
+                alertBox.textContent = 'Step 1 Complete: Rotor coasted down to 0 RPM. Now apply LOTO padlock and bleed DC bus below 50V.';
+            });
+
+            document.getElementById('fw-loto-btn').addEventListener('click', function () {
+                if (parseInt(rpmSlider.value, 10) > 0) {
+                    alertBox.className = 'alert alert-danger small mt-3 mb-0';
+                    alertBox.textContent = 'SAFETY INTERLOCK BLOCKED: Cannot complete LOTO clearance while rotor speed > 0 RPM. Trigger controlled spin-down first.';
+                    return;
+                }
+                lotoApplied = true;
+                updateFw();
+                alertBox.className = 'alert alert-success small mt-3 mb-0';
+                alertBox.textContent = 'Step 2 Complete: LOTO locked, 0 RPM confirmed, and DC bus verified at 12V (< 50V threshold).';
+            });
+
+            document.getElementById('fw-service-btn').addEventListener('click', function () {
+                if (parseInt(rpmSlider.value, 10) === 0 && lotoApplied) {
+                    alertBox.className = 'alert alert-success small mt-3 mb-0';
+                    alertBox.textContent = 'PASS: Safe to service external inverter/busbar terminals. Reminder: Sealed vacuum rotor chamber remains strictly closed (OEM boundary).';
+                } else {
+                    alertBox.className = 'alert alert-danger small mt-3 mb-0';
+                    alertBox.textContent = 'DANGER: Kinetic/Electrical hazard active! Complete 0-RPM spin-down and LOTO <50V DC bus verification first.';
+                }
+            });
+            updateFw();
+        }
+
+        // Heavy Earth-Moving 0-Bar Simulator Logic
+        const hemBtns = document.querySelectorAll('.hem-step-btn');
+        if (hemBtns.length) {
+            let currentStep = 0;
+            const barOut = document.getElementById('hem-bar-out');
+            const fitOut = document.getElementById('hem-fit-out');
+            const hemAlert = document.getElementById('hem-sim-alert');
+
+            hemBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const step = parseInt(btn.dataset.step, 10);
+                    if (step !== currentStep + 1) {
+                        hemAlert.className = 'alert alert-danger small mb-0';
+                        hemAlert.textContent = 'SEQUENCE TRAP: You must execute Step ' + (currentStep + 1) + ' next before Step ' + step + '.';
+                        return;
+                    }
+                    currentStep = step;
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+                    if (step === 1) {
+                        barOut.textContent = '180 bar (Gravitational load relieved)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 1 OK: Implements grounded. Next: Shut engine OFF and engage hydraulic pilot lockout lever.';
+                    } else if (step === 2) {
+                        barOut.textContent = '95 bar (Accumulator trapped pressure)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 2 OK: Engine stopped. Next: Turn key ON (do not crank) and cycle pilot joysticks to bleed accumulator.';
+                    } else if (step === 3) {
+                        barOut.textContent = '2 bar (Residual line pressure)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 3 OK: Pilot circuit bled. Next: Confirm 0 bar on calibrated 600-bar test gauge and pin articulation lock.';
+                    } else if (step === 4) {
+                        barOut.textContent = '0 bar (VERIFIED DEPRESSURIZED)';
+                        barOut.className = 'fw-bold text-success';
+                        fitOut.textContent = 'SAFE TO SERVICE (0 BAR)';
+                        fitOut.className = 'fw-bold text-success';
+                        hemAlert.className = 'alert alert-success small mb-0';
+                        hemAlert.textContent = 'PASS: Zero-Bar Hydraulic Depressurization and Articulation Lock verified. Safe to open fitting.';
+                    }
+                });
+            });
+
+            document.getElementById('hem-open-fitting-btn').addEventListener('click', function () {
+                if (currentStep === 4) {
+                    hemAlert.className = 'alert alert-success small mb-0';
+                    hemAlert.textContent = 'SAFE EXECUTION: Fitting opened at 0 bar with zero fluid injection risk.';
+                } else {
+                    hemAlert.className = 'alert alert-danger small mb-0';
+                    hemAlert.textContent = 'PINHOLE INJECTION HAZARD! Hydraulic line still pressurized. Complete all 4 depressurization steps to reach 0 bar first.';
+                }
+            });
+        }
+    })();
+</script>
 {% endblock %}
 
 {% block content %}
@@ -188,6 +566,124 @@
             <h2 class="h5 fw-bold text-dark">8. {% trans "Immediate Hands-On Practice Drill" %}</h2>
             <div class="p-3 rounded border mb-4" style="white-space: pre-line;">{{ lesson.practice_activity }}</div>
 
+            <!-- SC_LOW_DATA_SIMULATORS_V1 -->
+            {% if course.category.slug == "flywheel-kinetic-energy-storage" %}
+                <div class="card border-dark shadow-sm mb-4" id="sc-flywheel-sim">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span class="fw-bold">8B. {% trans "Low-Data Interactive Bench Simulator: Flywheel Inertia & LOTO 0-RPM Gate" %}</span>
+                        <span class="badge bg-info text-dark">OFFLINE-READY JS LAB</span>
+                    </div>
+                    <div class="card-body bg-light">
+                        <p class="small text-muted mb-3">
+                            Test rotational energy storage ($E = \frac{1}{2}I\omega^2$), sub-second cloud-transient frequency stabilization, electronic RPM governor limits (15,000 RPM ceiling), and mandatory LOTO + 0-RPM + &lt;50V DC bus discharge gates before servicing.
+                        </p>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">Target Rotor Speed (RPM) — Governor Cap: 15,000 RPM</label>
+                                <input type="range" class="form-range" id="fw-rpm-slider" min="0" max="18000" step="500" value="12000">
+                                <div class="d-flex justify-content-between small">
+                                    <span>0 RPM (Safe Service)</span>
+                                    <strong id="fw-rpm-val">12,000 RPM</strong>
+                                    <span class="text-danger">18k (Over-speed)</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">Cloud-Transient / Motor Step Load (kW)</label>
+                                <input type="range" class="form-range" id="fw-load-slider" min="0" max="250" step="10" value="80">
+                                <div class="d-flex justify-content-between small">
+                                    <span>0 kW</span>
+                                    <strong id="fw-load-val">80 kW</strong>
+                                    <span>250 kW</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-2 text-center mb-3">
+                            <div class="col-6 col-md-3">
+                                <div class="p-2 bg-white rounded border">
+                                    <div class="small text-muted">Stored Energy</div>
+                                    <div class="fw-bold text-primary" id="fw-energy-out">14.2 kWh</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="p-2 bg-white rounded border">
+                                    <div class="small text-muted">Microgrid Freq.</div>
+                                    <div class="fw-bold text-success" id="fw-freq-out">50.00 Hz</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="p-2 bg-white rounded border">
+                                    <div class="small text-muted">DC Bus Voltage</div>
+                                    <div class="fw-bold" id="fw-vdc-out">620 V DC</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="p-2 bg-white rounded border">
+                                    <div class="small text-muted">Governor &amp; Containment</div>
+                                    <div class="fw-bold text-success" id="fw-gov-out">SEALED / OK</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <button type="button" class="btn btn-warning btn-sm fw-semibold" id="fw-spindown-btn">1. Trigger Controlled Spin-Down (0 RPM)</button>
+                            <button type="button" class="btn btn-primary btn-sm fw-semibold" id="fw-loto-btn">2. Apply LOTO &amp; Bleed DC Bus (&lt;50V)</button>
+                            <button type="button" class="btn btn-outline-danger btn-sm fw-semibold" id="fw-service-btn">3. Test External Terminal Access</button>
+                        </div>
+                        <div id="fw-sim-alert" class="alert alert-secondary small mt-3 mb-0">
+                            Status: Rotor spinning inside sealed vacuum containment. External terminals LOCKED OUT from physical touch until 0 RPM and &lt;50V DC are verified.
+                        </div>
+                    </div>
+                </div>
+            {% elif course.category.slug == "heavy-earth-moving-plant" %}
+                <div class="card border-dark shadow-sm mb-4" id="sc-hem-sim">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span class="fw-bold">8B. {% trans "Low-Data Interactive Yard Simulator: 360° Walk-Around & 0-Bar Hydraulic Bleed" %}</span>
+                        <span class="badge bg-warning text-dark">PRE-YARD SAFETY LAB</span>
+                    </div>
+                    <div class="card-body bg-light">
+                        <p class="small text-muted mb-3">
+                            Practice the mandatory 4-step Zero-Bar Stored Hydraulic Energy Depressurization sequence and site clearance checks before loosening any hydraulic fitting or mounting the cab.
+                        </p>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <div class="p-3 bg-white rounded border h-100">
+                                    <div class="fw-bold small mb-2">Step-by-Step 0-Bar Depressurization Gate</div>
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start hem-step-btn" data-step="1">1. Ground Boom, Stick &amp; Bucket Flat on Level Soil</button>
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start hem-step-btn" data-step="2">2. Shut Engine OFF &amp; Engage Hydraulic Safety Lever</button>
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start hem-step-btn" data-step="3">3. Turn Key ON (Engine Off) &amp; Cycle Pilot Joysticks Full Stroke</button>
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start hem-step-btn" data-step="4">4. Verify 0 Bar on 600-Bar Test Gauge &amp; Pin Articulation Lock</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 bg-white rounded border h-100 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <div class="fw-bold small mb-2">Live Hydraulic &amp; Site Telemetry</div>
+                                        <div class="d-flex justify-content-between border-bottom py-1 small">
+                                            <span>Accumulator / Boom Line Pressure:</span>
+                                            <strong class="text-danger" id="hem-bar-out">340 bar (LIVE STORED ENERGY)</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between border-bottom py-1 small">
+                                            <span>Overhead Power-Line Clearance (&le;50kV):</span>
+                                            <strong class="text-success">&ge; 3.0 m (10 ft) + Spotter</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between py-1 small">
+                                            <span>Fitting Service &amp; Leak Check Rule:</span>
+                                            <strong id="hem-fit-out">LOCKED (Cardboard Test Only)</strong>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <button type="button" class="btn btn-danger btn-sm w-100 fw-semibold" id="hem-open-fitting-btn">Attempt to Loosen Main Pump Fitting</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="hem-sim-alert" class="alert alert-warning small mb-0">
+                            Complete steps 1 through 4 in exact order to bleed stored gravitational and accumulator pressure to 0 bar before opening any hydraulic line.
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
             {% if lesson.checkpoint_questions or lesson.structured_quiz %}
                 <div class="card border-warning mb-4">
                     <div class="card-header bg-warning-subtle fw-bold">9. {% trans "Self-Check & Field Readiness Questions" %}</div>
@@ -307,6 +803,132 @@
         {% endif %}
     </div>
 </div>
+<script>
+    (function () {
+        // Flywheel Simulator Logic
+        const rpmSlider = document.getElementById('fw-rpm-slider');
+        if (rpmSlider) {
+            const loadSlider = document.getElementById('fw-load-slider');
+            const rpmVal = document.getElementById('fw-rpm-val');
+            const loadVal = document.getElementById('fw-load-val');
+            const energyOut = document.getElementById('fw-energy-out');
+            const freqOut = document.getElementById('fw-freq-out');
+            const vdcOut = document.getElementById('fw-vdc-out');
+            const govOut = document.getElementById('fw-gov-out');
+            const alertBox = document.getElementById('fw-sim-alert');
+            let lotoApplied = false;
+
+            function updateFw() {
+                let rpm = parseInt(rpmSlider.value, 10);
+                const load = parseInt(loadSlider.value, 10);
+                if (rpm > 15000) {
+                    govOut.textContent = 'GOVERNOR TRIP (>15k)';
+                    govOut.className = 'fw-bold text-danger';
+                } else {
+                    govOut.textContent = 'SEALED / OK';
+                    govOut.className = 'fw-bold text-success';
+                }
+                const effectiveRpm = Math.min(rpm, 15000);
+                const kwh = (14.2 * Math.pow(effectiveRpm / 12000, 2)).toFixed(2);
+                const vdc = lotoApplied && effectiveRpm === 0 ? 12 : Math.round(50 + (effectiveRpm / 15000) * 650);
+                const freq = effectiveRpm >= 3000 ? (50.00 - (load * 0.0008)).toFixed(2) : (50.00 - (load * 0.006)).toFixed(2);
+
+                rpmVal.textContent = rpm.toLocaleString() + ' RPM';
+                loadVal.textContent = load + ' kW';
+                energyOut.textContent = kwh + ' kWh';
+                freqOut.textContent = freq + ' Hz';
+                vdcOut.textContent = vdc + ' V DC';
+                vdcOut.className = vdc < 50 ? 'fw-bold text-success' : 'fw-bold text-danger';
+            }
+
+            rpmSlider.addEventListener('input', function () { lotoApplied = false; updateFw(); });
+            loadSlider.addEventListener('input', updateFw);
+
+            document.getElementById('fw-spindown-btn').addEventListener('click', function () {
+                rpmSlider.value = 0;
+                updateFw();
+                alertBox.className = 'alert alert-info small mt-3 mb-0';
+                alertBox.textContent = 'Step 1 Complete: Rotor coasted down to 0 RPM. Now apply LOTO padlock and bleed DC bus below 50V.';
+            });
+
+            document.getElementById('fw-loto-btn').addEventListener('click', function () {
+                if (parseInt(rpmSlider.value, 10) > 0) {
+                    alertBox.className = 'alert alert-danger small mt-3 mb-0';
+                    alertBox.textContent = 'SAFETY INTERLOCK BLOCKED: Cannot complete LOTO clearance while rotor speed > 0 RPM. Trigger controlled spin-down first.';
+                    return;
+                }
+                lotoApplied = true;
+                updateFw();
+                alertBox.className = 'alert alert-success small mt-3 mb-0';
+                alertBox.textContent = 'Step 2 Complete: LOTO locked, 0 RPM confirmed, and DC bus verified at 12V (< 50V threshold).';
+            });
+
+            document.getElementById('fw-service-btn').addEventListener('click', function () {
+                if (parseInt(rpmSlider.value, 10) === 0 && lotoApplied) {
+                    alertBox.className = 'alert alert-success small mt-3 mb-0';
+                    alertBox.textContent = 'PASS: Safe to service external inverter/busbar terminals. Reminder: Sealed vacuum rotor chamber remains strictly closed (OEM boundary).';
+                } else {
+                    alertBox.className = 'alert alert-danger small mt-3 mb-0';
+                    alertBox.textContent = 'DANGER: Kinetic/Electrical hazard active! Complete 0-RPM spin-down and LOTO <50V DC bus verification first.';
+                }
+            });
+            updateFw();
+        }
+
+        // Heavy Earth-Moving 0-Bar Simulator Logic
+        const hemBtns = document.querySelectorAll('.hem-step-btn');
+        if (hemBtns.length) {
+            let currentStep = 0;
+            const barOut = document.getElementById('hem-bar-out');
+            const fitOut = document.getElementById('hem-fit-out');
+            const hemAlert = document.getElementById('hem-sim-alert');
+
+            hemBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const step = parseInt(btn.dataset.step, 10);
+                    if (step !== currentStep + 1) {
+                        hemAlert.className = 'alert alert-danger small mb-0';
+                        hemAlert.textContent = 'SEQUENCE TRAP: You must execute Step ' + (currentStep + 1) + ' next before Step ' + step + '.';
+                        return;
+                    }
+                    currentStep = step;
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+                    if (step === 1) {
+                        barOut.textContent = '180 bar (Gravitational load relieved)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 1 OK: Implements grounded. Next: Shut engine OFF and engage hydraulic pilot lockout lever.';
+                    } else if (step === 2) {
+                        barOut.textContent = '95 bar (Accumulator trapped pressure)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 2 OK: Engine stopped. Next: Turn key ON (do not crank) and cycle pilot joysticks to bleed accumulator.';
+                    } else if (step === 3) {
+                        barOut.textContent = '2 bar (Residual line pressure)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 3 OK: Pilot circuit bled. Next: Confirm 0 bar on calibrated 600-bar test gauge and pin articulation lock.';
+                    } else if (step === 4) {
+                        barOut.textContent = '0 bar (VERIFIED DEPRESSURIZED)';
+                        barOut.className = 'fw-bold text-success';
+                        fitOut.textContent = 'SAFE TO SERVICE (0 BAR)';
+                        fitOut.className = 'fw-bold text-success';
+                        hemAlert.className = 'alert alert-success small mb-0';
+                        hemAlert.textContent = 'PASS: Zero-Bar Hydraulic Depressurization and Articulation Lock verified. Safe to open fitting.';
+                    }
+                });
+            });
+
+            document.getElementById('hem-open-fitting-btn').addEventListener('click', function () {
+                if (currentStep === 4) {
+                    hemAlert.className = 'alert alert-success small mb-0';
+                    hemAlert.textContent = 'SAFE EXECUTION: Fitting opened at 0 bar with zero fluid injection risk.';
+                } else {
+                    hemAlert.className = 'alert alert-danger small mb-0';
+                    hemAlert.textContent = 'PINHOLE INJECTION HAZARD! Hydraulic line still pressurized. Complete all 4 depressurization steps to reach 0 bar first.';
+                }
+            });
+        }
+    })();
+</script>
 {% endblock %}
 
 {% block extra_js %}
@@ -403,6 +1025,132 @@
         window.addEventListener('beforeunload', function () {
             window.speechSynthesis.cancel();
         });
+    })();
+</script>
+<script>
+    (function () {
+        // Flywheel Simulator Logic
+        const rpmSlider = document.getElementById('fw-rpm-slider');
+        if (rpmSlider) {
+            const loadSlider = document.getElementById('fw-load-slider');
+            const rpmVal = document.getElementById('fw-rpm-val');
+            const loadVal = document.getElementById('fw-load-val');
+            const energyOut = document.getElementById('fw-energy-out');
+            const freqOut = document.getElementById('fw-freq-out');
+            const vdcOut = document.getElementById('fw-vdc-out');
+            const govOut = document.getElementById('fw-gov-out');
+            const alertBox = document.getElementById('fw-sim-alert');
+            let lotoApplied = false;
+
+            function updateFw() {
+                let rpm = parseInt(rpmSlider.value, 10);
+                const load = parseInt(loadSlider.value, 10);
+                if (rpm > 15000) {
+                    govOut.textContent = 'GOVERNOR TRIP (>15k)';
+                    govOut.className = 'fw-bold text-danger';
+                } else {
+                    govOut.textContent = 'SEALED / OK';
+                    govOut.className = 'fw-bold text-success';
+                }
+                const effectiveRpm = Math.min(rpm, 15000);
+                const kwh = (14.2 * Math.pow(effectiveRpm / 12000, 2)).toFixed(2);
+                const vdc = lotoApplied && effectiveRpm === 0 ? 12 : Math.round(50 + (effectiveRpm / 15000) * 650);
+                const freq = effectiveRpm >= 3000 ? (50.00 - (load * 0.0008)).toFixed(2) : (50.00 - (load * 0.006)).toFixed(2);
+
+                rpmVal.textContent = rpm.toLocaleString() + ' RPM';
+                loadVal.textContent = load + ' kW';
+                energyOut.textContent = kwh + ' kWh';
+                freqOut.textContent = freq + ' Hz';
+                vdcOut.textContent = vdc + ' V DC';
+                vdcOut.className = vdc < 50 ? 'fw-bold text-success' : 'fw-bold text-danger';
+            }
+
+            rpmSlider.addEventListener('input', function () { lotoApplied = false; updateFw(); });
+            loadSlider.addEventListener('input', updateFw);
+
+            document.getElementById('fw-spindown-btn').addEventListener('click', function () {
+                rpmSlider.value = 0;
+                updateFw();
+                alertBox.className = 'alert alert-info small mt-3 mb-0';
+                alertBox.textContent = 'Step 1 Complete: Rotor coasted down to 0 RPM. Now apply LOTO padlock and bleed DC bus below 50V.';
+            });
+
+            document.getElementById('fw-loto-btn').addEventListener('click', function () {
+                if (parseInt(rpmSlider.value, 10) > 0) {
+                    alertBox.className = 'alert alert-danger small mt-3 mb-0';
+                    alertBox.textContent = 'SAFETY INTERLOCK BLOCKED: Cannot complete LOTO clearance while rotor speed > 0 RPM. Trigger controlled spin-down first.';
+                    return;
+                }
+                lotoApplied = true;
+                updateFw();
+                alertBox.className = 'alert alert-success small mt-3 mb-0';
+                alertBox.textContent = 'Step 2 Complete: LOTO locked, 0 RPM confirmed, and DC bus verified at 12V (< 50V threshold).';
+            });
+
+            document.getElementById('fw-service-btn').addEventListener('click', function () {
+                if (parseInt(rpmSlider.value, 10) === 0 && lotoApplied) {
+                    alertBox.className = 'alert alert-success small mt-3 mb-0';
+                    alertBox.textContent = 'PASS: Safe to service external inverter/busbar terminals. Reminder: Sealed vacuum rotor chamber remains strictly closed (OEM boundary).';
+                } else {
+                    alertBox.className = 'alert alert-danger small mt-3 mb-0';
+                    alertBox.textContent = 'DANGER: Kinetic/Electrical hazard active! Complete 0-RPM spin-down and LOTO <50V DC bus verification first.';
+                }
+            });
+            updateFw();
+        }
+
+        // Heavy Earth-Moving 0-Bar Simulator Logic
+        const hemBtns = document.querySelectorAll('.hem-step-btn');
+        if (hemBtns.length) {
+            let currentStep = 0;
+            const barOut = document.getElementById('hem-bar-out');
+            const fitOut = document.getElementById('hem-fit-out');
+            const hemAlert = document.getElementById('hem-sim-alert');
+
+            hemBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const step = parseInt(btn.dataset.step, 10);
+                    if (step !== currentStep + 1) {
+                        hemAlert.className = 'alert alert-danger small mb-0';
+                        hemAlert.textContent = 'SEQUENCE TRAP: You must execute Step ' + (currentStep + 1) + ' next before Step ' + step + '.';
+                        return;
+                    }
+                    currentStep = step;
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+                    if (step === 1) {
+                        barOut.textContent = '180 bar (Gravitational load relieved)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 1 OK: Implements grounded. Next: Shut engine OFF and engage hydraulic pilot lockout lever.';
+                    } else if (step === 2) {
+                        barOut.textContent = '95 bar (Accumulator trapped pressure)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 2 OK: Engine stopped. Next: Turn key ON (do not crank) and cycle pilot joysticks to bleed accumulator.';
+                    } else if (step === 3) {
+                        barOut.textContent = '2 bar (Residual line pressure)';
+                        hemAlert.className = 'alert alert-info small mb-0';
+                        hemAlert.textContent = 'Step 3 OK: Pilot circuit bled. Next: Confirm 0 bar on calibrated 600-bar test gauge and pin articulation lock.';
+                    } else if (step === 4) {
+                        barOut.textContent = '0 bar (VERIFIED DEPRESSURIZED)';
+                        barOut.className = 'fw-bold text-success';
+                        fitOut.textContent = 'SAFE TO SERVICE (0 BAR)';
+                        fitOut.className = 'fw-bold text-success';
+                        hemAlert.className = 'alert alert-success small mb-0';
+                        hemAlert.textContent = 'PASS: Zero-Bar Hydraulic Depressurization and Articulation Lock verified. Safe to open fitting.';
+                    }
+                });
+            });
+
+            document.getElementById('hem-open-fitting-btn').addEventListener('click', function () {
+                if (currentStep === 4) {
+                    hemAlert.className = 'alert alert-success small mb-0';
+                    hemAlert.textContent = 'SAFE EXECUTION: Fitting opened at 0 bar with zero fluid injection risk.';
+                } else {
+                    hemAlert.className = 'alert alert-danger small mb-0';
+                    hemAlert.textContent = 'PINHOLE INJECTION HAZARD! Hydraulic line still pressurized. Complete all 4 depressurization steps to reach 0 bar first.';
+                }
+            });
+        }
     })();
 </script>
 {% endblock %}

@@ -1,10 +1,16 @@
 from django.apps import AppConfig
 from django.db.models.signals import post_migrate
 
+_SEED_RAN_THIS_PROCESS = False
+
 
 def _auto_seed_priority_curricula(sender, **kwargs):
+    global _SEED_RAN_THIS_PROCESS
+    if _SEED_RAN_THIS_PROCESS:
+        return
     if kwargs.get("using", "default") != "default":
         return
+    _SEED_RAN_THIS_PROCESS = True
     try:
         from django.core.management import call_command
         from vocational.models import TradeCourse
@@ -19,7 +25,7 @@ def _auto_seed_priority_curricula(sender, **kwargs):
         call_command("enforce_course_native_standards")
         call_command("populate_partnerships_translations")
     except Exception:
-        pass
+        _SEED_RAN_THIS_PROCESS = False
 
 
 class VocationalConfig(AppConfig):
@@ -29,6 +35,5 @@ class VocationalConfig(AppConfig):
     def ready(self):
         post_migrate.connect(
             _auto_seed_priority_curricula,
-            sender=self,
-            dispatch_uid="vocational.auto_seed_priority_curricula",
+            dispatch_uid="vocational.auto_seed_priority_curricula_global",
         )

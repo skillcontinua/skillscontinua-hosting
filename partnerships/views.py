@@ -457,3 +457,157 @@ def partner_impact_telemetry_view(request, slug):
     }
     response = render(request, "partnerships/impact_telemetry.html", context)
     return apply_lang_cookie(response, active_lang)
+
+
+def export_prospectus_csv_view(request):
+    import csv
+    from django.http import HttpResponse
+
+    response = HttpResponse(content_type="text/csv; charset=utf-8")
+    response["Content-Disposition"] = 'attachment; filename="SkillsContinua_Partner_Sponsorship_Prospectus.csv"'
+    writer = csv.writer(response)
+    writer.writerow([
+        "Slug",
+        "Title",
+        "Pillar",
+        "Sub-Category",
+        "Duration (Hours)",
+        "Tier Scope",
+        "Sponsorship Budget (USD)",
+        "Sponsorship Budget (NGN)",
+        "Languages Available",
+        "Safety & Regulatory Endorsement",
+        "OEM Manual Reference",
+        "Sponsorship Deliverables",
+    ])
+    priority_slugs = [
+        "flywheel-kinetic-energy-storage-microgrids",
+        "heavy-earth-moving-equipment-operations-hydraulics",
+        "workstation-server-hardware-enterprise-systems",
+        "workshop-instructor-methodology-tvet-pedagogy",
+    ]
+    qs = RoadmapCourse.objects.select_related("safety_endorsed_by").all()
+    if request.GET.get("scope") != "all":
+        priority_qs = qs.filter(slug__in=priority_slugs)
+        if priority_qs.exists():
+            qs = priority_qs
+
+    for c in qs.order_by("-sponsorship_budget_usd", "title"):
+        writer.writerow([
+            c.slug,
+            c.title,
+            c.pillar,
+            c.sub_category,
+            c.duration_hours,
+            c.tier_scope,
+            c.sponsorship_budget_usd or 0,
+            c.sponsorship_budget_ngn or 0,
+            ", ".join(c.languages_available or ["en"]),
+            c.safety_endorsed_by.name if c.safety_endorsed_by else c.safety_framework_summary[:120],
+            c.oem_manual_reference,
+            c.sponsorship_deliverables,
+        ])
+    return response
+
+
+def export_prospectus_dossier_view(request):
+    from django.http import HttpResponse
+    from django.utils.html import escape
+
+    priority_slugs = [
+        "flywheel-kinetic-energy-storage-microgrids",
+        "heavy-earth-moving-equipment-operations-hydraulics",
+        "workstation-server-hardware-enterprise-systems",
+        "workshop-instructor-methodology-tvet-pedagogy",
+    ]
+    courses = list(
+        RoadmapCourse.objects.select_related("safety_endorsed_by", "linked_trade_course")
+        .filter(slug__in=priority_slugs)
+        .order_by("-sponsorship_budget_usd", "title")
+    )
+    if not courses:
+        courses = list(
+            RoadmapCourse.objects.select_related("safety_endorsed_by", "linked_trade_course")
+            .filter(sponsorship_budget_usd__gt=0)
+            .order_by("-sponsorship_budget_usd")[:10]
+        )
+
+    total_usd = sum(float(c.sponsorship_budget_usd or 0) for c in courses)
+    total_ngn = sum(float(c.sponsorship_budget_ngn or 0) for c in courses)
+    total_hours = sum(int(c.duration_hours or 0) for c in courses)
+
+    cards_html = ""
+    for c in courses:
+        langs = ", ".join((c.languages_available or ["en", "fr", "es", "pt", "sw", "ar", "ig"])).upper()
+        endorser = c.safety_endorsed_by.name if c.safety_endorsed_by else "Course-Native Safety Standard"
+        cards_html += f"""
+        <div class="track-card">
+            <div class="track-top">
+                <div>
+                    <span class="pill">{escape(c.sub_category or c.pillar)}</span>
+                    <h2>{escape(c.title)}</h2>
+                </div>
+                <div class="budget-box">
+                    <div class="usd">${float(c.sponsorship_budget_usd or 0):,.0f} USD</div>
+                    <div class="ngn">&#8358;{float(c.sponsorship_budget_ngn or 0):,.0f} NGN</div>
+                    <div class="hrs">{c.duration_hours} Hours &bull; 7 Languages</div>
+                </div>
+            </div>
+            <p>{escape(c.summary)}</p>
+            <table>
+                <tr><th>Tier Architecture</th><td>{escape(c.tier_scope)}</td></tr>
+                <tr><th>Trade Outcome</th><td>{escape(c.trade_outcome)}</td></tr>
+                <tr><th>OEM &amp; Global Standards</th><td>{escape(c.oem_manual_reference or 'Aligned with international OEM and TVET standards')}</td></tr>
+                <tr><th>Safety &amp; Regulatory Benchmark</th><td><strong>{escape(endorser)}</strong> — {escape(c.safety_framework_summary)}</td></tr>
+                <tr><th>Sponsorship Deliverables</th><td>{escape(c.sponsorship_deliverables)}</td></tr>
+                <tr><th>7-Language Localization</th><td>{escape(langs)} (Low-Data &amp; Offline-Ready)</td></tr>
+            </table>
+        </div>
+        """
+
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SkillsContinua — Institutional Partner &amp; Sponsor Prospectus Dossier</title>
+  <style>
+    body {{ font-family: system-ui, -apple-system, sans-serif; color: #0f172a; max-width: 1020px; margin: 24px auto; padding: 0 20px; line-height: 1.55; }}
+    .hero {{ background: #0f172a; color: #fff; padding: 28px; border-radius: 12px; margin-bottom: 24px; }}
+    .hero h1 {{ margin: 0 0 8px 0; font-size: 26px; }}
+    .kpis {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }}
+    .kpi {{ border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; background: #f8fafc; text-align: center; }}
+    .kpi strong {{ display: block; font-size: 20px; color: #0f172a; }}
+    .track-card {{ border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin-bottom: 20px; page-break-inside: avoid; }}
+    .track-top {{ display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 12px; }}
+    .track-top h2 {{ margin: 6px 0 0 0; font-size: 19px; }}
+    .pill {{ background: #e0f2fe; color: #0369a1; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }}
+    .budget-box {{ text-align: right; min-width: 180px; background: #f1f5f9; padding: 10px 14px; border-radius: 8px; }}
+    .usd {{ font-size: 18px; font-weight: 800; color: #15803d; }}
+    .ngn {{ font-size: 13px; font-weight: 700; color: #334155; }}
+    .hrs {{ font-size: 12px; color: #64748b; margin-top: 2px; }}
+    table {{ width: 100%; border-collapse: collapse; margin-top: 10px; }}
+    th, td {{ border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; font-size: 13.5px; vertical-align: top; }}
+    th {{ width: 220px; background: #f8fafc; color: #334155; }}
+    @media print {{ .no-print {{ display: none; }} body {{ margin: 0; }} }}
+  </style>
+</head>
+<body>
+  <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:10px;">
+    <a href="/partners/prospectus/export.csv" style="padding:8px 14px; background:#0f172a; color:#fff; text-decoration:none; border-radius:6px; font-weight:600;">Download CSV Matrix</a>
+    <button onclick="window.print()" style="padding:8px 16px; background:#2563eb; color:#fff; border:none; border-radius:6px; font-weight:700; cursor:pointer;">Print / Save Executive PDF Dossier</button>
+  </div>
+  <div class="hero">
+    <div style="font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#38bdf8; font-weight:700;">SkillsContinua Global Workforce &amp; TVET Infrastructure</div>
+    <h1>Institutional Partner &amp; Sponsor Prospectus Dossier</h1>
+    <div style="color:#cbd5e1; font-size:14px;">Priority Technical Tracks &bull; Course-Native Safety Standards &bull; 7-Language Delivery &bull; QR-Verifiable Credentials</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><strong>{len(courses)} Flagship Tracks</strong><span>Priority Sponsorship Portfolio</span></div>
+    <div class="kpi"><strong>${total_usd:,.0f} USD</strong><span>&#8358;{total_ngn:,.0f} Total CapEx/Rollout</span></div>
+    <div class="kpi"><strong>{total_hours:,} Hours</strong><span>Modular 48h Accredited Units</span></div>
+    <div class="kpi"><strong>7 Languages</strong><span>EN, FR, ES, PT, SW, AR, IG</span></div>
+  </div>
+  {cards_html}
+</body>
+</html>"""
+    return HttpResponse(html, content_type="text/html; charset=utf-8")
