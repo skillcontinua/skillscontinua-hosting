@@ -1081,7 +1081,6 @@
                     </div>
                 </div>
                 <div class="card-body bg-light">
-                    <!-- Visual Stage -->
                     <div class="bg-white border rounded p-3 mb-3 position-relative shadow-sm">
                         <div class="row g-3 align-items-center">
                             <div class="col-lg-7 text-center">
@@ -1089,20 +1088,18 @@
                             </div>
                             <div class="col-lg-5">
                                 <div class="p-3 rounded border bg-white h-100">
-                                    <span id="sc-sb-badge" class="badge bg-primary mb-2">STEP 1</span>
-                                    <h3 id="sc-sb-title" class="h6 fw-bold text-dark mb-2">Loading visual scene...</h3>
-                                    <p id="sc-sb-desc" class="small text-secondary mb-3"></p>
-                                    <div id="sc-sb-callout" class="alert alert-info py-2 px-3 small mb-0"></div>
+                                    <span id="sc-sb-badge" class="badge bg-primary mb-2">SCENE 1</span>
+                                    <h3 id="sc-sb-title" class="h6 fw-bold text-dark mb-2">1. Inspect Layout &amp; Core Concept</h3>
+                                    <p id="sc-sb-desc" class="small text-secondary mb-3">{{ lesson.learning_objectives }}</p>
+                                    <div id="sc-sb-callout" class="alert alert-info py-2 px-3 small mb-0">Visual Check: Study the left-to-right workflow diagram.</div>
                                 </div>
                             </div>
                         </div>
-                        <!-- Progress Bar -->
                         <div class="progress mt-3" style="height: 6px;">
                             <div id="sc-sb-progress" class="progress-bar bg-primary" role="progressbar" style="width: 25%;"></div>
                         </div>
                     </div>
 
-                    <!-- Transport Controls & Scene Pills -->
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <div class="btn-group btn-group-sm" role="group" aria-label="Storyboard navigation">
                             <button type="button" id="sc-sb-prev" class="btn btn-outline-dark fw-semibold">&larr; Previous Scene</button>
@@ -1113,26 +1110,22 @@
                 </div>
             </div>
             <script>
-            (function() {
-                const container = document.getElementById('sc-visual-storyboard');
+            document.addEventListener('DOMContentLoaded', function() {
+                var container = document.getElementById('sc-visual-storyboard');
                 if (!container) return;
 
-                const lessonTitle = "{{ lesson.title|escapejs }}";
-                const objectives = "{{ lesson.learning_objectives|escapejs }}";
-                const walkthroughRaw = "{{ lesson.practical_walkthrough|default:lesson.practice_activity|escapejs }}";
-                const safetyRaw = "{{ lesson.safety_and_traps|escapejs }}";
-                const assetUrl = "{% if lesson.visual_asset_path %}{% static lesson.visual_asset_path %}{% elif lesson.visual_image %}{{ lesson.visual_image.url }}{% endif %}";
+                var lessonTitle = "{{ lesson.title|escapejs }}";
+                var objectives = "{{ lesson.learning_objectives|escapejs }}";
+                var walkthroughRaw = "{{ lesson.practical_walkthrough|default:lesson.practice_activity|escapejs }}";
+                var safetyRaw = "{{ lesson.safety_and_traps|escapejs }}";
+                var assetUrl = "{% if lesson.visual_asset_path %}{% static lesson.visual_asset_path %}{% elif lesson.visual_image %}{{ lesson.visual_image.url }}{% endif %}";
 
-                const stepLines = walkthroughRaw
-                    .split(/\n+/)
-                    .map(s => s.trim())
-                    .filter(s => s && !s.toLowerCase().startsWith('trap:'));
-                const trapLine = walkthroughRaw
-                    .split(/\n+/)
-                    .map(s => s.trim())
-                    .find(s => s.toLowerCase().startsWith('trap:')) || safetyRaw.split(/\n+/)[0] || 'Verify every connection and setting before executing.';
+                var rawLines = walkthroughRaw.split(/\r?\n+/).map(function(s) { return s.trim(); }).filter(Boolean);
+                var stepLines = rawLines.filter(function(s) { return s.toLowerCase().indexOf('trap:') !== 0; });
+                var trapLine = rawLines.find(function(s) { return s.toLowerCase().indexOf('trap:') === 0; }) ||
+                    (safetyRaw.split(/\r?\n+/)[0] || 'Verify every connection and setting before executing.');
 
-                const scenes = [
+                var scenes = [
                     {
                         badge: 'SCENE 1 • VISUAL ORIENTATION',
                         title: '1. Inspect Layout & Core Concept',
@@ -1152,7 +1145,7 @@
                     {
                         badge: 'SCENE 3 • VERIFICATION & CONTROL',
                         title: '3. Verify Output & Confirm System State',
-                        desc: (stepLines[1] || '') + (stepLines[2] ? ' ' + stepLines[2] : '') || 'Confirm the system responds cleanly and verify settings.',
+                        desc: ((stepLines[1] || '') + (stepLines[2] ? ' ' + stepLines[2] : '')).trim() || 'Confirm the system responds cleanly and verify settings.',
                         callout: 'Verification: ' + (stepLines[1] || 'Confirm expected visual feedback on screen.'),
                         accent: '#0284c7',
                         focusLabel: 'STAGE 3: VERIFY & TEST RESULT'
@@ -1167,68 +1160,52 @@
                     }
                 ];
 
-                let idx = 0;
-                let timer = null;
+                var idx = 0;
+                var timer = null;
 
-                const stageEl = document.getElementById('sc-sb-svg-stage');
-                const badgeEl = document.getElementById('sc-sb-badge');
-                const titleEl = document.getElementById('sc-sb-title');
-                const descEl = document.getElementById('sc-sb-desc');
-                const calloutEl = document.getElementById('sc-sb-callout');
-                const counterEl = document.getElementById('sc-sb-counter');
-                const progressEl = document.getElementById('sc-sb-progress');
-                const pillsEl = document.getElementById('sc-sb-pills');
-                const autoBtn = document.getElementById('sc-sb-autoplay');
-                const speakBtn = document.getElementById('sc-sb-speak');
+                var stageEl = document.getElementById('sc-sb-svg-stage');
+                var badgeEl = document.getElementById('sc-sb-badge');
+                var titleEl = document.getElementById('sc-sb-title');
+                var descEl = document.getElementById('sc-sb-desc');
+                var calloutEl = document.getElementById('sc-sb-callout');
+                var counterEl = document.getElementById('sc-sb-counter');
+                var progressEl = document.getElementById('sc-sb-progress');
+                var pillsEl = document.getElementById('sc-sb-pills');
+                var autoBtn = document.getElementById('sc-sb-autoplay');
+                var speakBtn = document.getElementById('sc-sb-speak');
 
                 function buildStageGraphic(sc, i) {
                     if (assetUrl) {
-                        const zoomOrigins = ['left center', 'center center', 'right center', 'center bottom'];
-                        const scales = ['1.08', '1.12', '1.12', '1.04'];
-                        return 
-                            <div class="position-relative overflow-hidden rounded" style="background:#f8fafc;">
-                                <div class="px-2 py-1 text-white small fw-bold text-start" style="background:;">
-                                    
-                                </div>
-                                <img src="" alt="" class="img-fluid"
-                                     style="max-height:270px; object-fit:contain; transition:transform 0.45s ease; transform:scale(); transform-origin:;">
-                            </div>;
+                        var zoomOrigins = ['left center', 'center center', 'right center', 'center bottom'];
+                        var scales = ['1.06', '1.10', '1.10', '1.03'];
+                        return '<div class="position-relative overflow-hidden rounded" style="background:#f8fafc;">' +
+                            '<div class="px-2 py-1 text-white small fw-bold text-start" style="background:' + sc.accent + ';">' + sc.focusLabel + '</div>' +
+                            '<img src="' + assetUrl + '" alt="' + sc.title + '" class="img-fluid" style="max-height:270px; object-fit:contain; transition:transform 0.45s ease; transform:scale(' + scales[i] + '); transform-origin:' + zoomOrigins[i] + ';">' +
+                            '</div>';
                     }
-                    return 
-                        <svg viewBox="0 0 560 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="4" y="4" width="552" height="232" rx="12" fill="#f8fafc" stroke="" stroke-width="3"/>
-                            <rect x="4" y="4" width="552" height="42" rx="12" fill=""/>
-                            <text x="20" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff"></text>
-                            <circle cx="72" cy="128" r="36" fill="" opacity="0.15"/>
-                            <text x="72" y="135" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="bold" fill="">/4</text>
-                            <foreignObject x="128" y="64" width="404" height="150">
-                                <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#0f172a;line-height:1.45;text-align:left;">
-                                    <strong></strong><br/><br/>
-                                </div>
-                            </foreignObject>
-                        </svg>;
+                    return '<div class="p-3 text-start"><span class="badge bg-dark mb-2">' + sc.focusLabel + '</span><p class="mb-0 fw-semibold">' + sc.desc + '</p></div>';
                 }
 
                 function renderScene(newIdx) {
                     idx = (newIdx + scenes.length) % scenes.length;
-                    const sc = scenes[idx];
+                    var sc = scenes[idx];
                     badgeEl.textContent = sc.badge;
                     badgeEl.style.backgroundColor = sc.accent;
                     titleEl.textContent = sc.title;
                     descEl.textContent = sc.desc;
                     calloutEl.textContent = sc.callout;
-                    counterEl.textContent = Scene  / ;
-                    progressEl.style.width = ${((idx + 1) / scenes.length) * 100}%;
+                    counterEl.textContent = 'Scene ' + (idx + 1) + ' / ' + scenes.length;
+                    progressEl.style.width = (((idx + 1) / scenes.length) * 100) + '%';
                     progressEl.style.backgroundColor = sc.accent;
                     stageEl.innerHTML = buildStageGraphic(sc, idx);
 
                     pillsEl.innerHTML = '';
-                    scenes.forEach((item, sIdx) => {
-                        const btn = document.createElement('button');
+                    scenes.forEach(function(item, sIdx) {
+                        var btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = sIdx === idx ? 'btn btn-sm btn-dark fw-semibold' : 'btn btn-sm btn-outline-secondary';
-                        btn.textContent = Step ;
-                        btn.onclick = () => { stopAuto(); renderScene(sIdx); };
+                        btn.textContent = 'Step ' + (sIdx + 1);
+                        btn.onclick = function() { stopAuto(); renderScene(sIdx); };
                         pillsEl.appendChild(btn);
                     });
                 }
@@ -1243,34 +1220,33 @@
                     }
                 }
 
-                document.getElementById('sc-sb-prev').onclick = () => { stopAuto(); renderScene(idx - 1); };
-                document.getElementById('sc-sb-next').onclick = () => { stopAuto(); renderScene(idx + 1); };
+                document.getElementById('sc-sb-prev').onclick = function() { stopAuto(); renderScene(idx - 1); };
+                document.getElementById('sc-sb-next').onclick = function() { stopAuto(); renderScene(idx + 1); };
 
-                autoBtn.onclick = () => {
+                autoBtn.onclick = function() {
                     if (timer) {
                         stopAuto();
                     } else {
                         autoBtn.textContent = 'Stop Auto-Play';
                         autoBtn.classList.remove('btn-outline-light');
                         autoBtn.classList.add('btn-danger');
-                        timer = setInterval(() => renderScene(idx + 1), 4500);
+                        timer = setInterval(function() { renderScene(idx + 1); }, 4500);
                     }
                 };
 
-                speakBtn.onclick = () => {
+                speakBtn.onclick = function() {
                     if ('speechSynthesis' in window) {
                         window.speechSynthesis.cancel();
-                        const sc = scenes[idx];
-                        const utter = new SpeechSynthesisUtterance(${sc.title}. . );
+                        var sc = scenes[idx];
+                        var utter = new SpeechSynthesisUtterance(sc.title + '. ' + sc.desc + '. ' + sc.callout);
                         utter.lang = document.documentElement.lang || 'en-US';
                         window.speechSynthesis.speak(utter);
                     }
                 };
 
                 renderScene(0);
-            })();
+            });
             </script>
-
             {% if lesson.video_url %}
                 {% with embed_url=lesson.video_url|video_embed_url %}
                 <div class="card border-primary mb-4">
