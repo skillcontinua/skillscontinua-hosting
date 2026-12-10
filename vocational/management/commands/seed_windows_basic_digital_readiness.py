@@ -232,7 +232,7 @@ class Command(BaseCommand):
                                 "Trap: Clicking 'Next -> Next -> Agree' blindly on freeware installers bundled with adware.",
                             ),
                             (
-                                "2.2 Keeping Windows & Installed Software Upgraded (Windows Update & winget)",
+                                "2.2 Drivers & System Upgrades: New Devices, Existing Hardware & Device Manager",
                                 "Close security holes and unlock new features through Windows Update, browser updates, and "
                                 "Windows Package Manager (`winget upgrade --all`).",
                                 "1. Check Windows Update and install pending security patches.\n"
