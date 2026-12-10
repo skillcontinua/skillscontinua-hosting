@@ -468,7 +468,7 @@ def export_prospectus_csv_view(request):
     writer = csv.writer(response)
     writer.writerow([
         "Slug",
-        "Slug", "Title",
+        "Title",
         "Pillar",
         "Sub-Category",
         "Duration (Hours)",
@@ -485,6 +485,7 @@ def export_prospectus_csv_view(request):
         "heavy-earth-moving-equipment-operations-hydraulics",
         "workstation-server-hardware-enterprise-systems",
         "workshop-instructor-methodology-tvet-pedagogy",
+        "windows-basic-computer-husbandry-digital-readiness",
     ]
     qs = RoadmapCourse.objects.select_related("safety_endorsed_by").all()
     if request.GET.get("scope") != "all":
@@ -519,6 +520,7 @@ def export_prospectus_dossier_view(request):
         "heavy-earth-moving-equipment-operations-hydraulics",
         "workstation-server-hardware-enterprise-systems",
         "workshop-instructor-methodology-tvet-pedagogy",
+        "windows-basic-computer-husbandry-digital-readiness",
     ]
     courses = list(
         RoadmapCourse.objects.select_related("safety_endorsed_by", "linked_trade_course")
