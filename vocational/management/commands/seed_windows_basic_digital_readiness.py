@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from assessments.models import Quiz, QuizQuestion
+from assessments.models import Question, Quiz
 from partnerships.models import RoadmapCourse, SponsoredEquipmentSlot
 from vocational.models import (
     CourseModule,
@@ -411,7 +411,7 @@ class Command(BaseCommand):
                 },
             )
             for q_order, (q_text, opt_a, opt_b, opt_c, opt_d, correct, expl) in enumerate(spec["quiz"], start=1):
-                QuizQuestion.objects.update_or_create(
+                Question.objects.update_or_create(
                     quiz=quiz,
                     order=q_order,
                     defaults={
