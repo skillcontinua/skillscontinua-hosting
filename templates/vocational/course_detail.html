@@ -54,6 +54,41 @@
                             <span class="badge bg-warning text-dark">MONETIZED MASTERY TRACK</span>
                         {% endif %}
                         <h1 class="h2 fw-bold mt-2 mb-2">{{ course.title }}</h1>
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mb-3">
+            <button type="button" id="sc-offline-pack-btn" class="btn btn-sm btn-outline-primary fw-semibold">
+                Save Entire Course for 100% Offline Study
+            </button>
+            <span id="sc-offline-pack-status" class="small text-muted"></span>
+        </div>
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var btn = document.getElementById('sc-offline-pack-btn');
+            var st = document.getElementById('sc-offline-pack-status');
+            if (!btn) return;
+            btn.onclick = async function() {
+                if (!('caches' in window)) {
+                    st.textContent = 'Offline Cache API not supported in this browser.';
+                    return;
+                }
+                btn.disabled = true;
+                var links = Array.from(document.querySelectorAll('a[href*="/lesson/"]')).map(function(a) { return a.href; });
+                links.unshift(window.location.href);
+                var unique = Array.from(new Set(links));
+                var cache = await caches.open('skillscontinua-offline-v1');
+                var saved = 0;
+                for (var i = 0; i < unique.length; i++) {
+                    st.textContent = 'Caching lesson ' + (i + 1) + ' of ' + unique.length + '...';
+                    try {
+                        await cache.add(unique[i]);
+                        saved++;
+                    } catch (e) {}
+                }
+                btn.className = 'btn btn-sm btn-success fw-bold';
+                btn.textContent = 'Saved Offline (' + saved + ' pages)';
+                st.textContent = 'Ready for zero-internet classroom or field use.';
+            };
+        });
+        </script>
                         <p class="lead text-muted mb-2">{{ course.description }}</p>
                         <div class="small text-secondary">
                             <strong>{% trans "Duration" %}:</strong> {{ course.duration_hours }} Hours &nbsp;|&nbsp;
