@@ -1066,6 +1066,211 @@
                 </figure>
             {% endif %}
 
+            
+            <!-- 6C. Offline Interactive Multi-Step Visual Storyboard Player -->
+            <div id="sc-visual-storyboard" class="card border-primary shadow-sm mb-4">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <span class="badge bg-warning text-dark me-2">OFFLINE VISUAL WALKTHROUGH</span>
+                        <strong class="small text-uppercase">Interactive Step-by-Step Storyboard Player</strong>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span id="sc-sb-counter" class="badge bg-light text-dark">Scene 1 / 4</span>
+                        <button type="button" id="sc-sb-autoplay" class="btn btn-sm btn-outline-light">Auto-Play Scenes</button>
+                        <button type="button" id="sc-sb-speak" class="btn btn-sm btn-warning text-dark fw-semibold">Narrate Scene</button>
+                    </div>
+                </div>
+                <div class="card-body bg-light">
+                    <!-- Visual Stage -->
+                    <div class="bg-white border rounded p-3 mb-3 position-relative shadow-sm">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-lg-7 text-center">
+                                <div id="sc-sb-svg-stage" class="border rounded bg-light p-2 overflow-hidden"></div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="p-3 rounded border bg-white h-100">
+                                    <span id="sc-sb-badge" class="badge bg-primary mb-2">STEP 1</span>
+                                    <h3 id="sc-sb-title" class="h6 fw-bold text-dark mb-2">Loading visual scene...</h3>
+                                    <p id="sc-sb-desc" class="small text-secondary mb-3"></p>
+                                    <div id="sc-sb-callout" class="alert alert-info py-2 px-3 small mb-0"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Progress Bar -->
+                        <div class="progress mt-3" style="height: 6px;">
+                            <div id="sc-sb-progress" class="progress-bar bg-primary" role="progressbar" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Transport Controls & Scene Pills -->
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div class="btn-group btn-group-sm" role="group" aria-label="Storyboard navigation">
+                            <button type="button" id="sc-sb-prev" class="btn btn-outline-dark fw-semibold">&larr; Previous Scene</button>
+                            <button type="button" id="sc-sb-next" class="btn btn-primary fw-semibold">Next Scene &rarr;</button>
+                        </div>
+                        <div id="sc-sb-pills" class="d-flex flex-wrap gap-1"></div>
+                    </div>
+                </div>
+            </div>
+            <script>
+            (function() {
+                const container = document.getElementById('sc-visual-storyboard');
+                if (!container) return;
+
+                const lessonTitle = "{{ lesson.title|escapejs }}";
+                const objectives = "{{ lesson.learning_objectives|escapejs }}";
+                const walkthroughRaw = "{{ lesson.practical_walkthrough|default:lesson.practice_activity|escapejs }}";
+                const safetyRaw = "{{ lesson.safety_and_traps|escapejs }}";
+                const assetUrl = "{% if lesson.visual_asset_path %}{% static lesson.visual_asset_path %}{% elif lesson.visual_image %}{{ lesson.visual_image.url }}{% endif %}";
+
+                const stepLines = walkthroughRaw
+                    .split(/\n+/)
+                    .map(s => s.trim())
+                    .filter(s => s && !s.toLowerCase().startsWith('trap:'));
+                const trapLine = walkthroughRaw
+                    .split(/\n+/)
+                    .map(s => s.trim())
+                    .find(s => s.toLowerCase().startsWith('trap:')) || safetyRaw.split(/\n+/)[0] || 'Verify every connection and setting before executing.';
+
+                const scenes = [
+                    {
+                        badge: 'SCENE 1 • VISUAL ORIENTATION',
+                        title: '1. Inspect Layout & Core Concept',
+                        desc: objectives || 'Examine the visual layout and key components before touching controls.',
+                        callout: 'Visual Check: Study the highlighted left-to-right workflow diagram.',
+                        accent: '#1d4ed8',
+                        focusLabel: 'STAGE 1: IDENTIFY COMPONENTS & INTERFACE'
+                    },
+                    {
+                        badge: 'SCENE 2 • HANDS-ON EXECUTION',
+                        title: '2. Execute Primary Procedure Step-by-Step',
+                        desc: stepLines[0] || 'Follow the first guided action carefully on your workstation.',
+                        callout: 'Action Drill: ' + (stepLines[0] || 'Perform the primary setup or inspection step.'),
+                        accent: '#059669',
+                        focusLabel: 'STAGE 2: EXECUTE PRIMARY ACTION'
+                    },
+                    {
+                        badge: 'SCENE 3 • VERIFICATION & CONTROL',
+                        title: '3. Verify Output & Confirm System State',
+                        desc: (stepLines[1] || '') + (stepLines[2] ? ' ' + stepLines[2] : '') || 'Confirm the system responds cleanly and verify settings.',
+                        callout: 'Verification: ' + (stepLines[1] || 'Confirm expected visual feedback on screen.'),
+                        accent: '#0284c7',
+                        focusLabel: 'STAGE 3: VERIFY & TEST RESULT'
+                    },
+                    {
+                        badge: 'SCENE 4 • SAFETY & REAL-LIFE TRAP GUARD',
+                        title: '4. Avoid Common Mistakes & Lock In Good Habits',
+                        desc: trapLine,
+                        callout: 'Critical Guardrail: ' + trapLine,
+                        accent: '#d97706',
+                        focusLabel: 'STAGE 4: SAFETY & TRAP PREVENTION'
+                    }
+                ];
+
+                let idx = 0;
+                let timer = null;
+
+                const stageEl = document.getElementById('sc-sb-svg-stage');
+                const badgeEl = document.getElementById('sc-sb-badge');
+                const titleEl = document.getElementById('sc-sb-title');
+                const descEl = document.getElementById('sc-sb-desc');
+                const calloutEl = document.getElementById('sc-sb-callout');
+                const counterEl = document.getElementById('sc-sb-counter');
+                const progressEl = document.getElementById('sc-sb-progress');
+                const pillsEl = document.getElementById('sc-sb-pills');
+                const autoBtn = document.getElementById('sc-sb-autoplay');
+                const speakBtn = document.getElementById('sc-sb-speak');
+
+                function buildStageGraphic(sc, i) {
+                    if (assetUrl) {
+                        const zoomOrigins = ['left center', 'center center', 'right center', 'center bottom'];
+                        const scales = ['1.08', '1.12', '1.12', '1.04'];
+                        return 
+                            <div class="position-relative overflow-hidden rounded" style="background:#f8fafc;">
+                                <div class="px-2 py-1 text-white small fw-bold text-start" style="background:;">
+                                    
+                                </div>
+                                <img src="" alt="" class="img-fluid"
+                                     style="max-height:270px; object-fit:contain; transition:transform 0.45s ease; transform:scale(); transform-origin:;">
+                            </div>;
+                    }
+                    return 
+                        <svg viewBox="0 0 560 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="4" width="552" height="232" rx="12" fill="#f8fafc" stroke="" stroke-width="3"/>
+                            <rect x="4" y="4" width="552" height="42" rx="12" fill=""/>
+                            <text x="20" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff"></text>
+                            <circle cx="72" cy="128" r="36" fill="" opacity="0.15"/>
+                            <text x="72" y="135" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="bold" fill="">/4</text>
+                            <foreignObject x="128" y="64" width="404" height="150">
+                                <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#0f172a;line-height:1.45;text-align:left;">
+                                    <strong></strong><br/><br/>
+                                </div>
+                            </foreignObject>
+                        </svg>;
+                }
+
+                function renderScene(newIdx) {
+                    idx = (newIdx + scenes.length) % scenes.length;
+                    const sc = scenes[idx];
+                    badgeEl.textContent = sc.badge;
+                    badgeEl.style.backgroundColor = sc.accent;
+                    titleEl.textContent = sc.title;
+                    descEl.textContent = sc.desc;
+                    calloutEl.textContent = sc.callout;
+                    counterEl.textContent = Scene  / ;
+                    progressEl.style.width = ${((idx + 1) / scenes.length) * 100}%;
+                    progressEl.style.backgroundColor = sc.accent;
+                    stageEl.innerHTML = buildStageGraphic(sc, idx);
+
+                    pillsEl.innerHTML = '';
+                    scenes.forEach((item, sIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = sIdx === idx ? 'btn btn-sm btn-dark fw-semibold' : 'btn btn-sm btn-outline-secondary';
+                        btn.textContent = Step ;
+                        btn.onclick = () => { stopAuto(); renderScene(sIdx); };
+                        pillsEl.appendChild(btn);
+                    });
+                }
+
+                function stopAuto() {
+                    if (timer) {
+                        clearInterval(timer);
+                        timer = null;
+                        autoBtn.textContent = 'Auto-Play Scenes';
+                        autoBtn.classList.remove('btn-danger');
+                        autoBtn.classList.add('btn-outline-light');
+                    }
+                }
+
+                document.getElementById('sc-sb-prev').onclick = () => { stopAuto(); renderScene(idx - 1); };
+                document.getElementById('sc-sb-next').onclick = () => { stopAuto(); renderScene(idx + 1); };
+
+                autoBtn.onclick = () => {
+                    if (timer) {
+                        stopAuto();
+                    } else {
+                        autoBtn.textContent = 'Stop Auto-Play';
+                        autoBtn.classList.remove('btn-outline-light');
+                        autoBtn.classList.add('btn-danger');
+                        timer = setInterval(() => renderScene(idx + 1), 4500);
+                    }
+                };
+
+                speakBtn.onclick = () => {
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                        const sc = scenes[idx];
+                        const utter = new SpeechSynthesisUtterance(${sc.title}. . );
+                        utter.lang = document.documentElement.lang || 'en-US';
+                        window.speechSynthesis.speak(utter);
+                    }
+                };
+
+                renderScene(0);
+            })();
+            </script>
+
             {% if lesson.video_url %}
                 {% with embed_url=lesson.video_url|video_embed_url %}
                 <div class="card border-primary mb-4">
