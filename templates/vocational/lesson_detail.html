@@ -1282,6 +1282,68 @@
             <div class="p-3 rounded border mb-4" style="white-space: pre-line;">{{ lesson.practice_activity }}</div>
 
             <!-- SC_LOW_DATA_SIMULATORS_V1 -->
+            {% if course.category.slug == "ict-workstation-server-engineering" or course.category.slug == "laptop-pc-hardware-repair" %}
+            <!-- 8B. Low-Data Interactive Workstation, Server & Laptop Hardware Diagnostic Bench -->
+            <div id="sc-hardware-sim" class="card border-info shadow-sm mb-4">
+                <div class="card-header bg-info text-dark d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <span class="badge bg-dark text-info me-2">HARDWARE &amp; SERVER LAB</span>
+                        <strong class="small text-uppercase">Interactive ESD, PSU Rail &amp; POST Fault Diagnostic Bench</strong>
+                    </div>
+                    <span id="sc-hw-status" class="badge bg-danger">3 BENCH FAULTS ACTIVE</span>
+                </div>
+                <div class="card-body bg-light">
+                    <p class="small text-secondary mb-3">Execute each technician diagnostic check in sequence to clear the workstation or laptop for client delivery:</p>
+                    <div class="list-group mb-2" id="sc-hw-tasks">
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-fault="esd">
+                            <span><strong>1. Pre-Open Chassis Safety:</strong> Unplug AC cord, disconnect battery/hold power button 10s to drain capacitors, and ground ESD wrist strap.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-fault="post">
+                            <span><strong>2. No-Video / 3-Beep POST Fault:</strong> Reseat DDR4/DDR5 RAM modules into matched dual-channel slots (A2/B2) and isolate faulty DIMM.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-fault="psu">
+                            <span><strong>3. Random Load Shutdowns:</strong> Measure +12V rail under load (11.40V–12.60V ATX tolerance), clear dust fins, and apply fresh thermal paste.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                    </div>
+                    <div id="sc-hw-readout" class="alert alert-secondary py-2 px-3 small mb-0">Bench Readout: Complete all 3 hardware diagnostic checks to verify bench readiness.</div>
+                </div>
+            </div>
+            <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var sim = document.getElementById('sc-hardware-sim');
+                if (!sim) return;
+                var done = 0;
+                var readout = document.getElementById('sc-hw-readout');
+                var status = document.getElementById('sc-hw-status');
+                var msgs = {
+                    esd: 'Verified: Residual capacitor charge drained and ESD wrist strap grounded (< 1 MOhm protection).',
+                    post: 'Verified: Dual-channel RAM seated cleanly; motherboard POST passes with single short beep and BIOS video.',
+                    psu: 'Verified: +12V rail stable at 12.08V under stress test; CPU load temp dropped from 84C to 41C.'
+                };
+                sim.querySelectorAll('#sc-hw-tasks button').forEach(function(btn) {
+                    btn.onclick = function() {
+                        if (btn.classList.contains('list-group-item-success')) return;
+                        btn.classList.add('list-group-item-success');
+                        var b = btn.querySelector('.badge');
+                        b.className = 'badge bg-success';
+                        b.textContent = 'Verified';
+                        done++;
+                        readout.className = 'alert alert-success py-2 px-3 small mb-0';
+                        readout.textContent = msgs[btn.getAttribute('data-fault')];
+                        if (done >= 3) {
+                            status.className = 'badge bg-success';
+                            status.textContent = 'BENCH QA PASSED (3/3)';
+                        } else {
+                            status.textContent = (3 - done) + ' BENCH FAULT(S) REMAINING';
+                        }
+                    };
+                });
+            });
+            </script>
+            {% endif %}
             {% if course.category.slug == "flywheel-kinetic-energy-storage" %}
                 <div class="card border-dark shadow-sm mb-4" id="sc-flywheel-sim">
                     <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
