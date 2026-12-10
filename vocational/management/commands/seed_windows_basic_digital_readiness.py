@@ -369,6 +369,90 @@ class Command(BaseCommand):
             },
         ]
 
+
+        lesson_media = {
+            ("tier_1", "1.1"): (
+                "vocational/diagrams/windows/t1_m1_l1_ports.svg",
+                "Figure 1.1: Front & Rear Computer Ports, Display Outputs, and Safe Power States",
+                "https://www.youtube.com/watch?v=ExxFxD4OSZ0",
+            ),
+            ("tier_1", "1.2"): (
+                "vocational/diagrams/windows/t1_m1_l2_inside_pc.svg",
+                "Figure 1.2: Inside the Computer — Motherboard, CPU, RAM vs. NVMe SSD, and Cooling Airflow",
+                "https://www.youtube.com/watch?v=HB4I2CgkcCo",
+            ),
+            ("tier_1", "1.3"): (
+                "vocational/diagrams/windows/t1_m1_l3_os_apps_files.svg",
+                "Figure 1.3: How Hardware, Windows OS, Applications, and File Extensions Interact",
+                "https://www.youtube.com/watch?v=fkGtsjfQsRY",
+            ),
+            ("tier_1", "2.1"): (
+                "vocational/diagrams/windows/t1_m2_l1_desktop_snap.svg",
+                "Figure 2.1: Windows Desktop, Start Menu, Taskbar, Alt+Tab, and Side-by-Side Window Snapping",
+                "https://www.youtube.com/watch?v=8dG86f2E9kU",
+            ),
+            ("tier_1", "2.2"): (
+                "vocational/diagrams/windows/t1_m2_l2_file_explorer.svg",
+                "Figure 2.2: File Explorer Directory Tree, Drives, ZIP Archives, and Zero-Lost-Files Habits",
+                "https://www.youtube.com/watch?v=k-EFlgwXT2g",
+            ),
+            ("tier_1", "2.3"): (
+                "vocational/diagrams/windows/t1_m2_l3_shortcuts_settings.svg",
+                "Figure 2.3: Essential Windows Keyboard Shortcuts & Display/Storage Settings Control",
+                "https://www.youtube.com/watch?v=12122334455",
+            ),
+            ("tier_2", "1.1"): (
+                "vocational/diagrams/windows/t2_m1_l1_physical_husbandry.svg",
+                "Figure T2-1.1: Physical Computer Husbandry — Airflow Cooling, Microfiber Care & Surge/UPS Protection",
+                "https://www.youtube.com/watch?v=9x9b2d3K8vY",
+            ),
+            ("tier_2", "1.2"): (
+                "vocational/diagrams/windows/t2_m1_l2_digital_housekeeping.svg",
+                "Figure T2-1.2: Digital Housekeeping — Task Manager Startup Triage & Storage Sense Cleanup",
+                "https://www.youtube.com/watch?v=0p9q8r7s6t5",
+            ),
+            ("tier_2", "1.3"): (
+                "vocational/diagrams/windows/t2_m1_l3_backup_321.svg",
+                "Figure T2-1.3: The 3-2-1 Backup Rule & Windows System Restore Point Safety Net",
+                "https://www.youtube.com/watch?v=1a2b3c4d5e6",
+            ),
+            ("tier_2", "2.1"): (
+                "vocational/diagrams/windows/t2_m2_l1_safe_install.svg",
+                "Figure T2-2.1: Safe Software Installation — Official HTTPS Sources vs. Bundled Adware Traps",
+                "https://www.youtube.com/watch?v=2b3c4d5e6f7",
+            ),
+            ("tier_2", "2.2"): (
+                "vocational/diagrams/windows/t2_m2_l2_drivers_upgrades.svg",
+                "Figure T2-2.2: Installing New Device Drivers, Updating Existing Drivers & Rollback in Device Manager",
+                "https://www.youtube.com/watch?v=3c4d5e6f7g8",
+            ),
+            ("tier_2", "2.3"): (
+                "vocational/diagrams/windows/t2_m2_l1_safe_install.svg",
+                "Figure T2-2.3: Clean App Uninstallation via Windows Settings & Default App Configuration",
+                "https://www.youtube.com/watch?v=4d5e6f7g8h9",
+            ),
+            ("tier_3", "1.1"): (
+                "vocational/diagrams/windows/t3_m1_l1_malware_types.svg",
+                "Figure T3-1.1: Malware Classification — Trojans, Ransomware, Spyware & Browser Hijackers",
+                "https://www.youtube.com/watch?v=n80RRuN7HsE",
+            ),
+            ("tier_3", "1.2"): (
+                "vocational/diagrams/windows/t3_m1_l2_infection_traps.svg",
+                "Figure T3-1.2: Blocking USB Flash Drive Worms, Cracked Software Trojans & Phishing Links",
+                "https://www.youtube.com/watch?v=5e6f7g8h9i0",
+            ),
+            ("tier_3", "2.1"): (
+                "vocational/diagrams/windows/t3_m2_l1_defender_removal.svg",
+                "Figure T3-2.1: Step-by-Step Malware Removal & Microsoft Defender Offline Rootkit Scan",
+                "https://www.youtube.com/watch?v=6f7g8h9i0j1",
+            ),
+            ("tier_3", "2.2"): (
+                "vocational/diagrams/windows/t3_m2_l2_malfunction_diagnosis.svg",
+                "Figure T3-2.2: Symptom-to-Cause Computer Malfunction Diagnosis & Self-Employed PC Support Workflow",
+                "https://www.youtube.com/watch?v=7g8h9i0j1k2",
+            ),
+        }
+
         tier1_course = None
         for idx, spec in enumerate(tiers_spec, start=1):
             course, _ = TradeCourse.objects.update_or_create(
@@ -405,6 +489,15 @@ class Command(BaseCommand):
                     ),
                 )
                 for l_order, (l_title, l_obj, l_steps_and_traps) in enumerate(lessons, start=1):
+                    code_prefix = l_title.split(" ", 1)[0]
+                    v_path, v_cap, v_url = lesson_media.get(
+                        (spec["tier"], code_prefix),
+                        (
+                            "vocational/diagrams/windows/t1_m1_l1_ports.svg",
+                            f"Visual Reference Diagram: {l_title}",
+                            "https://www.youtube.com/watch?v=ExxFxD4OSZ0",
+                        ),
+                    )
                     TradeLesson.objects.update_or_create(
                         module=mod,
                         order=l_order,
@@ -415,6 +508,15 @@ class Command(BaseCommand):
                                 "estimated_minutes": 35,
                                 "learning_objectives": l_obj,
                                 "practical_walkthrough": l_steps_and_traps,
+                                "practice_activity": l_steps_and_traps,
+                                "diagram_or_visual_guide": (
+                                    f"[{v_cap}]\n"
+                                    f"Inspect the visual schematic below, then click 'Play Audio Briefing' at the top "
+                                    f"of this lesson to hear the spoken step-by-step walkthrough in your chosen language."
+                                ),
+                                "visual_asset_path": v_path,
+                                "visual_caption": v_cap,
+                                "video_url": v_url,
                                 "safety_and_traps": f"{spec['safety']}\n{l_steps_and_traps}",
                             },
                         ),

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="912" height="372" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="4" y="4" width="912" height="64" rx="14" fill="url(#hdr)"/>
+  <text x="28" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">PHYSICAL COMPUTER HUSBANDRY: COOLING, DUST, SCREEN &amp; POWER</text>
+  <text x="28" y="54" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#bfdbfe">Tier 2 • Lesson 1.1 Preventive Hardware Care &amp; Longevity</text>
+
+  <!-- Left Panel -->
+  <rect x="24" y="86" width="276" height="226" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="24" y="86" width="276" height="34" rx="10" fill="#dbeafe"/>
+  <text x="38" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a">1. Thermal &amp; Airflow Hygiene</text>
+  <text x="38" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Use Laptops on Hard Flat Desks</text>
+  <text x="38" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Never Block Bottom/Side Air Vents</text>
+  <text x="38" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Blow Dust Gently with Air Duster</text>
+  <text x="38" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Overheating Causes CPU Throttling</text>
+  <text x="38" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Listen for Fan Grinding Early</text>
+
+  <!-- Arrow 1 -->
+  <path d="M304 198 L322 198" stroke="#2563eb" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Center Panel -->
+  <rect x="322" y="86" width="276" height="226" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="2"/>
+  <rect x="322" y="86" width="276" height="34" rx="10" fill="#d1fae5"/>
+  <text x="336" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#065f46">2. Screen, Keyboard &amp; Ports Care</text>
+  <text x="336" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Power Off Before Cleaning Device</text>
+  <text x="336" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Wipe Screen with Dry Microfiber Cloth</text>
+  <text x="336" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Never Spray Liquid Onto Display Glass</text>
+  <text x="336" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Keep Drinks &amp; Food Away From Keys</text>
+  <text x="336" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Insert USB / Charger Plugs Straight</text>
+
+  <!-- Arrow 2 -->
+  <path d="M602 198 L620 198" stroke="#059669" stroke-width="3"/>
+
+  <!-- Right Panel -->
+  <rect x="620" y="86" width="276" height="226" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="2"/>
+  <rect x="620" y="86" width="276" height="34" rx="10" fill="#fef3c7"/>
+  <text x="634" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#92400e">3. Battery &amp; Surge Protection</text>
+  <text x="634" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Connect Through Surge Protector / UPS</text>
+  <text x="634" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Avoid 0% Deep Battery Drains Daily</text>
+  <text x="634" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Unplug During Severe Lightning Storms</text>
+  <text x="634" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Inspect Charger Cable for Fraying</text>
+  <text x="634" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Store Laptop in Padded Sleeve</text>
+
+  <!-- Footer Safety / Action Strip -->
+  <rect x="24" y="326" width="872" height="36" rx="8" fill="#e2e8f0"/>
+  <text x="38" y="349" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">FIELD CHECK: Heat, dust, and unstable voltage cause 80% of premature laptop failures—prevent all three.</text>
+</svg>

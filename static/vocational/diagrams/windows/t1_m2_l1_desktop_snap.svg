@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="912" height="372" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="4" y="4" width="912" height="64" rx="14" fill="url(#hdr)"/>
+  <text x="28" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">NAVIGATING WINDOWS AT WILL: DESKTOP, START, TASKBAR &amp; SNAP</text>
+  <text x="28" y="54" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#bfdbfe">Tier 1 • Lesson 2.1 Rapid Window Control &amp; Workspace Layout</text>
+
+  <!-- Left Panel -->
+  <rect x="24" y="86" width="276" height="226" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="24" y="86" width="276" height="34" rx="10" fill="#dbeafe"/>
+  <text x="38" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a">1. Start Menu &amp; Instant Search</text>
+  <text x="38" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Press Win Key: Open Start &amp; Type App</text>
+  <text x="38" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Pin Core Apps to Start &amp; Taskbar</text>
+  <text x="38" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• System Tray (Bottom-Right):</text>
+  <text x="38" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">  - Wi-Fi, Sound, Battery, Clock, USB</text>
+  <text x="38" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Action Center: Win + A</text>
+
+  <!-- Arrow 1 -->
+  <path d="M304 198 L322 198" stroke="#2563eb" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Center Panel -->
+  <rect x="322" y="86" width="276" height="226" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="2"/>
+  <rect x="322" y="86" width="276" height="34" rx="10" fill="#d1fae5"/>
+  <text x="336" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#065f46">2. Side-by-Side Window Snapping</text>
+  <text x="336" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Win + Left Arrow: Snap Left Half</text>
+  <text x="336" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Win + Right Arrow: Snap Right Half</text>
+  <text x="336" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Win + Up Arrow: Maximize Window</text>
+  <text x="336" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Win + D: Show / Restore Desktop</text>
+  <text x="336" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Study Lesson Left + Practice Right</text>
+
+  <!-- Arrow 2 -->
+  <path d="M602 198 L620 198" stroke="#059669" stroke-width="3"/>
+
+  <!-- Right Panel -->
+  <rect x="620" y="86" width="276" height="226" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="2"/>
+  <rect x="620" y="86" width="276" height="34" rx="10" fill="#fef3c7"/>
+  <text x="634" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#92400e">3. Instant Task Switching</text>
+  <text x="634" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Alt + Tab: Cycle Open Windows</text>
+  <text x="634" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Win + Tab: Task View &amp; Virtual Desktops</text>
+  <text x="634" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Ctrl + Shift + Esc: Task Manager</text>
+  <text x="634" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Win + L: Lock Screen Immediately</text>
+  <text x="634" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e293b">• Zero Lost Windows on Busy Days</text>
+
+  <!-- Footer Safety / Action Strip -->
+  <rect x="24" y="326" width="872" height="36" rx="8" fill="#e2e8f0"/>
+  <text x="38" y="349" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">FIELD CHECK: Master Win + Left/Right Arrow and Alt + Tab to work twice as fast on any Windows laptop.</text>
+</svg>
