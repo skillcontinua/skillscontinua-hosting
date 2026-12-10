@@ -4,30 +4,42 @@ from django.db import transaction
 from assessments.models import Question, Quiz
 from partnerships.models import RoadmapCourse, SponsoredEquipmentSlot
 from vocational.models import (
-    CourseModule,
     TradeCategory,
     TradeCourse,
     TradeGlossaryTerm,
     TradeLesson,
+    TradeModule,
 )
 
 
+def _filter_fields(model_cls, defaults_dict):
+    valid = {
+        f.name
+        for f in model_cls._meta.get_fields()
+        if getattr(f, "concrete", False) and not f.many_to_many
+    }
+    return {k: v for k, v in defaults_dict.items() if k in valid}
+
+
 class Command(BaseCommand):
-    help = "Seeds the 3-Tier Windows Basic, Computer Husbandry & Digital Readiness Foundation Track."
+    help = "Seeds the 3-Tier Windows Basic, Computer Husbandry, Malware Defense & Micro-Enterprise Track."
 
     @transaction.atomic
     def handle(self, *args, **options):
         cat, _ = TradeCategory.objects.update_or_create(
             slug="digital-literacy-windows-foundations",
-            defaults={
-                "name": "Digital Literacy & Windows Computing Foundations",
-                "description": (
-                    "Gateway self-paced curriculum taking absolute beginners from zero computer exposure "
-                    "to confident Windows navigation, inside-and-outside hardware understanding, computer "
-                    "husbandry, safe software installation/upgrades, and malware defense."
-                ),
-                "icon_class": "bi-pc-display",
-            },
+            defaults=_filter_fields(
+                TradeCategory,
+                {
+                    "name": "Digital Literacy, Windows Basic & Computer Husbandry",
+                    "description": (
+                        "Self-paced gateway curriculum taking first-time computer learners from zero exposure "
+                        "to confident Windows navigation, inside-and-outside PC understanding, computer husbandry, "
+                        "safe software installation/upgrades, malware defense, and self-employed digital support."
+                    ),
+                    "icon_class": "bi-pc-display",
+                },
+            ),
         )
 
         tiers_spec = [
@@ -36,10 +48,10 @@ class Command(BaseCommand):
                 "title": "Tier 1: Windows Basic, Inside & Outside the PC, and Digital Readiness",
                 "tier": "tier_1",
                 "hours": 18,
-                "summary": (
+                "description": (
                     "Build total comfort on a Windows PC from scratch: understand every port outside and "
                     "component inside the computer, navigate Desktop, Start Menu, File Explorer, and "
-                    "essential keyboard shortcuts at will, and unlock what a computer can do for work and study."
+                    "essential keyboard shortcuts at will, and unlock what a computer can do for study and enterprise."
                 ),
                 "safety": (
                     "Electrical & Ergonomic Safety: Connect PCs and monitors through a surge-protected outlet "
@@ -50,39 +62,40 @@ class Command(BaseCommand):
                     "Windows 10/11 PC or Laptop, 3-Button Scroll Mouse, Full-Size Keyboard, Surge Protector/UPS, "
                     "Microfiber Cloth, USB Flash Drive (16GB+)"
                 ),
+                "field_tips": (
+                    "Turn on File Explorer -> View -> Show -> File name extensions on day one so you always know "
+                    "whether a file is a document (.pdf/.docx) or a runnable program (.exe)."
+                ),
                 "modules": [
                     (
                         "Module 1: Outside & Inside the Computer (Demystifying the Machine)",
                         [
                             (
                                 "1.1 Outside the Computer: Ports, Peripherals, Power & Human Interfaces",
-                                "Understand how a computer talks to the human world: monitor (HDMI/DisplayPort), "
-                                "keyboard, mouse/touchpad, USB-A vs. USB-C ports, Ethernet (RJ45) vs. Wi-Fi, audio jacks, "
-                                "and safe power-on / clean Shut Down vs. Restart vs. Sleep states.",
-                                "Input Devices, Output Devices, USB-A/USB-C, HDMI/DisplayPort, RJ45 Ethernet, Clean Shutdown",
-                                "1. Identify every port on the front and rear of your PC or laptop without guessing.\n"
-                                "2. Plug and safely eject a USB flash drive using the taskbar 'Safely Remove Hardware' icon.\n"
-                                "3. Execute a proper Windows Shut Down (not just closing the lid or pulling the wall plug).",
+                                "Identify every physical port (USB-A, USB-C, HDMI, DisplayPort, RJ45 Ethernet, Audio), "
+                                "connect peripherals safely, eject USB drives cleanly, and distinguish Shut Down vs. Restart vs. Sleep.",
+                                "1. Identify every port on the front and rear of your PC or laptop.\n"
+                                "2. Plug and safely eject a USB flash drive via the taskbar icon.\n"
+                                "3. Execute a clean Windows Shut Down.\n"
+                                "Trap: Never yank a USB drive during file transfer or pull wall power before Shut Down completes.",
                             ),
                             (
-                                "1.2 Inside the Computer: CPU, RAM, SSD/HDD Storage, Motherboard & PSU",
-                                "Look inside the case without fear: the Motherboard (the nervous system), CPU (the brain executing "
-                                "instructions), RAM (temporary workbench memory cleared on reboot), SSD/NVMe vs. HDD (permanent "
-                                "filing cabinet), GPU (graphics), and Cooling Fans.",
-                                "CPU (Processor), RAM (Volatile Memory), NVMe SSD vs. HDD, Motherboard, BIOS/UEFI, Cooling Airflow",
-                                "1. Open Windows Task Manager (Ctrl + Shift + Esc) -> Performance tab.\n"
-                                "2. Read your exact CPU model, total RAM (GB), and C: drive type (SSD vs. HDD).\n"
-                                "3. Explain in plain words why adding RAM speeds up multitasking while SSD capacity holds more files.",
+                                "1.2 Inside the Computer: CPU, RAM, NVMe SSD/HDD, Motherboard & PSU",
+                                "Understand what lives inside the case—Motherboard (nervous system), CPU (brain), RAM (temporary "
+                                "workbench memory), NVMe SSD vs. HDD (permanent storage), and Cooling Fans—and inspect live specs in Task Manager.",
+                                "1. Press Ctrl + Shift + Esc to open Task Manager -> Performance tab.\n"
+                                "2. Read your CPU model, RAM size (GB), and C: drive type (SSD vs. HDD).\n"
+                                "3. Understand why upgrading RAM + SSD transforms an older laptop into a fast workstation.\n"
+                                "Trap: Confusing RAM (working memory) with SSD storage capacity when buying or upgrading a PC.",
                             ),
                             (
-                                "1.3 What a Computer Can Really Do: Operating Systems, Apps, Files & Networks",
-                                "Grasp the four-layer stack: Hardware -> Operating System (Windows) -> Applications (Browser, "
-                                "Word Processor, Spreadsheet, Media, Trade Simulators) -> Your Data Files. Discover how local files, "
-                                "USB drives, and the Internet work together.",
-                                "Operating System (Windows), Application Software, File Extensions (.docx, .pdf, .xlsx, .exe, .zip), Cloud vs. Local Storage",
-                                "1. Enable 'File name extensions' in File Explorer -> View -> Show.\n"
-                                "2. Create a document, save it as both .docx and .pdf, and compare file sizes.\n"
-                                "3. Connect to Wi-Fi or Ethernet and verify internet connectivity.",
+                                "1.3 What a Computer Can Really Do: OS, Apps, File Extensions & Connectivity",
+                                "Grasp how Hardware, Windows OS, Applications, and Data Files work together for bookkeeping, "
+                                "document creation, digital learning, and trade diagnostics.",
+                                "1. Enable File name extensions in File Explorer.\n"
+                                "2. Create a business quote document and export it as both .docx and .pdf.\n"
+                                "3. Connect to Wi-Fi or Ethernet and verify internet access.\n"
+                                "Trap: Opening disguised double-extension files such as 'Receipt.pdf.exe'.",
                             ),
                         ],
                     ),
@@ -90,47 +103,44 @@ class Command(BaseCommand):
                         "Module 2: Navigating Windows at Will (Desktop, File Explorer & Shortcuts)",
                         [
                             (
-                                "2.1 Mastering the Windows Desktop, Start Menu, Taskbar & Window Controls",
-                                "Move smoothly across the Windows workspace: Desktop icons, Start Menu search, pinned Taskbar "
-                                "apps, System Tray (clock, battery, network, volume), Minimize/Maximize/Snap windows side-by-side "
-                                "(Win + Left/Right Arrow), and switching apps effortlessly (Alt + Tab).",
-                                "Start Menu, Taskbar, System Tray, Window Snapping (Win + Arrows), Alt + Tab Multitasking",
-                                "1. Snap a browser window to the left half of the screen and File Explorer to the right half.\n"
-                                "2. Switch between three open apps using Alt + Tab without touching the mouse.\n"
-                                "3. Pin your most-used study app to the Taskbar.",
+                                "2.1 Mastering the Windows Desktop, Start Menu, Taskbar & Window Snapping",
+                                "Navigate Desktop, Start Menu search, Taskbar pins, System Tray, Alt + Tab app switching, and "
+                                "Win + Left/Right Arrow side-by-side window snapping at will.",
+                                "1. Snap browser left and File Explorer right using Win + Left/Right Arrow.\n"
+                                "2. Switch between 3 open windows using Alt + Tab.\n"
+                                "3. Pin key study and productivity apps to the Taskbar.\n"
+                                "Trap: Having 15 minimized windows open without knowing how to switch cleanly with Alt + Tab.",
                             ),
                             (
                                 "2.2 File Explorer Mastery: Drives, Folder Trees, Paths & Zero-Lost-Files Habits",
-                                "Stop losing documents in Downloads! Master C:\\ drive structure (Desktop, Documents, Downloads, "
-                                "Pictures), create clean nested project folders, copy/move/rename/zip files, use Quick Access, "
-                                "and recover mistakes from the Recycle Bin.",
-                                "File Explorer (Win + E), Directory Path (C:\\Users\\...), Copy vs. Move, ZIP Archives, Recycle Bin",
-                                "1. Press Win + E and create C:\\SkillsContinua_Practice\\2026_Projects.\n"
-                                "2. Copy a file into the folder, rename it cleanly, compress it to .zip, and test Recycle Bin restore.\n"
-                                "3. Search for a file by partial name and date modified.",
+                                "Organize C:\\ drive directories cleanly (Desktop, Documents, Downloads, Pictures), create nested "
+                                "project folders, copy/move/rename/zip files, and restore accidental deletions from Recycle Bin.",
+                                "1. Press Win + E and create C:\\SkillsContinua_Work\\2026_Clients.\n"
+                                "2. Copy, rename, compress to .zip, and test Recycle Bin restore.\n"
+                                "3. Locate any file by name or date modified.\n"
+                                "Trap: Leaving every important file permanently inside the Downloads folder.",
                             ),
                             (
                                 "2.3 Essential Keyboard Shortcuts & Windows Settings Control",
-                                "Double your speed and confidence: Ctrl+C (Copy), Ctrl+X (Cut), Ctrl+V (Paste), Ctrl+Z (Undo), "
-                                "Ctrl+S (Save), Ctrl+F (Find), Ctrl+A (Select All), Win+L (Lock PC), and customizing Display scaling, "
-                                "Night Light, Mouse speed, and Power settings.",
-                                "Clipboard Shortcuts (Ctrl+C/X/V/Z), Win + L Screen Lock, Display Scaling, Power & Sleep Settings",
-                                "1. Edit a paragraph using only Ctrl+A, Ctrl+C, Ctrl+V, and Ctrl+Z.\n"
-                                "2. Adjust screen brightness/Night Light and lock your screen with Win + L.\n"
-                                "3. Check available free storage in Settings -> System -> Storage.",
+                                "Command Windows effortlessly with Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+Z, Ctrl+S, Ctrl+F, Ctrl+A, and "
+                                "Win+L, plus customize Display scaling, Night Light, Mouse speed, and Power plans.",
+                                "1. Edit text using only Ctrl+A, Ctrl+C, Ctrl+V, and Ctrl+Z.\n"
+                                "2. Lock your screen instantly with Win + L.\n"
+                                "3. Check free disk space under Settings -> System -> Storage.\n"
+                                "Trap: Walking away from a shared workstation without locking the screen (Win + L).",
                             ),
                         ],
                     ),
                 ],
                 "quiz": [
                     (
-                        "Which component inside a computer acts as the temporary active workbench whose contents are cleared when power is turned off?",
+                        "Which component inside a computer acts as the temporary active workbench whose contents clear when powered off?",
                         "RAM (Random Access Memory)",
                         "NVMe SSD / Hard Drive",
                         "Motherboard CMOS Battery",
                         "Power Supply Unit (PSU)",
                         "A",
-                        "RAM holds active programs and open files temporarily while powered on; permanent files live on the SSD or HDD.",
+                        "RAM holds active programs temporarily while powered on; permanent files live on the SSD or HDD.",
                     ),
                     (
                         "Which keyboard shortcut immediately opens Windows File Explorer so you can navigate drives and folders?",
@@ -145,10 +155,10 @@ class Command(BaseCommand):
                         "Why should you enable 'File name extensions' (such as .pdf, .docx, .exe) in File Explorer?",
                         "So you can verify true file types and spot dangerous executable (.exe) disguises before clicking",
                         "Because Windows cannot open files unless extensions are visible",
-                        "To double the hard drive storage capacity",
-                        "To disable the Recycle Bin permanently",
+                        "To double hard drive storage capacity",
+                        "To disable the Recycle Bin",
                         "A",
-                        "Visible extensions prevent malware disguised as 'Invoice.pdf.exe' from tricking you into running an executable program.",
+                        "Visible extensions expose disguised executables like 'Invoice.pdf.exe' before you click them.",
                     ),
                 ],
             },
@@ -157,19 +167,23 @@ class Command(BaseCommand):
                 "title": "Tier 2: Computer Husbandry, Safe Software Installation & System Upgrades",
                 "tier": "tier_2",
                 "hours": 22,
-                "summary": (
-                    "Practice disciplined computer husbandry: keep Windows fast, clean, and cool; safely "
-                    "download, install, upgrade, and cleanly uninstall everyday productivity and trade software "
-                    "without adware bloat; and maintain reliable backups."
+                "description": (
+                    "Practice disciplined computer husbandry for yourself and paying local clients: keep Windows "
+                    "cool, clean, and fast; safely download, install, upgrade, and cleanly uninstall software without "
+                    "adware bloat; and run 3-2-1 backups."
                 ),
                 "safety": (
                     "Software & Data Integrity Safety: Download installers exclusively from verified official vendor "
-                    "domains or Microsoft Store/winget; never install cracked software/keygens; and back up irreplaceable "
-                    "user folders before major OS or driver updates."
+                    "domains or Microsoft Store/winget; never install cracked software/keygens; and back up user data "
+                    "before OS or driver upgrades."
                 ),
                 "tools": (
                     "Windows 10/11 PC, Admin User Account, Stable Internet Connection, External USB Backup Drive, "
                     "Compressed Air Duster, Microfiber Cloth"
+                ),
+                "field_tips": (
+                    "Most 'slow laptops' do not need expensive repairs—disabling 6 unnecessary Startup Apps, running "
+                    "Storage Sense, and updating Windows/drivers restores speed and builds paid client trust."
                 ),
                 "modules": [
                     (
@@ -177,33 +191,31 @@ class Command(BaseCommand):
                         [
                             (
                                 "1.1 Physical Computer Husbandry: Heat, Dust, Screens, Keyboards & Battery Health",
-                                "Extend a PC's lifespan by years: keep intake/exhaust vents clear on hard desks (never beds/pillows), "
-                                "brush/blow dust safely, wipe screens with dry/lightly dampened microfiber (never spray liquid onto glass), "
-                                "and protect laptops from power surges and deep battery drain.",
-                                "Thermal Airflow, Vent Dusting, Surge/UPS Protection, Battery Charge Hygiene, Safe Screen Cleaning",
-                                "1. Inspect laptop/desktop vents and clean keyboard/screen safely with power off.\n"
-                                "2. Verify surge protector/UPS status and configure balanced battery/power settings.\n"
-                                "3. Check CPU/disk temperatures and fan noise under normal load.",
+                                "Prevent thermal throttling and hardware failure: keep vents unobstructed on hard surfaces, blow "
+                                "out dust safely, clean screens with microfiber (never spray liquid directly on glass), and "
+                                "protect machines with surge protectors/UPS units.",
+                                "1. Clean vents, keyboard, and display safely with power off.\n"
+                                "2. Verify surge/UPS protection and configure balanced battery settings.\n"
+                                "3. Check fan airflow and chassis temperature under load.\n"
+                                "Trap: Using a laptop on soft beds/cushions that choke bottom air intakes.",
                             ),
                             (
                                 "1.2 Digital Housekeeping: Storage Sense, Startup Apps & Task Manager Triage",
-                                "Keep Windows snappy without 'PC booster' scams: run Storage Sense / Disk Cleanup to clear temporary "
-                                "files, disable unnecessary Startup Apps in Task Manager that slow boot time, and safely end a frozen "
-                                "application without force-rebooting.",
-                                "Storage Sense, Startup Impact (Task Manager), End Task vs. Hard Reboot, Temp File Cleanup",
-                                "1. Open Task Manager -> Startup apps and disable 2 non-essential high-impact startup programs.\n"
-                                "2. Run Storage Sense / Disk Cleanup and record how many MB/GB were reclaimed.\n"
-                                "3. Practice cleanly terminating a non-responsive app via Task Manager.",
+                                "Eliminate sluggish boot times without fake 'PC cleaner' scams: run Storage Sense, disable "
+                                "high-impact Startup Apps in Task Manager, and cleanly end frozen apps.",
+                                "1. Disable unnecessary high-impact Startup apps in Task Manager.\n"
+                                "2. Run Storage Sense / Disk Cleanup to reclaim temporary files.\n"
+                                "3. End a frozen task safely in Task Manager without hard power-off.\n"
+                                "Trap: Installing scam 'Registry Cleaner / RAM Booster' pop-up utilities.",
                             ),
                             (
                                 "1.3 The 3-2-1 Backup Rule & System Restore Points",
-                                "Never lose schoolwork, certificates, or business records to theft or drive failure: apply the 3-2-1 "
-                                "backup habit (3 copies, 2 media types, 1 offsite/cloud) and create a Windows System Restore point "
-                                "before major system changes.",
-                                "3-2-1 Backup Strategy, External USB Backup, Cloud Sync (OneDrive/Google Drive), System Restore Point",
+                                "Protect personal and client records from theft or drive failure using 3-2-1 backups (3 copies, "
+                                "2 media types, 1 offsite/cloud) and Windows System Restore points.",
                                 "1. Create a manual Windows System Restore Point.\n"
-                                "2. Back up your C:\\SkillsContinua_Practice folder to both a USB drive and cloud storage.\n"
-                                "3. Verify the backed-up file opens cleanly from the external drive.",
+                                "2. Back up your work folder to both a USB drive and cloud storage.\n"
+                                "3. Verify backed-up files open cleanly from the external drive.\n"
+                                "Trap: Keeping the only copy of critical business records on a single laptop drive.",
                             ),
                         ],
                     ),
@@ -211,33 +223,31 @@ class Command(BaseCommand):
                         "Module 2: Safe Software Installation, Upgrades & Clean Removal",
                         [
                             (
-                                "2.1 Safe Software Installation: Official Sources, Installer Wizards & Bundled Adware Traps",
-                                "Learn how software installation actually works: verify HTTPS official domains, avoid sponsored search "
-                                "ads, read every installer wizard screen ('Custom/Advanced' vs. 'Express') to uncheck bundled toolbars, "
-                                "and understand .exe vs. .msi vs. Microsoft Store packages.",
-                                "Official Vendor URLs, .exe vs. .msi Installers, Custom Install Opt-Out, UAC (User Account Control)",
-                                "1. Download and install an open-source utility (e.g., LibreOffice, VLC, or 7-Zip) from its official site.\n"
-                                "2. Inspect the UAC prompt publisher signature before approving installation.\n"
-                                "3. Verify the newly installed app launches from the Start Menu.",
+                                "2.1 Safe Software Installation: Official Sources, Wizards & Bundled Adware Traps",
+                                "Install everyday office, media, and trade apps safely: verify HTTPS official domains, avoid "
+                                "sponsored ad links, select Custom/Advanced setup to uncheck bundled adware, and verify UAC.",
+                                "1. Download and install an essential utility (e.g., LibreOffice, VLC, or 7-Zip) from its official HTTPS site.\n"
+                                "2. Inspect the UAC publisher verification prompt.\n"
+                                "3. Confirm clean launch from the Start Menu.\n"
+                                "Trap: Clicking 'Next -> Next -> Agree' blindly on freeware installers bundled with adware.",
                             ),
                             (
                                 "2.2 Keeping Windows & Installed Software Upgraded (Windows Update & winget)",
-                                "Outdated browsers and OS builds are the #1 entry point for attackers. Master Windows Update "
-                                "scheduling, browser auto-updates, and using Windows Package Manager (`winget upgrade --all`) to "
-                                "update installed apps cleanly in one command.",
-                                "Windows Update, Security Patches, Browser Version Check, Windows Package Manager (winget)",
-                                "1. Check Windows Update status and install pending security updates.\n"
-                                "2. Open Chrome/Edge -> Help -> About to confirm the browser is on the latest build.\n"
-                                "3. Run 'winget list' in Windows Terminal/Command Prompt to audit installed software versions.",
+                                "Close security holes and unlock new features through Windows Update, browser updates, and "
+                                "Windows Package Manager (`winget upgrade --all`).",
+                                "1. Check Windows Update and install pending security patches.\n"
+                                "2. Verify browser version under Help -> About.\n"
+                                "3. Run 'winget list' in Windows Terminal to audit installed versions.\n"
+                                "Trap: Postponing Windows security updates for months.",
                             ),
                             (
                                 "2.3 Clean Uninstallation & Default App Configuration",
-                                "Remove unused bloatware properly through Settings -> Apps -> Installed apps (never by simply deleting "
-                                "a desktop shortcut!), and configure default apps for PDFs, web links, photos, and videos.",
-                                "Settings -> Apps -> Installed Apps, Clean Uninstaller vs. Shortcut Deletion, Default File Associations",
-                                "1. Uninstall a test/unneeded utility cleanly via Settings -> Apps -> Installed apps.\n"
-                                "2. Confirm its folder is removed from Program Files.\n"
-                                "3. Set your preferred PDF reader and web browser as Windows defaults.",
+                                "Uninstall bloatware properly via Settings -> Apps -> Installed apps and set clean default "
+                                "apps for PDFs, browsers, photos, and media.",
+                                "1. Uninstall an unneeded test app via Settings -> Apps -> Installed apps.\n"
+                                "2. Confirm removal from Program Files.\n"
+                                "3. Set preferred default apps for PDF and web browsing.\n"
+                                "Trap: Deleting a Desktop shortcut thinking it uninstalled the program.",
                             ),
                         ],
                     ),
@@ -248,39 +258,43 @@ class Command(BaseCommand):
                         "Uninstall it via Windows Settings -> Apps -> Installed apps so registry entries and program files are cleanly removed",
                         "Right-click the icon on the Desktop and press Delete",
                         "Rename its folder inside C:\\Program Files",
-                        "Turn off the monitor and unplug the keyboard",
+                        "Unplug the monitor",
                         "A",
-                        "Deleting a desktop icon only removes the shortcut; using Settings -> Apps runs the official uninstaller.",
+                        "Deleting a desktop shortcut leaves the software installed; Settings -> Apps runs the proper uninstaller.",
                     ),
                     (
-                        "During a free software installation wizard, why should you choose 'Custom / Advanced' instead of clicking 'Next' blindly?",
+                        "During a software installation wizard, why should you choose 'Custom / Advanced' instead of clicking 'Next' blindly?",
                         "To inspect and uncheck optional bundled adware, browser hijackers, or unwanted third-party offers",
                         "Because Express installation deletes Windows Defender",
-                        "Because Custom installation makes the CPU run at twice the clock speed",
-                        "To bypass User Account Control (UAC) security completely",
+                        "Because Custom installation doubles CPU speed",
+                        "To disable User Account Control permanently",
                         "A",
-                        "Many free installers bundle optional third-party adware that can only be deselected in Custom/Advanced mode.",
+                        "Custom/Advanced setup reveals optional third-party adware checkboxes so you can opt out.",
                     ),
                 ],
             },
             {
                 "slug": "windows-malware-defense-digital-mastery-t3",
-                "title": "Tier 3: Malware Defense, Cyber Hygiene & Digital Troubleshooting Mastery",
+                "title": "Tier 3: Malware Defense, Cyber Hygiene & Self-Employed PC Support Mastery",
                 "tier": "tier_3",
                 "hours": 20,
-                "summary": (
+                "description": (
                     "Recognize, block, and remove malware, ransomware, trojans, and phishing scams using built-in "
-                    "Windows Security (Microsoft Defender), browser hardening, USB hygiene, and structured "
-                    "troubleshooting—graduating ready for any advanced ICT or industrial trade track."
+                    "Microsoft Defender, browser hardening, and structured troubleshooting—and launch a self-employed "
+                    "Community PC Setup, Husbandry & Digital Hygiene service."
                 ),
                 "safety": (
-                    "Cyber & Incident Response Safety: Immediately disconnect an infected machine from Wi-Fi/Ethernet "
-                    "before running offline malware scans; never pay ransomware demands; never enter passwords or OTPs "
-                    "into links received via unsolicited SMS, WhatsApp, or email."
+                    "Cyber & Incident Response Safety: Disconnect an infected machine from Wi-Fi/Ethernet before "
+                    "running offline scans; never pay ransomware demands; and never enter passwords or OTPs into links "
+                    "received via unsolicited SMS, WhatsApp, or email."
                 ),
                 "tools": (
                     "Windows 10/11 PC with Microsoft Defender, Web Browser (Edge/Chrome/Firefox), Two-Factor "
                     "Authenticator App, Clean USB Recovery Drive"
+                ),
+                "field_tips": (
+                    "Self-Employment Opportunity: Offer new PC buyer setup packages (bloatware removal, 3-2-1 backup "
+                    "setup, Office/utility installation, Defender hardening, and basic owner orientation) in your community."
                 ),
                 "modules": [
                     (
@@ -288,48 +302,44 @@ class Command(BaseCommand):
                         [
                             (
                                 "1.1 Know Your Digital Enemies: Viruses, Trojans, Ransomware, Spyware & Adware",
-                                "Understand how each threat behaves: Trojans disguised as cracked software or fake PDF invoices, "
-                                "Ransomware encrypting user files, Spyware/Keyloggers stealing passwords, and Browser Hijackers "
-                                "flooding pop-ups.",
-                                "Trojan Horse, Ransomware, Spyware/Keylogger, Browser Hijacker, Phishing & Credential Harvesting",
-                                "1. Classify 5 real-world infection scenarios by malware type and entry vector.\n"
-                                "2. Inspect a sample phishing URL to spot look-alike domain typosquatting.\n"
-                                "3. Audit browser extensions and remove any unknown add-ons.",
+                                "Identify how Trojans, Ransomware, Spyware/Keyloggers, and Browser Hijackers infect Windows PCs "
+                                "and how to recognize early warning signs.",
+                                "1. Classify 5 real-world infection scenarios by malware type and vector.\n"
+                                "2. Inspect look-alike phishing URLs for typosquatting.\n"
+                                "3. Audit and remove unknown browser extensions.\n"
+                                "Trap: Paying for fake 'Technical Support' pop-up phone numbers.",
                             ),
                             (
                                 "1.2 Everyday Infection Traps: Fake Download Buttons, Cracked Apps, USB Drives & Phishing",
-                                "Build unbreakable street-smart habits: spot deceptive 'DOWNLOAD NOW' banner ads, reject pirated "
-                                "'activator/crack' tools (the #1 malware source on Windows), scan unknown USB flash drives before "
-                                "opening files, and verify sender domains before clicking links.",
-                                "Malvertising Fake Buttons, Software Crack Trojans, USB Autorun Hygiene, HTTPS & Domain Verification",
-                                "1. Enable Windows Defender 'Scan removable drives' policy.\n"
-                                "2. Practice right-clicking a USB drive in File Explorer -> 'Scan with Microsoft Defender'.\n"
-                                "3. Turn on Multi-Factor Authentication (2FA) on your primary email account.",
+                                "Block the #1 Windows infection routes: malvertising download banners, pirated software cracks, "
+                                "unscanned USB flash drives, and WhatsApp/email OTP phishing.",
+                                "1. Right-click a USB drive in File Explorer -> 'Scan with Microsoft Defender'.\n"
+                                "2. Enable Two-Factor Authentication (2FA) on primary email/cloud accounts.\n"
+                                "3. Verify HTTPS domain names before downloading any installer.\n"
+                                "Trap: Running pirated 'KMS/activator' cracks that silently install remote-access trojans.",
                             ),
                         ],
                     ),
                     (
-                        "Module 2: Malware Detection, Removal & Troubleshooting Toolkit",
+                        "Module 2: Malware Removal, Troubleshooting & Self-Employed PC Setup Service",
                         [
                             (
                                 "2.1 Removing Malware with Microsoft Defender Quick, Full & Offline Scans",
-                                "Execute a calm, professional malware cleanup without paying for fake antivirus scams: isolate "
-                                "network access if needed, clear browser notifications/extensions, run Microsoft Defender Full Scan "
-                                "and Microsoft Defender Offline Scan (which reboots before rootkits load), and quarantine threats.",
-                                "Microsoft Defender Antivirus, Quarantine vs. Remove, Defender Offline Scan, Browser Notification Reset",
+                                "Perform calm, repeatable malware cleanup using Windows Security Full Scan, Microsoft Defender "
+                                "Offline Scan (pre-boot rootkit removal), and browser notification cleanup.",
                                 "1. Open Windows Security -> Virus & threat protection -> Scan options.\n"
-                                "2. Run a Quick Scan and review Protection History.\n"
-                                "3. Clear spam site notification permissions in browser Settings -> Privacy and security.",
+                                "2. Run a Quick Scan and inspect Protection History.\n"
+                                "3. Clear spam site notification permissions in browser settings.\n"
+                                "Trap: Installing multiple conflicting third-party antivirus suites simultaneously.",
                             ),
                             (
-                                "2.2 Structured Troubleshooting & Career Pathway Readiness",
-                                "Apply the 5-step technician troubleshooting method (Observe -> Check Connections -> Restart/Isolate -> "
-                                "Check Task Manager/Settings -> Document Fix) to solve Wi-Fi drops, no-audio issues, frozen apps, "
-                                "and full disks—ready to enroll in Workstation/Server Hardware, Solar, or Industrial Automation.",
-                                "5-Step Troubleshooting Method, Network Adapter Reset, Audio Output Selection, Standard vs. Admin Account",
-                                "1. Diagnose and resolve 3 simulated Windows user issues (no sound, missing file, slow startup).\n"
-                                "2. Verify standard user vs. administrator account privileges.\n"
-                                "3. Complete the Tier 3 Digital Readiness Capstone Assessment.",
+                                "2.2 Structured Troubleshooting & Launching Your PC Husbandry Micro-Service",
+                                "Apply the 5-step troubleshooting workflow to solve common user problems and package a paid "
+                                "New-PC Setup, Husbandry & Digital Hygiene service for students, shops, and offices.",
+                                "1. Solve 3 simulated Windows support tickets (slow boot, no audio, suspicious pop-ups).\n"
+                                "2. Build a 10-point New-PC Handover & Husbandry Checklist for paying clients.\n"
+                                "3. Complete the Tier 3 QR-Verified Digital Mastery Assessment.\n"
+                                "Trap: Handing a newly purchased laptop to a beginner without backups, updates, or basic training.",
                             ),
                         ],
                     ),
@@ -351,81 +361,95 @@ class Command(BaseCommand):
                         "It formats the C: drive and erases Windows",
                         "It disables Wi-Fi permanently",
                         "A",
-                        "Defender Offline runs outside the active Windows kernel so stealthy malware and rootkits cannot hide.",
+                        "Defender Offline runs outside the active Windows kernel so stealthy rootkits cannot hide.",
                     ),
                 ],
             },
         ]
 
-        # Seed all 3 tiers + modules + lessons + quizzes
         tier1_course = None
         for idx, spec in enumerate(tiers_spec, start=1):
             course, _ = TradeCourse.objects.update_or_create(
                 slug=spec["slug"],
-                defaults={
-                    "category": cat,
-                    "title": spec["title"],
-                    "tier": spec["tier"],
-                    "estimated_hours": spec["hours"],
-                    "summary": spec["summary"],
-                    "safety_guidelines": spec["safety"],
-                    "required_tools": spec["tools"],
-                    "is_active": True,
-                },
+                defaults=_filter_fields(
+                    TradeCourse,
+                    {
+                        "category": cat,
+                        "title": spec["title"],
+                        "tier": spec["tier"],
+                        "estimated_hours": spec["hours"],
+                        "description": spec["description"],
+                        "safety_guidelines": spec["safety"],
+                        "required_tools": spec["tools"],
+                        "field_tips_summary": spec["field_tips"],
+                        "is_active": True,
+                    },
+                ),
             )
             if idx == 1:
                 tier1_course = course
 
             for m_order, (mod_title, lessons) in enumerate(spec["modules"], start=1):
-                mod, _ = CourseModule.objects.update_or_create(
+                mod, _ = TradeModule.objects.update_or_create(
                     trade_course=course,
                     order=m_order,
-                    defaults={
-                        "title": mod_title,
-                        "description": f"Self-paced mastery module for {course.title}.",
-                    },
+                    defaults=_filter_fields(
+                        TradeModule,
+                        {
+                            "title": mod_title,
+                            "tier": spec["tier"],
+                            "summary": f"Self-paced mastery module for {course.title}.",
+                        },
+                    ),
                 )
-                for l_order, (l_title, l_summary, l_tools, l_steps) in enumerate(lessons, start=1):
+                for l_order, (l_title, l_obj, l_steps_and_traps) in enumerate(lessons, start=1):
                     TradeLesson.objects.update_or_create(
                         module=mod,
                         order=l_order,
-                        defaults={
-                            "title": l_title,
-                            "technical_summary": l_summary,
-                            "tools_required": l_tools,
-                            "practical_steps": l_steps,
-                            "safety_precautions": spec["safety"],
-                            "estimated_minutes": 35,
-                        },
+                        defaults=_filter_fields(
+                            TradeLesson,
+                            {
+                                "title": l_title,
+                                "estimated_minutes": 35,
+                                "learning_objectives": l_obj,
+                                "practical_walkthrough": l_steps_and_traps,
+                                "safety_and_traps": f"{spec['safety']}\n{l_steps_and_traps}",
+                            },
+                        ),
                     )
 
             quiz, _ = Quiz.objects.update_or_create(
                 trade_course=course,
                 tier=spec["tier"],
-                defaults={
-                    "title": f"{course.title} — Competency Check",
-                    "quiz_type": "summative",
-                    "passing_score_percent": 80,
-                    "time_limit_minutes": 20,
-                    "is_active": True,
-                },
+                defaults=_filter_fields(
+                    Quiz,
+                    {
+                        "title": f"{course.title} — Competency Check",
+                        "quiz_type": "summative",
+                        "passing_score_percent": 80,
+                        "time_limit_minutes": 20,
+                        "is_active": True,
+                    },
+                ),
             )
             for q_order, (q_text, opt_a, opt_b, opt_c, opt_d, correct, expl) in enumerate(spec["quiz"], start=1):
                 Question.objects.update_or_create(
                     quiz=quiz,
                     order=q_order,
-                    defaults={
-                        "question_text": q_text,
-                        "option_a": opt_a,
-                        "option_b": opt_b,
-                        "option_c": opt_c,
-                        "option_d": opt_d,
-                        "correct_option": correct,
-                        "explanation": expl,
-                    },
+                    defaults=_filter_fields(
+                        Question,
+                        {
+                            "text": q_text,
+                            "option_a": opt_a,
+                            "option_b": opt_b,
+                            "option_c": opt_c,
+                            "option_d": opt_d,
+                            "correct_answer": correct,
+                            "explanation": expl,
+                        },
+                    ),
                 )
 
-        # Comprehensive 7-Language Glossary (English + French, Spanish, German, Hausa, Igbo, Yoruba)
         glossary_entries = [
             (
                 "Operating System (Windows)",
@@ -513,50 +537,58 @@ class Command(BaseCommand):
             ),
         ]
 
-        for term, definition, translations in glossary_entries:
+        for idx_g, (term, definition, translations) in enumerate(glossary_entries, start=1):
             TradeGlossaryTerm.objects.update_or_create(
                 category=cat,
                 term=term[:80],
-                defaults={
-                    "definition": definition,
-                    "translations_json": translations,
-                },
+                defaults=_filter_fields(
+                    TradeGlossaryTerm,
+                    {
+                        "trade_course": tier1_course,
+                        "glossary_category": "general",
+                        "definition": definition,
+                        "translations_json": translations,
+                        "is_starter_term": True,
+                        "order": idx_g,
+                    },
+                ),
             )
 
-        # Link to Partner & DFI Roadmap Catalog for Sponsorship & Institutional Discovery
-        roadmap_defaults = {
-            "category": "Digital Literacy & ICT Readiness",
-            "sub_category": "Windows Basic & Computer Husbandry",
-            "title": "Windows Basic, Computer Husbandry & Digital Readiness Foundation (Tiers 1–3)",
-            "tier_scope": "Tier 1 Free Foundation • Tier 2 Husbandry & Software • Tier 3 Cyber Hygiene QR",
-            "summary": (
-                "Gateway computer literacy & husbandry pathway designed for first-time learners—covering "
-                "inside/outside PC hardware, confident Windows navigation, safe software installation/upgrades, "
-                "and Microsoft Defender malware defense prior to entering advanced trade tracks."
-            ),
-            "target_audience": (
-                "First-time PC learners, secondary/tertiary students, civil servants, micro-entrepreneurs, "
-                "and incoming vocational trainees needing core Windows fluency."
-            ),
-            "is_low_data_friendly": True,
-            "startup_tool_cost": "low",
-            "development_status": "pilot_ready",
-            "linked_trade_course": tier1_course,
-            "display_order": 5,
-            "sponsorship_cta_label": "Sponsor 100-Seat Community Digital Readiness Lab ($6,500)",
-        }
+        roadmap_defaults = _filter_fields(
+            RoadmapCourse,
+            {
+                "category": "Digital Literacy & ICT Readiness",
+                "sub_category": "Windows Basic & Computer Husbandry",
+                "title": "Windows Basic, Computer Husbandry & Self-Employed PC Support (Tiers 1–3)",
+                "tier_scope": "Tier 1 Free Foundation • Tier 2 Husbandry & Setup • Tier 3 Cyber Hygiene QR",
+                "summary": (
+                    "Gateway computer literacy, husbandry, and micro-enterprise pathway designed for first-time "
+                    "learners—covering inside/outside PC hardware, confident Windows navigation, safe software "
+                    "installation/upgrades, Microsoft Defender malware defense, and self-employed PC setup services."
+                ),
+                "target_audience": (
+                    "First-time PC learners, youth entrepreneurs, students, civil servants, micro-business owners, "
+                    "and incoming vocational trainees needing core Windows fluency."
+                ),
+                "is_low_data_friendly": True,
+                "startup_tool_cost": "low",
+                "development_status": "pilot_ready",
+                "linked_trade_course": tier1_course,
+                "display_order": 5,
+                "sponsorship_cta_label": "Sponsor 100-Seat Community Digital Readiness Lab ($6,500)",
+            },
+        )
         roadmap_obj, _ = RoadmapCourse.objects.update_or_create(
             slug="windows-basic-computer-husbandry-digital-readiness",
             defaults=roadmap_defaults,
         )
 
-        # Seed Sponsored Equipment Slots for Institutional & Community Computer Lab Sponsors
         slots = [
             (
                 "Refurbished Business Desktop / Laptop Lab Kit (10 Workstations + UPS)",
                 "hardware",
                 "Intel Core i5 / 16GB RAM / 256GB NVMe SSD Windows 11 Pro workstations with 650VA surge/UPS units for 100-learner rotating cohorts.",
-                "medium",
+                "low",
                 "$4,800 (₦7,680,000)",
                 1,
             ),
@@ -581,13 +613,16 @@ class Command(BaseCommand):
             SponsoredEquipmentSlot.objects.update_or_create(
                 roadmap_course=roadmap_obj,
                 equipment_name=eq_name[:200],
-                defaults={
-                    "slot_type": s_type,
-                    "technical_spec": spec_txt,
-                    "cost_tier": cost_t,
-                    "estimated_price_display": price_disp[:80],
-                    "display_order": ord_num,
-                },
+                defaults=_filter_fields(
+                    SponsoredEquipmentSlot,
+                    {
+                        "slot_type": s_type,
+                        "technical_spec": spec_txt,
+                        "cost_tier": cost_t,
+                        "estimated_price_display": price_disp[:80],
+                        "display_order": ord_num,
+                    },
+                ),
             )
 
         self.stdout.write(
