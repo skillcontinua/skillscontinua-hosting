@@ -45,8 +45,8 @@ class VocationalConfig(AppConfig):
             dispatch_uid="vocational.auto_seed_priority_curricula_global",
         )
         # Also trigger idempotent DB sync once when Gunicorn boots on Render
-        argv0 = os.path.basename(sys.argv[0]) if sys.argv else ""
-        if "gunicorn" in argv0 and not _SEED_RAN_THIS_PROCESS:
+        cmdline = " ".join(sys.argv).lower() if sys.argv else ""
+        if ("gunicorn" in cmdline or os.environ.get("RENDER")) and not _SEED_RAN_THIS_PROCESS:
             t = threading.Timer(5.0, _run_idempotent_seeders)
             t.daemon = True
             t.start()
