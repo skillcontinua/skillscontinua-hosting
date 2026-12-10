@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340">
+  <rect width="820" height="340" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <rect x="0" y="0" width="820" height="44" rx="12" fill="#1e3a8a"/>
+  <text x="20" y="28" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="bold">DAILY ENERGY AUDIT, BATTERY BANK SIZING &amp; CABLE VOLTAGE-DROP CONTROL</text>
+  <rect x="24" y="68" width="370" height="190" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <text x="40" y="96" fill="#0369a1" font-family="Arial, sans-serif" font-size="14" font-weight="bold">LOAD &amp; BATTERY SIZING EQUATIONS</text>
+  <text x="40" y="124" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">Daily Watt-Hours (Wh) = Σ (Device Watts × Hours/Day)</text>
+  <text x="40" y="150" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">Battery Ah = (Daily Wh × Autonomy Days) / (System V × DoD)</text>
+  <text x="40" y="176" fill="#059669" font-family="Arial, sans-serif" font-size="12" font-weight="bold">PV Array Watts = Daily Wh / (Peak Sun Hours × 0.78)</text>
+  <text x="40" y="206" fill="#dc2626" font-family="Arial, sans-serif" font-size="12">Trap: Sizing inverter by running watts while ignoring fridge surge.</text>
+  <rect x="426" y="68" width="370" height="190" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="442" y="96" fill="#15803d" font-family="Arial, sans-serif" font-size="14" font-weight="bold">DC CABLE &amp; PROTECTION STANDARDS</text>
+  <text x="442" y="124" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">1. Keep DC voltage drop &lt; 2% on battery-to-inverter cables</text>
+  <text x="442" y="150" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">2. Use UV-resistant 4mm² / 6mm² twin-core PV solar cable</text>
+  <text x="442" y="176" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">3. Crimp MC4 connectors with ratcheting MC4 crimper only</text>
+  <text x="442" y="206" fill="#1d4ed8" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Proper Torque + Short Battery Leads = Zero Terminal Melting</text>
+  <rect x="24" y="276" width="772" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="40" y="303" fill="#14532d" font-family="Arial, sans-serif" font-size="13" font-weight="bold">FIELD RULE: Never mix old and new batteries or different Ah ratings in the same series/parallel bank.</text>
+</svg>
