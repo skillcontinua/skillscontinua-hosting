@@ -298,20 +298,37 @@ class Command(BaseCommand):
                 },
             )
 
+        existing_pillar = (
+            RoadmapCourse.objects.exclude(pillar="")
+            .values_list("pillar", flat=True)
+            .first()
+            or "vocational"
+        )
         valid_fields = {f.name for f in RoadmapCourse._meta.get_fields() if getattr(f, "concrete", False) and not f.many_to_many}
         raw_defaults = {
             "title": "Heavy Earth-Moving Equipment: Operations, Mobile Hydraulics & Fleet Maintenance (12 Modules)",
-            "pillar": "heavy_plant",
-            "category": "Construction, Mining & Heavy Plant",
-            "sector": "Construction, Mining & Heavy Plant",
-            "phase": 1,
+            "pillar": existing_pillar,
+            "sub_category": "Construction, Mining, Mobile Hydraulics & Heavy Plant",
+            "trade_outcome": "Certified Heavy Plant Operator, Mobile Hydraulic & Repair Technician, Fleet Preventive Maintenance Technician, or Site Safety Supervisor",
+            "search_synonyms": "excavator, bulldozer, motor grader, wheel loader, articulated dump truck, mobile hydraulics, NCCER, Skilled Trades Ontario, MEM27017, heavy plant",
+            "tier_scope": "Tier 1 Free (Modules 1–3) + Tier 2 Operator Yard Skills (Modules 4–7) + Tier 3 Hydraulics, Diesel & Capstone (Modules 8–12)",
+            "duration_hours": 576,
+            "is_free_tier": True,
+            "is_low_data_friendly": True,
+            "startup_tool_cost": "$450 PPE, Track/Tyre Gauge & Walk-Around Inspection Kit (Tier 1); $3,200 600-Bar Hydraulic & J1939 Diagnostic Kit (Tier 3)",
+            "startup_capital_estimate": "$4,500 Mobile Hydraulic Hose & Field Service Van Starter Kit",
+            "languages_available": ["en", "fr", "es", "pt", "sw", "ar", "ig"],
+            "collection_tags": ["heavy-plant", "earth-moving", "hydraulics", "construction", "mining"],
             "development_status": "live",
-            "status": "live",
+            "sponsorship_budget_ngn": 68000000,
+            "sponsorship_budget_usd": 45000,
+            "sponsorship_deliverables": "12 x 48-hour modular training across 4 role pathways (Operator, Repair Tech, Maintenance Tech, Safety Crew), pre-yard desktop simulators, 60-second visual procedure reels, 600-bar hydraulic test benches, and distributor yard practical assessments.",
+            "oem_manual_reference": "Modelled on NCCER Heavy Equipment Operations, Skilled Trades Ontario Heavy Equipment Operator/Technician standards, and Australian MEM27017 Mobile Plant Hydraulics fault-finding benchmarks.",
+            "safety_framework_summary": "MANDATORY SITE & STORED-ENERGY GATES: >= 3.0m overhead power-line approach clearance (up to 50kV) with dedicated spotter, >= 1.5x trench-depth setback, ROPS/FOPS seatbelt lock, and zero-bar hydraulic accumulator depressurization before opening fittings.",
+            "requires_regulator_signoff": True,
+            "safety_endorsed_by": "Federal Ministry of Works / COREN Heavy Plant & Occupational Safety Standard",
             "linked_trade_course": created_courses["tier_1"],
-            "summary": "12 x 48-hour modules modelled on NCCER, Skilled Trades Ontario, and Australian MEM standards across Operator, Repair Technician, Maintenance Technician, and Safety Crew pathways.",
-            "description": "12 x 48-hour modules modelled on NCCER, Skilled Trades Ontario, and Australian MEM standards across Operator, Repair Technician, Maintenance Technician, and Safety Crew pathways.",
-            "target_audience": "Heavy plant operators, hydraulic mechanics, fleet technicians, and site safety supervisors.",
-            "tools_and_equipment": "OEM manuals & cutaways, partner yard excavators/dozers/loaders/graders/rollers, and pre-yard simulators.",
+            "summary": "12 x 48-hour modules (576h total) spanning site safety, 360-degree walk-around inspections, excavator/dozer/grader/loader/roller operations, 600-bar mobile hydraulics diagnostics, J1939 electro-hydraulics, and 250–2000h fleet preventive maintenance.",
         }
         RoadmapCourse.objects.update_or_create(
             slug="heavy-earth-moving-equipment-operations-hydraulics",

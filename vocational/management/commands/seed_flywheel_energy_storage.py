@@ -352,20 +352,37 @@ class Command(BaseCommand):
                 },
             )
 
+        existing_pillar = (
+            RoadmapCourse.objects.exclude(pillar="")
+            .values_list("pillar", flat=True)
+            .first()
+            or "vocational"
+        )
         valid_fields = {f.name for f in RoadmapCourse._meta.get_fields() if getattr(f, "concrete", False) and not f.many_to_many}
         raw_defaults = {
             "title": "Flywheel Kinetic Energy Storage, Hybrid Microgrids & EaaS (5-Course Track)",
-            "pillar": "clean_energy",
-            "category": "Clean Energy & Microgrids",
-            "sector": "Clean Energy & Microgrids",
-            "phase": 1,
+            "pillar": existing_pillar,
+            "sub_category": "Clean Energy, Kinetic Storage & Hybrid Microgrids",
+            "trade_outcome": "Certified Flywheel Field Technician, Hybrid Solar-Flywheel Microgrid Designer, and Energy-as-a-Service (EaaS) Venture Operator",
+            "search_synonyms": "flywheel energy storage, kinetic battery, synthetic inertia, solar hybrid microgrid, EaaS, Energiestro, ABB, Amber Kinetics, Stornetic, Piller",
+            "tier_scope": "Tier 1 Free (Course 1) + Tier 2 Practitioner (Courses 2 & 5) + Tier 3 Advanced (Courses 3 & 4)",
+            "duration_hours": 240,
+            "is_free_tier": True,
+            "is_low_data_friendly": True,
+            "startup_tool_cost": "$0 for Courses 1 & 5 (Immediate Launch); $18,500 Hub Lab Kit for Courses 2–4",
+            "startup_capital_estimate": "$1,200 EaaS Commercial Audit & Metering Starter Kit",
+            "languages_available": ["en", "fr", "es", "pt", "sw", "ar", "ig"],
+            "collection_tags": ["clean-energy", "microgrids", "flywheel", "eaas", "umuahia-hub"],
             "development_status": "live",
-            "status": "live",
+            "sponsorship_budget_ngn": 42500000,
+            "sponsorship_budget_usd": 28500,
+            "sponsorship_deliverables": "Immediate zero-hardware rollout of Course 1 (Energy Storage Basics) and Course 5 (EaaS Business & Financing), followed by Umuahia Hub commissioning of OEM sealed flywheel training rigs, vibration/thermal diagnostic kits, and low-speed contained bench simulators for Courses 2–4.",
+            "oem_manual_reference": "Aligned with Energiestro VOSS, ABB PowerStore, Amber Kinetics M32, Stornetic DuraStor, and Piller POWERBRIDGE OEM commissioning & sealed-rotor warranty boundaries.",
+            "safety_framework_summary": "ZERO-TOLERANCE SEALED ROTOR RULE: Learners and field technicians never open sealed vacuum rotor housings. All practical work enforces LOTO spin-down verification, external cooling/vacuum monitoring, and instructor-capped low-speed bench containment.",
+            "requires_regulator_signoff": True,
+            "safety_endorsed_by": "NEMSA / COREN Electrical & Kinetic Containment Safety Review",
             "linked_trade_course": created_courses[1],
-            "summary": "5 x 48-hour courses: Energy Storage Basics (Flywheel vs Battery), Flywheel Technician (OEM-safe), Solar + Flywheel Microgrid Design, Build & Simulator Lab, and EaaS Financing.",
-            "description": "5 x 48-hour courses: Energy Storage Basics (Flywheel vs Battery), Flywheel Technician (OEM-safe), Solar + Flywheel Microgrid Design, Build & Simulator Lab, and EaaS Financing.",
-            "target_audience": "Electricians, solar installers, engineering students, microgrid operators, and clean-energy entrepreneurs.",
-            "tools_and_equipment": "Courses 1 & 5: zero hardware required. Courses 2-4: OEM sealed flywheel training units, vibration meter, thermal camera, and contained low-speed bench rig.",
+            "summary": "5 x 48-hour courses (240h total) taking learners from energy storage fundamentals and EaaS financing (immediate zero-hardware launch) to OEM-compliant flywheel commissioning, solar-flywheel hybrid microgrid design, and contained bench simulation.",
         }
         RoadmapCourse.objects.update_or_create(
             slug="flywheel-kinetic-energy-storage-microgrids",
