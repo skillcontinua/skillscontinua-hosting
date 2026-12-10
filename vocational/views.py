@@ -429,6 +429,7 @@ def hub_dashboard_view(request):
             'smartphone-repair-tier-1-foundation',
             'flywheel-energy-storage-basics-t1',
             'heavy-earth-moving-foundation-t1',
+            'digital-bookkeeping-pos-t1',
         ]
     ).order_by('title')
     return render(request, 'vocational/hub_dashboard.html', {

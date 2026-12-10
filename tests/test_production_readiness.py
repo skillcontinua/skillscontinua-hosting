@@ -13,6 +13,7 @@ class ProductionReadinessSmokeTests(TestCase):
         call_command("seed_flywheel_energy_storage")
         call_command("seed_heavy_earth_moving")
         call_command("seed_windows_basic_digital_readiness")
+        call_command("seed_digital_bookkeeping_pos")
         call_command("enforce_course_native_standards")
 
     def test_priority_curricula_and_simulators_render(self):
@@ -40,6 +41,12 @@ class ProductionReadinessSmokeTests(TestCase):
         resp_win = client.get(reverse("vocational:lesson_detail", args=[win_course.slug, win_lesson.id]))
         self.assertEqual(resp_win.status_code, 200)
         self.assertIn("sc-windows-sim", resp_win.content.decode("utf-8"))
+
+        bk_course = TradeCourse.objects.get(slug="digital-bookkeeping-pos-t1")
+        bk_lesson = TradeLesson.objects.filter(module__trade_course=bk_course).first()
+        resp_bk = client.get(reverse("vocational:lesson_detail", args=[bk_course.slug, bk_lesson.id]))
+        self.assertEqual(resp_bk.status_code, 200)
+        self.assertIn("sc-bookkeeping-sim", resp_bk.content.decode("utf-8"))
 
     def test_partner_prospectus_dossier_and_csv_endpoints(self):
         client = Client()

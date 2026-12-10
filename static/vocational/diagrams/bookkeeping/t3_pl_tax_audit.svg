@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340">
+  <rect width="820" height="340" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <rect x="0" y="0" width="820" height="44" rx="12" fill="#065f46"/>
+  <text x="20" y="28" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="bold">MONTHLY INCOME STATEMENT (P&amp;L), RECEIVABLES &amp; BANK-READY RECORDS</text>
+  <rect x="24" y="68" width="240" height="190" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="38" y="96" fill="#065f46" font-family="Arial, sans-serif" font-size="14" font-weight="bold">REVENUE &amp; COGS</text>
+  <text x="38" y="124" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">Total Sales Revenue</text>
+  <text x="38" y="148" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">(-) Cost of Goods Sold</text>
+  <text x="38" y="176" fill="#059669" font-family="Arial, sans-serif" font-size="12" font-weight="bold">= Gross Profit</text>
+  <rect x="290" y="68" width="240" height="190" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="304" y="96" fill="#1e40af" font-family="Arial, sans-serif" font-size="14" font-weight="bold">OPERATING EXPENSES</text>
+  <text x="304" y="124" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">(-) Rent, Power &amp; Data</text>
+  <text x="304" y="148" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">(-) Staff Stipends &amp; POS Fees</text>
+  <text x="304" y="176" fill="#1d4ed8" font-family="Arial, sans-serif" font-size="12" font-weight="bold">= Net Operating Profit</text>
+  <rect x="556" y="68" width="240" height="190" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="570" y="96" fill="#5b21b6" font-family="Arial, sans-serif" font-size="14" font-weight="bold">CREDIT &amp; COMPLIANCE</text>
+  <text x="570" y="124" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">• Aging Debtors (Receivables)</text>
+  <text x="570" y="148" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">• Supplier Payables Schedule</text>
+  <text x="570" y="176" fill="#5b21b6" font-family="Arial, sans-serif" font-size="12" font-weight="bold">• 3-2-1 Cloud &amp; USB Audit Pack</text>
+  <rect x="24" y="276" width="772" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="40" y="303" fill="#4c1d95" font-family="Arial, sans-serif" font-size="13" font-weight="bold">ENTERPRISE GROWTH: Clean 6-month P&amp;L statements unlock microfinance loans, grants &amp; supplier credit.</text>
+</svg>

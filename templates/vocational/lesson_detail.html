@@ -1282,6 +1282,126 @@
             <div class="p-3 rounded border mb-4" style="white-space: pre-line;">{{ lesson.practice_activity }}</div>
 
             <!-- SC_LOW_DATA_SIMULATORS_V1 -->
+            {% if course.category.slug == "digital-bookkeeping-pos-accounting" %}
+            <!-- 8B. Low-Data Interactive Daily Cashbook, POS Z-Report & Gross Margin Lab -->
+            <div id="sc-bookkeeping-sim" class="card border-success shadow-sm mb-4">
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <span class="badge bg-warning text-dark me-2">BOOKKEEPING &amp; POS LAB</span>
+                        <strong class="small text-uppercase">Interactive Daily Cashbook, POS Z-Report &amp; Gross Margin Simulator</strong>
+                    </div>
+                    <span id="sc-bk-status" class="badge bg-danger">3 AUDIT CHECKS PENDING</span>
+                </div>
+                <div class="card-body bg-light">
+                    <div class="row g-2 mb-3">
+                        <div class="col-6 col-md-3">
+                            <label for="sc-bk-open" class="form-label small fw-bold">Opening Float (₦)</label>
+                            <input type="number" id="sc-bk-open" class="form-control form-control-sm" value="25000" step="500">
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="sc-bk-cashin" class="form-label small fw-bold">Cash Sales In (₦)</label>
+                            <input type="number" id="sc-bk-cashin" class="form-control form-control-sm" value="68500" step="500">
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="sc-bk-posin" class="form-label small fw-bold">POS / Transfer In (₦)</label>
+                            <input type="number" id="sc-bk-posin" class="form-control form-control-sm" value="114000" step="500">
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="sc-bk-exp" class="form-label small fw-bold">Shop Expenses Out (₦)</label>
+                            <input type="number" id="sc-bk-exp" class="form-control form-control-sm" value="13500" step="500">
+                        </div>
+                    </div>
+
+                    <div class="row g-2 text-center mb-3">
+                        <div class="col-4">
+                            <div class="p-2 bg-white border rounded">
+                                <div class="small text-muted">Expected Till Cash</div>
+                                <div id="sc-bk-till" class="h6 fw-bold text-primary mb-0">₦80,000</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 bg-white border rounded">
+                                <div class="small text-muted">Gross Day Sales</div>
+                                <div id="sc-bk-sales" class="h6 fw-bold text-success mb-0">₦182,500</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 bg-white border rounded">
+                                <div class="small text-muted">Est. Net Cashflow</div>
+                                <div id="sc-bk-net" class="h6 fw-bold text-dark mb-0">₦169,000</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="list-group mb-2" id="sc-bk-tasks">
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-step="bank">
+                            <span><strong>1. Bank &amp; POS Settlement Match:</strong> Confirm POS batch slip + live bank app credits match 100% of transfer sales before closing.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-step="margin">
+                            <span><strong>2. Landed Cost &amp; Margin Audit:</strong> Verify selling prices include transport/fuel overhead so Gross Margin stays &ge; 20%.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-step="backup">
+                            <span><strong>3. 3-2-1 Ledger Export:</strong> Save daily cashbook PDF/CSV snapshot to USB drive and cloud folder before locking cashbox.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                    </div>
+                    <div id="sc-bk-feedback" class="alert alert-secondary py-2 px-3 small mb-0">Audit Desk: Adjust till figures above and complete all 3 daily bookkeeping controls.</div>
+                </div>
+            </div>
+            <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var sim = document.getElementById('sc-bookkeeping-sim');
+                if (!sim) return;
+                var ids = ['sc-bk-open', 'sc-bk-cashin', 'sc-bk-posin', 'sc-bk-exp'];
+                function recalc() {
+                    var op = parseFloat(document.getElementById('sc-bk-open').value || '0');
+                    var ci = parseFloat(document.getElementById('sc-bk-cashin').value || '0');
+                    var pi = parseFloat(document.getElementById('sc-bk-posin').value || '0');
+                    var ex = parseFloat(document.getElementById('sc-bk-exp').value || '0');
+                    var till = op + ci - ex;
+                    var sales = ci + pi;
+                    var net = sales - ex;
+                    document.getElementById('sc-bk-till').textContent = '₦' + till.toLocaleString();
+                    document.getElementById('sc-bk-sales').textContent = '₦' + sales.toLocaleString();
+                    document.getElementById('sc-bk-net').textContent = '₦' + net.toLocaleString();
+                }
+                ids.forEach(function(id) {
+                    var el = document.getElementById(id);
+                    if (el) el.oninput = recalc;
+                });
+                recalc();
+
+                var done = 0;
+                var fb = document.getElementById('sc-bk-feedback');
+                var st = document.getElementById('sc-bk-status');
+                var notes = {
+                    bank: 'Verified: POS Z-Report batch and bank transfer alerts match with zero unverified screenshots.',
+                    margin: 'Verified: Landed unit cost includes transport and fuel; pricing yields sustainable positive gross margin.',
+                    backup: 'Verified: Daily ledger exported to USB and cloud backup; till float locked for next shift.'
+                };
+                sim.querySelectorAll('#sc-bk-tasks button').forEach(function(btn) {
+                    btn.onclick = function() {
+                        if (btn.classList.contains('list-group-item-success')) return;
+                        btn.classList.add('list-group-item-success');
+                        var b = btn.querySelector('.badge');
+                        b.className = 'badge bg-success';
+                        b.textContent = 'Verified';
+                        done++;
+                        fb.className = 'alert alert-success py-2 px-3 small mb-0';
+                        fb.textContent = notes[btn.getAttribute('data-step')];
+                        if (done >= 3) {
+                            st.className = 'badge bg-success';
+                            st.textContent = 'DAILY Z-REPORT BALANCED (3/3)';
+                        } else {
+                            st.textContent = (3 - done) + ' CHECK(S) REMAINING';
+                        }
+                    };
+                });
+            });
+            </script>
+            {% endif %}
             {% if course.category.slug == "cctv-intercom-network-installation" %}
             <!-- 8B. Low-Data Interactive CCTV PoE, IP Subnet & T568B Crimping Lab -->
             <div id="sc-cctv-sim" class="card border-primary shadow-sm mb-4">

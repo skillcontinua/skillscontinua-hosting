@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340">
+  <rect width="820" height="340" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <rect x="0" y="0" width="820" height="44" rx="12" fill="#0f172a"/>
+  <text x="20" y="28" fill="#f8fafc" font-family="Arial, sans-serif" font-size="16" font-weight="bold">DAILY CASHBOOK, POS SETTLEMENT &amp; FLOAT RECONCILIATION WORKFLOW</text>
+  <rect x="24" y="68" width="230" height="190" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="38" y="94" fill="#1e40af" font-family="Arial, sans-serif" font-size="14" font-weight="bold">1. OPENING FLOAT</text>
+  <text x="38" y="120" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Count physical till cash</text>
+  <text x="38" y="142" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Verify POS paper roll &amp; battery</text>
+  <text x="38" y="164" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Confirm terminal network signal</text>
+  <text x="38" y="186" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Separate personal vs. shop wallet</text>
+  <rect x="295" y="68" width="230" height="190" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="309" y="94" fill="#065f46" font-family="Arial, sans-serif" font-size="14" font-weight="bold">2. LIVE SALES LOGGING</text>
+  <text x="309" y="120" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Record Cash, Card &amp; Bank Transfer</text>
+  <text x="309" y="142" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Verify bank alert before release</text>
+  <text x="309" y="164" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Log every petty cash expense</text>
+  <text x="309" y="186" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Attach numbered receipt/voucher</text>
+  <rect x="566" y="68" width="230" height="190" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text x="580" y="94" fill="#92400e" font-family="Arial, sans-serif" font-size="14" font-weight="bold">3. END-OF-DAY Z-REPORT</text>
+  <text x="580" y="120" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Print POS batch settlement slip</text>
+  <text x="580" y="142" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Expected = Open + Inflows - Out</text>
+  <text x="580" y="164" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Investigate any variance &gt; 0</text>
+  <text x="580" y="186" fill="#334155" font-family="Arial, sans-serif" font-size="12">• Bank surplus &amp; backup ledger</text>
+  <rect x="24" y="276" width="772" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="40" y="303" fill="#78350f" font-family="Arial, sans-serif" font-size="13" font-weight="bold">GOLDEN RULE: Never release goods on a screenshot alone — confirm real-time settlement alert + POS approval code.</text>
+</svg>

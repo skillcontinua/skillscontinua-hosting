@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340">
+  <rect width="820" height="340" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <rect x="0" y="0" width="820" height="44" rx="12" fill="#1e3a8a"/>
+  <text x="20" y="28" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="bold">STOCK LEDGER, UNIT COST PRICING &amp; REORDER THRESHOLD CONTROL</text>
+  <rect x="24" y="68" width="370" height="190" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <text x="40" y="96" fill="#0369a1" font-family="Arial, sans-serif" font-size="14" font-weight="bold">LANDED UNIT COST &amp; MARGIN FORMULA</text>
+  <text x="40" y="124" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">Landed Cost = Wholesale Price + Freight + Packaging</text>
+  <text x="40" y="150" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">Gross Profit = Selling Price - Landed Unit Cost</text>
+  <text x="40" y="176" fill="#059669" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Gross Margin (%) = (Gross Profit / Selling Price) × 100</text>
+  <text x="40" y="206" fill="#dc2626" font-family="Arial, sans-serif" font-size="12">Trap: Confusing 25% Markup on cost with 25% Gross Margin.</text>
+  <rect x="426" y="68" width="370" height="190" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="442" y="96" fill="#15803d" font-family="Arial, sans-serif" font-size="14" font-weight="bold">FIFO STOCK CARD &amp; REORDER POINT</text>
+  <text x="442" y="124" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">1. FIFO: Sell oldest batch first to prevent expiry loss</text>
+  <text x="442" y="150" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">2. Reorder Level = (Daily Sales × Lead Days) + Safety Stock</text>
+  <text x="442" y="176" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">3. Weekly Physical Count vs. Digital Stock Balance</text>
+  <text x="442" y="206" fill="#1d4ed8" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Zero Stockouts + Zero Hidden Shrinkage = Steady Cashflow</text>
+  <rect x="24" y="276" width="772" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="40" y="303" fill="#14532d" font-family="Arial, sans-serif" font-size="13" font-weight="bold">PRACTICE DRILL: Always include transport and generator fuel in landed cost before setting retail price.</text>
+</svg>
