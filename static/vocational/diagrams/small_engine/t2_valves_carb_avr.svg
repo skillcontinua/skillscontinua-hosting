@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340">
+  <rect width="820" height="340" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <rect x="0" y="0" width="820" height="44" rx="12" fill="#1e3a8a"/>
+  <text x="20" y="28" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="bold">OHV VALVE LASH ADJUSTMENT, CARBURETOR TUNING &amp; GOVERNOR LINKAGE</text>
+  <rect x="24" y="68" width="370" height="190" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <text x="40" y="96" fill="#0369a1" font-family="Arial, sans-serif" font-size="14" font-weight="bold">OHV VALVE CLEARANCE (COLD ENGINE AT TDC)</text>
+  <text x="40" y="124" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">• Set Piston at Top Dead Center (TDC) on Compression Stroke</text>
+  <text x="40" y="150" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">• Intake Valve Lash: 0.15 mm (±0.02 mm) Feeler Gauge</text>
+  <text x="40" y="176" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">• Exhaust Valve Lash: 0.20 mm (±0.02 mm) Feeler Gauge</text>
+  <text x="40" y="206" fill="#dc2626" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Tight Exhaust Valve = Hard Starting &amp; Loss of Compression</text>
+  <rect x="426" y="68" width="370" height="190" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="442" y="96" fill="#15803d" font-family="Arial, sans-serif" font-size="14" font-weight="bold">GENERATOR FREQUENCY &amp; AVR VOLTAGE CONTROL</text>
+  <text x="442" y="124" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">1. Engine Speed = AC Frequency (3,000 RPM = 50 Hz)</text>
+  <text x="442" y="150" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">2. AVR Trim Potentiometer sets AC Output (220V - 230V)</text>
+  <text x="442" y="176" fill="#1e293b" font-family="Arial, sans-serif" font-size="12">3. Hunting/Surging RPM = Clogged Pilot Jet or Governor Spring</text>
+  <text x="442" y="206" fill="#1d4ed8" font-family="Arial, sans-serif" font-size="12" font-weight="bold">4. Inspect Carbon Brushes &amp; Slip Rings on Alternator Rotor</text>
+  <rect x="24" y="276" width="772" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="40" y="303" fill="#1e3a8a" font-family="Arial, sans-serif" font-size="13" font-weight="bold">DIAGNOSTIC TRIANGLE: Compression (&gt;90 PSI) + Blue Ignition Spark + Atomized Fuel = Guaranteed Start.</text>
+</svg>

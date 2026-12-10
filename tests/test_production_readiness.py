@@ -16,6 +16,7 @@ class ProductionReadinessSmokeTests(TestCase):
         call_command("seed_digital_bookkeeping_pos")
         call_command("seed_solar_pv_offgrid")
         call_command("seed_smartphone_repair")
+        call_command("seed_small_engine_generator")
         call_command("enforce_course_native_standards")
 
     def test_priority_curricula_and_simulators_render(self):
@@ -61,6 +62,12 @@ class ProductionReadinessSmokeTests(TestCase):
         resp_mob = client.get(reverse("vocational:lesson_detail", args=[mob_course.slug, mob_lesson.id]))
         self.assertEqual(resp_mob.status_code, 200)
         self.assertIn("sc-mobile-sim", resp_mob.content.decode("utf-8"))
+
+        eng_course = TradeCourse.objects.get(slug="small-engine-generator-t1")
+        eng_lesson = TradeLesson.objects.filter(module__trade_course=eng_course).first()
+        resp_eng = client.get(reverse("vocational:lesson_detail", args=[eng_course.slug, eng_lesson.id]))
+        self.assertEqual(resp_eng.status_code, 200)
+        self.assertIn("sc-engine-sim", resp_eng.content.decode("utf-8"))
 
     def test_partner_prospectus_dossier_and_csv_endpoints(self):
         client = Client()

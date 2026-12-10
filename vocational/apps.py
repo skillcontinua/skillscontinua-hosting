@@ -27,6 +27,7 @@ def _run_idempotent_seeders():
         call_command("seed_digital_bookkeeping_pos")
         call_command("seed_solar_pv_offgrid")
         call_command("seed_smartphone_repair")
+        call_command("seed_small_engine_generator")
         call_command("enforce_course_native_standards")
         call_command("populate_partnerships_translations")
     except Exception:

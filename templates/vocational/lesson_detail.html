@@ -1282,6 +1282,112 @@
             <div class="p-3 rounded border mb-4" style="white-space: pre-line;">{{ lesson.practice_activity }}</div>
 
             <!-- SC_LOW_DATA_SIMULATORS_V1 -->
+            {% if course.category.slug == "small-engine-generator-maintenance" %}
+            <!-- 8E. Low-Data Interactive Small-Engine & Generator Diagnostics Lab -->
+            <div id="sc-engine-sim" class="card border-success shadow-sm mb-4">
+                <div class="card-header bg-dark text-success d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <span class="badge bg-success text-white me-2">MECHANICAL LAB</span>
+                        <strong class="small text-uppercase text-white">Interactive Small-Engine &amp; 50Hz Generator Tune-Up Bench</strong>
+                    </div>
+                    <span id="sc-eng-status" class="badge bg-danger">3 SERVICE CHECKS PENDING</span>
+                </div>
+                <div class="card-body bg-light">
+                    <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-6">
+                            <label for="sc-eng-symptom" class="form-label small fw-bold">Observed Engine / Generator Symptom</label>
+                            <select id="sc-eng-symptom" class="form-select form-select-sm">
+                                <option value="nospark">Cranks Smoothly, Fuel Present, Zero Spark (Starts When Low-Oil Wire Unplugged)</option>
+                                <option value="hunting">Engine Runs But RPM Surges/Hunts Rhythmically at No-Load</option>
+                                <option value="zerovolt">Engine Runs Steady at 3,000 RPM (50 Hz) But AC Outlet Reads 12V</option>
+                                <option value="hardstart">Hard Cold Start, Low Compression (55 PSI), Tight Exhaust Rocker</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="sc-eng-hz" class="form-label small fw-bold">Generator No-Load Frequency (Hz)</label>
+                            <select id="sc-eng-hz" class="form-select form-select-sm">
+                                <option value="44">44.0 Hz (Governor Speed Too Low)</option>
+                                <option value="51.5" selected>51.5 Hz (Nominal 3,090 RPM Ready for AVR Trim)</option>
+                                <option value="57">57.0 Hz (Governor Overspeed Hazard)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning py-2 px-3 small mb-3" id="sc-eng-verdict">
+                        <strong>Mechanical Verdict:</strong> Crankcase oil is below safe level or the low-oil float switch is stuck closed, grounding the ignition coil — refill SAE 10W-30/20W-50 oil and verify float sensor continuity.
+                    </div>
+
+                    <div class="list-group mb-2" id="sc-eng-tasks">
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-step="valve">
+                            <span><strong>1. Cold TDC Valve Lash Check:</strong> Verify 0.15 mm Intake and 0.20 mm Exhaust feeler gauge clearance at compression TDC.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-step="fuel">
+                            <span><strong>2. Brass Jet &amp; Air Element Service:</strong> Clean main/pilot jets with solvent spray (never steel wire) and oil foam pre-filter.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-step="avr">
+                            <span><strong>3. 50Hz Governor &amp; AVR Calibration:</strong> Lock no-load speed at 51.5 Hz first, then trim AVR to 228V AC outdoors.</span>
+                            <span class="badge bg-secondary">Pending</span>
+                        </button>
+                    </div>
+                    <div id="sc-eng-feedback" class="alert alert-secondary py-2 px-3 small mb-0">Workshop Bench: Select fault symptoms and complete all 3 tune-up verifications.</div>
+                </div>
+            </div>
+            <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var sim = document.getElementById('sc-engine-sim');
+                if (!sim) return;
+                function updateEng() {
+                    var sym = document.getElementById('sc-eng-symptom').value;
+                    var hz = document.getElementById('sc-eng-hz').value;
+                    var mapSym = {
+                        nospark: 'Low crankcase oil or stuck low-oil float sensor is grounding the ignition coil — refill SAE 10W-30/20W-50 to full mark and test sensor.',
+                        hunting: 'Lean fuel mixture from a clogged carburetor pilot jet or stretched governor spring — clean pilot jet with carb spray.',
+                        zerovolt: 'Alternator excitation failure — inspect carbon brushes (<6mm), slip rings, rotor resistance, and AVR module.',
+                        hardstart: 'Zero exhaust valve lash holding exhaust valve open — set cold TDC lash to 0.15mm Intake / 0.20mm Exhaust.'
+                    };
+                    var mapHz = {
+                        '44': 'Speed too slow (2,640 RPM) — increase governor spring tension before touching AVR.',
+                        '51.5': 'Frequency nominal (51.5 Hz) — safe to trim AVR potentiometer to 225V–230V AC.',
+                        '57': 'Overspeed hazard (3,420 RPM) — back off governor speed screw immediately to protect appliances.'
+                    };
+                    document.getElementById('sc-eng-verdict').innerHTML =
+                        '<strong>Mechanical Verdict:</strong> ' + mapSym[sym] + ' <em>(' + mapHz[hz] + ')</em>';
+                }
+                document.getElementById('sc-eng-symptom').onchange = updateEng;
+                document.getElementById('sc-eng-hz').onchange = updateEng;
+                updateEng();
+
+                var done = 0;
+                var fb = document.getElementById('sc-eng-feedback');
+                var st = document.getElementById('sc-eng-status');
+                var notes = {
+                    valve: 'Verified: Cold TDC valve clearances locked at 0.15mm Intake and 0.20mm Exhaust; full compression restored.',
+                    fuel: 'Verified: Carburetor pilot/main jets flushed with solvent and dual-stage air element serviced.',
+                    avr: 'Verified: Governor tuned to 51.5 Hz no-load and AVR holding steady 228V AC in open-air ventilation.'
+                };
+                sim.querySelectorAll('#sc-eng-tasks button').forEach(function(btn) {
+                    btn.onclick = function() {
+                        if (btn.classList.contains('list-group-item-success')) return;
+                        btn.classList.add('list-group-item-success');
+                        var b = btn.querySelector('.badge');
+                        b.className = 'badge bg-success';
+                        b.textContent = 'Verified';
+                        done++;
+                        fb.className = 'alert alert-success py-2 px-3 small mb-0';
+                        fb.textContent = notes[btn.getAttribute('data-step')];
+                        if (done >= 3) {
+                            st.className = 'badge bg-success';
+                            st.textContent = 'TUNE-UP COMPLETE (3/3)';
+                        } else {
+                            st.textContent = (3 - done) + ' CHECK(S) REMAINING';
+                        }
+                    };
+                });
+            });
+            </script>
+            {% endif %}
             {% if course.category.slug == "smartphone-mobile-hardware-repair" %}
             <!-- 8D. Low-Data Interactive Smartphone DC Bench PSU & Micro-Soldering Lab -->
             <div id="sc-mobile-sim" class="card border-info shadow-sm mb-4">
