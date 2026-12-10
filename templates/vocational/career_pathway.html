@@ -1,7 +1,150 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block title %}{% trans "Self-Employment & Career Pathway Matcher" %} | SkillsContinua{% endblock %}
+{% block title %}{% trans "Self-Employment & Career Pathway Matcher" %} | SkillsContinua
+    <!-- 3. Interactive Self-Employment Starter Kit & Client Rate Card Generator -->
+    <div id="sc-ratecard-builder" class="card border-dark shadow-sm mt-4">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <span class="badge bg-success me-2">GRADUATE INCOME LAUNCHPAD</span>
+                <strong class="small text-uppercase">Client Service Rate Card &amp; Startup Toolkit Builder</strong>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <select id="sc-rc-currency" class="form-select form-select-sm bg-light text-dark fw-semibold" style="width:auto;">
+                    <option value="NGN">Currency: NGN (&#8358;)</option>
+                    <option value="USD">Currency: USD ($)</option>
+                </select>
+                <button type="button" id="sc-rc-print" class="btn btn-sm btn-warning text-dark fw-bold">
+                    Print / Save Rate Card
+                </button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row g-3 mb-3">
+                <div class="col-md-5">
+                    <label for="sc-rc-bizname" class="form-label small fw-semibold">Your Technician / Micro-Enterprise Name</label>
+                    <input type="text" id="sc-rc-bizname" class="form-control form-control-sm" value="Community Digital &amp; Tech Support Services" />
+                </div>
+                <div class="col-md-4">
+                    <label for="sc-rc-contact" class="form-label small fw-semibold">Phone / WhatsApp / Location</label>
+                    <input type="text" id="sc-rc-contact" class="form-control form-control-sm" placeholder="e.g., +234 800 000 0000 • Local Hub" />
+                </div>
+                <div class="col-md-3">
+                    <label for="sc-rc-jobs" class="form-label small fw-semibold">Target Jobs / Week</label>
+                    <input type="number" id="sc-rc-jobs" class="form-control form-control-sm" value="6" min="1" max="50" />
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm align-middle mb-3">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width:42px;">Offer</th>
+                            <th>Client Service Package</th>
+                            <th>SkillsContinua Tier</th>
+                            <th style="width:160px;">Client Fee</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sc-rc-tbody"></tbody>
+                </table>
+            </div>
+
+            <div class="row g-3 align-items-center">
+                <div class="col-md-7">
+                    <div class="p-3 rounded border bg-light small">
+                        <strong class="text-dark d-block mb-1">Essential Low-Cost Startup Toolkit:</strong>
+                        <span id="sc-rc-toolkit" class="text-secondary">
+                            16GB Bootable Rescue USB Drive • Microfiber Cloth &amp; Soft Brush • Surge-Protected Extension Strip • Offline Driver &amp; Defender Definition Pack • Printed Client Receipt Book.
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="p-3 rounded bg-success text-white text-end">
+                        <div class="small text-uppercase opacity-75">Projected Weekly Gross Revenue</div>
+                        <div id="sc-rc-weekly" class="h4 fw-bold mb-0">&#8358;45,000 / week</div>
+                        <div id="sc-rc-monthly" class="small opacity-90">~&#8358;180,000 / month</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+    @media print {
+        nav, footer, #sc-pw-generate, #sc-rc-print { display: none !important; }
+        #sc-ratecard-builder { border: 2px solid #000 !important; box-shadow: none !important; }
+    }
+    </style>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var tbody = document.getElementById('sc-rc-tbody');
+        if (!tbody) return;
+
+        var currencyEl = document.getElementById('sc-rc-currency');
+        var jobsEl = document.getElementById('sc-rc-jobs');
+        var weeklyEl = document.getElementById('sc-rc-weekly');
+        var monthlyEl = document.getElementById('sc-rc-monthly');
+
+        var services = [
+            { id: 's1', name: 'New Laptop / PC Out-of-Box Setup & Bloatware Removal', tier: 'Tier 1–2', ngn: 8000, usd: 15, checked: true },
+            { id: 's2', name: 'Windows Cleanup, Storage Sense & Startup Speed Tune-Up', tier: 'Tier 2', ngn: 6000, usd: 12, checked: true },
+            { id: 's3', name: 'Device Manager Driver Repair & Printer/Scanner Setup', tier: 'Tier 2', ngn: 5000, usd: 10, checked: true },
+            { id: 's4', name: 'Malware & Rootkit Removal (Microsoft Defender Offline Scan)', tier: 'Tier 3', ngn: 10000, usd: 20, checked: true },
+            { id: 's5', name: '3-2-1 Personal / Small-Shop Data Backup & Recovery Setup', tier: 'Tier 2–3', ngn: 9000, usd: 18, checked: true },
+            { id: 's6', name: 'RAM / NVMe SSD Hardware Upgrade + Clean OS Transfer', tier: 'Hardware Trade', ngn: 15000, usd: 30, checked: false }
+        ];
+
+        function fmt(val, cur) {
+            if (cur === 'USD') return '$' + Number(val).toLocaleString('en-US');
+            return '\u20A6' + Number(val).toLocaleString('en-NG');
+        }
+
+        function recalc() {
+            var cur = currencyEl.value;
+            var jobs = Math.max(1, parseInt(jobsEl.value || '6', 10));
+            var selectedPrices = [];
+            tbody.querySelectorAll('tr').forEach(function(tr, idx) {
+                var cb = tr.querySelector('input[type="checkbox"]');
+                var inp = tr.querySelector('input[type="number"]');
+                var val = parseFloat(inp.value || '0');
+                if (cur === 'USD') services[idx].usd = val; else services[idx].ngn = val;
+                services[idx].checked = cb.checked;
+                if (cb.checked && val > 0) selectedPrices.push(val);
+            });
+            var avgFee = selectedPrices.length ? (selectedPrices.reduce(function(a, b) { return a + b; }, 0) / selectedPrices.length) : 0;
+            var weekly = Math.round(avgFee * jobs);
+            weeklyEl.textContent = fmt(weekly, cur) + ' / week';
+            monthlyEl.textContent = '~' + fmt(weekly * 4, cur) + ' / month';
+        }
+
+        function renderTable() {
+            var cur = currencyEl.value;
+            tbody.innerHTML = '';
+            services.forEach(function(svc) {
+                var tr = document.createElement('tr');
+                var price = cur === 'USD' ? svc.usd : svc.ngn;
+                tr.innerHTML =
+                    '<td class="text-center"><input type="checkbox" class="form-check-input" ' + (svc.checked ? 'checked' : '') + '></td>' +
+                    '<td class="fw-semibold text-dark">' + svc.name + '</td>' +
+                    '<td><span class="badge bg-primary">' + svc.tier + '</span></td>' +
+                    '<td><div class="input-group input-group-sm"><span class="input-group-text">' + (cur === 'USD' ? '$' : '\u20A6') + '</span>' +
+                    '<input type="number" class="form-control fw-bold" value="' + price + '" min="0" step="500"></div></td>';
+                tr.querySelector('input[type="checkbox"]').onchange = recalc;
+                tr.querySelector('input[type="number"]').oninput = recalc;
+                tbody.appendChild(tr);
+            });
+            recalc();
+        }
+
+        currencyEl.onchange = renderTable;
+        jobsEl.oninput = recalc;
+        document.getElementById('sc-rc-print').onclick = function() { window.print(); };
+        renderTable();
+    });
+    </script>
+
+{% endblock %}
 
 {% block content %}
 <div class="container py-4">
