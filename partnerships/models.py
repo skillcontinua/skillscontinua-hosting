@@ -166,6 +166,11 @@ class RoadmapCourse(models.Model):
             self.slug = slugify(self.title)[:255]
         if not self.languages_available:
             self.languages_available = ["en", "fr", "es", "pt", "sw", "ar", "ig"]
+        for f in self._meta.fields:
+            if getattr(f, "max_length", None) and isinstance(getattr(self, f.name, None), str):
+                val = getattr(self, f.name)
+                if len(val) > f.max_length:
+                    setattr(self, f.name, val[: f.max_length])
         super().save(*args, **kwargs)
 
     def __str__(self):
