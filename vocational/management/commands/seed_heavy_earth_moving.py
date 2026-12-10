@@ -56,7 +56,7 @@ class Command(BaseCommand):
         tiers_spec = [
             {
                 "slug": "heavy-earth-moving-foundation-t1",
-                "tier": "tier_1",
+                "tier": ("tier_1")[:20],
                 "is_free_tier": True,
                 "level": "Foundation",
                 "duration_hours": 144,
@@ -93,7 +93,7 @@ class Command(BaseCommand):
             },
             {
                 "slug": "heavy-earth-moving-operator-skills-t2",
-                "tier": "tier_2",
+                "tier": ("tier_2")[:20],
                 "is_free_tier": False,
                 "level": "Intermediate",
                 "duration_hours": 192,
@@ -131,7 +131,7 @@ class Command(BaseCommand):
             },
             {
                 "slug": "heavy-earth-moving-hydraulics-mastery-t3",
-                "tier": "tier_3",
+                "tier": ("tier_3")[:20],
                 "is_free_tier": False,
                 "level": "Advanced",
                 "duration_hours": 240,
@@ -184,7 +184,7 @@ class Command(BaseCommand):
                     "title_ar": spec["title_ar"],
                     "title_ig": spec["title_ig"],
                     "description": spec["description"],
-                    "tier": spec["tier"],
+                    "tier": (spec["tier"])[:20],
                     "is_free_tier": spec["is_free_tier"],
                     "level": spec["level"],
                     "duration_hours": spec["duration_hours"],
@@ -230,7 +230,7 @@ class Command(BaseCommand):
                     order=mod_order,
                     defaults={
                         "title": mod_title,
-                        "tier": spec["tier"],
+                        "tier": (spec["tier"])[:20],
                         "summary": mod_summary,
                     },
                 )
@@ -303,7 +303,7 @@ class Command(BaseCommand):
                     lesson=lesson,
                     defaults={
                         "instructions": "Answer all site safety, native tool usage, and mobile hydraulics scenarios (75% pass threshold).",
-                        "quiz_type": "final_exam" if mod_order == 12 else "module_test",
+                        "quiz_type": ("final_exam" if mod_order == 12 else "module_test")[:20],
                         "passing_score_percentage": 75,
                         "time_limit_minutes": 25,
                     },
@@ -345,11 +345,11 @@ class Command(BaseCommand):
             "duration_hours": 576,
             "is_free_tier": True,
             "is_low_data_friendly": True,
-            "startup_tool_cost": "$450 PPE, Track/Tyre Gauge & Walk-Around Inspection Kit (Tier 1); $3,200 600-Bar Hydraulic & J1939 Diagnostic Kit (Tier 3)",
+            "startup_tool_cost": ("$450 PPE, Track/Tyre Gauge & Walk-Around Inspection Kit (Tier 1); $3,200 600-Bar Hydraulic & J1939 Diagnostic Kit (Tier 3)")[:20],
             "startup_capital_estimate": "$4,500 Mobile Hydraulic Hose & Field Service Van Starter Kit",
             "languages_available": ["en", "fr", "es", "pt", "sw", "ar", "ig"],
             "collection_tags": ["heavy-plant", "earth-moving", "hydraulics", "construction", "mining"],
-            "development_status": "live",
+            "development_status": ("live")[:20],
             "sponsorship_budget_ngn": 68000000,
             "sponsorship_budget_usd": 45000,
             "sponsorship_deliverables": "12 x 48-hour modular training across 4 role pathways, stage-native safety standards, 7-language native glossaries, and full hands-on tool usage mastery (track/tyre gauges, rotary grade lasers, 600-bar hydraulic test kits, J1939 scanners).",

@@ -56,7 +56,7 @@ class Command(BaseCommand):
         courses_spec = [
             {
                 "slug": "flywheel-energy-storage-basics-t1",
-                "tier": "tier_1",
+                "tier": ("tier_1")[:20],
                 "is_free_tier": True,
                 "level": "Foundation",
                 "duration_hours": 48,
@@ -93,7 +93,7 @@ class Command(BaseCommand):
             },
             {
                 "slug": "flywheel-technician-oem-commissioning-t2",
-                "tier": "tier_2",
+                "tier": ("tier_2")[:20],
                 "is_free_tier": False,
                 "level": "Practitioner",
                 "duration_hours": 48,
@@ -130,7 +130,7 @@ class Command(BaseCommand):
             },
             {
                 "slug": "solar-flywheel-microgrid-design-t3",
-                "tier": "tier_3",
+                "tier": ("tier_3")[:20],
                 "is_free_tier": False,
                 "level": "Advanced",
                 "duration_hours": 48,
@@ -167,7 +167,7 @@ class Command(BaseCommand):
             },
             {
                 "slug": "flywheel-build-simulator-lab-t3",
-                "tier": "tier_3",
+                "tier": ("tier_3")[:20],
                 "is_free_tier": False,
                 "level": "Advanced",
                 "duration_hours": 48,
@@ -204,7 +204,7 @@ class Command(BaseCommand):
             },
             {
                 "slug": "flywheel-eaas-business-financing-t2",
-                "tier": "tier_2",
+                "tier": ("tier_2")[:20],
                 "is_free_tier": False,
                 "level": "Practitioner",
                 "duration_hours": 48,
@@ -255,7 +255,7 @@ class Command(BaseCommand):
                     "title_ar": spec["title_ar"],
                     "title_ig": spec["title_ig"],
                     "description": spec["description"],
-                    "tier": spec["tier"],
+                    "tier": (spec["tier"])[:20],
                     "is_free_tier": spec["is_free_tier"],
                     "level": spec["level"],
                     "duration_hours": spec["duration_hours"],
@@ -301,7 +301,7 @@ class Command(BaseCommand):
                     order=mod_order,
                     defaults={
                         "title": mod_title,
-                        "tier": spec["tier"],
+                        "tier": (spec["tier"])[:20],
                         "summary": mod_summary,
                     },
                 )
@@ -379,7 +379,7 @@ class Command(BaseCommand):
                     lesson=lesson,
                     defaults={
                         "instructions": "Pass threshold: 70% overall weighted score (including 100% pass on Course-Native Safety & Tool Usage gates).",
-                        "quiz_type": "final_exam" if mod_order == 2 else "module_test",
+                        "quiz_type": ("final_exam" if mod_order == 2 else "module_test")[:20],
                         "passing_score_percentage": 70,
                         "time_limit_minutes": 25,
                     },
@@ -421,11 +421,11 @@ class Command(BaseCommand):
             "duration_hours": 240,
             "is_free_tier": True,
             "is_low_data_friendly": True,
-            "startup_tool_cost": "$0 for Courses 1 & 5 (Immediate Launch); $18,500 Hub Lab Kit for Courses 2–4",
+            "startup_tool_cost": ("$0 for Courses 1 & 5 (Immediate Launch); $18,500 Hub Lab Kit for Courses 2–4")[:20],
             "startup_capital_estimate": "$1,200 EaaS Commercial Audit & Metering Starter Kit",
             "languages_available": ["en", "fr", "es", "pt", "sw", "ar", "ig"],
             "collection_tags": ["clean-energy", "microgrids", "flywheel", "eaas", "umuahia-hub"],
-            "development_status": "live",
+            "development_status": ("live")[:20],
             "sponsorship_budget_ngn": 42500000,
             "sponsorship_budget_usd": 28500,
             "sponsorship_deliverables": "Immediate zero-hardware rollout of Course 1 and Course 5, followed by Umuahia Hub commissioning for Courses 2–4—each with its own native safety standard, 7-language glossary, and hands-on tool usage mastery.",
