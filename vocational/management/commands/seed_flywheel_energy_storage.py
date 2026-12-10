@@ -277,7 +277,7 @@ class Command(BaseCommand):
                     grp = "safety"
                 TradeGlossaryTerm.objects.update_or_create(
                     course=course,
-                    term=term,
+                    term=term[:80],
                     defaults={
                         "category": cat,
                         "topic_group": grp,
@@ -417,7 +417,7 @@ class Command(BaseCommand):
             "sub_category": "Clean Energy, Kinetic Storage & Hybrid Microgrids",
             "trade_outcome": "Certified Flywheel Field Technician, Hybrid Solar-Flywheel Microgrid Designer, and Energy-as-a-Service (EaaS) Venture Operator",
             "search_synonyms": "flywheel energy storage, kinetic battery, synthetic inertia, solar hybrid microgrid, EaaS, Energiestro, ABB, Amber Kinetics, Stornetic, Piller",
-            "tier_scope": "Tier 1 Free (Course 1) + Tier 2 Practitioner (Courses 2 & 5) + Tier 3 Advanced (Courses 3 & 4)",
+            "tier_scope": "Tier 1 Free (Course 1) + Tier 2 Practitioner (Courses 2 & 5) + Tier 3 Advanced (",
             "duration_hours": 240,
             "is_free_tier": True,
             "is_low_data_friendly": True,

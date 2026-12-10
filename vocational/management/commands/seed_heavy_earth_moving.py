@@ -206,7 +206,7 @@ class Command(BaseCommand):
                     grp = "safety"
                 TradeGlossaryTerm.objects.update_or_create(
                     course=course,
-                    term=term,
+                    term=term[:80],
                     defaults={
                         "category": cat,
                         "topic_group": grp,
@@ -341,7 +341,7 @@ class Command(BaseCommand):
             "sub_category": "Construction, Mining, Mobile Hydraulics & Heavy Plant",
             "trade_outcome": "Certified Heavy Plant Operator, Mobile Hydraulic & Repair Technician, Fleet Preventive Maintenance Technician, or Site Safety Supervisor",
             "search_synonyms": "excavator, bulldozer, motor grader, wheel loader, articulated dump truck, mobile hydraulics, NCCER, Skilled Trades Ontario, MEM27017, heavy plant",
-            "tier_scope": "Tier 1 Free (Modules 1–3) + Tier 2 Operator Yard Skills (Modules 4–7) + Tier 3 Hydraulics, Diesel & Capstone (Modules 8–12)",
+            "tier_scope": "Tier 1 Free (Modules 1–3) + Tier 2 Operator Yard Skills (Modules 4–7) + Tier 3 H",
             "duration_hours": 576,
             "is_free_tier": True,
             "is_low_data_friendly": True,
