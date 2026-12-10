@@ -4,6 +4,136 @@
 
 {% block title %}{{ lesson.title }} | SkillsContinua<script>
     (function () {
+        // Workstation & Server Hardware Simulator Logic
+        const srvBtns = document.querySelectorAll('.srv-step-btn');
+        if (srvBtns.length) {
+            let srvStep = 0;
+            const esdOut = document.getElementById('srv-esd-out');
+            const ramOut = document.getElementById('srv-ram-out');
+            const raidOut = document.getElementById('srv-raid-out');
+            const srvAlert = document.getElementById('srv-sim-alert');
+
+            srvBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const step = parseInt(btn.dataset.step, 10);
+                    if (step !== srvStep + 1) {
+                        srvAlert.className = 'alert alert-danger small mb-0';
+                        srvAlert.textContent = 'SEQUENCE TRAP: Complete Step ' + (srvStep + 1) + ' first before Step ' + step + '.';
+                        return;
+                    }
+                    srvStep = step;
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+                    if (step === 1) {
+                        esdOut.textContent = 'GROUNDED (<50V ESD SAFE)';
+                        esdOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 1 OK: ESD strap grounded and AC cords removed. Next: Hold power button 10s to bleed standby rails.';
+                    } else if (step === 2) {
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 2 OK: 5V/12V standby rails drained to 0V. Next: Isolate and reseat ECC DIMM in Slot B2.';
+                    } else if (step === 3) {
+                        ramOut.textContent = 'HEALTHY (ECC SCRUBBED OK)';
+                        ramOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 3 OK: DIMM B2 verified clean. Next: Hot-swap NVMe Bay 3 to rebuild RAID-10.';
+                    } else if (step === 4) {
+                        raidOut.textContent = 'OPTIMAL (4/4 RAID-10 SYNCED)';
+                        raidOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-success small mb-0';
+                        srvAlert.textContent = 'PASS: Full ESD protection, ECC isolation, and RAID-10 array rebuild verified.';
+                    }
+                });
+            });
+
+            document.getElementById('srv-touch-board-btn').addEventListener('click', function () {
+                if (srvStep >= 2) {
+                    srvAlert.className = 'alert alert-success small mb-0';
+                    srvAlert.textContent = 'SAFE: Chassis grounded and standby rails drained—zero risk of latent ESD or hot-plug short.';
+                } else {
+                    srvAlert.className = 'alert alert-danger small mb-0';
+                    srvAlert.textContent = 'ESD / STANDBY RAIL HAZARD! Ground ESD wrist strap and drain standby capacitors before touching internal boards.';
+                }
+            });
+        }
+
+        // Off-Grid Solar Simulator Logic
+        const solSeries = document.getElementById('sol-series-slider');
+        if (solSeries) {
+            const solLoad = document.getElementById('sol-load-slider');
+            const seriesVal = document.getElementById('sol-series-val');
+            const loadVal = document.getElementById('sol-load-val');
+            const vocOut = document.getElementById('sol-voc-out');
+            const mpptOut = document.getElementById('sol-mppt-out');
+            const dodOut = document.getElementById('sol-dod-out');
+            const stateOut = document.getElementById('sol-state-out');
+            const solAlert = document.getElementById('sol-sim-alert');
+            let batClosed = false;
+            let pvClosed = false;
+
+            function updateSolar() {
+                const s = parseInt(solSeries.value, 10);
+                const kwh = parseInt(solLoad.value, 10);
+                const nomVoc = (s * 49.5).toFixed(1);
+                const coldVoc = (s * 49.5 * 1.12).toFixed(1);
+                const dod = Math.round((kwh / 9.6) * 100);
+
+                seriesVal.textContent = s + 'S (' + nomVoc + 'V Voc)';
+                loadVal.textContent = kwh + ' kWh / day';
+                vocOut.textContent = coldVoc + ' V';
+                if (parseFloat(coldVoc) > 150) {
+                    mpptOut.textContent = 'OVER-VOLTAGE (>150V)';
+                    mpptOut.className = 'fw-bold text-danger';
+                } else {
+                    mpptOut.textContent = 'SAFE (<150V)';
+                    mpptOut.className = 'fw-bold text-success';
+                }
+                dodOut.textContent = dod + '% ' + (dod > 80 ? '(Exceeds 80% DoD)' : '(Healthy)');
+                dodOut.className = dod > 80 ? 'fw-bold text-danger' : 'fw-bold text-primary';
+            }
+
+            solSeries.addEventListener('input', updateSolar);
+            solLoad.addEventListener('input', updateSolar);
+
+            document.getElementById('sol-bat-btn').addEventListener('click', function () {
+                batClosed = true;
+                stateOut.textContent = '48V BATTERY ONLINE';
+                stateOut.className = 'fw-bold text-primary';
+                solAlert.className = 'alert alert-info small mt-3 mb-0';
+                solAlert.textContent = 'Step 1 OK: MPPT controller locked onto 48V battery bus. Safe to close PV array isolator next.';
+            });
+
+            document.getElementById('sol-pv-btn').addEventListener('click', function () {
+                const coldVoc = parseInt(solSeries.value, 10) * 49.5 * 1.12;
+                if (!batClosed) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'COMMISSIONING TRAP: Never close the PV isolator before connecting the 48V battery bank!';
+                    return;
+                }
+                if (coldVoc > 150) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'MPPT OVER-VOLTAGE BLOCKED: Cold-weather Voc (' + coldVoc.toFixed(1) + 'V) exceeds 150V MPPT limit. Reduce series string to 2S.';
+                    return;
+                }
+                pvClosed = true;
+                stateOut.textContent = 'PV CHARGING ACTIVE';
+                stateOut.className = 'fw-bold text-success';
+                solAlert.className = 'alert alert-success small mt-3 mb-0';
+                solAlert.textContent = 'Step 2 OK: PV array harvesting within safe 150V MPPT window. Ready to energize AC inverter output.';
+            });
+
+            document.getElementById('sol-ac-btn').addEventListener('click', function () {
+                if (!batClosed || !pvClosed) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'Complete Step 1 (48V Battery) and Step 2 (PV Array) before energizing AC loads.';
+                    return;
+                }
+                stateOut.textContent = 'FULL SYSTEM LIVE';
+                solAlert.className = 'alert alert-success small mt-3 mb-0';
+                solAlert.textContent = 'PASS: 48V LiFePO4 + MPPT + AC Inverter commissioned in safe OEM order.';
+            });
+            updateSolar();
+        }
         // Flywheel Simulator Logic
         const rpmSlider = document.getElementById('fw-rpm-slider');
         if (rpmSlider) {
@@ -155,6 +285,136 @@
 </style>
 <script>
     (function () {
+        // Workstation & Server Hardware Simulator Logic
+        const srvBtns = document.querySelectorAll('.srv-step-btn');
+        if (srvBtns.length) {
+            let srvStep = 0;
+            const esdOut = document.getElementById('srv-esd-out');
+            const ramOut = document.getElementById('srv-ram-out');
+            const raidOut = document.getElementById('srv-raid-out');
+            const srvAlert = document.getElementById('srv-sim-alert');
+
+            srvBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const step = parseInt(btn.dataset.step, 10);
+                    if (step !== srvStep + 1) {
+                        srvAlert.className = 'alert alert-danger small mb-0';
+                        srvAlert.textContent = 'SEQUENCE TRAP: Complete Step ' + (srvStep + 1) + ' first before Step ' + step + '.';
+                        return;
+                    }
+                    srvStep = step;
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+                    if (step === 1) {
+                        esdOut.textContent = 'GROUNDED (<50V ESD SAFE)';
+                        esdOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 1 OK: ESD strap grounded and AC cords removed. Next: Hold power button 10s to bleed standby rails.';
+                    } else if (step === 2) {
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 2 OK: 5V/12V standby rails drained to 0V. Next: Isolate and reseat ECC DIMM in Slot B2.';
+                    } else if (step === 3) {
+                        ramOut.textContent = 'HEALTHY (ECC SCRUBBED OK)';
+                        ramOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 3 OK: DIMM B2 verified clean. Next: Hot-swap NVMe Bay 3 to rebuild RAID-10.';
+                    } else if (step === 4) {
+                        raidOut.textContent = 'OPTIMAL (4/4 RAID-10 SYNCED)';
+                        raidOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-success small mb-0';
+                        srvAlert.textContent = 'PASS: Full ESD protection, ECC isolation, and RAID-10 array rebuild verified.';
+                    }
+                });
+            });
+
+            document.getElementById('srv-touch-board-btn').addEventListener('click', function () {
+                if (srvStep >= 2) {
+                    srvAlert.className = 'alert alert-success small mb-0';
+                    srvAlert.textContent = 'SAFE: Chassis grounded and standby rails drained—zero risk of latent ESD or hot-plug short.';
+                } else {
+                    srvAlert.className = 'alert alert-danger small mb-0';
+                    srvAlert.textContent = 'ESD / STANDBY RAIL HAZARD! Ground ESD wrist strap and drain standby capacitors before touching internal boards.';
+                }
+            });
+        }
+
+        // Off-Grid Solar Simulator Logic
+        const solSeries = document.getElementById('sol-series-slider');
+        if (solSeries) {
+            const solLoad = document.getElementById('sol-load-slider');
+            const seriesVal = document.getElementById('sol-series-val');
+            const loadVal = document.getElementById('sol-load-val');
+            const vocOut = document.getElementById('sol-voc-out');
+            const mpptOut = document.getElementById('sol-mppt-out');
+            const dodOut = document.getElementById('sol-dod-out');
+            const stateOut = document.getElementById('sol-state-out');
+            const solAlert = document.getElementById('sol-sim-alert');
+            let batClosed = false;
+            let pvClosed = false;
+
+            function updateSolar() {
+                const s = parseInt(solSeries.value, 10);
+                const kwh = parseInt(solLoad.value, 10);
+                const nomVoc = (s * 49.5).toFixed(1);
+                const coldVoc = (s * 49.5 * 1.12).toFixed(1);
+                const dod = Math.round((kwh / 9.6) * 100);
+
+                seriesVal.textContent = s + 'S (' + nomVoc + 'V Voc)';
+                loadVal.textContent = kwh + ' kWh / day';
+                vocOut.textContent = coldVoc + ' V';
+                if (parseFloat(coldVoc) > 150) {
+                    mpptOut.textContent = 'OVER-VOLTAGE (>150V)';
+                    mpptOut.className = 'fw-bold text-danger';
+                } else {
+                    mpptOut.textContent = 'SAFE (<150V)';
+                    mpptOut.className = 'fw-bold text-success';
+                }
+                dodOut.textContent = dod + '% ' + (dod > 80 ? '(Exceeds 80% DoD)' : '(Healthy)');
+                dodOut.className = dod > 80 ? 'fw-bold text-danger' : 'fw-bold text-primary';
+            }
+
+            solSeries.addEventListener('input', updateSolar);
+            solLoad.addEventListener('input', updateSolar);
+
+            document.getElementById('sol-bat-btn').addEventListener('click', function () {
+                batClosed = true;
+                stateOut.textContent = '48V BATTERY ONLINE';
+                stateOut.className = 'fw-bold text-primary';
+                solAlert.className = 'alert alert-info small mt-3 mb-0';
+                solAlert.textContent = 'Step 1 OK: MPPT controller locked onto 48V battery bus. Safe to close PV array isolator next.';
+            });
+
+            document.getElementById('sol-pv-btn').addEventListener('click', function () {
+                const coldVoc = parseInt(solSeries.value, 10) * 49.5 * 1.12;
+                if (!batClosed) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'COMMISSIONING TRAP: Never close the PV isolator before connecting the 48V battery bank!';
+                    return;
+                }
+                if (coldVoc > 150) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'MPPT OVER-VOLTAGE BLOCKED: Cold-weather Voc (' + coldVoc.toFixed(1) + 'V) exceeds 150V MPPT limit. Reduce series string to 2S.';
+                    return;
+                }
+                pvClosed = true;
+                stateOut.textContent = 'PV CHARGING ACTIVE';
+                stateOut.className = 'fw-bold text-success';
+                solAlert.className = 'alert alert-success small mt-3 mb-0';
+                solAlert.textContent = 'Step 2 OK: PV array harvesting within safe 150V MPPT window. Ready to energize AC inverter output.';
+            });
+
+            document.getElementById('sol-ac-btn').addEventListener('click', function () {
+                if (!batClosed || !pvClosed) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'Complete Step 1 (48V Battery) and Step 2 (PV Array) before energizing AC loads.';
+                    return;
+                }
+                stateOut.textContent = 'FULL SYSTEM LIVE';
+                solAlert.className = 'alert alert-success small mt-3 mb-0';
+                solAlert.textContent = 'PASS: 48V LiFePO4 + MPPT + AC Inverter commissioned in safe OEM order.';
+            });
+            updateSolar();
+        }
         // Flywheel Simulator Logic
         const rpmSlider = document.getElementById('fw-rpm-slider');
         if (rpmSlider) {
@@ -285,6 +545,136 @@
 <a href="{% url 'vocational:course_detail' course.slug %}" class="btn btn-outline-light btn-sm">{% trans "Back to Course" %}</a>
 <script>
     (function () {
+        // Workstation & Server Hardware Simulator Logic
+        const srvBtns = document.querySelectorAll('.srv-step-btn');
+        if (srvBtns.length) {
+            let srvStep = 0;
+            const esdOut = document.getElementById('srv-esd-out');
+            const ramOut = document.getElementById('srv-ram-out');
+            const raidOut = document.getElementById('srv-raid-out');
+            const srvAlert = document.getElementById('srv-sim-alert');
+
+            srvBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const step = parseInt(btn.dataset.step, 10);
+                    if (step !== srvStep + 1) {
+                        srvAlert.className = 'alert alert-danger small mb-0';
+                        srvAlert.textContent = 'SEQUENCE TRAP: Complete Step ' + (srvStep + 1) + ' first before Step ' + step + '.';
+                        return;
+                    }
+                    srvStep = step;
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+                    if (step === 1) {
+                        esdOut.textContent = 'GROUNDED (<50V ESD SAFE)';
+                        esdOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 1 OK: ESD strap grounded and AC cords removed. Next: Hold power button 10s to bleed standby rails.';
+                    } else if (step === 2) {
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 2 OK: 5V/12V standby rails drained to 0V. Next: Isolate and reseat ECC DIMM in Slot B2.';
+                    } else if (step === 3) {
+                        ramOut.textContent = 'HEALTHY (ECC SCRUBBED OK)';
+                        ramOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 3 OK: DIMM B2 verified clean. Next: Hot-swap NVMe Bay 3 to rebuild RAID-10.';
+                    } else if (step === 4) {
+                        raidOut.textContent = 'OPTIMAL (4/4 RAID-10 SYNCED)';
+                        raidOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-success small mb-0';
+                        srvAlert.textContent = 'PASS: Full ESD protection, ECC isolation, and RAID-10 array rebuild verified.';
+                    }
+                });
+            });
+
+            document.getElementById('srv-touch-board-btn').addEventListener('click', function () {
+                if (srvStep >= 2) {
+                    srvAlert.className = 'alert alert-success small mb-0';
+                    srvAlert.textContent = 'SAFE: Chassis grounded and standby rails drained—zero risk of latent ESD or hot-plug short.';
+                } else {
+                    srvAlert.className = 'alert alert-danger small mb-0';
+                    srvAlert.textContent = 'ESD / STANDBY RAIL HAZARD! Ground ESD wrist strap and drain standby capacitors before touching internal boards.';
+                }
+            });
+        }
+
+        // Off-Grid Solar Simulator Logic
+        const solSeries = document.getElementById('sol-series-slider');
+        if (solSeries) {
+            const solLoad = document.getElementById('sol-load-slider');
+            const seriesVal = document.getElementById('sol-series-val');
+            const loadVal = document.getElementById('sol-load-val');
+            const vocOut = document.getElementById('sol-voc-out');
+            const mpptOut = document.getElementById('sol-mppt-out');
+            const dodOut = document.getElementById('sol-dod-out');
+            const stateOut = document.getElementById('sol-state-out');
+            const solAlert = document.getElementById('sol-sim-alert');
+            let batClosed = false;
+            let pvClosed = false;
+
+            function updateSolar() {
+                const s = parseInt(solSeries.value, 10);
+                const kwh = parseInt(solLoad.value, 10);
+                const nomVoc = (s * 49.5).toFixed(1);
+                const coldVoc = (s * 49.5 * 1.12).toFixed(1);
+                const dod = Math.round((kwh / 9.6) * 100);
+
+                seriesVal.textContent = s + 'S (' + nomVoc + 'V Voc)';
+                loadVal.textContent = kwh + ' kWh / day';
+                vocOut.textContent = coldVoc + ' V';
+                if (parseFloat(coldVoc) > 150) {
+                    mpptOut.textContent = 'OVER-VOLTAGE (>150V)';
+                    mpptOut.className = 'fw-bold text-danger';
+                } else {
+                    mpptOut.textContent = 'SAFE (<150V)';
+                    mpptOut.className = 'fw-bold text-success';
+                }
+                dodOut.textContent = dod + '% ' + (dod > 80 ? '(Exceeds 80% DoD)' : '(Healthy)');
+                dodOut.className = dod > 80 ? 'fw-bold text-danger' : 'fw-bold text-primary';
+            }
+
+            solSeries.addEventListener('input', updateSolar);
+            solLoad.addEventListener('input', updateSolar);
+
+            document.getElementById('sol-bat-btn').addEventListener('click', function () {
+                batClosed = true;
+                stateOut.textContent = '48V BATTERY ONLINE';
+                stateOut.className = 'fw-bold text-primary';
+                solAlert.className = 'alert alert-info small mt-3 mb-0';
+                solAlert.textContent = 'Step 1 OK: MPPT controller locked onto 48V battery bus. Safe to close PV array isolator next.';
+            });
+
+            document.getElementById('sol-pv-btn').addEventListener('click', function () {
+                const coldVoc = parseInt(solSeries.value, 10) * 49.5 * 1.12;
+                if (!batClosed) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'COMMISSIONING TRAP: Never close the PV isolator before connecting the 48V battery bank!';
+                    return;
+                }
+                if (coldVoc > 150) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'MPPT OVER-VOLTAGE BLOCKED: Cold-weather Voc (' + coldVoc.toFixed(1) + 'V) exceeds 150V MPPT limit. Reduce series string to 2S.';
+                    return;
+                }
+                pvClosed = true;
+                stateOut.textContent = 'PV CHARGING ACTIVE';
+                stateOut.className = 'fw-bold text-success';
+                solAlert.className = 'alert alert-success small mt-3 mb-0';
+                solAlert.textContent = 'Step 2 OK: PV array harvesting within safe 150V MPPT window. Ready to energize AC inverter output.';
+            });
+
+            document.getElementById('sol-ac-btn').addEventListener('click', function () {
+                if (!batClosed || !pvClosed) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'Complete Step 1 (48V Battery) and Step 2 (PV Array) before energizing AC loads.';
+                    return;
+                }
+                stateOut.textContent = 'FULL SYSTEM LIVE';
+                solAlert.className = 'alert alert-success small mt-3 mb-0';
+                solAlert.textContent = 'PASS: 48V LiFePO4 + MPPT + AC Inverter commissioned in safe OEM order.';
+            });
+            updateSolar();
+        }
         // Flywheel Simulator Logic
         const rpmSlider = document.getElementById('fw-rpm-slider');
         if (rpmSlider) {
@@ -683,6 +1073,122 @@
                         </div>
                     </div>
                 </div>
+            {% elif "server" in course.category.slug or "workstation" in course.category.slug or "laptop" in course.category.slug %}
+                <div class="card border-dark shadow-sm mb-4" id="sc-server-sim">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span class="fw-bold">8B. {% trans "Low-Data Interactive Bench Simulator: ESD Safe Bench, ECC RAM & RAID-10 Fault Isolation" %}</span>
+                        <span class="badge bg-info text-dark">HARDWARE DIAGNOSTIC LAB</span>
+                    </div>
+                    <div class="card-body bg-light">
+                        <p class="small text-muted mb-3">
+                            Practice mandatory ESD wrist-strap grounding (&lt;100V static threshold), BMC/IPMI ECC memory bank isolation, and degraded RAID-10 hot-swap rebuild order before opening a chassis.
+                        </p>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <div class="p-3 bg-white rounded border h-100">
+                                    <div class="fw-bold small mb-2">Mandatory Bench &amp; Server Recovery Sequence</div>
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start srv-step-btn" data-step="1">1. Clip ESD Wrist Strap (&le;1 M&Omega;) to Bare Chassis &amp; Unplug Dual PSUs</button>
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start srv-step-btn" data-step="2">2. Hold Power Button 10s to Drain Standby Capacitors (0V Rail)</button>
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start srv-step-btn" data-step="3">3. Isolate Faulty DIMM Slot (B2) via BMC SEL Log &amp; Reseat ECC Module</button>
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start srv-step-btn" data-step="4">4. Hot-Swap Degraded RAID-10 Drive Bay 3 &amp; Verify Array Rebuild</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 bg-white rounded border h-100 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <div class="fw-bold small mb-2">Live Workstation / Server Telemetry</div>
+                                        <div class="d-flex justify-content-between border-bottom py-1 small">
+                                            <span>Chassis Potential &amp; ESD Ground:</span>
+                                            <strong class="text-danger" id="srv-esd-out">UNGROUNDED (ESD RISK)</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between border-bottom py-1 small">
+                                            <span>DIMM Channel B2 Status:</span>
+                                            <strong class="text-warning" id="srv-ram-out">UNCORRECTABLE ECC ALERT</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between py-1 small">
+                                            <span>RAID-10 Storage Pool (4x NVMe):</span>
+                                            <strong class="text-warning" id="srv-raid-out">DEGRADED (BAY 3 OFFLINE)</strong>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <button type="button" class="btn btn-danger btn-sm w-100 fw-semibold" id="srv-touch-board-btn">Touch Motherboard &amp; Pull DIMM Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="srv-sim-alert" class="alert alert-warning small mb-0">
+                            Complete steps 1 to 4 in order to ground static charge, drain standby rails, isolate the faulty ECC DIMM, and rebuild the RAID-10 pool safely.
+                        </div>
+                    </div>
+                </div>
+            {% elif "solar" in course.category.slug or "offgrid" in course.category.slug %}
+                <div class="card border-dark shadow-sm mb-4" id="sc-solar-sim">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span class="fw-bold">8B. {% trans "Low-Data Interactive Lab: 48V LiFePO4 MPPT String Sizing & Safe Breaker Sequence" %}</span>
+                        <span class="badge bg-success">PV &amp; BATTERY LAB</span>
+                    </div>
+                    <div class="card-body bg-light">
+                        <p class="small text-muted mb-3">
+                            Size a PV series string within a 150V MPPT cold-weather $V_{oc}$ limit and execute the mandatory DC/AC breaker energization order so the charge controller never sees unbuffered PV voltage without battery reference.
+                        </p>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">Panels in Series (450W Panel, $V_{oc}$ = 49.5V @ 25&deg;C)</label>
+                                <input type="range" class="form-range" id="sol-series-slider" min="1" max="4" step="1" value="2">
+                                <div class="d-flex justify-content-between small">
+                                    <span>1S (49.5V)</span>
+                                    <strong id="sol-series-val">2S (99.0V Voc)</strong>
+                                    <span class="text-danger">4S (198V Over-Volt)</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">Daily Site Load (kWh/day) — 48V 200Ah LiFePO4 (9.6 kWh)</label>
+                                <input type="range" class="form-range" id="sol-load-slider" min="2" max="12" step="1" value="5">
+                                <div class="d-flex justify-content-between small">
+                                    <span>2 kWh</span>
+                                    <strong id="sol-load-val">5 kWh / day</strong>
+                                    <span>12 kWh</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-2 text-center mb-3">
+                            <div class="col-6 col-md-3">
+                                <div class="p-2 bg-white rounded border">
+                                    <div class="small text-muted">Cold-Temp Voc (1.12x)</div>
+                                    <div class="fw-bold" id="sol-voc-out">110.9 V</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="p-2 bg-white rounded border">
+                                    <div class="small text-muted">MPPT 150V Margin</div>
+                                    <div class="fw-bold text-success" id="sol-mppt-out">SAFE (&lt;150V)</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="p-2 bg-white rounded border">
+                                    <div class="small text-muted">Battery DoD (80% Cap)</div>
+                                    <div class="fw-bold text-primary" id="sol-dod-out">65% (Healthy)</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="p-2 bg-white rounded border">
+                                    <div class="small text-muted">Commissioning State</div>
+                                    <div class="fw-bold text-warning" id="sol-state-out">ISOLATED</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-primary btn-sm fw-semibold" id="sol-bat-btn">1. Close 48V Battery Breaker First</button>
+                            <button type="button" class="btn btn-warning btn-sm fw-semibold" id="sol-pv-btn">2. Close PV Array Isolator Second</button>
+                            <button type="button" class="btn btn-success btn-sm fw-semibold" id="sol-ac-btn">3. Energize AC Inverter Output Third</button>
+                        </div>
+                        <div id="sol-sim-alert" class="alert alert-secondary small mt-3 mb-0">
+                            Rule: Always connect the 48V battery bank to the MPPT controller FIRST before closing the PV isolator so the controller auto-detects 48V system voltage safely.
+                        </div>
+                    </div>
+                </div>
             {% endif %}
             {% if lesson.checkpoint_questions or lesson.structured_quiz %}
                 <div class="card border-warning mb-4">
@@ -805,6 +1311,136 @@
 </div>
 <script>
     (function () {
+        // Workstation & Server Hardware Simulator Logic
+        const srvBtns = document.querySelectorAll('.srv-step-btn');
+        if (srvBtns.length) {
+            let srvStep = 0;
+            const esdOut = document.getElementById('srv-esd-out');
+            const ramOut = document.getElementById('srv-ram-out');
+            const raidOut = document.getElementById('srv-raid-out');
+            const srvAlert = document.getElementById('srv-sim-alert');
+
+            srvBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const step = parseInt(btn.dataset.step, 10);
+                    if (step !== srvStep + 1) {
+                        srvAlert.className = 'alert alert-danger small mb-0';
+                        srvAlert.textContent = 'SEQUENCE TRAP: Complete Step ' + (srvStep + 1) + ' first before Step ' + step + '.';
+                        return;
+                    }
+                    srvStep = step;
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+                    if (step === 1) {
+                        esdOut.textContent = 'GROUNDED (<50V ESD SAFE)';
+                        esdOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 1 OK: ESD strap grounded and AC cords removed. Next: Hold power button 10s to bleed standby rails.';
+                    } else if (step === 2) {
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 2 OK: 5V/12V standby rails drained to 0V. Next: Isolate and reseat ECC DIMM in Slot B2.';
+                    } else if (step === 3) {
+                        ramOut.textContent = 'HEALTHY (ECC SCRUBBED OK)';
+                        ramOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 3 OK: DIMM B2 verified clean. Next: Hot-swap NVMe Bay 3 to rebuild RAID-10.';
+                    } else if (step === 4) {
+                        raidOut.textContent = 'OPTIMAL (4/4 RAID-10 SYNCED)';
+                        raidOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-success small mb-0';
+                        srvAlert.textContent = 'PASS: Full ESD protection, ECC isolation, and RAID-10 array rebuild verified.';
+                    }
+                });
+            });
+
+            document.getElementById('srv-touch-board-btn').addEventListener('click', function () {
+                if (srvStep >= 2) {
+                    srvAlert.className = 'alert alert-success small mb-0';
+                    srvAlert.textContent = 'SAFE: Chassis grounded and standby rails drained—zero risk of latent ESD or hot-plug short.';
+                } else {
+                    srvAlert.className = 'alert alert-danger small mb-0';
+                    srvAlert.textContent = 'ESD / STANDBY RAIL HAZARD! Ground ESD wrist strap and drain standby capacitors before touching internal boards.';
+                }
+            });
+        }
+
+        // Off-Grid Solar Simulator Logic
+        const solSeries = document.getElementById('sol-series-slider');
+        if (solSeries) {
+            const solLoad = document.getElementById('sol-load-slider');
+            const seriesVal = document.getElementById('sol-series-val');
+            const loadVal = document.getElementById('sol-load-val');
+            const vocOut = document.getElementById('sol-voc-out');
+            const mpptOut = document.getElementById('sol-mppt-out');
+            const dodOut = document.getElementById('sol-dod-out');
+            const stateOut = document.getElementById('sol-state-out');
+            const solAlert = document.getElementById('sol-sim-alert');
+            let batClosed = false;
+            let pvClosed = false;
+
+            function updateSolar() {
+                const s = parseInt(solSeries.value, 10);
+                const kwh = parseInt(solLoad.value, 10);
+                const nomVoc = (s * 49.5).toFixed(1);
+                const coldVoc = (s * 49.5 * 1.12).toFixed(1);
+                const dod = Math.round((kwh / 9.6) * 100);
+
+                seriesVal.textContent = s + 'S (' + nomVoc + 'V Voc)';
+                loadVal.textContent = kwh + ' kWh / day';
+                vocOut.textContent = coldVoc + ' V';
+                if (parseFloat(coldVoc) > 150) {
+                    mpptOut.textContent = 'OVER-VOLTAGE (>150V)';
+                    mpptOut.className = 'fw-bold text-danger';
+                } else {
+                    mpptOut.textContent = 'SAFE (<150V)';
+                    mpptOut.className = 'fw-bold text-success';
+                }
+                dodOut.textContent = dod + '% ' + (dod > 80 ? '(Exceeds 80% DoD)' : '(Healthy)');
+                dodOut.className = dod > 80 ? 'fw-bold text-danger' : 'fw-bold text-primary';
+            }
+
+            solSeries.addEventListener('input', updateSolar);
+            solLoad.addEventListener('input', updateSolar);
+
+            document.getElementById('sol-bat-btn').addEventListener('click', function () {
+                batClosed = true;
+                stateOut.textContent = '48V BATTERY ONLINE';
+                stateOut.className = 'fw-bold text-primary';
+                solAlert.className = 'alert alert-info small mt-3 mb-0';
+                solAlert.textContent = 'Step 1 OK: MPPT controller locked onto 48V battery bus. Safe to close PV array isolator next.';
+            });
+
+            document.getElementById('sol-pv-btn').addEventListener('click', function () {
+                const coldVoc = parseInt(solSeries.value, 10) * 49.5 * 1.12;
+                if (!batClosed) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'COMMISSIONING TRAP: Never close the PV isolator before connecting the 48V battery bank!';
+                    return;
+                }
+                if (coldVoc > 150) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'MPPT OVER-VOLTAGE BLOCKED: Cold-weather Voc (' + coldVoc.toFixed(1) + 'V) exceeds 150V MPPT limit. Reduce series string to 2S.';
+                    return;
+                }
+                pvClosed = true;
+                stateOut.textContent = 'PV CHARGING ACTIVE';
+                stateOut.className = 'fw-bold text-success';
+                solAlert.className = 'alert alert-success small mt-3 mb-0';
+                solAlert.textContent = 'Step 2 OK: PV array harvesting within safe 150V MPPT window. Ready to energize AC inverter output.';
+            });
+
+            document.getElementById('sol-ac-btn').addEventListener('click', function () {
+                if (!batClosed || !pvClosed) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'Complete Step 1 (48V Battery) and Step 2 (PV Array) before energizing AC loads.';
+                    return;
+                }
+                stateOut.textContent = 'FULL SYSTEM LIVE';
+                solAlert.className = 'alert alert-success small mt-3 mb-0';
+                solAlert.textContent = 'PASS: 48V LiFePO4 + MPPT + AC Inverter commissioned in safe OEM order.';
+            });
+            updateSolar();
+        }
         // Flywheel Simulator Logic
         const rpmSlider = document.getElementById('fw-rpm-slider');
         if (rpmSlider) {
@@ -1029,6 +1665,136 @@
 </script>
 <script>
     (function () {
+        // Workstation & Server Hardware Simulator Logic
+        const srvBtns = document.querySelectorAll('.srv-step-btn');
+        if (srvBtns.length) {
+            let srvStep = 0;
+            const esdOut = document.getElementById('srv-esd-out');
+            const ramOut = document.getElementById('srv-ram-out');
+            const raidOut = document.getElementById('srv-raid-out');
+            const srvAlert = document.getElementById('srv-sim-alert');
+
+            srvBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const step = parseInt(btn.dataset.step, 10);
+                    if (step !== srvStep + 1) {
+                        srvAlert.className = 'alert alert-danger small mb-0';
+                        srvAlert.textContent = 'SEQUENCE TRAP: Complete Step ' + (srvStep + 1) + ' first before Step ' + step + '.';
+                        return;
+                    }
+                    srvStep = step;
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+                    if (step === 1) {
+                        esdOut.textContent = 'GROUNDED (<50V ESD SAFE)';
+                        esdOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 1 OK: ESD strap grounded and AC cords removed. Next: Hold power button 10s to bleed standby rails.';
+                    } else if (step === 2) {
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 2 OK: 5V/12V standby rails drained to 0V. Next: Isolate and reseat ECC DIMM in Slot B2.';
+                    } else if (step === 3) {
+                        ramOut.textContent = 'HEALTHY (ECC SCRUBBED OK)';
+                        ramOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-info small mb-0';
+                        srvAlert.textContent = 'Step 3 OK: DIMM B2 verified clean. Next: Hot-swap NVMe Bay 3 to rebuild RAID-10.';
+                    } else if (step === 4) {
+                        raidOut.textContent = 'OPTIMAL (4/4 RAID-10 SYNCED)';
+                        raidOut.className = 'fw-bold text-success';
+                        srvAlert.className = 'alert alert-success small mb-0';
+                        srvAlert.textContent = 'PASS: Full ESD protection, ECC isolation, and RAID-10 array rebuild verified.';
+                    }
+                });
+            });
+
+            document.getElementById('srv-touch-board-btn').addEventListener('click', function () {
+                if (srvStep >= 2) {
+                    srvAlert.className = 'alert alert-success small mb-0';
+                    srvAlert.textContent = 'SAFE: Chassis grounded and standby rails drained—zero risk of latent ESD or hot-plug short.';
+                } else {
+                    srvAlert.className = 'alert alert-danger small mb-0';
+                    srvAlert.textContent = 'ESD / STANDBY RAIL HAZARD! Ground ESD wrist strap and drain standby capacitors before touching internal boards.';
+                }
+            });
+        }
+
+        // Off-Grid Solar Simulator Logic
+        const solSeries = document.getElementById('sol-series-slider');
+        if (solSeries) {
+            const solLoad = document.getElementById('sol-load-slider');
+            const seriesVal = document.getElementById('sol-series-val');
+            const loadVal = document.getElementById('sol-load-val');
+            const vocOut = document.getElementById('sol-voc-out');
+            const mpptOut = document.getElementById('sol-mppt-out');
+            const dodOut = document.getElementById('sol-dod-out');
+            const stateOut = document.getElementById('sol-state-out');
+            const solAlert = document.getElementById('sol-sim-alert');
+            let batClosed = false;
+            let pvClosed = false;
+
+            function updateSolar() {
+                const s = parseInt(solSeries.value, 10);
+                const kwh = parseInt(solLoad.value, 10);
+                const nomVoc = (s * 49.5).toFixed(1);
+                const coldVoc = (s * 49.5 * 1.12).toFixed(1);
+                const dod = Math.round((kwh / 9.6) * 100);
+
+                seriesVal.textContent = s + 'S (' + nomVoc + 'V Voc)';
+                loadVal.textContent = kwh + ' kWh / day';
+                vocOut.textContent = coldVoc + ' V';
+                if (parseFloat(coldVoc) > 150) {
+                    mpptOut.textContent = 'OVER-VOLTAGE (>150V)';
+                    mpptOut.className = 'fw-bold text-danger';
+                } else {
+                    mpptOut.textContent = 'SAFE (<150V)';
+                    mpptOut.className = 'fw-bold text-success';
+                }
+                dodOut.textContent = dod + '% ' + (dod > 80 ? '(Exceeds 80% DoD)' : '(Healthy)');
+                dodOut.className = dod > 80 ? 'fw-bold text-danger' : 'fw-bold text-primary';
+            }
+
+            solSeries.addEventListener('input', updateSolar);
+            solLoad.addEventListener('input', updateSolar);
+
+            document.getElementById('sol-bat-btn').addEventListener('click', function () {
+                batClosed = true;
+                stateOut.textContent = '48V BATTERY ONLINE';
+                stateOut.className = 'fw-bold text-primary';
+                solAlert.className = 'alert alert-info small mt-3 mb-0';
+                solAlert.textContent = 'Step 1 OK: MPPT controller locked onto 48V battery bus. Safe to close PV array isolator next.';
+            });
+
+            document.getElementById('sol-pv-btn').addEventListener('click', function () {
+                const coldVoc = parseInt(solSeries.value, 10) * 49.5 * 1.12;
+                if (!batClosed) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'COMMISSIONING TRAP: Never close the PV isolator before connecting the 48V battery bank!';
+                    return;
+                }
+                if (coldVoc > 150) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'MPPT OVER-VOLTAGE BLOCKED: Cold-weather Voc (' + coldVoc.toFixed(1) + 'V) exceeds 150V MPPT limit. Reduce series string to 2S.';
+                    return;
+                }
+                pvClosed = true;
+                stateOut.textContent = 'PV CHARGING ACTIVE';
+                stateOut.className = 'fw-bold text-success';
+                solAlert.className = 'alert alert-success small mt-3 mb-0';
+                solAlert.textContent = 'Step 2 OK: PV array harvesting within safe 150V MPPT window. Ready to energize AC inverter output.';
+            });
+
+            document.getElementById('sol-ac-btn').addEventListener('click', function () {
+                if (!batClosed || !pvClosed) {
+                    solAlert.className = 'alert alert-danger small mt-3 mb-0';
+                    solAlert.textContent = 'Complete Step 1 (48V Battery) and Step 2 (PV Array) before energizing AC loads.';
+                    return;
+                }
+                stateOut.textContent = 'FULL SYSTEM LIVE';
+                solAlert.className = 'alert alert-success small mt-3 mb-0';
+                solAlert.textContent = 'PASS: 48V LiFePO4 + MPPT + AC Inverter commissioned in safe OEM order.';
+            });
+            updateSolar();
+        }
         // Flywheel Simulator Logic
         const rpmSlider = document.getElementById('fw-rpm-slider');
         if (rpmSlider) {

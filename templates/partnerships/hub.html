@@ -4,6 +4,17 @@
 {% block title %}{% ptrans "Partners & Sponsors" active_lang %} — SkillsContinua{% endblock %}
 
 {% block content %}
+<div class="container mt-3">
+    <div class="alert alert-dark d-flex justify-content-between align-items-center flex-wrap gap-2 shadow-sm mb-0">
+        <div class="small">
+            <strong>Institutional Partner &amp; DFI Sponsorship Prospectus:</strong> Download the executive curriculum, CapEx/OpEx budget, and 7-language delivery matrix.
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="{% url 'partnerships:export_prospectus_dossier' %}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary fw-semibold">Executive PDF / Print Dossier</a>
+            <a href="{% url 'partnerships:export_prospectus_csv' %}" class="btn btn-sm btn-outline-light fw-semibold">Download CSV Matrix</a>
+        </div>
+    </div>
+</div>
 <style>
   .sc-partner-wrap { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1rem 4rem; font-family: system-ui, -apple-system, sans-serif; }
   .sc-hero { background: linear-gradient(135deg, #0b1f3a 0%, #123b2d 100%); color: #fff; border-radius: 16px; padding: 2.5rem 2rem; margin-bottom: 2rem; }
