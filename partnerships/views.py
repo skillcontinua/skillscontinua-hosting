@@ -632,6 +632,7 @@ def sync_priority_curricula_view(request):
         "seed_workshop_instructor_methodology",
         "seed_flywheel_energy_storage",
         "seed_heavy_earth_moving",
+        "seed_windows_basic_digital_readiness",
         "enforce_course_native_standards",
         "populate_partnerships_translations",
     ]:

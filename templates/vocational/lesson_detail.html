@@ -4,6 +4,54 @@
 
 {% block title %}{{ lesson.title }} | SkillsContinua<script>
     (function () {
+        // Windows Basic & Computer Husbandry Simulator Logic
+        const winBtns = document.querySelectorAll('.win-task-btn');
+        if (winBtns.length) {
+            let completedTasks = new Set();
+            const filesOut = document.getElementById('win-files-out');
+            const softOut = document.getElementById('win-soft-out');
+            const secOut = document.getElementById('win-sec-out');
+            const winAlert = document.getElementById('win-sim-alert');
+
+            winBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const t = btn.dataset.task;
+                    completedTasks.add(t);
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+
+                    if (t === '1') {
+                        filesOut.textContent = 'CLEAN (EXTENSIONS VISIBLE)';
+                        filesOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 1 OK: File extensions enabled—you immediately spotted that Invoice_Scan.pdf.exe is an executable program, not a PDF!';
+                    } else if (t === '2') {
+                        softOut.textContent = 'OFFICIAL SIGNED BUILD';
+                        softOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 2 OK: Installed from official HTTPS vendor site using Custom Install to block bundled adware.';
+                    } else if (t === '3') {
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 3 OK: Security patches applied and 4 high-impact startup apps disabled—boot speed restored.';
+                    } else if (t === '4') {
+                        secOut.textContent = 'THREAT QUARANTINED (CLEAN)';
+                        secOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-success small mb-0';
+                        winAlert.textContent = 'Task 4 OK: Microsoft Defender quarantined the disguised Trojan safely.';
+                    }
+
+                    if (completedTasks.size === 4) {
+                        winAlert.className = 'alert alert-success small mb-0';
+                        winAlert.textContent = 'PASS: All 4 Windows Husbandry, Safe Software, and Malware Defense competencies verified!';
+                    }
+                });
+            });
+
+            document.getElementById('win-trap-btn').addEventListener('click', function () {
+                winAlert.className = 'alert alert-danger small mb-0';
+                winAlert.textContent = 'MALVERTISING TRAP! Flashing third-party "FAST DOWNLOAD" banners bundle adware and Trojans. Always verify the official vendor domain URL first.';
+            });
+        }
         // Workstation & Server Hardware Simulator Logic
         const srvBtns = document.querySelectorAll('.srv-step-btn');
         if (srvBtns.length) {
@@ -285,6 +333,54 @@
 </style>
 <script>
     (function () {
+        // Windows Basic & Computer Husbandry Simulator Logic
+        const winBtns = document.querySelectorAll('.win-task-btn');
+        if (winBtns.length) {
+            let completedTasks = new Set();
+            const filesOut = document.getElementById('win-files-out');
+            const softOut = document.getElementById('win-soft-out');
+            const secOut = document.getElementById('win-sec-out');
+            const winAlert = document.getElementById('win-sim-alert');
+
+            winBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const t = btn.dataset.task;
+                    completedTasks.add(t);
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+
+                    if (t === '1') {
+                        filesOut.textContent = 'CLEAN (EXTENSIONS VISIBLE)';
+                        filesOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 1 OK: File extensions enabled—you immediately spotted that Invoice_Scan.pdf.exe is an executable program, not a PDF!';
+                    } else if (t === '2') {
+                        softOut.textContent = 'OFFICIAL SIGNED BUILD';
+                        softOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 2 OK: Installed from official HTTPS vendor site using Custom Install to block bundled adware.';
+                    } else if (t === '3') {
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 3 OK: Security patches applied and 4 high-impact startup apps disabled—boot speed restored.';
+                    } else if (t === '4') {
+                        secOut.textContent = 'THREAT QUARANTINED (CLEAN)';
+                        secOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-success small mb-0';
+                        winAlert.textContent = 'Task 4 OK: Microsoft Defender quarantined the disguised Trojan safely.';
+                    }
+
+                    if (completedTasks.size === 4) {
+                        winAlert.className = 'alert alert-success small mb-0';
+                        winAlert.textContent = 'PASS: All 4 Windows Husbandry, Safe Software, and Malware Defense competencies verified!';
+                    }
+                });
+            });
+
+            document.getElementById('win-trap-btn').addEventListener('click', function () {
+                winAlert.className = 'alert alert-danger small mb-0';
+                winAlert.textContent = 'MALVERTISING TRAP! Flashing third-party "FAST DOWNLOAD" banners bundle adware and Trojans. Always verify the official vendor domain URL first.';
+            });
+        }
         // Workstation & Server Hardware Simulator Logic
         const srvBtns = document.querySelectorAll('.srv-step-btn');
         if (srvBtns.length) {
@@ -545,6 +641,54 @@
 <a href="{% url 'vocational:course_detail' course.slug %}" class="btn btn-outline-light btn-sm">{% trans "Back to Course" %}</a>
 <script>
     (function () {
+        // Windows Basic & Computer Husbandry Simulator Logic
+        const winBtns = document.querySelectorAll('.win-task-btn');
+        if (winBtns.length) {
+            let completedTasks = new Set();
+            const filesOut = document.getElementById('win-files-out');
+            const softOut = document.getElementById('win-soft-out');
+            const secOut = document.getElementById('win-sec-out');
+            const winAlert = document.getElementById('win-sim-alert');
+
+            winBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const t = btn.dataset.task;
+                    completedTasks.add(t);
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+
+                    if (t === '1') {
+                        filesOut.textContent = 'CLEAN (EXTENSIONS VISIBLE)';
+                        filesOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 1 OK: File extensions enabled—you immediately spotted that Invoice_Scan.pdf.exe is an executable program, not a PDF!';
+                    } else if (t === '2') {
+                        softOut.textContent = 'OFFICIAL SIGNED BUILD';
+                        softOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 2 OK: Installed from official HTTPS vendor site using Custom Install to block bundled adware.';
+                    } else if (t === '3') {
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 3 OK: Security patches applied and 4 high-impact startup apps disabled—boot speed restored.';
+                    } else if (t === '4') {
+                        secOut.textContent = 'THREAT QUARANTINED (CLEAN)';
+                        secOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-success small mb-0';
+                        winAlert.textContent = 'Task 4 OK: Microsoft Defender quarantined the disguised Trojan safely.';
+                    }
+
+                    if (completedTasks.size === 4) {
+                        winAlert.className = 'alert alert-success small mb-0';
+                        winAlert.textContent = 'PASS: All 4 Windows Husbandry, Safe Software, and Malware Defense competencies verified!';
+                    }
+                });
+            });
+
+            document.getElementById('win-trap-btn').addEventListener('click', function () {
+                winAlert.className = 'alert alert-danger small mb-0';
+                winAlert.textContent = 'MALVERTISING TRAP! Flashing third-party "FAST DOWNLOAD" banners bundle adware and Trojans. Always verify the official vendor domain URL first.';
+            });
+        }
         // Workstation & Server Hardware Simulator Logic
         const srvBtns = document.querySelectorAll('.srv-step-btn');
         if (srvBtns.length) {
@@ -1189,6 +1333,56 @@
                         </div>
                     </div>
                 </div>
+            {% elif "windows" in course.category.slug or "digital-literacy" in course.category.slug %}
+                <div class="card border-dark shadow-sm mb-4" id="sc-windows-sim">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span class="fw-bold">8B. {% trans "Low-Data Interactive Windows Husbandry & Safe Installer Simulator" %}</span>
+                        <span class="badge bg-primary">WINDOWS &amp; CYBER LAB</span>
+                    </div>
+                    <div class="card-body bg-light">
+                        <p class="small text-muted mb-3">
+                            Build hands-on confidence without risking your real PC: practice safe software installation (spotting bundled adware traps), file path organization, and Microsoft Defender malware quarantine.
+                        </p>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <div class="p-3 bg-white rounded border h-100">
+                                    <div class="fw-bold small mb-2">Interactive Windows Hygiene &amp; Safety Tasks</div>
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start win-task-btn" data-task="1">1. Enable File Extensions &amp; Organize into C:\Projects\</button>
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start win-task-btn" data-task="2">2. Choose Official HTTPS Installer &amp; Uncheck Bundled Adware</button>
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start win-task-btn" data-task="3">3. Run Windows Update + Disable High-Impact Startup Bloat</button>
+                                        <button type="button" class="btn btn-outline-dark btn-sm text-start win-task-btn" data-task="4">4. Quarantine 'Invoice_Scan.pdf.exe' via Microsoft Defender</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 bg-white rounded border h-100 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <div class="fw-bold small mb-2">Live Windows PC Health &amp; Security Status</div>
+                                        <div class="d-flex justify-content-between border-bottom py-1 small">
+                                            <span>File Explorer Organization:</span>
+                                            <strong class="text-warning" id="win-files-out">CLUTTERED (HIDDEN EXT)</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between border-bottom py-1 small">
+                                            <span>Installed Software Hygiene:</span>
+                                            <strong class="text-warning" id="win-soft-out">UNVERIFIED INSTALLER</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between py-1 small">
+                                            <span>Microsoft Defender Shield:</span>
+                                            <strong class="text-danger" id="win-sec-out">SUSPICIOUS .EXE IN DOWNLOADS</strong>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <button type="button" class="btn btn-danger btn-sm w-100 fw-semibold" id="win-trap-btn">Click Green 'FAST DOWNLOAD' Ad Banner</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="win-sim-alert" class="alert alert-info small mb-0">
+                            Complete tasks 1 to 4 to master Windows file structure, safe software setup, startup husbandry, and malware removal.
+                        </div>
+                    </div>
+                </div>
             {% endif %}
             {% if lesson.checkpoint_questions or lesson.structured_quiz %}
                 <div class="card border-warning mb-4">
@@ -1311,6 +1505,54 @@
 </div>
 <script>
     (function () {
+        // Windows Basic & Computer Husbandry Simulator Logic
+        const winBtns = document.querySelectorAll('.win-task-btn');
+        if (winBtns.length) {
+            let completedTasks = new Set();
+            const filesOut = document.getElementById('win-files-out');
+            const softOut = document.getElementById('win-soft-out');
+            const secOut = document.getElementById('win-sec-out');
+            const winAlert = document.getElementById('win-sim-alert');
+
+            winBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const t = btn.dataset.task;
+                    completedTasks.add(t);
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+
+                    if (t === '1') {
+                        filesOut.textContent = 'CLEAN (EXTENSIONS VISIBLE)';
+                        filesOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 1 OK: File extensions enabled—you immediately spotted that Invoice_Scan.pdf.exe is an executable program, not a PDF!';
+                    } else if (t === '2') {
+                        softOut.textContent = 'OFFICIAL SIGNED BUILD';
+                        softOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 2 OK: Installed from official HTTPS vendor site using Custom Install to block bundled adware.';
+                    } else if (t === '3') {
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 3 OK: Security patches applied and 4 high-impact startup apps disabled—boot speed restored.';
+                    } else if (t === '4') {
+                        secOut.textContent = 'THREAT QUARANTINED (CLEAN)';
+                        secOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-success small mb-0';
+                        winAlert.textContent = 'Task 4 OK: Microsoft Defender quarantined the disguised Trojan safely.';
+                    }
+
+                    if (completedTasks.size === 4) {
+                        winAlert.className = 'alert alert-success small mb-0';
+                        winAlert.textContent = 'PASS: All 4 Windows Husbandry, Safe Software, and Malware Defense competencies verified!';
+                    }
+                });
+            });
+
+            document.getElementById('win-trap-btn').addEventListener('click', function () {
+                winAlert.className = 'alert alert-danger small mb-0';
+                winAlert.textContent = 'MALVERTISING TRAP! Flashing third-party "FAST DOWNLOAD" banners bundle adware and Trojans. Always verify the official vendor domain URL first.';
+            });
+        }
         // Workstation & Server Hardware Simulator Logic
         const srvBtns = document.querySelectorAll('.srv-step-btn');
         if (srvBtns.length) {
@@ -1665,6 +1907,54 @@
 </script>
 <script>
     (function () {
+        // Windows Basic & Computer Husbandry Simulator Logic
+        const winBtns = document.querySelectorAll('.win-task-btn');
+        if (winBtns.length) {
+            let completedTasks = new Set();
+            const filesOut = document.getElementById('win-files-out');
+            const softOut = document.getElementById('win-soft-out');
+            const secOut = document.getElementById('win-sec-out');
+            const winAlert = document.getElementById('win-sim-alert');
+
+            winBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const t = btn.dataset.task;
+                    completedTasks.add(t);
+                    btn.classList.remove('btn-outline-dark');
+                    btn.classList.add('btn-success');
+
+                    if (t === '1') {
+                        filesOut.textContent = 'CLEAN (EXTENSIONS VISIBLE)';
+                        filesOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 1 OK: File extensions enabled—you immediately spotted that Invoice_Scan.pdf.exe is an executable program, not a PDF!';
+                    } else if (t === '2') {
+                        softOut.textContent = 'OFFICIAL SIGNED BUILD';
+                        softOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 2 OK: Installed from official HTTPS vendor site using Custom Install to block bundled adware.';
+                    } else if (t === '3') {
+                        winAlert.className = 'alert alert-info small mb-0';
+                        winAlert.textContent = 'Task 3 OK: Security patches applied and 4 high-impact startup apps disabled—boot speed restored.';
+                    } else if (t === '4') {
+                        secOut.textContent = 'THREAT QUARANTINED (CLEAN)';
+                        secOut.className = 'fw-bold text-success';
+                        winAlert.className = 'alert alert-success small mb-0';
+                        winAlert.textContent = 'Task 4 OK: Microsoft Defender quarantined the disguised Trojan safely.';
+                    }
+
+                    if (completedTasks.size === 4) {
+                        winAlert.className = 'alert alert-success small mb-0';
+                        winAlert.textContent = 'PASS: All 4 Windows Husbandry, Safe Software, and Malware Defense competencies verified!';
+                    }
+                });
+            });
+
+            document.getElementById('win-trap-btn').addEventListener('click', function () {
+                winAlert.className = 'alert alert-danger small mb-0';
+                winAlert.textContent = 'MALVERTISING TRAP! Flashing third-party "FAST DOWNLOAD" banners bundle adware and Trojans. Always verify the official vendor domain URL first.';
+            });
+        }
         // Workstation & Server Hardware Simulator Logic
         const srvBtns = document.querySelectorAll('.srv-step-btn');
         if (srvBtns.length) {
