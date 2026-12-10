@@ -15,14 +15,12 @@ def _auto_seed_priority_curricula(sender, **kwargs):
             ("flywheel-energy-storage-basics-t1", "seed_flywheel_energy_storage"),
             ("heavy-earth-moving-foundation-t1", "seed_heavy_earth_moving"),
         ]
-        seeded_any = False
         for slug, cmd_name in checks:
             if not TradeCourse.objects.filter(slug=slug).exists():
                 call_command(cmd_name)
-                seeded_any = True
 
-        if seeded_any:
-            call_command("populate_partnerships_translations")
+        call_command("enforce_course_native_standards")
+        call_command("populate_partnerships_translations")
     except Exception:
         pass
 
