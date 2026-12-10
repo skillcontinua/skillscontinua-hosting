@@ -74,24 +74,18 @@ class Command(BaseCommand):
                                 "1.1 Owner Separation Rule & Opening Float Verification",
                                 "Separate personal household money from enterprise working capital, count opening till float, "
                                 "and record every cash inflow and outflow chronologically.",
-                                "1. Count physical opening cash float before opening the shop door.
-"
-                                "2. Record date, voucher number, description, Cash In, and Cash Out on every transaction.
-"
-                                "3. Pay owner stipend only as a recorded expense line.
-"
+                                "1. Count physical opening cash float before opening the shop door.\n"
+                                "2. Record date, voucher number, description, Cash In, and Cash Out on every transaction.\n"
+                                "3. Pay owner stipend only as a recorded expense line.\n"
                                 "Trap: Taking unrecorded cash out of the drawer for personal expenses.",
                             ),
                             (
                                 "1.2 POS Terminal Operations, Bank Transfer Verification & Chargeback Defense",
                                 "Operate POS terminals cleanly, verify live bank settlement notifications, log POS agent "
                                 "commissions/charges, and prevent fake transfer alert scams.",
-                                "1. Confirm 'APPROVED' on the POS slip AND live credit alert in the business bank app.
-"
-                                "2. Log gross customer amount, POS fee deduction, and net settled balance.
-"
-                                "3. Keep merchant receipt copies stapled to daily batch summaries.
-"
+                                "1. Confirm 'APPROVED' on the POS slip AND live credit alert in the business bank app.\n"
+                                "2. Log gross customer amount, POS fee deduction, and net settled balance.\n"
+                                "3. Keep merchant receipt copies stapled to daily batch summaries.\n"
                                 "Trap: Trusting SMS alerts from unverified sender IDs or edited transfer screenshots.",
                             ),
                         ],
@@ -103,24 +97,18 @@ class Command(BaseCommand):
                                 "2.1 Daily Cash & POS Reconciliation Formula",
                                 "Balance physical cash + settled POS/bank inflows against expected cashbook totals and "
                                 "investigate overages or shortages immediately.",
-                                "1. Calculate Expected Closing Cash = Opening Float + Cash Sales - Cash Expenses.
-"
-                                "2. Print POS End-of-Day batch settlement total and compare to ledger.
-"
-                                "3. Document and resolve any variance before next morning's shift.
-"
+                                "1. Calculate Expected Closing Cash = Opening Float + Cash Sales - Cash Expenses.\n"
+                                "2. Print POS End-of-Day batch settlement total and compare to ledger.\n"
+                                "3. Document and resolve any variance before next morning's shift.\n"
                                 "Trap: Carrying an unexplained cash shortage forward without investigating.",
                             ),
                             (
                                 "2.2 Digital Spreadsheet Cashbook Setup (Auto-Sum & Running Balance)",
                                 "Build a clean, formula-driven digital cashbook in LibreOffice Calc or Excel with automatic "
                                 "running balances and daily category totals.",
-                                "1. Create columns: Date, Ref#, Description, Method (Cash/POS/Transfer), Inflow, Outflow, Balance.
-"
-                                "2. Enter running balance formula (=G2+E3-F3) and protect header formulas.
-"
-                                "3. Export a daily PDF snapshot to USB/cloud backup.
-"
+                                "1. Create columns: Date, Ref#, Description, Method (Cash/POS/Transfer), Inflow, Outflow, Balance.\n"
+                                "2. Enter running balance formula (=G2+E3-F3) and protect header formulas.\n"
+                                "3. Export a daily PDF snapshot to USB/cloud backup.\n"
                                 "Trap: Overwriting balance formulas with hardcoded numbers.",
                             ),
                         ],
@@ -176,24 +164,18 @@ class Command(BaseCommand):
                                 "1.1 Calculating True Landed Unit Cost & Break-Even Price",
                                 "Include wholesale purchase price, transport/freight, loading, packaging, and wastage allowance "
                                 "to compute true unit cost before setting selling prices.",
-                                "1. Sum wholesale invoice + transport + packaging and divide by sellable units.
-"
-                                "2. Compute Gross Profit = Selling Price - Landed Unit Cost.
-"
-                                "3. Compute Gross Margin (%) = (Gross Profit / Selling Price) × 100.
-"
+                                "1. Sum wholesale invoice + transport + packaging and divide by sellable units.\n"
+                                "2. Compute Gross Profit = Selling Price - Landed Unit Cost.\n"
+                                "3. Compute Gross Margin (%) = (Gross Profit / Selling Price) × 100.\n"
                                 "Trap: Confusing 25% markup on cost with 25% gross margin on selling price.",
                             ),
                             (
                                 "1.2 Technician & Service Trade Pricing (Labor, Parts & Overhead Recovery)",
                                 "Build transparent client quotes for repair, solar, CCTV, and salon businesses that cover "
                                 "parts, skilled labor hours, transport, and shop overhead.",
-                                "1. Separate Parts Cost, Labor Rate, and Call-Out Transport on client estimates.
-"
-                                "2. Add a 10% consumable/warranty reserve on technical installations.
-"
-                                "3. Issue itemized digital quotes and receipts.
-"
+                                "1. Separate Parts Cost, Labor Rate, and Call-Out Transport on client estimates.\n"
+                                "2. Add a 10% consumable/warranty reserve on technical installations.\n"
+                                "3. Issue itemized digital quotes and receipts.\n"
                                 "Trap: Quoting flat jobs without pricing travel time or replacement consumables.",
                             ),
                         ],
@@ -205,24 +187,18 @@ class Command(BaseCommand):
                                 "2.1 Digital Stock Cards & Reorder Level Formulas",
                                 "Track Opening Stock, Purchases In, Sales Out, and Closing Balance per SKU, and automate "
                                 "low-stock reorder alerts.",
-                                "1. Set Reorder Point = (Average Daily Sales × Supplier Lead Days) + Safety Buffer.
-"
-                                "2. Apply First-In, First-Out (FIFO) rotation for dated or perishable goods.
-"
-                                "3. Flag any SKU where Closing Stock <= Reorder Point.
-"
+                                "1. Set Reorder Point = (Average Daily Sales × Supplier Lead Days) + Safety Buffer.\n"
+                                "2. Apply First-In, First-Out (FIFO) rotation for dated or perishable goods.\n"
+                                "3. Flag any SKU where Closing Stock <= Reorder Point.\n"
                                 "Trap: Ordering fast-moving items only after shelves are already empty.",
                             ),
                             (
                                 "2.2 Weekly Physical Stock Count & Shrinkage Reconciliation",
                                 "Compare physical shelf quantities against digital stock ledger balances to catch theft, "
                                 "unrecorded sales, or supplier short-deliveries early.",
-                                "1. Count top 20 high-value items physically every Saturday.
-"
-                                "2. Compare Physical Count vs. Digital Balance and log variance.
-"
-                                "3. Enforce dual sign-off on all supplier deliveries.
-"
+                                "1. Count top 20 high-value items physically every Saturday.\n"
+                                "2. Compare Physical Count vs. Digital Balance and log variance.\n"
+                                "3. Enforce dual sign-off on all supplier deliveries.\n"
                                 "Trap: Skipping physical stock counts for months until working capital disappears.",
                             ),
                         ],
@@ -278,24 +254,18 @@ class Command(BaseCommand):
                                 "1.1 Credit Control Ledger & Aging Schedule (0–30 / 31–60 / 60+ Days)",
                                 "Track credit sales and supplier bills accurately so unpaid customer IOUs never starve "
                                 "daily working capital.",
-                                "1. Record every credit invoice with due date, deposit paid, and balance due.
-"
-                                "2. Review Aging Debtors weekly and send polite payment reminders before due dates.
-"
-                                "3. Schedule supplier payments against confirmed weekly cash inflows.
-"
+                                "1. Record every credit invoice with due date, deposit paid, and balance due.\n"
+                                "2. Review Aging Debtors weekly and send polite payment reminders before due dates.\n"
+                                "3. Schedule supplier payments against confirmed weekly cash inflows.\n"
                                 "Trap: Granting open-ended credit without written invoices or credit limits.",
                             ),
                             (
                                 "1.2 4-Week Rolling Cashflow Forecast",
                                 "Project upcoming cash inflows and fixed obligations (rent, staff, stock restock) 4 weeks "
                                 "ahead to prevent liquidity crunches.",
-                                "1. List confirmed opening cash + expected weekly sales inflows.
-"
-                                "2. Subtract scheduled rent, salaries, loan repayments, and supplier orders.
-"
-                                "3. Adjust stock purchases early if any week projects a cash deficit.
-"
+                                "1. List confirmed opening cash + expected weekly sales inflows.\n"
+                                "2. Subtract scheduled rent, salaries, loan repayments, and supplier orders.\n"
+                                "3. Adjust stock purchases early if any week projects a cash deficit.\n"
                                 "Trap: Confusing paper profit on credit sales with actual cash in the bank.",
                             ),
                         ],
@@ -307,24 +277,18 @@ class Command(BaseCommand):
                                 "2.1 Preparing Monthly Income Statements (Revenue, COGS, Gross & Net Profit)",
                                 "Compile monthly Revenue, Cost of Goods Sold (COGS), Operating Expenses, and Net Profit "
                                 "into a clean bank- and tax-ready financial summary.",
-                                "1. Total monthly Revenue and subtract COGS to find Gross Profit.
-"
-                                "2. Subtract operating expenses (rent, power, transport, stipends, POS fees) to get Net Profit.
-"
-                                "3. Reconcile closing ledger cash against actual bank statement + till cash.
-"
+                                "1. Total monthly Revenue and subtract COGS to find Gross Profit.\n"
+                                "2. Subtract operating expenses (rent, power, transport, stipends, POS fees) to get Net Profit.\n"
+                                "3. Reconcile closing ledger cash against actual bank statement + till cash.\n"
                                 "Trap: Counting loan proceeds or owner capital injections as sales revenue.",
                             ),
                             (
                                 "2.2 Launching a Self-Employed Bookkeeping & POS Audit Service for Local Shops",
                                 "Package weekly cashbook setup, stock audits, and monthly P&L preparation as a recurring "
                                 "retainer service for 5 to 15 local businesses in your community.",
-                                "1. Deliver a 1-day POS & Cashbook cleanup diagnostic for a local shop.
-"
-                                "2. Offer weekly reconciliation + monthly P&L reporting on a predictable retainer.
-"
-                                "3. Maintain strict client data confidentiality and 3-2-1 backups.
-"
+                                "1. Deliver a 1-day POS & Cashbook cleanup diagnostic for a local shop.\n"
+                                "2. Offer weekly reconciliation + monthly P&L reporting on a predictable retainer.\n"
+                                "3. Maintain strict client data confidentiality and 3-2-1 backups.\n"
                                 "Trap: Delivering spreadsheets without training the shopkeeper on daily entry habits.",
                             ),
                         ],
@@ -421,15 +385,13 @@ class Command(BaseCommand):
                                 "practical_walkthrough": l_steps,
                                 "practice_activity": l_steps,
                                 "diagram_or_visual_guide": (
-                                    f"[{v_cap}]
-"
+                                    f"[{v_cap}]\n"
                                     f"Review the visual workflow below and practice reconciling sample figures in the interactive Cashbook & Margin Lab."
                                 ),
                                 "visual_asset_path": v_path,
                                 "visual_caption": v_cap,
                                 "video_url": v_url,
-                                "safety_and_traps": f"{spec['safety']}
-{l_steps}",
+                                "safety_and_traps": f"{spec['safety']}\n{l_steps}",
                             },
                         ),
                     )
