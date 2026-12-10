@@ -468,7 +468,7 @@ def export_prospectus_csv_view(request):
     writer = csv.writer(response)
     writer.writerow([
         "Slug",
-        "Title",
+        "Slug", "Title",
         "Pillar",
         "Sub-Category",
         "Duration (Hours)",
