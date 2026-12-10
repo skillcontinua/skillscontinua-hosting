@@ -1,14 +1,15 @@
+import os
+import sys
+import threading
 from django.apps import AppConfig
 from django.db.models.signals import post_migrate
 
 _SEED_RAN_THIS_PROCESS = False
 
 
-def _auto_seed_priority_curricula(sender, **kwargs):
+def _run_idempotent_seeders():
     global _SEED_RAN_THIS_PROCESS
     if _SEED_RAN_THIS_PROCESS:
-        return
-    if kwargs.get("using", "default") != "default":
         return
     _SEED_RAN_THIS_PROCESS = True
     try:
@@ -28,12 +29,24 @@ def _auto_seed_priority_curricula(sender, **kwargs):
         _SEED_RAN_THIS_PROCESS = False
 
 
+def _auto_seed_on_migrate(sender, **kwargs):
+    if kwargs.get("using", "default") != "default":
+        return
+    _run_idempotent_seeders()
+
+
 class VocationalConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "vocational"
 
     def ready(self):
         post_migrate.connect(
-            _auto_seed_priority_curricula,
+            _auto_seed_on_migrate,
             dispatch_uid="vocational.auto_seed_priority_curricula_global",
         )
+        # Also trigger idempotent DB sync once when Gunicorn boots on Render
+        argv0 = os.path.basename(sys.argv[0]) if sys.argv else ""
+        if "gunicorn" in argv0 and not _SEED_RAN_THIS_PROCESS:
+            t = threading.Timer(5.0, _run_idempotent_seeders)
+            t.daemon = True
+            t.start()
