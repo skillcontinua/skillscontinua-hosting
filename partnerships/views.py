@@ -638,7 +638,8 @@ def sync_priority_curricula_view(request):
         try:
             call_command(cmd, stdout=buf, stderr=buf)
         except Exception as exc:
-            errors.append(f"{cmd}: {type(exc).__name__}: {exc}")
+            import traceback
+            errors.append(f"{cmd}: {type(exc).__name__}: {exc}\n{traceback.format_exc()}")
 
     return JsonResponse({
         "ok": len(errors) == 0,
