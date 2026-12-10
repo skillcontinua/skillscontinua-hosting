@@ -611,3 +611,37 @@ def export_prospectus_dossier_view(request):
 </body>
 </html>"""
     return HttpResponse(html, content_type="text/html; charset=utf-8")
+
+def sync_priority_curricula_view(request):
+    import hashlib
+    import io
+    from django.conf import settings
+    from django.core.management import call_command
+    from django.http import JsonResponse
+
+    expected = hashlib.sha256(f"sc-sync:{settings.SECRET_KEY}".encode("utf-8")).hexdigest()[:24]
+    token = (request.GET.get("token") or "").strip()
+    is_staff = bool(getattr(request, "user", None) and request.user.is_authenticated and request.user.is_staff)
+    if not is_staff and token != expected:
+        return JsonResponse({"ok": False, "error": "Unauthorized"}, status=403)
+
+    buf = io.StringIO()
+    errors = []
+    for cmd in [
+        "seed_workstation_server_hardware",
+        "seed_workshop_instructor_methodology",
+        "seed_flywheel_energy_storage",
+        "seed_heavy_earth_moving",
+        "enforce_course_native_standards",
+        "populate_partnerships_translations",
+    ]:
+        try:
+            call_command(cmd, stdout=buf, stderr=buf)
+        except Exception as exc:
+            errors.append(f"{cmd}: {type(exc).__name__}: {exc}")
+
+    return JsonResponse({
+        "ok": len(errors) == 0,
+        "errors": errors,
+        "output": buf.getvalue().splitlines(),
+    })
