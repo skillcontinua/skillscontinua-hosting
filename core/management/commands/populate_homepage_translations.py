@@ -435,4 +435,183 @@ class Command(BaseCommand):
             post.save()
             updated += 1
 
+
+        # Hydrate CommunityPost summary fields
+        for slug, lang_map in POST_TRANSLATIONS.items():
+            post = CommunityPost.objects.filter(slug=slug).first()
+            if not post:
+                continue
+            for lang, (t_val, ex_val) in lang_map.items():
+                for fname in ("summary", "excerpt", "content"):
+                    if hasattr(post, f"{fname}_{lang}") and fname != "content":
+                        setattr(post, f"{fname}_{lang}", ex_val)
+            post.save()
+
+        # Hydrate MediaStream, ForumTopic, and MonetizationOffer cards
+        from village.models import MediaStream, ForumTopic, MonetizationOffer
+
+        MEDIA_MAP = {
+            "60-Second Field Tip": {
+                "ig": ("Ndụmọdụ Ọrụ nke Sekọnd 60: Ịkpọchi na Ichebe Njikọ IP67 PoE N'èzí",
+                       "Otu eriri mmiri na gland mgbochi mmiri si egbochi nchara n'ime njikọ RJ45."),
+                "ar": ("نصيحة ميدانية في 60 ثانية: كبس وعزل موصلات IP67 PoE الخارجية",
+                       "كيف تمنع حلقات التنقيط والوصلات المقاومة للماء تآكل الرطوبة داخل موصلات RJ45."),
+                "fr": ("Astuce Terrain 60s : Sertissage & Étanchéité des Connecteurs IP67 PoE",
+                       "Comment les boucles d'égouttement et presse-étoupes empêchent la corrosion dans les coupleurs RJ45."),
+                "es": ("Consejo de Campo 60s: Crimpado y Sellado de Conectores IP67 PoE Exteriores",
+                       "Cómo los bucles de goteo y prensacables evitan la corrosión por humedad en conectores RJ45."),
+                "pt": ("Dica de Campo 60s: Crimpagem e Vedação de Conectores IP67 PoE Externos",
+                       "Como alças de gotejamento e prensa-cabos evitam corrosão por umidade em conectores RJ45."),
+                "sw": ("Dokezo la Sekunde 60: Kufunga na Kuzuia Maji Kwenye Viunganishi vya IP67 PoE",
+                       "Jinsi mikunjo ya kudondosha maji inavyozuia kutu ndani ya viunganishi vya RJ45."),
+            },
+            "Workshop Replay": {
+                "ig": ("Ndekọ Ọzụzụ: Nhazi Django & Cloud Multi-Language n'elu Lean RAM",
+                       "Nkọwa usoro maka nhazi ajụjụ data, mmekọrịta ntụgharị asụsụ na-anọghị n'ịntanetị, na ntinye koodu n'egbughị oge."),
+                "ar": ("إعادة ورشة العمل: تصميم منصات Django والسحابة متعددة اللغات بذاكرة محدودة",
+                       "شرح معماري لتحسين الاستعلامات ومزامنة الترجمة دون اتصال والنشر دون توقف."),
+                "fr": ("Replay Atelier : Concevoir des Plateformes Django Multilingues sur RAM Légère",
+                       "Présentation architecturale : optimisation des requêtes, synchro hors-ligne et déploiement sans interruption."),
+                "es": ("Repetición Taller: Diseño de Plataformas Django Multilingües en RAM Ligera",
+                       "Recorrido de arquitectura sobre optimización de consultas, traducción offline y despliegues sin caídas."),
+                "pt": ("Replay Workshop: Criando Plataformas Django Multilíngues em RAM Enxuta",
+                       "Visão arquitetural sobre otimização de consultas, tradução offline e deploy sem inatividade."),
+                "sw": ("Marudio ya Warsha: Kuunda Majukwaa ya Django ya Lugha Nyingi Kwenye RAM Ndogo",
+                       "Mwongozo wa usanifu kuhusu kuboresha data, tafsiri ya nje ya mtandao, na usambazaji bila kusimama."),
+            },
+            "Low-Data Field Podcast": {
+                "ig": ("Pọdkastị Data Dị Ala: Njehie 7 Dị Oké Ọnụ na Nrụnye Hybrid Solar & LiFePO4",
+                       "Nkọwa olu banyere waya nkwukọrịta BMS, nha DC breaker, na nchekwa ụwa (earthing)."),
+                "ar": ("بودكاست ميداني منخفض البيانات: 7 أخطاء مكلفة في أنظمة الطاقة الشمسية الهجينة و LiFePO4",
+                       "تحليل صوتي لكابلات اتصال BMS وتحديد قواطع التيار المستمر والتأريض الوقائي."),
+                "fr": ("Podcast Terrain Faible Débit : 7 Erreurs Coûteuses en Solaire Hybride & LiFePO4",
+                       "Analyse audio des câbles BMS, du dimensionnement des disjoncteurs DC et de la mise à la terre."),
+                "es": ("Podcast de Campo Bajo Consumo: 7 Errores Costosos en Solar Híbrido y LiFePO4",
+                       "Análisis en audio sobre cables BMS, dimensionamiento de breakers DC y puesta a tierra."),
+                "pt": ("Podcast de Campo Baixo Dados: 7 Erros Caros em Solar Híbrido e LiFePO4",
+                       "Análise em áudio sobre cabos BMS, dimensionamento de disjuntores DC e aterramento."),
+                "sw": ("Podikasti ya Data Ndogo: Makosa 7 ya Gharama Kwenye Mifumo ya Solar & LiFePO4",
+                       "Uchambuzi wa sauti kuhusu nyaya za BMS, ukubwa wa DC breaker, na uwekaji wa waya wa ardhini."),
+            },
+        }
+        for m in MediaStream.objects.filter(is_featured=True):
+            for prefix, lang_map in MEDIA_MAP.items():
+                if prefix.lower() in (m.title or "").lower():
+                    for lang, (t_val, s_val) in lang_map.items():
+                        setattr(m, f"title_{lang}", t_val)
+                        if hasattr(m, f"summary_{lang}"):
+                            setattr(m, f"summary_{lang}", s_val)
+                    m.save()
+                    break
+
+        FORUM_MAP = {
+            "Welcome to The Village Mentor Q&A": {
+                "ig": ("Nnọọ na Ajụjụ & Azịza Ndị Nduzi Obodo Nta — Otu E Si Ezipụta Nlele Ọrụ Maka Azịza Ngwa Ngwa",
+                       "Nnọọ n'ebe nzukọ ndị ọrụ na ndị nduzi SkillsContinua! Mgbe ị na-ajụ ajụjụ nnyocha, tinye ụdị ngwaọrụ na nlele ọkụ."),
+                "ar": ("مرحباً بكم في منتدى أسئلة الموجهين — كيفية نشر القراءات الميدانية للحصول على إجابات سريعة",
+                       "مرحباً بكم في ملتقى موجهي SkillsContinua! عند طرح سؤال تشخيصي، اذكر طراز الجهاز والقراءات المقاسة."),
+                "fr": ("Bienvenue sur le Forum Q&R des Mentors — Comment Publier vos Relevés Terrain",
+                       "Bienvenue sur le hub des mentors SkillsContinua ! Indiquez le modèle de l'équipement et vos mesures."),
+                "es": ("Bienvenido al Foro Q&R de Mentores — Cómo Publicar Lecturas de Campo",
+                       "¡Bienvenido al centro de mentores de SkillsContinua! Incluye el modelo del equipo y tus mediciones."),
+                "pt": ("Bem-vindo ao Fórum Q&R de Mentores — Como Postar Leituras de Campo",
+                       "Bem-vindo ao hub de mentores SkillsContinua! Inclua o modelo do equipamento e suas medições."),
+                "sw": ("Karibu Kwenye Jukwaa la Washauri — Jinsi ya Kutuma Vipimo vya Kazi kwa Majibu ya Haraka",
+                       "Karibu kwenye kituo cha washauri wa SkillsContinua! Taja aina ya kifaa na vipimo ulivyopata."),
+            },
+            "M.2 NVMe SSD": {
+                "ig": ("M.2 NVMe SSD Anaghị Apụta na UEFI BIOS Mgbe Emechara Heatsink Repaste",
+                       "Mgbe e hichara uzuzu ma tinye thermal paste ọhụrụ na laptọọpụ onye ahịa, sistemụ na-abanye ozugbo na BIOS..."),
+                "ar": ("قرص M.2 NVMe SSD لا يظهر في UEFI BIOS بعد تجديد المعجون الحراري",
+                       "بعد تنظيف الغبار وتجديد المعجون الحراري في حاسوب العميل، يقلع النظام مباشرة إلى إعدادات BIOS..."),
+                "fr": ("SSD M.2 NVMe Invisible dans le BIOS UEFI Après Remplacement de Pâte Thermique",
+                       "Après le nettoyage de la poussière et le renouvellement de la pâte thermique, le PC démarre directement sur le BIOS..."),
+                "es": ("SSD M.2 NVMe No Aparece en UEFI BIOS Tras Cambiar Pasta Térmica",
+                       "Después de limpiar el polvo y renovar la pasta térmica en una laptop, el equipo inicia directo en BIOS..."),
+                "pt": ("SSD M.2 NVMe Não Aparece na BIOS UEFI Após Troca de Pasta Térmica",
+                       "Após limpar a poeira e renovar a pasta térmica em um notebook, o sistema inicia direto na BIOS..."),
+                "sw": ("M.2 NVMe SSD Haionekani Kwenye UEFI BIOS Baada ya Kubadilisha Thermal Paste",
+                       "Baada ya kusafisha vumbi na kuweka thermal paste mpya kwenye laptop, kompyuta inawaka moja kwa moja hadi BIOS..."),
+            },
+            "Setting Inverter Low-Voltage": {
+                "ig": ("Nhazi Inverter Low-Voltage Cutoff N'elu Ọkwa Nchekwa LiFePO4 BMS",
+                       "Ọ bụrụ na batrị 48V LiFePO4 BMS agbanyụọ n'ihi obere voltaji n'abalị, inverter na-akwụsị kpamkpam..."),
+                "ar": ("ضبط فصل الجهد المنخفض للعاكس فوق عتبة حماية بطارية LiFePO4 BMS",
+                       "إذا فصل نظام حماية بطارية LiFePO4 بجهد 48 فولت أثناء أحمال الليل، يتوقف العاكس بالكامل..."),
+                "fr": ("Régler la Coupure Basse Tension de l'Onduleur au-dessus du Seuil BMS LiFePO4",
+                       "Si le BMS d'une batterie LiFePO4 48V coupe en sous-tension la nuit, l'onduleur s'arrête complètement..."),
+                "es": ("Ajustar el Corte por Bajo Voltaje del Inversor Sobre el Umbral BMS LiFePO4",
+                       "Si el BMS de una batería LiFePO4 de 48V se desconecta por bajo voltaje de noche, el inversor se apaga..."),
+                "pt": ("Ajustar o Corte de Baixa Tensão do Inversor Acima do Limite BMS LiFePO4",
+                       "Se o BMS de uma bateria LiFePO4 48V desarmar por baixa tensão à noite, o inversor desliga totalmente..."),
+                "sw": ("Kuweka Kiwango cha Chini cha Volti ya Inverter Juu ya Kizingiti cha LiFePO4 BMS",
+                       "Ikiwa betri ya 48V LiFePO4 BMS itazima kutokana na volti ndogo usiku, inverter huzima kabisa..."),
+            },
+        }
+        for ft in ForumTopic.objects.all():
+            for prefix, lang_map in FORUM_MAP.items():
+                if prefix.lower() in (ft.title or "").lower():
+                    for lang, (t_val, b_val) in lang_map.items():
+                        setattr(ft, f"title_{lang}", t_val)
+                        if hasattr(ft, f"body_{lang}"):
+                            setattr(ft, f"body_{lang}", b_val)
+                    ft.save()
+                    break
+
+        OFFER_MAP = {
+            "Tier 1": {
+                "ig": ("Ọkwa 1 — Ntọala na Nkwadebe Ọrụ", "Nweta N'efu",
+                       "Nweta akwụkwọ ntụziaka ntọala, ụkpụrụ nchekwa, eserese teknụzụ SVG, na nkuzi olu gafee ngalaba ọrụ na agụmakwụkwọ niile."),
+                "ar": ("المستوى 1 — التأسيس والجاهزية العملية", "وصول مجاني",
+                       "احصل على الأدلة التأسيسية وبروتوكولات السلامة والمخططات الفنية SVG والملخصات الصوتية عبر جميع الركائز."),
+                "fr": ("Niveau 1 — Fondation & Préparation d'Atelier", "Accès Gratuit",
+                       "Accédez aux manuels de base, protocoles de sécurité, schémas techniques SVG et briefings audio sur tous les piliers."),
+                "es": ("Nivel 1 — Fundamentos y Preparación Práctica", "Acceso Gratuito",
+                       "Accede a manuales básicos, protocolos de seguridad, esquemas técnicos SVG y resúmenes de audio en todos los pilares."),
+                "pt": ("Nível 1 — Fundação e Prontidão Prática", "Acesso Gratuito",
+                       "Acesse manuais básicos, protocolos de segurança, esquemas técnicos SVG e áudios em todos os pilares."),
+                "sw": ("Ngazi ya 1 — Msingi na Utayari wa Kazi", "Ufikiaji wa Bure",
+                       "Pata miongozo ya msingi, taratibu za usalama, michoro ya kiufundi ya SVG, na mafunzo ya sauti katika nguzo zote."),
+            },
+            "Tier 2": {
+                "ig": ("Ọkwa 2 — Ụzọ Ịka Nkà N'ọrụ", "Nweta Dị Ọnụ Ala",
+                       "Mụta nnyocha aka na aka, ịchọpụta nsogbu, ụkpụrụ nrụnye ziri ezi, na omume ọrụ ndị ahịa n'ezie."),
+                "ar": ("المستوى 2 — مسار الكفاءة العملية", "وصول ميسّر حسب المستوى",
+                       "أتقن التشخيص العملي وعزل الأعطال والمعايير المرجعية المنظمة وتدريبات سير العمل الواقعية مع العملاء."),
+                "fr": ("Niveau 2 — Parcours de Compétence Pratique", "Accès Abordable par Niveau",
+                       "Maîtrisez le diagnostic pratique, l'isolation des pannes, les normes de référence et les exercices clients réels."),
+                "es": ("Nivel 2 — Ruta de Competencia Práctica", "Acceso Asequible por Nivel",
+                       "Domina el diagnóstico práctico, aislamiento de fallas, estándares de referencia y ejercicios reales con clientes."),
+                "pt": ("Nível 2 — Trilha de Proficiência Prática", "Acesso Acessível por Nível",
+                       "Domine diagnósticos práticos, isolamento de falhas, padrões de referência e simulações reais com clientes."),
+                "sw": ("Ngazi ya 2 — Njia ya Umahiri wa Vitendo", "Ufikiaji wa Gharama Nafuu",
+                       "Jifunze uchunguzi wa vitendo, kutambua hitilafu, viwango vya rejea, na mazoezi halisi ya kuhudumia wateja."),
+            },
+            "Tier 3": {
+                "ig": ("Ọkwa 3 — Onye Ọkachamara na Asambodo QR", "Ịka Nkà Zuru Oke + NJ QR",
+                       "Nweta asambodo QR nwere nchekwa pụrụ iche na ndekọ ikike nke ndị were mmadụ n'ọrụ, NGO, na ndị ahịa nwere ike ịnwale n'ịntanetị."),
+                "ar": ("المستوى 3 — الممارس المحترف وشهادة QR", "إتقان كامل + هوية QR",
+                       "احصل على شهادات QR محمية وسجلات كفاءة قابلة للتحقق عبر الإنترنت من قبل أصحاب العمل والمنظمات الدولية."),
+                "fr": ("Niveau 3 — Maître Praticien & Certificat QR", "Maîtrise Complète + ID QR",
+                       "Obtenez des certificats QR infalsifiables et des relevés de compétences vérifiables en ligne par les employeurs et ONG."),
+                "es": ("Nivel 3 — Maestro Practicante y Credencial QR", "Maestría Total + ID QR",
+                       "Obtén credenciales QR verificables en línea por empleadores, ONG y clientes comerciales."),
+                "pt": ("Nível 3 — Mestre Praticante e Credencial QR", "Maestria Total + ID QR",
+                       "Conquiste credenciais QR verificáveis online por empregadores, ONGs e clientes comerciais."),
+                "sw": ("Ngazi ya 3 — Mtaalamu Mkuu na Cheti cha QR", "Umahiri Kamili + Kitambulisho cha QR",
+                       "Pata vyeti vya QR vinavyoweza kuthibitishwa mtandaoni na waajiri, mashirika ya kimataifa (NGO), na wateja."),
+            },
+        }
+        for off in MonetizationOffer.objects.filter(is_active=True):
+            for prefix, lang_map in OFFER_MAP.items():
+                if prefix.lower() in (off.title or "").lower():
+                    for lang, (t_val, p_val, d_val) in lang_map.items():
+                        setattr(off, f"title_{lang}", t_val)
+                        if hasattr(off, f"price_label_{lang}"):
+                            setattr(off, f"price_label_{lang}", p_val)
+                        if hasattr(off, f"description_{lang}"):
+                            setattr(off, f"description_{lang}", d_val)
+                    off.save()
+                    break
+
         self.stdout.write(self.style.SUCCESS(f"Hydrated 7-language fields for {updated} homepage, social & Village items offline."))
