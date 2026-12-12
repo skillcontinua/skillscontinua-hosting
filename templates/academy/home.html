@@ -140,7 +140,7 @@
         <button type="submit" class="btn btn-primary btn-sm fw-bold text-nowrap">{% trans "Unlock Access" %}</button>
       </form>
     {% else %}
-      <a href="{% url 'account_login' %}?next={{ request.path }}" class="btn btn-outline-primary btn-sm fw-bold text-nowrap">
+      <a href="/accounts/login/?next={{ request.path }}" class="btn btn-outline-primary btn-sm fw-bold text-nowrap">
         {% trans "Sign In to Redeem School Code" %}
       </a>
     {% endif %}
