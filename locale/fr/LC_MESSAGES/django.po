@@ -4,6 +4,30 @@ msgstr ""
 "Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "Tier 1 — Foundation & Bench Readiness"
+msgstr "Niveau 1 — Fondation & Préparation d'Atelier"
+
+msgid "Free Access"
+msgstr "Accès Gratuit"
+
+msgid "Tier 2 — Practical Proficiency Track"
+msgstr "Niveau 2 — Parcours de Compétence Pratique"
+
+msgid "Affordable Tier Access"
+msgstr "Accès Abordable par Niveau"
+
+msgid "Tier 3 — Master Practitioner & QR Credential"
+msgstr "Niveau 3 — Maître Praticien & Certificat QR"
+
+msgid "Full Mastery + QR ID"
+msgstr "Maîtrise Complète + ID QR"
+
+msgid "View Curriculum"
+msgstr "Consulter le Programme"
+
+msgid "Hours"
+msgstr "Heures"
+
 msgid "Explore Pillar"
 msgstr "Explorer le Pilier"
 
@@ -143,12 +167,6 @@ msgstr "Voir Toutes les Formations"
 
 msgid "Tools Needed:"
 msgstr "Outils Requis :"
-
-msgid "Hours"
-msgstr "Heures"
-
-msgid "View Curriculum"
-msgstr "Consulter le Programme"
 
 msgid "THE VILLAGE ECOSYSTEM"
 msgstr "L'ÉCOSYSTÈME DU VILLAGE"

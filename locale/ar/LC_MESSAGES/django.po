@@ -4,6 +4,30 @@ msgstr ""
 "Language: ar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "Tier 1 — Foundation & Bench Readiness"
+msgstr "المستوى 1 — التأسيس والجاهزية العملية"
+
+msgid "Free Access"
+msgstr "وصول مجاني"
+
+msgid "Tier 2 — Practical Proficiency Track"
+msgstr "المستوى 2 — مسار الكفاءة العملية"
+
+msgid "Affordable Tier Access"
+msgstr "وصول ميسّر حسب المستوى"
+
+msgid "Tier 3 — Master Practitioner & QR Credential"
+msgstr "المستوى 3 — الممارس المحترف وشهادة QR"
+
+msgid "Full Mastery + QR ID"
+msgstr "إتقان كامل + هوية QR"
+
+msgid "View Curriculum"
+msgstr "عرض المنهج"
+
+msgid "Hours"
+msgstr "ساعة"
+
 msgid "Explore Pillar"
 msgstr "استكشف الركيزة"
 
@@ -135,12 +159,6 @@ msgstr "عرض جميع الدورات"
 
 msgid "Tools Needed:"
 msgstr "الأدوات المطلوبة:"
-
-msgid "Hours"
-msgstr "ساعة"
-
-msgid "View Curriculum"
-msgstr "عرض المنهج"
 
 msgid "THE VILLAGE ECOSYSTEM"
 msgstr "منظومة القرية"

@@ -4,6 +4,30 @@ msgstr ""
 "Language: pt\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "Tier 1 — Foundation & Bench Readiness"
+msgstr "Nível 1 — Fundação e Prontidão Prática"
+
+msgid "Free Access"
+msgstr "Acesso Gratuito"
+
+msgid "Tier 2 — Practical Proficiency Track"
+msgstr "Nível 2 — Trilha de Proficiência Prática"
+
+msgid "Affordable Tier Access"
+msgstr "Acesso Acessível por Nível"
+
+msgid "Tier 3 — Master Practitioner & QR Credential"
+msgstr "Nível 3 — Mestre Praticante e Credencial QR"
+
+msgid "Full Mastery + QR ID"
+msgstr "Maestria Total + ID QR"
+
+msgid "View Curriculum"
+msgstr "Ver Currículo"
+
+msgid "Hours"
+msgstr "Horas"
+
 msgid "Explore Pillar"
 msgstr "Explorar Pilar"
 
@@ -141,12 +165,6 @@ msgstr "Ver Todos os Cursos"
 
 msgid "Tools Needed:"
 msgstr "Ferramentas Necessárias:"
-
-msgid "Hours"
-msgstr "Horas"
-
-msgid "View Curriculum"
-msgstr "Ver Currículo"
 
 msgid "THE VILLAGE ECOSYSTEM"
 msgstr "O ECOSSISTEMA A ALDEIA"

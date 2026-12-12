@@ -4,6 +4,30 @@ msgstr ""
 "Language: ig\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "Tier 1 — Foundation & Bench Readiness"
+msgstr "Ọkwa 1 — Ntọala na Nkwadebe Ọrụ"
+
+msgid "Free Access"
+msgstr "Nweta N'efu"
+
+msgid "Tier 2 — Practical Proficiency Track"
+msgstr "Ọkwa 2 — Ụzọ Ịka Nkà N'ọrụ"
+
+msgid "Affordable Tier Access"
+msgstr "Nweta Dị Ọnụ Ala"
+
+msgid "Tier 3 — Master Practitioner & QR Credential"
+msgstr "Ọkwa 3 — Onye Ọkachamara na Asambodo QR"
+
+msgid "Full Mastery + QR ID"
+msgstr "Ịka Nkà Zuru Oke + NJ QR"
+
+msgid "View Curriculum"
+msgstr "Lelee Usoro Mmụta"
+
+msgid "Hours"
+msgstr "Awa"
+
 msgid "Explore Pillar"
 msgstr "Nyochaa Ogidi"
 
@@ -135,12 +159,6 @@ msgstr "Hụ Ọmụmụ Niile"
 
 msgid "Tools Needed:"
 msgstr "Ngwaọrụ A Chọrọ:"
-
-msgid "Hours"
-msgstr "Awa"
-
-msgid "View Curriculum"
-msgstr "Lelee Usoro Mmụta"
 
 msgid "THE VILLAGE ECOSYSTEM"
 msgstr "USORO OBODO NTA"

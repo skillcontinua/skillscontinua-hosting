@@ -4,6 +4,30 @@ msgstr ""
 "Language: sw\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "Tier 1 — Foundation & Bench Readiness"
+msgstr "Ngazi ya 1 — Msingi na Utayari wa Kazi"
+
+msgid "Free Access"
+msgstr "Ufikiaji wa Bure"
+
+msgid "Tier 2 — Practical Proficiency Track"
+msgstr "Ngazi ya 2 — Njia ya Umahiri wa Vitendo"
+
+msgid "Affordable Tier Access"
+msgstr "Ufikiaji wa Gharama Nafuu"
+
+msgid "Tier 3 — Master Practitioner & QR Credential"
+msgstr "Ngazi ya 3 — Mtaalamu Mkuu na Cheti cha QR"
+
+msgid "Full Mastery + QR ID"
+msgstr "Umahiri Kamili + Kitambulisho cha QR"
+
+msgid "View Curriculum"
+msgstr "Tazama Mtaala"
+
+msgid "Hours"
+msgstr "Saa"
+
 msgid "Explore Pillar"
 msgstr "Chunguza Nguzo"
 
@@ -140,12 +164,6 @@ msgstr "Tazama Kozi Zote"
 
 msgid "Tools Needed:"
 msgstr "Vifaa Vinavyohitajika:"
-
-msgid "Hours"
-msgstr "Saa"
-
-msgid "View Curriculum"
-msgstr "Tazama Mtaala"
 
 msgid "THE VILLAGE ECOSYSTEM"
 msgstr "MFUMO WA KIJIJI"
