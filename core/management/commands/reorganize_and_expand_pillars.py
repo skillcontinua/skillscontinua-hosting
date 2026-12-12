@@ -12,7 +12,7 @@ EXPANSION_CATALOG = [
     # CYBERGOGY (2 new deep courses -> 6 total)
     {
         "model": CybergogicCourse, "mod_model": CybergogicModule, "les_model": CybergogicLesson,
-        "slug": "cybergogy-card-5-ai-prompt-engineering-automation",
+        "slug": "cybergogy-card-5-ai-automation",
         "title": "Card 5: Applied AI Prompt Engineering, Workflow Automation & Local LLMs",
         "pillar": "Cybergogy", "tier": "tier_2", "is_free_tier": False, "level": "Intermediate", "duration_hours": 36,
         "credential_awarded": "Tier 2 Cybergogy AI & Automation Proficiency Certificate",
@@ -41,7 +41,7 @@ EXPANSION_CATALOG = [
     },
     {
         "model": CybergogicCourse, "mod_model": CybergogicModule, "les_model": CybergogicLesson,
-        "slug": "cybergogy-card-6-network-administration-cloud-devops",
+        "slug": "cybergogy-card-6-cloud-devops",
         "title": "Card 6: Linux Server Administration, DNS Routing & Cloud Deployment",
         "pillar": "Cybergogy", "tier": "tier_3", "is_free_tier": False, "level": "Advanced", "duration_hours": 48,
         "credential_awarded": "Tier 3 Cybergogy Cloud & Infrastructure Master QR Credential",
@@ -71,7 +71,7 @@ EXPANSION_CATALOG = [
     # PEDAGOGY (2 new deep courses -> 6 total)
     {
         "model": PedagogicCourse, "mod_model": PedagogicModule, "les_model": PedagogicLesson,
-        "slug": "pedagogy-card-5-stem-practical-lab-facilitation",
+        "slug": "pedagogy-card-5-stem-labs",
         "title": "Card 5: Hands-On STEM & Technical Workshop Lab Facilitation",
         "pillar": "Pedagogy", "tier": "tier_2", "is_free_tier": False, "level": "Intermediate", "duration_hours": 32,
         "credential_awarded": "Tier 2 Pedagogic STEM & Workshop Lab Facilitator Certificate",
@@ -100,7 +100,7 @@ EXPANSION_CATALOG = [
     },
     {
         "model": PedagogicCourse, "mod_model": PedagogicModule, "les_model": PedagogicLesson,
-        "slug": "pedagogy-card-6-digital-classroom-low-bandwidth-delivery",
+        "slug": "pedagogy-card-6-hybrid-delivery",
         "title": "Card 6: Low-Bandwidth Digital Classroom & Hybrid Curriculum Delivery",
         "pillar": "Pedagogy", "tier": "tier_3", "is_free_tier": False, "level": "Advanced", "duration_hours": 36,
         "credential_awarded": "Tier 3 Pedagogic Hybrid Curriculum Architect QR Credential",
@@ -130,7 +130,7 @@ EXPANSION_CATALOG = [
     # ANDRAGOGY (2 new deep courses -> 6 total)
     {
         "model": AndragogicCourse, "mod_model": AndragogicModule, "les_model": AndragogicLesson,
-        "slug": "andragogy-card-5-cooperative-finance-grant-readiness",
+        "slug": "andragogy-card-5-coop-finance",
         "title": "Card 5: Cooperative Formation, Bookkeeping & Institutional Grant Readiness",
         "pillar": "Andragogy", "tier": "tier_2", "is_free_tier": False, "level": "Intermediate", "duration_hours": 36,
         "credential_awarded": "Tier 2 Andragogy Cooperative & Enterprise Finance Certificate",
@@ -159,7 +159,7 @@ EXPANSION_CATALOG = [
     },
     {
         "model": AndragogicCourse, "mod_model": AndragogicModule, "les_model": AndragogicLesson,
-        "slug": "andragogy-card-6-service-warranty-client-trust-systems",
+        "slug": "andragogy-card-6-client-trust",
         "title": "Card 6: Intake Diagnostics, Written Warranties & Repeat Commercial Contracts",
         "pillar": "Andragogy", "tier": "tier_3", "is_free_tier": False, "level": "Advanced", "duration_hours": 40,
         "credential_awarded": "Tier 3 Andragogy Commercial Service Operations QR Credential",
@@ -189,7 +189,7 @@ EXPANSION_CATALOG = [
     # HEUTAGOGY (2 new deep courses -> 6 total)
     {
         "model": HeutagogicCourse, "mod_model": HeutagogicModule, "les_model": HeutagogicLesson,
-        "slug": "heutagogy-card-5-cross-domain-systems-troubleshooting",
+        "slug": "heutagogy-card-5-forensics",
         "title": "Card 5: Cross-Domain Root-Cause Forensics & Reverse Engineering",
         "pillar": "Heutagogy", "tier": "tier_2", "is_free_tier": False, "level": "Advanced", "duration_hours": 42,
         "credential_awarded": "Tier 2 Heutagogy Systems Forensics & Diagnostics Certificate",
@@ -218,7 +218,7 @@ EXPANSION_CATALOG = [
     },
     {
         "model": HeutagogicCourse, "mod_model": HeutagogicModule, "les_model": HeutagogicLesson,
-        "slug": "heutagogy-card-6-community-training-hub-leadership",
+        "slug": "heutagogy-card-6-hub-leadership",
         "title": "Card 6: Founding & Scaling a Self-Sustaining Community Technical Hub",
         "pillar": "Heutagogy", "tier": "tier_3", "is_free_tier": False, "level": "Advanced", "duration_hours": 48,
         "credential_awarded": "Tier 3 Heutagogy Hub Founder & Master Mentor QR Credential",
@@ -248,7 +248,7 @@ EXPANSION_CATALOG = [
     # ARTICULATION (2 new deep courses -> 6 total)
     {
         "model": ArticulationCourse, "mod_model": ArticulationModule, "les_model": ArticulationLesson,
-        "slug": "articulation-technical-diagnostics-client-briefing",
+        "slug": "articulation-tech-briefing",
         "title": "Articulation & Technical Briefing — Tier 2: Translating Complex Faults for Clients",
         "pillar": "Articulation", "tier": "tier_2", "is_free_tier": False, "level": "Intermediate", "duration_hours": 24,
         "credential_awarded": "Tier 2 Technical Client Communication & Quoting Certificate",
@@ -277,7 +277,7 @@ EXPANSION_CATALOG = [
     },
     {
         "model": ArticulationCourse, "mod_model": ArticulationModule, "les_model": ArticulationLesson,
-        "slug": "articulation-donor-pitch-institutional-advocacy",
+        "slug": "articulation-donor-advocacy",
         "title": "Articulation & Institutional Advocacy — Tier 3: Proposals, Grants & Stakeholder Pitches",
         "pillar": "Articulation", "tier": "tier_3", "is_free_tier": False, "level": "Advanced", "duration_hours": 30,
         "credential_awarded": "Tier 3 Institutional Advocacy & Stakeholder Pitch QR Credential",
