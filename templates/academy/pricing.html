@@ -26,6 +26,174 @@
     <p class="lead text-muted">{{ meta.subtitle }}</p>
   </div>
 
+  {% if fw_key == 'pedagogy' %}
+  <div class="card border-primary border-2 shadow-sm mb-5">
+    <div class="card-header bg-primary text-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <span class="badge bg-warning text-dark me-2">{% trans "For School Proprietors, Principals & Bursars" %}</span>
+        <strong class="h5 mb-0 align-middle">{% trans "Institutional Bulk School Termly Licenses (Primary, JSS 1–3 & SS 1–3)" %}</strong>
+      </div>
+      <span class="small text-white-50">{% trans "Includes Science, Arts, Commercial, Technical & Trade/Vocational Arms" %}</span>
+    </div>
+    <div class="card-body p-4">
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="p-3 border rounded-3 h-100 bg-light d-flex flex-column">
+            <span class="badge bg-dark align-self-start mb-2">{% trans "Starter School Class Pass" %}</span>
+            <h3 class="h5 fw-bold mb-1">₦75,000 <small class="text-muted fw-normal">/ {% trans "term" %}</small></h3>
+            <div class="small text-primary fw-semibold mb-2">$50 USD / {% trans "term" %}</div>
+            <ul class="small ps-3 flex-grow-1 mb-3">
+              <li>{% trans "Up to 30 Pupils / Students + 5 Teachers" %}</li>
+              <li>{% trans "All Primary, JSS 1–3 & SS 1–3 Departmental Tracks" %}</li>
+              <li>{% trans "Articulation Drills, SVG Diagrams & Self-Grading Quizzes" %}</li>
+              <li>{% trans "Verifiable QR Competency Certificates" %}</li>
+            </ul>
+            <button type="button" class="btn btn-outline-primary btn-sm fw-bold mt-auto" onclick="selectSchoolTier('Starter School Class Pass (Up to 30 Students + 5 Teachers)', 75000, 50)">
+              {% trans "Generate Pro-Forma Invoice" %}
+            </button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 border border-primary border-2 rounded-3 h-100 bg-white shadow-sm d-flex flex-column">
+            <span class="badge bg-primary align-self-start mb-2">{% trans "Most Popular • Campus License" %}</span>
+            <h3 class="h5 fw-bold mb-1">₦195,000 <small class="text-muted fw-normal">/ {% trans "term" %}</small></h3>
+            <div class="small text-primary fw-semibold mb-2">$130 USD / {% trans "term" %}</div>
+            <ul class="small ps-3 flex-grow-1 mb-3">
+              <li>{% trans "Up to 100 Students + All HODs & Class Teachers" %}</li>
+              <li>{% trans "Full Science, Arts, Commercial, Technical & Trade Arms" %}</li>
+              <li>{% trans "7-Language MP3 Audio Studio + Printable Study Notes" %}</li>
+              <li>{% trans "Dedicated Onboarding Call for School Staff" %}</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-sm fw-bold mt-auto" onclick="selectSchoolTier('Standard School Campus License (Up to 100 Students + All HODs)', 195000, 130)">
+              {% trans "Generate Pro-Forma Invoice" %}
+            </button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 border rounded-3 h-100 bg-light d-flex flex-column">
+            <span class="badge bg-success align-self-start mb-2">{% trans "Full Academy Unlimited" %}</span>
+            <h3 class="h5 fw-bold mb-1">₦390,000 <small class="text-muted fw-normal">/ {% trans "term" %}</small></h3>
+            <div class="small text-primary fw-semibold mb-2">$260 USD / {% trans "term" %}</div>
+            <ul class="small ps-3 flex-grow-1 mb-3">
+              <li>{% trans "250+ Students & Unlimited Faculty Accounts" %}</li>
+              <li>{% trans "Complete Primary, JSS, SS & Teacher Certification Suite" %}</li>
+              <li>{% trans "Custom School Cohort Verification & Priority Support" %}</li>
+              <li>{% trans "Multi-Campus Proprietor Dashboard Access" %}</li>
+            </ul>
+            <button type="button" class="btn btn-outline-success btn-sm fw-bold mt-auto" onclick="selectSchoolTier('Full Academy Unlimited License (250+ Students + Unlimited Staff)', 390000, 260)">
+              {% trans "Generate Pro-Forma Invoice" %}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 p-md-4 bg-light rounded-3 border" id="sc-school-invoice-box">
+        <h4 class="h6 text-uppercase fw-bold text-dark mb-3">{% trans "Instant School Pro-Forma Invoice & Bursar Voucher Generator" %}</h4>
+        <div class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold" for="scSchoolName">{% trans "School / Institution Name" %}</label>
+            <input type="text" class="form-control form-control-sm" id="scSchoolName" placeholder="e.g., Graceland International Academy">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold" for="scSchoolCity">{% trans "City & State" %}</label>
+            <input type="text" class="form-control form-control-sm" id="scSchoolCity" placeholder="e.g., Owerri, Imo State">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold" for="scSchoolTierSelect">{% trans "Selected Termly License" %}</label>
+            <select class="form-select form-select-sm" id="scSchoolTierSelect">
+              <option value="Starter School Class Pass (Up to 30 Students + 5 Teachers)|75000|50">Starter Class Pass — ₦75,000</option>
+              <option value="Standard School Campus License (Up to 100 Students + All HODs)|195000|130" selected>Campus License — ₦195,000</option>
+              <option value="Full Academy Unlimited License (250+ Students + Unlimited Staff)|390000|260">Full Academy Unlimited — ₦390,000</option>
+            </select>
+          </div>
+          <div class="col-md-2 d-grid">
+            <button type="button" class="btn btn-dark btn-sm fw-bold" onclick="renderSchoolProForma()">
+              {% trans "Create Invoice" %}
+            </button>
+          </div>
+        </div>
+
+        <div id="sc-proforma-preview" class="mt-4 p-4 bg-white rounded border border-dark d-none">
+          <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+            <div>
+              <div class="fw-bold fs-5 text-dark">SkillsContinua Institutional Licensing</div>
+              <div class="small text-muted">NERDC & WAEC/BECE-Aligned Digital Pedagogy, Articulation & Assessment Suite</div>
+            </div>
+            <div class="text-end">
+              <span class="badge bg-dark">PRO-FORMA INVOICE</span>
+              <div class="small text-muted mt-1" id="scInvRef">REF: SC-SCH-2026</div>
+            </div>
+          </div>
+          <div class="row mb-3 small">
+            <div class="col-sm-6">
+              <strong>{% trans "Billed To:" %}</strong><br>
+              <span id="scInvSchool" class="fw-semibold"></span><br>
+              <span id="scInvCity" class="text-muted"></span>
+            </div>
+            <div class="col-sm-6 text-sm-end">
+              <strong>{% trans "License Term:" %}</strong> 1 Academic Term (14 Weeks)<br>
+              <strong>{% trans "Coverage:" %}</strong> Primary, JSS 1–3, SS 1–3 (All Arms) + Staff Training
+            </div>
+          </div>
+          <table class="table table-sm table-bordered small mb-3">
+            <thead class="table-light">
+              <tr>
+                <th>{% trans "Institutional Package Description" %}</th>
+                <th class="text-end">{% trans "Amount (NGN)" %}</th>
+                <th class="text-end">{% trans "Amount (USD)" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td id="scInvDesc"></td>
+                <td class="text-end fw-bold" id="scInvNgn"></td>
+                <td class="text-end" id="scInvUsd"></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="small text-muted">
+              {% trans "Present this Pro-Forma Invoice to the School Bursar or Proprietor for termly approval and instant cohort activation." %}
+            </div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-dark btn-sm fw-bold" onclick="window.print()">
+                {% trans "Print / Save PDF Invoice" %}
+              </button>
+              <a href="{% url fw_key|add:':checkout_plan' 'all-access-pedagogy' %}" class="btn btn-success btn-sm fw-bold">
+                {% trans "Activate Online Now" %}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  function selectSchoolTier(label, ngn, usd) {
+    var sel = document.getElementById('scSchoolTierSelect');
+    sel.value = label + '|' + ngn + '|' + usd;
+    renderSchoolProForma();
+    document.getElementById('sc-school-invoice-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function renderSchoolProForma() {
+    var school = (document.getElementById('scSchoolName').value || '').trim() || 'Partner Private Primary & Secondary School';
+    var city = (document.getElementById('scSchoolCity').value || '').trim() || 'Owerri, Imo State, Nigeria';
+    var parts = (document.getElementById('scSchoolTierSelect').value || '').split('|');
+    var label = parts[0] || 'Standard School Campus License';
+    var ngn = Number(parts[1] || 195000).toLocaleString();
+    var usd = parts[2] || '130';
+    var refCode = 'SC-SCH-' + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('scInvRef').textContent = 'REF: ' + refCode;
+    document.getElementById('scInvSchool').textContent = school;
+    document.getElementById('scInvCity').textContent = city;
+    document.getElementById('scInvDesc').textContent = label + ' — Full Platform Access';
+    document.getElementById('scInvNgn').textContent = '₦' + ngn;
+    document.getElementById('scInvUsd').textContent = '$' + usd + ' USD';
+    document.getElementById('sc-proforma-preview').classList.remove('d-none');
+  }
+  </script>
+  {% endif %}
+
   <div class="row g-4">
     {% for plan in plans %}
       <div class="col-md-6 col-lg-4">
