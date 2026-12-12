@@ -361,7 +361,10 @@ class Command(BaseCommand):
                 **spec["extra"],
             }
 
-            course, c_created = Model.objects.update_or_create(slug=spec["slug"], defaults=defaults)
+            for f in Model._meta.fields:
+                if getattr(f, "max_length", None) and f.name in defaults and isinstance(defaults[f.name], str):
+                    defaults[f.name] = defaults[f.name][:f.max_length]
+            course, c_created = Model.objects.update_or_create(slug=spec["slug"][:50], defaults=defaults)
             if c_created:
                 created_courses += 1
 
