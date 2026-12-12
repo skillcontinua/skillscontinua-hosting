@@ -534,10 +534,7 @@ class Command(BaseCommand):
                         "learning_objectives": l_obj,
                         "why_it_matters": "Builds step-by-step classroom mastery aligned with Nigerian school exams and practical life.",
                         "core_explanation": l_obj.replace("• ", ""),
-                        "step_by_step_guide": "1. Read the Learning Objectives aloud.
-2. Study the Core Explanation carefully.
-3. Complete the Articulation & Oral Retention Drill.
-4. Take the Self-Grading Appraisal Quiz below.",
+                        "step_by_step_guide": "1. Read the Learning Objectives aloud.\n2. Study the Core Explanation carefully.\n3. Complete the Articulation & Oral Retention Drill.\n4. Take the Self-Grading Appraisal Quiz below.",
                         "real_life_scenario": "Applied directly in Nigerian classroom exercises, homework, and termly examinations.",
                         "practice_activity": "Complete the read-aloud Articulation drill with a classmate, teacher, or parent and score 100% on the quiz.",
                         "interactive_activity_hint": l_art,
