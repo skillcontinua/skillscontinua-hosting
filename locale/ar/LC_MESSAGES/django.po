@@ -4,6 +4,58 @@ msgstr ""
 "Language: ar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid ""
+"Universal clarity, pacing, client consultation, and plain-language "
+"communication open to every learner."
+msgstr ""
+"وضوح صوتي شامل، وضبط الإيقاع، واستشارة العملاء، والتواصل بلغة واضحة ومباشرة "
+"متاح لكل متعلم."
+
+msgid "Institutional Partnerships, OEM Sponsorships & Umuahia Pilot Hub"
+msgstr ""
+"الشراكات المؤسسية، رعاية الشركات المصنعة (OEM) ومركز أومواهيا التجريبي"
+
+msgid ""
+"318 phased courses across 5 pillars & 7 languages. Partner with us to "
+"sponsor technical tracks, donate workshop demo kits, or fund 100-learner "
+"cohorts."
+msgstr ""
+"318 دورة مرحلية عبر 5 ركائز و7 لغات. شارك معنا لرعاية المسارات التقنية أو "
+"التبرع بأدوات الورش أو تمويل دفعات من 100 متدرب."
+
+msgid "Explore Partnership Models & Sponsorship Budgets"
+msgstr "استكشف نماذج الشراكة وميزانيات الرعاية"
+
+msgid "OEM & Donor Partnerships"
+msgstr "شراكات OEM والجهات المانحة"
+
+msgid "Educational Blog & Guides"
+msgstr "المدونة التعليمية والأدلة"
+
+msgid "Industry & Tech Updates"
+msgstr "تحديثات الصناعة والتكنولوجيا"
+
+msgid "Field Trap & Safety Bulletin"
+msgstr "نشرة السلامة والأخطاء الميدانية"
+
+msgid "Short Video / TikTok Reel"
+msgstr "فيديو قصير / تيك توك"
+
+msgid "Live Workshop / Webinar Replay"
+msgstr "إعادة ورشة عمل مباشرة"
+
+msgid "Audio Podcast Episode"
+msgstr "حلقة بودكاست صوتي"
+
+msgid "Study & Certification Help"
+msgstr "مساعدة الدراسة والشهادات"
+
+msgid "Hardware & Device Repair"
+msgstr "صيانة الأجهزة والحواسيب"
+
+msgid "Solar & Renewable Energy"
+msgstr "الطاقة الشمسية والطاقات المتجددة"
+
 msgid "Tier 1 — Foundation & Bench Readiness"
 msgstr "المستوى 1 — التأسيس والجاهزية العملية"
 

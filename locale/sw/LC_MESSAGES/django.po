@@ -4,6 +4,31 @@ msgstr ""
 "Language: sw\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid ""
+"Universal clarity, pacing, client consultation, and plain-language "
+"communication open to every learner."
+msgstr ""
+"Uwazi wa sauti, mpangilio wa kasi, ushauri kwa wateja, na mawasiliano ya "
+"lugha rahisi kwa kila mwanafunzi."
+
+msgid "Institutional Partnerships, OEM Sponsorships & Umuahia Pilot Hub"
+msgstr ""
+"Ushirikiano wa Kitaasisi, Ufadhili wa OEM na Kituo cha Majaribio cha Umuahia"
+
+msgid ""
+"318 phased courses across 5 pillars & 7 languages. Partner with us to "
+"sponsor technical tracks, donate workshop demo kits, or fund 100-learner "
+"cohorts."
+msgstr ""
+"Kozi 318 zilizopangwa katika nguzo 5 na lugha 7. Shirikiana nasi kufadhili "
+"mafunzo ya ufundi au makundi ya wanafunzi 100."
+
+msgid "Explore Partnership Models & Sponsorship Budgets"
+msgstr "Chunguza Mifumo ya Ushirikiano na Bajeti"
+
+msgid "OEM & Donor Partnerships"
+msgstr "Ushirikiano wa OEM na Wafadhili"
+
 msgid "Tier 1 — Foundation & Bench Readiness"
 msgstr "Ngazi ya 1 — Msingi na Utayari wa Kazi"
 

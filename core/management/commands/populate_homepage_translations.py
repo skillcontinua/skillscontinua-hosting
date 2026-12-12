@@ -215,11 +215,14 @@ COURSE_TRANSLATIONS = {
     },
 }
 
-VOCATIONAL_FEATURED_TRANSLATIONS = {
-    366: {
+VOCATIONAL_SLUG_TRANSLATIONS = {
+    "workstation-server-hardware-tier-1-foundation": {
         "ar": ("أجهزة محطات العمل والخوادم — المستوى 1: سلامة التفريغ الكهروستاتيكي ومعمارية ATX وفحص مزود الطاقة",
                "أتقن سلامة التفريغ الكهروستاتيكي (ESD) على طاولة العمل، والأنظمة الفرعية للوحات الأم ATX/E-ATX، ومعمارية المعالج والذاكرة، واختبار خطوط مزود الطاقة بالملتيميتر.",
                "سوار معصم وحصيرة ESD، طقم مفكات مغناطيسية دقيقة، ملتيميتر رقمي CAT III، فاحص مزود الطاقة 24-Pin، معجون حراري وكحول IPA 99%"),
+        "ig": ("Ngwaọrụ Kọmputa Ọrụ na Seva — Ọkwa 1: Nchekwa ESD, Nhazi ATX na Nnyocha PSU",
+               "Mụta nchekwa ọkụ eletrik ESD n'elu tebụl ọrụ, akụkụ bọọdụ ATX/E-ATX, nhazi CPU/RAM, na iji multimeter nyochaa ike PSU.",
+               "Mgbaaka na Ute ESD, Setịpụ Skrudraiva Dị Mkpa, Multimeter Dijitalụ, Ngwa Nnyocha PSU 24-Pin, Manu Jụrụ Oyi na IPA 99%"),
         "fr": ("Stations de Travail & Serveurs — Niveau 1 : Sécurité ESD, Architecture ATX et Diagnostic PSU",
                "Maîtrisez la sécurité ESD sur établi, les sous-systèmes de cartes mères ATX/E-ATX, l'architecture CPU/RAM et le test des rails d'alimentation au multimètre.",
                "Bracelet et tapis antistatique ESD, Jeu de tournevis de précision, Multimètre numérique, Testeur PSU 24 broches, Pâte thermique et alcool IPA 99%"),
@@ -232,14 +235,14 @@ VOCATIONAL_FEATURED_TRANSLATIONS = {
         "sw": ("Kompyuta za Kazi na Seva — Ngazi ya 1: Usalama wa ESD, Usanifu wa ATX na Upimaji wa PSU",
                "Jifunze usalama wa umeme tuli (ESD) mezani, mifumo ya bodi mama za ATX/E-ATX, usanifu wa CPU/RAM, na upimaji wa umeme wa PSU kwa multimeter.",
                "Mkanda na Mkeka wa ESD, Bisibisi za Usahihi, Multimeter ya Kidijitali, Kipima PSU cha Pini 24, Mafuta ya Joto na IPA 99%"),
-        "ig": ("Kọmputa Ọrụ na Seva — Ọkwa 1: Nchekwa ESD, Nhazi ATX na Nnyocha PSU",
-               "Mụta nchekwa ọkụ eletrik ESD n'elu tebụl ọrụ, akụkụ bọọdụ ATX/E-ATX, nhazi CPU/RAM, na iji multimeter nyochaa ike PSU.",
-               "Mgbaaka na Ute ESD, Setịpụ Skrudraiva Dị Mkpa, Multimeter Dijitalụ, Ngwa Nnyocha PSU 24-Pin, Manu Jụrụ Oyi na IPA 99%"),
     },
-    372: {
+    "workshop-instructor-tier-1-foundation": {
         "ar": ("منهجية مدربي الورش — المستوى 1: الإشراف على السلامة وعزل الطاقة والعروض التوضيحية",
                "أتقن تقسيم مناطق المخاطر في الورشة، وإجراءات عزل الطاقة (LOTO)، وتطبيق معدات الوقاية الشخصية، ونموذج العرض العملي من 4 مراحل.",
                "قفل وبطاقة عزل الطاقة LOTO، فاحص مقابس RCD/GFCI، كاشف الجهد غير التلامسي، قائمة فحص طفايات الحريق، لوح تدقيق السلامة"),
+        "ig": ("Usoro Ndị Nkuzi Ụlọ Ọrụ — Ọkwa 1: Nlekọta Nchekwa, LOTO na Ngosi Nzọụkwụ 4",
+               "Mụta ikewa mpaghara ihe ize ndụ n'ụlọ ọrụ, mkpọchi ọkụ LOTO, iji ngwa nchekwa PPE, na usoro ngosi nkà nzọụkwụ 4.",
+               "Mkpọchi na Kaadị LOTO, Ngwa Nnyocha Soketị RCD/GFCI, Ngwa Nchọpụta Ọkụ n'Emetụghị Aka, Ndepụta Nnyocha Ngwa Mgbanyụ Ọkụ"),
         "fr": ("Méthodologie des Formateurs d'Atelier — Niveau 1 : Supervision Sécurité, LOTO et Démonstrations en 4 Étapes",
                "Maîtrisez le zonage des risques en atelier, la consignation LOTO, le port des EPI et le modèle de démonstration pratique en 4 étapes.",
                "Cadenas et étiquette LOTO, Testeur de prise RCD/GFCI, Détecteur de tension sans contact, Checklist extincteur, Grille d'audit sécurité"),
@@ -252,14 +255,14 @@ VOCATIONAL_FEATURED_TRANSLATIONS = {
         "sw": ("Mbinu za Wakufunzi wa Karakana — Ngazi ya 1: Usimamizi wa Usalama, LOTO na Maonyesho ya Hatua 4",
                "Jifunze mgawanyo wa maeneo hatarishi karakanani, kufunga umeme (LOTO), matumizi ya vifaa vya kujikinga (PPE), na mfumo wa maonyesho wa hatua 4.",
                "Kufuli na Lebo ya LOTO, Kipima Soketi cha RCD/GFCI, Kigunduzi cha Volti bila Kugusa, Orodha ya Kizima Moto, Ubao wa Ukaguzi"),
-        "ig": ("Usoro Ndị Nkuzi Ụlọ Ọrụ — Ọkwa 1: Nlekọta Nchekwa, LOTO na Ngosi Nzọụkwụ 4",
-               "Mụta ikewa mpaghara ihe ize ndụ n'ụlọ ọrụ, mkpọchi ọkụ LOTO, iji ngwa nchekwa PPE, na usoro ngosi nkà nzọụkwụ 4.",
-               "Mkpọchi na Kaadị LOTO, Ngwa Nnyocha Soketị RCD/GFCI, Ngwa Nchọpụta Ọkụ n'Emetụghị Aka, Ndepụta Nnyocha Ngwa Mgbanyụ Ọkụ"),
     },
-    15: {
+    "beauty-grooming-tier-1-foundation": {
         "ar": ("الحلاقة وتصفيف الشعر والمكياج وفن الأظافر — المستوى 1: النظافة والتعقيم واستشارة العملاء",
                "مستوى مجاني: أتقن نظافة الصالون وتعقيم الأدوات، وفحص سلامة البشرة وفروة الرأس والأظافر، واستشارة العملاء، والعناية بالأدوات.",
                "محلول تعقيم الأدوات، مناشف نظيفة وأشرطة رقبة، قفازات وأدوات أحادية الاستخدام، ماكينات قص وأمشاط ومبارد أظافر، مرآة وقائمة استشارة"),
+        "ig": ("Ịkpụ Isi, Mmezi Ntutu, Makeup & Nail Art — Ọkwa 1: Ịdị Ọcha na Ndụmọdụ Ndị Ahịa",
+               "ỌKWA N'EFU: Mụta ịdị ọcha nke ụlọ mma na ihicha ngwaọrụ, nnyocha nchekwa akpụkpọ ahụ/isi/mbọ, na ịgwa ndị ahịa okwu nke ọma.",
+               "Ọgwụ Mgbukpọ Nje Ngwaọrụ, Akwa Hichaa Ahụ Dị Ọcha, Uwe Aka, Igwe Mkpụ Isi, Mbo na Ngwa Mbọ, Envo na Ndepụta Ajụjụ"),
         "fr": ("Barbier, Coiffure, Maquillage & Nail Art — Niveau 1 : Hygiène et Consultation Client",
                "NIVEAU GRATUIT : Maîtrisez l'hygiène du salon et la désinfection des outils, le contrôle de la peau/cuir chevelu/ongles et la consultation client.",
                "Solution désinfectante type Barbicide, Serviettes propres et bandes de cou, Gants jetables, Tondeuses, peignes et limes, Miroir et fiche client"),
@@ -272,14 +275,14 @@ VOCATIONAL_FEATURED_TRANSLATIONS = {
         "sw": ("Unyozi, Ususi wa Nywele, Vipodozi & Kucha — Ngazi ya 1: Usafi na Ushauri kwa Mteja",
                "NGAZI YA BURE: Jifunze usafi wa saluni na kutakasa vifaa, ukaguzi wa usalama wa ngozi/kichwa/kucha, na ushauri wa kitaalamu kwa mteja.",
                "Dawa ya Kutakasa Vifaa, Taulo Safi na Karatasi za Shingo, Glovu za Kutupa, Mashine za Kunyoa, Vitana na Tupa za Kucha, Kioo"),
-        "ig": ("Ịkpụ Isi, Mmezi Ntutu, Makeup & Nail Art — Ọkwa 1: Ịdị Ọcha na Ndụmọdụ Ndị Ahịa",
-               "ỌKWA N'EFU: Mụta ịdị ọcha nke ụlọ mma na ihicha ngwaọrụ, nnyocha nchekwa akpụkpọ ahụ/isi/mbọ, na ịgwa ndị ahịa okwu nke ọma.",
-               "Ọgwụ Mgbukpọ Nje Ngwaọrụ, Akwa Hichaa Ahụ Dị Ọcha, Uwe Aka, Igwe Mkpụ Isi, Mbo na Ngwa Mbọ, Envo na Ndepụta Ajụjụ"),
     },
-    3: {
+    "off-grid-solar-tier-1-foundation": {
         "ar": ("أنظمة الطاقة الشمسية والعاكسات المستقلة — المستوى 1: الأساسيات وفحص الموقع",
                "مستوى مجاني: ابنِ ثقة حقيقية في عادات السلامة الكهربائية، وأدوات الفحص الأساسية، وتدقيق الأسطح والظلال، وحساب الأحمال اليومية بالواط/ساعة.",
                "ملتيميتر كماشة رقمي، شريط قياس، بوصلة وتطبيق مسار الشمس، طقم مفكات معزولة، قائمة تدقيق الموقع، أحذية ونظارات سلامة"),
+        "ig": ("Sistemụ Ike Anyanwụ na Inverter — Ọkwa 1: Ntọala na Nnyocha Ebe Nrụnye",
+               "ỌKWA N'EFU: Wuo ntụkwasị obi na nchekwa ọkụ eletrik, ngwaọrụ dị mkpa, nnyocha elu ụlọ na ndò, na mgbakọ ike eletrik kwa ụbọchị (Wh).",
+               "Multimeter Dijitalụ, Tepụ Nlele, Kompasị/Ngwa Anyanwụ, Skrudraiva Ekpuchiri Ekpuchi, Ndepụta Nnyocha, Akpụkpọ Ụkwụ na Envo Nchekwa"),
         "fr": ("Systèmes Solaires Autonomes & Onduleurs — Niveau 1 : Fondation et Audit de Site",
                "NIVEAU GRATUIT : Maîtrisez la sécurité électrique, les outils essentiels de terrain, l'audit d'ombrage de toiture et le calcul quotidien des charges en Wh.",
                "Pince multimètre numérique, Mètre ruban, Boussole/app solaire, Tournevis isolés, Fiche d'audit de site, Chaussures et lunettes de sécurité"),
@@ -292,18 +295,97 @@ VOCATIONAL_FEATURED_TRANSLATIONS = {
         "sw": ("Mifumo ya Umeme wa Jua na Vibadilishaji (Inverter) — Ngazi ya 1: Msingi na Ukaguzi wa Eneo",
                "NGAZI YA BURE: Jenga ujasiri katika usalama wa umeme, zana muhimu za kazi, ukaguzi wa paa na vivuli, na hesabu ya matumizi ya umeme ya kila siku (Wh).",
                "Multimeter ya Kubana ya Kidijitali, Futi ya Kupimia, Dira/App ya Jua, Bisibisi Zilizofunikwa, Orodha ya Ukaguzi, Viatu na Miwani ya Usalama"),
-        "ig": ("Sistemụ Ike Anyanwụ na Inverter — Ọkwa 1: Ntọala na Nnyocha Ebe Nrụnye",
-               "ỌKWA N'EFU: Wuo ntụkwasị obi na nchekwa ọkụ eletrik, ngwaọrụ dị mkpa, nnyocha elu ụlọ na ndò, na mgbakọ ike eletrik kwa ụbọchị (Wh).",
-               "Multimeter Dijitalụ, Tepụ Nlele, Kompasị/Ngwa Anyanwụ, Skrudraiva Ekpuchiri Ekpuchi, Ndepụta Nnyocha, Akpụkpọ Ụkwụ na Envo Nchekwa"),
+    },
+}
+
+SOCIAL_TRANSLATIONS = {
+    "whatsapp": {
+        "ig": "Sonye na Otu Ndị Ọrụ Aka na Ndị Nduzi na WhatsApp",
+        "ar": "انضم إلى ملتقى الحرفيين والموجهين على واتساب",
+        "fr": "Rejoindre le Hub WhatsApp Métiers & Mentors",
+        "es": "Únete al Hub de Oficios y Mentores en WhatsApp",
+        "pt": "Entre no Hub de Ofícios e Mentores no WhatsApp",
+        "sw": "Jiunge na Kituo cha Mafundi na Washauri WhatsApp",
+    },
+    "youtube": {
+        "ig": "Ụlọ Nnyocha SkillsContinua na YouTube",
+        "ar": "مختبر SkillsContinua الميداني على يوتيوب",
+        "fr": "Laboratoire Terrain SkillsContinua sur YouTube",
+        "es": "Laboratorio de Campo SkillsContinua en YouTube",
+        "pt": "Laboratório de Campo SkillsContinua no YouTube",
+        "sw": "Maabara ya Vitendo ya SkillsContinua YouTube",
+    },
+    "telegram": {
+        "ig": "Ọwa Ajụjụ na Azịza Ndị Ọkachamara na Telegram",
+        "ar": "قناة أسئلة وأجوبة الفنيين على تيليجرام",
+        "fr": "Canal Q&R Techniciens sur Telegram",
+        "es": "Canal de Preguntas Técnicas en Telegram",
+        "pt": "Canal de Perguntas Técnicas no Telegram",
+        "sw": "Kituo cha Maswali ya Mafundi Telegram",
+    },
+    "linkedin": {
+        "ig": "Netwọkụ Ndị Gụsịrị Akwụkwọ Nwere Asambodo SkillsContinua",
+        "ar": "شبكة خريجي SkillsContinua المعتمدين",
+        "fr": "Réseau des Diplômés Certifiés SkillsContinua",
+        "es": "Red de Egresados Verificados SkillsContinua",
+        "pt": "Rede de Egressos Verificados SkillsContinua",
+        "sw": "Mtandao wa Wahitimu Waliothibitishwa SkillsContinua",
+    },
+}
+
+POST_TRANSLATIONS = {
+    "executive-articulation-client-scoping": {
+        "ig": ("Nkwupụta Okwu na Nduzi: Otu E Si Ewepụta Ọnụahịa Teknụzụ Ka Ndị Ahịa Kwenye N'egbughị Oge",
+               "Dochie ọnụahịa nkịtị na nkọwa akụkụ atọ: Nsogbu, Ọkwa Ndozi Ziri Ezi, na Akwụkwọ Ikike Ọrụ nke na-ewulite ntụkwasị obi ozugbo."),
+        "ar": ("النطق والقيادة: صياغة عروض الأسعار الفنية ليوافق عليها العملاء دون مساومة",
+               "استبدل الأسعار الإجمالية الغامضة بملخص من 3 أجزاء: المشكلة، ومعيار الجودة، وضمان العمل لبناء ثقة فورية."),
+        "fr": ("Articulation & Leadership : Présenter des Devis Techniques Sans Marchandage",
+               "Remplacez les prix forfaitaires flous par un dossier en 3 parties : Problème, Norme de Tolérance et Garantie."),
+        "es": ("Articulación y Liderazgo: Cómo Presentar Cotizaciones Técnicas Sin Regateos",
+               "Reemplaza precios globales vagos con un informe de 3 partes: Problema, Estándar de Tolerancia y Garantía."),
+        "pt": ("Articulação e Liderança: Como Apresentar Orçamentos Técnicos Sem Pechincha",
+               "Substitua preços fechados vagos por um resumo em 3 partes: Problema, Padrão de Tolerância e Garantia."),
+        "sw": ("Matamshi na Uongozi: Kupanga Bei za Kiufundi Ili Wateja Wakubali Bila Ubishi",
+               "Badilisha bei zisizoeleweka na maelezo ya sehemu 3: Tatizo, Kiwango cha Ubora, na Dhamana ya Kazi."),
+    },
+    "commercial-livestock-weekly-fcr-ledger": {
+        "ig": ("Akwụkwọ Nduzi Ọrụ Ugbo: Ndekọ Nri Anụmanụ Kwa Izu (FCR) Iji Chebe Uru",
+               "Nri anụmanụ na-eri 65–75% nke ego mmepụta. Mụta usoro ịtụ ihe atụ kwa ụbọchị asaa iji chọpụta mgbanwe mmiri ma ọ bụ nri n'oge."),
+        "ar": ("دليل الأعمال الزراعية: تتبع معدل التحويل الغذائي الأسبوعي (FCR) لحماية الأرباح",
+               "يمثل العلف 65–75% من تكلفة الإنتاج الحيواني. تعلّم بروتوكول الوزن الأسبوعي لاكتشاف أي خلل مبكراً."),
+        "fr": ("Guide Agrobusiness : Suivre l'Indice de Consommation Hebdomadaire (FCR) pour Protéger ses Marges",
+               "L'alimentation représente 65 à 75 % des coûts d'élevage. Maîtrisez le protocole de pesée sur 7 jours."),
+        "es": ("Guía Agroindustrial: Seguimiento Semanal de Conversión Alimenticia (FCR) para Proteger Márgenes",
+               "El alimento representa el 65–75% del costo pecuario. Aprende el protocolo semanal de pesaje de muestra."),
+        "pt": ("Manual do Agronegócio: Acompanhamento Semanal de Conversão Alimentar (FCR) para Proteger Margens",
+               "A ração representa 65–75% do custo pecuário. Aprenda o protocolo semanal de pesagem amostral."),
+        "sw": ("Mwongozo wa Kilimo-Biashara: Kufuatilia Uwiano wa Chakula wa Kila Wiki (FCR) Kulinda Faida",
+               "Chakula huchukua 65–75% ya gharama za ufugaji. Jifunze utaratibu wa kupima sampuli kila baada ya siku 7."),
+    },
+    "cat6-pure-copper-vs-cca-poe-cctv-trap": {
+        "ig": ("Ọnyà CCTV na Netwọkụ: Ihe Mere Waya CCA Ethernet Ji Eme Ka Igwefoto Kwụsị Ọrụ N'abalị",
+               "Igwefoto na-arụ ọrụ n'ehihie ma kwụsị n'elekere 7 nke mgbede mgbe ọkụ infrared gbanyere. Mụta physics nke waya Copper-Clad Aluminium (CCA)."),
+        "ar": ("فخ كاميرات المراقبة والشبكات: لماذا يسبب كابل CCA انقطاع الكاميرات ليلاً",
+               "تعمل الكاميرات ظهراً وتنقطع الساعة 7 مساءً عند تشغيل إضاءة الأشعة تحت الحمراء. تعرّف على فيزياء مقاومة كابلات CCA."),
+        "fr": ("Piège CCTV & Réseau : Pourquoi le Câble Ethernet CCA Coupe les Caméras la Nuit",
+               "Les caméras fonctionnent à midi et s'éteignent à 19h lorsque les LED infrarouges s'allument. Comprenez la résistance des câbles CCA."),
+        "es": ("Trampa CCTV y Redes: Por Qué el Cable Ethernet CCA Apaga las Cámaras de Noche",
+               "Las cámaras funcionan al mediodía y fallan a las 7 PM al encenderse los LED infrarrojos. Conoce la física del cable CCA."),
+        "pt": ("Armadilha CCTV e Redes: Por Que o Cabo Ethernet CCA Desliga Câmeras à Noite",
+               "As câmeras funcionam ao meio-dia e caem às 19h quando os LEDs infravermelhos ligam. Entenda a resistência do cabo CCA."),
+        "sw": ("Mtego wa CCTV na Mtandao: Kwa Nini Waya wa CCA Huzima Kamera Usiku",
+               "Kamera hufanya kazi mchana na kuzima saa 1 usiku taa za infrared zinapowaka. Jifunze fizikia ya waya wa CCA."),
     },
 }
 
 
 class Command(BaseCommand):
-    help = "Offline-hydrates 7-language fields on featured homepage courses across all pillars."
+    help = "Offline-hydrates 7-language fields on featured homepage courses, social channels, and Village posts."
 
     @transaction.atomic
     def handle(self, *args, **options):
+        from village.models import SocialChannel, CommunityPost
+
         updated = 0
         models = [CybergogicCourse, PedagogicCourse, AndragogicCourse, HeutagogicCourse, ArticulationCourse]
 
@@ -320,8 +402,8 @@ class Command(BaseCommand):
                 obj.save()
                 updated += 1
 
-        for cid, lang_map in VOCATIONAL_FEATURED_TRANSLATIONS.items():
-            obj = TradeCourse.objects.filter(id=cid).first()
+        for slug, lang_map in VOCATIONAL_SLUG_TRANSLATIONS.items():
+            obj = TradeCourse.objects.filter(slug=slug).first()
             if not obj:
                 continue
             for lang, (t_val, d_val, tools_val) in lang_map.items():
@@ -332,4 +414,25 @@ class Command(BaseCommand):
             obj.save()
             updated += 1
 
-        self.stdout.write(self.style.SUCCESS(f"Hydrated 7-language fields for {updated} featured courses offline."))
+        for sc in SocialChannel.objects.filter(is_active=True):
+            key = (sc.platform or "").lower()
+            for k, lang_map in SOCIAL_TRANSLATIONS.items():
+                if k in key or k in (sc.handle_or_label or "").lower():
+                    for lang, label in lang_map.items():
+                        setattr(sc, f"handle_or_label_{lang}", label)
+                    sc.save()
+                    updated += 1
+                    break
+
+        for slug, lang_map in POST_TRANSLATIONS.items():
+            post = CommunityPost.objects.filter(slug=slug).first()
+            if not post:
+                continue
+            for lang, (t_val, ex_val) in lang_map.items():
+                setattr(post, f"title_{lang}", t_val)
+                if hasattr(post, f"excerpt_{lang}"):
+                    setattr(post, f"excerpt_{lang}", ex_val)
+            post.save()
+            updated += 1
+
+        self.stdout.write(self.style.SUCCESS(f"Hydrated 7-language fields for {updated} homepage, social & Village items offline."))

@@ -4,6 +4,57 @@ msgstr ""
 "Language: ig\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid ""
+"Universal clarity, pacing, client consultation, and plain-language "
+"communication open to every learner."
+msgstr ""
+"Nkwupụta okwu doro anya, nhazi ọsọ okwu, ndụmọdụ ndị ahịa, na mkparịta ụka "
+"dị mfe nghọta nke mepere emepe nye onye ọ bụla na-amụ ihe."
+
+msgid "Institutional Partnerships, OEM Sponsorships & Umuahia Pilot Hub"
+msgstr "Mmekọrịta Ụlọ Ọrụ, Nkwado OEM na Ebe Ọzụzụ Umuahia"
+
+msgid ""
+"318 phased courses across 5 pillars & 7 languages. Partner with us to "
+"sponsor technical tracks, donate workshop demo kits, or fund 100-learner "
+"cohorts."
+msgstr ""
+"Ọmụmụ ihe 318 haziri n'usoro gafee ogidi 5 na asụsụ 7. Soro anyị kwado ọzụzụ"
+" teknụzụ, nye ngwaọrụ nkuzi, ma ọ bụ kwado otu ụmụ akwụkwọ 100."
+
+msgid "Explore Partnership Models & Sponsorship Budgets"
+msgstr "Nyochaa Ụdị Mmekọrịta na Atụmatụ Ego Nkwado"
+
+msgid "OEM & Donor Partnerships"
+msgstr "Mmekọrịta OEM na Ndị Nkwado"
+
+msgid "Educational Blog & Guides"
+msgstr "Blọọgụ Mmụta na Ntụziaka"
+
+msgid "Industry & Tech Updates"
+msgstr "Akụkọ Ụlọ Ọrụ na Teknụzụ"
+
+msgid "Field Trap & Safety Bulletin"
+msgstr "Ọkwa Nchekwa na Ọnyà Ọrụ"
+
+msgid "Short Video / TikTok Reel"
+msgstr "Vidio Dị Mkpirikpi / TikTok"
+
+msgid "Live Workshop / Webinar Replay"
+msgstr "Ndekọ Ọzụzụ Ọnlaịnụ"
+
+msgid "Audio Podcast Episode"
+msgstr "Mmemme Pọdkastị Olu"
+
+msgid "Study & Certification Help"
+msgstr "Enyemaka Ọmụmụ na Asambodo"
+
+msgid "Hardware & Device Repair"
+msgstr "Ndozi Kọmputa na Ngwaọrụ"
+
+msgid "Solar & Renewable Energy"
+msgstr "Ike Anyanwụ na Ike Dịgide"
+
 msgid "Tier 1 — Foundation & Bench Readiness"
 msgstr "Ọkwa 1 — Ntọala na Nkwadebe Ọrụ"
 

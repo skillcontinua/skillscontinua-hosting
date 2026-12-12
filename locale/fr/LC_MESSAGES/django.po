@@ -4,6 +4,30 @@ msgstr ""
 "Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid ""
+"Universal clarity, pacing, client consultation, and plain-language "
+"communication open to every learner."
+msgstr ""
+"Clarté vocale universelle, rythme, consultation client et communication en "
+"langage clair ouverte à chaque apprenant."
+
+msgid "Institutional Partnerships, OEM Sponsorships & Umuahia Pilot Hub"
+msgstr "Partenariats Institutionnels, Sponsoring OEM & Hub Pilote d'Umuahia"
+
+msgid ""
+"318 phased courses across 5 pillars & 7 languages. Partner with us to "
+"sponsor technical tracks, donate workshop demo kits, or fund 100-learner "
+"cohorts."
+msgstr ""
+"318 formations progressives sur 5 piliers et 7 langues. Devenez partenaire "
+"pour sponsoriser des filières ou financer des cohortes de 100 apprenants."
+
+msgid "Explore Partnership Models & Sponsorship Budgets"
+msgstr "Explorer les Modèles de Partenariat & Budgets"
+
+msgid "OEM & Donor Partnerships"
+msgstr "Partenariats OEM & Bailleurs"
+
 msgid "Tier 1 — Foundation & Bench Readiness"
 msgstr "Niveau 1 — Fondation & Préparation d'Atelier"
 
