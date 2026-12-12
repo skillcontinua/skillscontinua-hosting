@@ -4,6 +4,27 @@ msgstr ""
 "Language: pt\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "Explore Pillar"
+msgstr "Explorar Pilar"
+
+msgid "Tools / Stack:"
+msgstr "Ferramentas / Stack:"
+
+msgid "318-Course Roadmap"
+msgstr "Roteiro de 318 Cursos"
+
+msgid "Articulation"
+msgstr "Articulação e Oratória"
+
+msgid "The Village"
+msgstr "A Vila"
+
+msgid "Partners & Sponsors"
+msgstr "Parceiros e Patrocinadores"
+
+msgid "Articulation & Speech"
+msgstr "Articulação e Oratória"
+
 msgid "Available in 7 Languages & Low-Bandwidth Mode"
 msgstr "Disponível em 7 idiomas e modo de baixa largura de banda"
 
@@ -211,129 +232,3 @@ msgstr "Canais Oficiais"
 
 msgid "Built for scalable global impact."
 msgstr "Construído para impacto global escalável."
-
-msgid "Guided Demonstration & Audio Studio"
-msgstr "Estúdio de demonstração guiada e áudio"
-
-msgid "Low-Bandwidth Ready"
-msgstr "Pronto para baixa largura de banda"
-
-msgid ""
-"Audio narration is ready right here in your browser. Click Listen to hear "
-"the lesson walkthrough aloud, or practice with your phone voice recorder and"
-" mirror."
-msgstr ""
-"A narração em áudio está pronta no seu navegador. Clique em Ouvir para "
-"escutar a lição em voz alta."
-
-msgid "Listen to Lesson Audio"
-msgstr "Ouvir áudio da lição"
-
-msgid "Stop Audio"
-msgstr "Parar áudio"
-
-msgid "Copy Narration Script"
-msgstr "Copiar roteiro de narração"
-
-msgid "Learning Objectives"
-msgstr "Objetivos de aprendizagem"
-
-msgid "Why It Matters"
-msgstr "Por que isso importa"
-
-msgid "Core Explanation"
-msgstr "Explicação principal"
-
-msgid "Delivery Structure Flow"
-msgstr "Fluxo de estrutura de apresentação"
-
-msgid "Step-by-Step Practice Guide"
-msgstr "Guia prático passo a passo"
-
-msgid "Vocal & Speaking Drill:"
-msgstr "Exercício vocal e de fala:"
-
-msgid "Common Traps to Avoid:"
-msgstr "Armadilhas comuns a evitar:"
-
-msgid "Real-Life Scenario"
-msgstr "Cenário da vida real"
-
-msgid "Hands-On Practice Activity"
-msgstr "Atividade prática"
-
-msgid "Self-Reflection Prompt:"
-msgstr "Pergunta de autorreflexão:"
-
-msgid "Checkpoint Questions"
-msgstr "Perguntas de verificação"
-
-msgid "Course Key Terms:"
-msgstr "Termos-chave do curso:"
-
-msgid "Back to Course Overview"
-msgstr "Voltar à visão geral do curso"
-
-msgid "Quick Retention Check & Completion"
-msgstr "Verificação rápida e conclusão"
-
-msgid "In Progress"
-msgstr "Em andamento"
-
-msgid "Before moving on, confirm your recall and mark this lesson completed."
-msgstr ""
-"Antes de continuar, confirme o que aprendeu e marque esta lição como "
-"concluída."
-
-msgid "I practiced the speaking drill out loud and checked my pacing/clarity."
-msgstr ""
-"Pratiquei o exercício de fala em voz alta e verifiquei meu ritmo e clareza."
-
-msgid "I can state the main takeaway of this lesson in my own words."
-msgstr ""
-"Consigo expressar a ideia principal desta lição com minhas próprias "
-"palavras."
-
-msgid "Mark Lesson Completed"
-msgstr "Marcar lição como concluída"
-
-msgid "Free Lesson"
-msgstr "Lição gratuita"
-
-msgid "mins"
-msgstr "min"
-
-msgid "Communication Focus:"
-msgstr "Foco de comunicação:"
-
-msgid "Free Access"
-msgstr "Acesso gratuito"
-
-msgid "Start Learning"
-msgstr "Iniciar aprendizagem"
-
-msgid "3-Tier Pathway"
-msgstr "Trilha em 3 níveis"
-
-msgid ""
-"Tier 1 is free to start & download; Tiers 2 & 3 unlock workplace mastery, "
-"exams, and certification in your local currency."
-msgstr ""
-"O nível 1 é gratuito; os níveis 2 e 3 desbloqueiam domínio profissional, "
-"exames e certificação na sua moeda local."
-
-msgid "Currency:"
-msgstr "Moeda:"
-
-msgid ""
-"Final billing currency is determined by your bank and debit/credit card "
-"provider at checkout."
-msgstr ""
-"A moeda final de cobrança é determinada pelo seu banco e cartão no "
-"pagamento."
-
-msgid "Course Language:"
-msgstr "Idioma do curso:"
-
-msgid "Apply"
-msgstr "Aplicar"

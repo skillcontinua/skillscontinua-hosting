@@ -4,6 +4,27 @@ msgstr ""
 "Language: sw\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "Explore Pillar"
+msgstr "Chunguza Nguzo"
+
+msgid "Tools / Stack:"
+msgstr "Zana / Vifaa:"
+
+msgid "318-Course Roadmap"
+msgstr "Ramani ya Kozi 318"
+
+msgid "Articulation"
+msgstr "Matamshi na Ufasaha"
+
+msgid "The Village"
+msgstr "Kijiji"
+
+msgid "Partners & Sponsors"
+msgstr "Washirika na Wafadhili"
+
+msgid "Articulation & Speech"
+msgstr "Matamshi na Ufasaha"
+
 msgid "Available in 7 Languages & Low-Bandwidth Mode"
 msgstr "Inapatikana katika Lugha 7 na Hali ya Mtandao wa Chini"
 
@@ -209,126 +230,3 @@ msgstr "Vituo Rasmi"
 
 msgid "Built for scalable global impact."
 msgstr "Imejengwa kwa athari kubwa ya kimataifa."
-
-msgid "Guided Demonstration & Audio Studio"
-msgstr "Studio ya Maelekezo na Sauti"
-
-msgid "Low-Bandwidth Ready"
-msgstr "Tayari kwa Mtandao wa Kasi Ndogo"
-
-msgid ""
-"Audio narration is ready right here in your browser. Click Listen to hear "
-"the lesson walkthrough aloud, or practice with your phone voice recorder and"
-" mirror."
-msgstr ""
-"Simulizi ya sauti iko tayari hapa kwenye kivinjari chako. Bofya Sikiliza "
-"kusikia somo kwa sauti."
-
-msgid "Listen to Lesson Audio"
-msgstr "Sikiliza Sauti ya Somo"
-
-msgid "Stop Audio"
-msgstr "Simamisha Sauti"
-
-msgid "Copy Narration Script"
-msgstr "Nakili Maandishi ya Simulizi"
-
-msgid "Learning Objectives"
-msgstr "Malengo ya Kujifunza"
-
-msgid "Why It Matters"
-msgstr "Kwa Nini Ni Muhimu"
-
-msgid "Core Explanation"
-msgstr "Maelezo Makuu"
-
-msgid "Delivery Structure Flow"
-msgstr "Mtiririko wa Muundo wa Uwasilishaji"
-
-msgid "Step-by-Step Practice Guide"
-msgstr "Mwongozo wa Mazoezi Hatua kwa Hatua"
-
-msgid "Vocal & Speaking Drill:"
-msgstr "Zoezi la Sauti na Kuzungumza:"
-
-msgid "Common Traps to Avoid:"
-msgstr "Mitego ya Kawaida ya Kuepuka:"
-
-msgid "Real-Life Scenario"
-msgstr "Hali Halisi ya Maisha"
-
-msgid "Hands-On Practice Activity"
-msgstr "Shughuli ya Mazoezi ya Vitendo"
-
-msgid "Self-Reflection Prompt:"
-msgstr "Swali la Kujitafakari:"
-
-msgid "Checkpoint Questions"
-msgstr "Maswali ya Ukaguzi"
-
-msgid "Course Key Terms:"
-msgstr "Istilahi Muhimu za Kozi:"
-
-msgid "Back to Course Overview"
-msgstr "Rudi kwenye Muhtasari wa Kozi"
-
-msgid "Quick Retention Check & Completion"
-msgstr "Ukaguzi wa Haraka na Kukamilisha"
-
-msgid "In Progress"
-msgstr "Inaendelea"
-
-msgid "Before moving on, confirm your recall and mark this lesson completed."
-msgstr ""
-"Kabla ya kuendelea, thibitisha uelewa wako na uweke alama somo hili "
-"limekamilika."
-
-msgid "I practiced the speaking drill out loud and checked my pacing/clarity."
-msgstr ""
-"Nimefanya zoezi la kuzungumza kwa sauti na kukagua kasi na uwazi wangu."
-
-msgid "I can state the main takeaway of this lesson in my own words."
-msgstr "Ninaweza kueleza jambo kuu la somo hili kwa maneno yangu mwenyewe."
-
-msgid "Mark Lesson Completed"
-msgstr "Weka Alama Somo Limekamilika"
-
-msgid "Free Lesson"
-msgstr "Somo la Bure"
-
-msgid "mins"
-msgstr "dakika"
-
-msgid "Communication Focus:"
-msgstr "Lengo la Mawasiliano:"
-
-msgid "Free Access"
-msgstr "Ufikiaji wa Bure"
-
-msgid "Start Learning"
-msgstr "Anza Kujifunza"
-
-msgid "3-Tier Pathway"
-msgstr "Njia ya Ngazi 3"
-
-msgid ""
-"Tier 1 is free to start & download; Tiers 2 & 3 unlock workplace mastery, "
-"exams, and certification in your local currency."
-msgstr ""
-"Ngazi ya 1 ni bure; Ngazi za 2 na 3 zinafungua umahiri kazini, mitihani na "
-"cheti kwa sarafu yako."
-
-msgid "Currency:"
-msgstr "Sarafu:"
-
-msgid ""
-"Final billing currency is determined by your bank and debit/credit card "
-"provider at checkout."
-msgstr ""
-"Sarafu ya mwisho ya malipo huamuliwa na benki na kadi yako wakati wa kulipa."
-
-msgid "Course Language:"
-msgstr "Lugha ya Kozi:"
-
-msgid "Apply"
-msgstr "Tumia"

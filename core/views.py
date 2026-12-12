@@ -1,6 +1,7 @@
 # File path: C:\hosting\skillscontinua_hosting\core\views.py
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 from vocational.models import TradeCourse
 from pedagogy.models import PedagogicCourse
 from andragogy.models import AndragogicCourse
@@ -21,7 +22,8 @@ def _build_balanced_featured_courses():
             continue
         seen_cats.add(c.category_id)
         cards.append({
-            "pillar_badge": f"Vocational · {c.category.name}",
+            "pillar_prefix": _("Vocational & Trade"),
+            "pillar_badge": c.category.name,
             "badge_class": "bg-primary",
             "title": c.title,
             "description": c.description,
@@ -36,15 +38,16 @@ def _build_balanced_featured_courses():
 
     # 2. Representative Flagship Courses from Cybergogy, Pedagogy, Andragogy, Heutagogy & Articulation
     pillar_specs = [
-        ("Cybergogy & Tech", "bg-info text-dark", CybergogicCourse, "cybergogy:course_detail", "cybergogy:home"),
-        ("Pedagogy", "bg-success", PedagogicCourse, "pedagogy:course_detail", "pedagogy:home"),
-        ("Andragogy & Business", "bg-warning text-dark", AndragogicCourse, "andragogy:course_detail", "andragogy:home"),
-        ("Heutagogy", "bg-dark", HeutagogicCourse, "heutagogy:course_detail", "heutagogy:home"),
-        ("Articulation & Speech", "bg-secondary", ArticulationCourse, "articulation:course_detail", "articulation:home"),
+        (_("Cybergogy & Tech"), "bg-info text-dark", CybergogicCourse, "cybergogy:course_detail", "cybergogy:home"),
+        (_("Pedagogy"), "bg-success", PedagogicCourse, "pedagogy:course_detail", "pedagogy:home"),
+        (_("Andragogy & Business"), "bg-warning text-dark", AndragogicCourse, "andragogy:course_detail", "andragogy:home"),
+        (_("Heutagogy"), "bg-dark", HeutagogicCourse, "heutagogy:course_detail", "heutagogy:home"),
+        (_("Articulation & Speech"), "bg-secondary", ArticulationCourse, "articulation:course_detail", "articulation:home"),
     ]
     for label, badge_cls, Model, detail_name, home_name in pillar_specs:
         for obj in Model.objects.order_by("id")[:2]:
             cards.append({
+                "pillar_prefix": "",
                 "pillar_badge": label,
                 "badge_class": badge_cls,
                 "title": obj.title,
