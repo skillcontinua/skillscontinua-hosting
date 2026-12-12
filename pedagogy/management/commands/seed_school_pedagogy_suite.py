@@ -415,6 +415,138 @@ class Command(BaseCommand):
                     )
                     if l_created:
                         created_lessons += 1
+
+        # Ensure every school course has at least 3 rich lessons with Articulation & Interactive Quizzes
+        extra_lessons_map = {
+            "primary-numeracy-logic": [
+                (3, "Lesson 3: Naira & Kobo Money Math, Change Calculation & Word Problems",
+                 "• Add and subtract Naira (₦) and Kobo (k) amounts cleanly.\n• Calculate exact balance/change during real market purchases.\n• Articulate currency amounts ('NAI-ra', 'KO-bo', 'BAL-ance') clearly.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Clear Diction: 'Five hundred and FIF-ty NAI-ra minus three hundred and TWEN-ty NAI-ra equals two hundred and THIR-ty NAI-ra.'\n2. Oral Check: State 3 ways to make ₦500 using ₦200, ₦100, and ₦50 notes.",
+                 "Q1. A pupil pays with a ₦500 note for a book costing ₦320. What is the exact change?\nA) ₦280\nB) ₦180\nC) ₦220\nD) ₦120\nAnswer: B - ₦500 minus ₦320 equals ₦180.\n\nQ2. How many ₦50 notes make ₦200?\nA) 2\nB) 3\nC) 4\nD) 5\nAnswer: C - 4 × ₦50 = ₦200."),
+            ],
+            "primary-english-articulation": [
+                (2, "Lesson 2: Sentence Punctuation, Question Intonation & Story Retelling",
+                 "• Use rising voice pitch for Yes/No questions and falling pitch for statements.\n• Identify Nouns, Verbs, and Adjectives in Primary passages.\n• Retell a 4-sentence story in clear sequence.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Pitch Contrast: Say 'You finished your homework.' (falling) vs 'Did you finish your homework?' (rising).\n2. Clarity Drill: Pronounce every word in 'Bright pupils read carefully every morning.'",
+                 "Q1. Which punctuation mark ends a direct question?\nA) Full stop (.)\nB) Question mark (?)\nC) Comma (,)\nD) Hyphen (-)\nAnswer: B - Direct questions end with a question mark (?) and use rising intonation.\n\nQ2. Identify the action word (verb) in: 'The clever girl solved the puzzle.'\nA) clever\nB) girl\nC) solved\nD) puzzle\nAnswer: C - 'Solved' expresses the action performed."),
+                (3, "Lesson 3: Word Stress, Silent Letters & Public Speaking Confidence",
+                 "• Pronounce common silent-letter words accurately (know, write, listen, honest).\n• Place primary stress on the right syllable in 3-syllable words.\n• Stand upright and project voice calmly in front of a class.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Silent-Letter Mastery: 'HON-est pupils LIS-ten carefully and WRITE neat answers.'\n2. Posture & Projection: Speak to the back wall without shouting.",
+                 "Q1. Which letter is silent in the word 'HONEST'?\nA) O\nB) H\nC) N\nD) T\nAnswer: B - The initial 'H' in 'honest' is silent (pronounced ON-ist).\n\nQ2. Which syllable is stressed in 'ed-u-CA-tion'?\nA) First\nB) Second\nC) Third (CA)\nD) Fourth\nAnswer: C - Primary stress falls on '-CA-' (ed-u-CA-tion)."),
+            ],
+            "jss-basic-science-lab": [
+                (2, "Lesson 2: States of Matter, Heat Transfer (Conduction, Convection, Radiation) & Lab Safety",
+                 "• Compare Solids, Liquids, and Gases by particle arrangement.\n• Distinguish Conduction, Convection, and Radiation in everyday Nigerian homes.\n• Articulate scientific terms ('con-DUC-tion', 'con-VEC-tion', 'ra-di-A-tion').",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Scientific Diction: 'con-DUC-tion in solids, con-VEC-tion in fluids, ra-di-A-tion through empty space.'\n2. Oral Check: Explain why cooking pot handles use wood or plastic.",
+                 "Q1. How does heat travel from the sun through empty space to warm the Earth?\nA) Conduction\nB) Convection\nC) Radiation\nD) Evaporation\nAnswer: C - Radiation requires no material medium and travels through vacuum.\n\nQ2. Why are metal spoon handles wrapped in plastic or wood?\nA) To make them heavier\nB) Because plastic and wood are poor conductors (thermal insulators)\nC) To increase melting\nD) For decoration only\nAnswer: B - Insulators block heat conduction to your hand."),
+                (3, "Lesson 3: Measurement, SI Units & Scientific Method for BECE Practicals",
+                 "• Measure length (m), mass (kg), time (s), and temperature (°C) accurately.\n• Avoid parallax error when reading a ruler or measuring cylinder.\n• State hypothesis, observation, and conclusion in structured order.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Diction Practice: 'PAR-al-lax ER-ror', 'hy-POTH-e-sis', 'ob-ser-VA-tion'.\n2. Oral Recall: 'Keep your eye directly level with the meniscus to prevent parallax error.'",
+                 "Q1. What is the SI unit of mass?\nA) Newton\nB) Kilogram (kg)\nC) Meter (m)\nD) Liter\nAnswer: B - Kilogram (kg) is the standard SI unit of mass.\n\nQ2. How do you prevent parallax error when reading a graduated cylinder?\nA) Tilt the cylinder\nB) Place your eye directly level with the bottom of the liquid meniscus\nC) Read from above\nD) Guess the midpoint\nAnswer: B - Eye-level alignment eliminates viewing-angle distortion."),
+            ],
+            "jss-digital-coding-logic": [
+                (2, "Lesson 2: Spreadsheets, Formulas (=SUM, =AVERAGE) & Class Result Analysis",
+                 "• Enter rows and columns cleanly in a spreadsheet.\n• Write =SUM() and =AVERAGE() formulas to compute student test scores.\n• Articulate data terms ('FOR-mu-la', 'CELL ref-er-ence', 'AV-er-age').",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Diction Practice: 'Every spreadsheet FOR-mu-la begins with an E-quals sign (=).'\n2. Oral Check: Explain the difference between a Row (horizontal) and a Column (vertical).",
+                 "Q1. Which symbol must begin every formula in Excel or Google Sheets?\nA) #\nB) =\nC) @\nD) *\nAnswer: B - Spreadsheet engines require '=' at the start of a formula.\n\nQ2. What does =AVERAGE(B2:B6) calculate?\nA) The highest score\nB) The arithmetic mean of cells B2 through B6\nC) The total count of students\nD) The lowest score\nAnswer: B - AVERAGE sums the range and divides by the number of entries."),
+                (3, "Lesson 3: Cyber Hygiene, Strong Passwords & Phishing Defense for Students",
+                 "• Create strong passphrases that resist guessing.\n• Spot fake giveaway links and phishing messages.\n• Protect personal and school account privacy online.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Diction Practice: 'au-then-ti-CA-tion', 'PHISH-ing', 'en-CRYP-tion'.\n2. Safety Rule Callout: 'Never share one-time passwords (OTPs) or click unverified prize links.'",
+                 "Q1. Which password is strongest against automated guessing?\nA) 12345678\nB) password\nC) Owerri!River#2026\nD) student1\nAnswer: C - Combining uppercase, lowercase, numbers, and symbols dramatically increases security.\n\nQ2. What is phishing?\nA) Cleaning a computer screen\nB) Tricking users via fake messages or websites into revealing passwords or financial details\nC) Upgrading RAM\nD) Printing a PDF\nAnswer: B - Phishing uses deceptive messages to steal credentials."),
+            ],
+            "sss-applied-physics-solar": [
+                (2, "Lesson 2: Series vs. Parallel Resistors & Circuit Fault Tracing",
+                 "• Compute total resistance in series (R_total = R1 + R2) and parallel (1/R_total = 1/R1 + 1/R2).\n• Explain why household lights are wired in parallel rather than series.\n• Articulate circuit behavior clearly.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Oral Rule: 'In SERIES, current is the SAME everywhere; in PARALLEL, voltage is the SAME across every branch.'\n2. Diction Check: 'e-QUIV-a-lent re-SIS-tance', 'po-TEN-tial dif-fer-ence'.",
+                 "Q1. Two 6 Ω resistors are connected in parallel. What is their combined resistance?\nA) 12 Ω\nB) 3 Ω\nC) 6 Ω\nD) 36 Ω\nAnswer: B - 1/R = 1/6 + 1/6 = 2/6, so R = 3 Ω.\n\nQ2. Why are domestic lamps wired in parallel?\nA) To reduce wire length\nB) So each lamp receives full supply voltage and stays lit if another lamp fails\nC) To increase resistance\nD) To dim all bulbs equally\nAnswer: B - Parallel branches operate independently at full voltage."),
+                (3, "Lesson 3: Solar PV Panel Tilt, Charge Controllers & Battery Depth-of-Discharge",
+                 "• Match solar panel open-circuit voltage (Voc) to MPPT/PWM charge controller ratings.\n• Protect lead-acid and lithium batteries from over-discharge.\n• Present a complete school solar backup bill of quantities.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Engineering Diction: 'pho-to-vol-TA-ic', 'in-VER-ter', 'depth of DIS-charge'.\n2. Oral Summary: 'Connect the battery to the charge controller FIRST before connecting the solar panel.'",
+                 "Q1. In what order should you connect components to a solar charge controller?\nA) Solar panel first, then battery\nB) Battery first (so controller detects 12V/24V system voltage), then solar panel\nC) Inverter to panel directly\nD) Any order\nAnswer: B - Connecting the battery first allows the controller to auto-calibrate system voltage safely.\n\nQ2. What does an inverter do in a solar power system?\nA) Converts AC to DC\nB) Converts DC battery power into AC power for standard appliances\nC) Stores sunlight\nD) Cools the battery\nAnswer: B - Inverters convert direct current (DC) to alternating current (AC)."),
+            ],
+            "sss-entrepreneurship-career": [
+                (2, "Lesson 2: Customer Discovery, Value Proposition & Local Market Pricing",
+                 "• Validate real customer pain points before spending capital.\n• Price products using cost-plus and value-based methods.\n• Articulate a 1-sentence Value Proposition clearly.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Pitch Template: 'We help [TARGET CUSTOMER] solve [PROBLEM] by providing [SOLUTION].'\n2. Diction Check: 'val-u-A-tion', 'sus-TAIN-a-ble', 'com-PET-i-tive ad-VAN-tage'.",
+                 "Q1. What should an entrepreneur do BEFORE producing 500 units of a new product?\nA) Borrow maximum money\nB) Test demand with a small batch and gather real customer feedback\nC) Print expensive billboards\nD) Ignore competitor prices\nAnswer: B - Small-batch validation prevents unsold inventory losses.\n\nQ2. Which factor is essential when setting a sustainable selling price?\nA) Guessing a random number\nB) Covering both direct unit costs and a fair profit margin\nC) Pricing below cost permanently\nD) Copying a luxury brand blindly\nAnswer: B - Price must exceed total unit cost to sustain operations."),
+                (3, "Lesson 3: Academic CV, Personal Statement & Scholarship Interview Articulation",
+                 "• Structure a clean 1-page student achievement CV.\n• Answer 'Tell us about yourself' using the Past-Present-Future framework.\n• Maintain eye contact, calm posture, and crisp diction in interviews.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Interview Opener: Practice a 45-second Past-Present-Future introduction with steady breathing.\n2. Diction Check: 'lead-er-SHIP', 'in-I-ti-a-tive', 'ac-com-PLISH-ments'.",
+                 "Q1. Which structure keeps an interview introduction focused and memorable?\nA) Reciting your entire birth history\nB) Past achievements -> Present focus -> Future goal\nC) Complaining about exams\nD) Speaking as fast as possible\nAnswer: B - Past-Present-Future delivers clear evidence and direction in under 60 seconds.\n\nQ2. Why should you quantify achievements on a student CV (e.g., 'Led a 15-member STEM club')?\nA) To fill space\nB) Concrete numbers prove real scope and measurable impact\nC) Numbers replace punctuation\nD) It is optional filler\nAnswer: B - Quantified outcomes build immediate credibility."),
+            ],
+            "sss-arts-literature-government-rhetoric": [
+                (2, "Lesson 2: Unseen Poetry Analysis, Tone, Mood & Poetic Diction",
+                 "• Identify tone, mood, imagery, and rhyme scheme in unseen WAEC poems.\n• Support interpretations with direct line references.\n• Read poetry aloud with rhythmic phrasing and emotional clarity.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Oral Reading: Read a stanza pausing ONLY at punctuation marks—not blindly at line endings (enjambment).\n2. Diction Check: 'en-JAMB-ment', 'al-lit-er-A-tion', 'per-son-i-fi-CA-tion'.",
+                 "Q1. What is enjambment in poetry?\nA) A poem with no title\nB) The continuation of a sentence without pause beyond the end of a poetic line\nC) Repeating the first consonant\nD) A 4-line stanza\nAnswer: B - Enjambment carries grammatical meaning smoothly across line breaks.\n\nQ2. How does 'tone' differ from 'mood' in literary analysis?\nA) They are identical\nB) Tone is the author/speaker's attitude; mood is the emotional atmosphere felt by the reader\nC) Mood is only for plays\nD) Tone means volume\nAnswer: B - Distinguishing speaker attitude from reader emotion earns top WAEC marks."),
+                (3, "Lesson 3: Rule of Law, Fundamental Human Rights & Structured Debate Rebuttals",
+                 "• Explain Dicey's three principles of the Rule of Law.\n• Construct respectful, evidence-backed debate rebuttals.\n• Articulate legal and civic terms with poise.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Rebuttal Formula: 'While the opposing speaker argued X, the constitutional evidence proves Y.'\n2. Diction Check: 'su-PREM-a-cy of the LAW', 'fun-da-MEN-tal RIGHTS', 'ju-ris-DIC-tion'.",
+                 "Q1. Which principle is central to the Rule of Law?\nA) Leaders are above court rulings\nB) Equality of all citizens before the law regardless of status\nC) Arbitrary detention without trial\nD) Secret laws\nAnswer: B - Supremacy of the law and equality before it define the Rule of Law.\n\nQ2. What makes a debate rebuttal persuasive?\nA) Raising your voice angrily\nB) Directly addressing the opponent's point with calm logic and factual evidence\nC) Repeating your own name\nD) Ignoring the topic\nAnswer: B - Calm, evidence-based refutation persuades adjudicators."),
+            ],
+            "sss-commercial-accounting-commerce-ledgers": [
+                (2, "Lesson 2: Trading, Profit & Loss Account (Income Statement) Preparation",
+                 "• Calculate Cost of Goods Sold (Opening Stock + Purchases - Closing Stock).\n• Compute Gross Profit and Net Profit accurately.\n• Articulate financial statement terms clearly.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Formula Chant: 'Opening Stock plus Net Purchases minus Closing Stock equals Cost of Goods Sold.'\n2. Diction Check: 'in-VEN-to-ry', 'ex-PEN-di-ture', 'net PROF-it'.",
+                 "Q1. Opening Stock is ₦40,000, Purchases are ₦120,000, and Closing Stock is ₦30,000. What is Cost of Goods Sold?\nA) ₦190,000\nB) ₦130,000\nC) ₦150,000\nD) ₦90,000\nAnswer: B - ₦40,000 + ₦120,000 - ₦30,000 = ₦130,000.\n\nQ2. Where are operating expenses like electricity and salaries deducted?\nA) In the Trading Account\nB) In the Profit & Loss Account from Gross Profit to arrive at Net Profit\nC) Added to Sales\nD) Ignored\nAnswer: B - Operating overheads are deducted from Gross Profit in the Profit & Loss section."),
+                (3, "Lesson 3: Commerce Trade Documents, Banking Instruments & Digital Payments",
+                 "• Distinguish Invoice, Receipt, Waybill, and Credit Note.\n• Compare cheques, bank transfers, and POS settlements.\n• Articulate commercial terms accurately.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Diction Check: 'in-VOICE', 're-CEIPT', 'con-SIGN-ment', 'rec-on-cil-i-A-tion'.\n2. Oral Check: Explain when a seller issues a Credit Note to a buyer.",
+                 "Q1. Which document is issued by a seller to reduce the amount owed by a buyer after goods are returned?\nA) Debit Note\nB) Credit Note\nC) Quotation\nD) Waybill\nAnswer: B - A Credit Note credits the buyer's account for returned or overcharged goods.\n\nQ2. What is the difference between an Invoice and a Receipt?\nA) None\nB) An Invoice requests payment for goods supplied; a Receipt confirms payment has been received\nC) A Receipt comes first\nD) Invoices are only for banks\nAnswer: B - Invoices bill the buyer; receipts acknowledge completed payment."),
+            ],
+            "sss-technical-drawing-applied-mechanics": [
+                (2, "Lesson 2: Isometric Drawing & Scale Construction (1:1, 1:2, 2:1)",
+                 "• Construct 30° isometric axes cleanly using set squares.\n• Apply reduction (1:2) and enlargement (2:1) scales accurately.\n• Articulate geometric terms clearly.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Diction Check: 'i-so-MET-ric AX-es', 'pro-POR-tion', 'cir-CUM-fer-ence'.\n2. Oral Rule: 'Isometric lines are drawn at 30 degrees to the horizontal.'",
+                 "Q1. At what angle to the horizontal are isometric axes drawn?\nA) 45°\nB) 30°\nC) 60°\nD) 15°\nAnswer: B - Standard isometric projection uses 30° left and right axes plus a vertical axis.\n\nQ2. What does a scale of 1:5 mean on an engineering drawing?\nA) Drawing is 5 times larger than the object\nB) 1 unit on the drawing represents 5 units on the actual object (reduction scale)\nC) 5 drawings per page\nD) No measurement needed\nAnswer: B - 1:5 reduces large structures proportionally to fit standard drawing sheets."),
+                (3, "Lesson 3: Vernier Caliper, Micrometer Screw Gauge & Workshop Tolerances",
+                 "• Read main scale and vernier scale measurements to 0.02 mm precision.\n• Check zero error before measuring machine parts.\n• Articulate precision metrology terms.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Diction Check: 'VER-ni-er CAL-i-per', 'mi-CROM-e-ter', 'TOL-er-ance'.\n2. Safety Rule: 'Close caliper jaws gently using the thumb wheel—never force the frame.'",
+                 "Q1. Which instrument measures the internal diameter of a pipe accurately?\nA) Protractor\nB) Inside jaws of a Vernier Caliper\nC) Spirit level\nD) Try square\nAnswer: B - Vernier calipers have dedicated upper inside jaws for internal diameters.\n\nQ2. Why must you check zero alignment before taking a micrometer reading?\nA) To clean the handle\nB) To detect and correct any zero error so measurements remain accurate\nC) To lock the spindle\nD) To change units\nAnswer: B - Accounting for zero error prevents systematic measurement offset."),
+            ],
+            "sss-trade-vocational-solar-ict-craft-bridge": [
+                (2, "Lesson 2: Soldering, Cable Termination & Neat Electrical Joints",
+                 "• Strip insulation cleanly without nicking copper strands.\n• Tin a soldering iron tip and form shiny, reliable solder joints.\n• Articulate electrical craft terms clearly.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Craft Rule: 'Heat the joint, apply solder to the heated pad—never carry solder on the iron tip.'\n2. Diction Check: 'ter-mi-NA-tion', 'con-ti-NU-i-ty', 'in-su-LA-tion'.",
+                 "Q1. What causes a dull, grainy 'cold solder joint'?\nA) Clean flux\nB) Insufficient heat or moving the wire before the solder solidifies\nC) Proper tinning\nD) Using rosin-core solder\nAnswer: B - Movement during cooling or low iron temperature creates weak, high-resistance joints.\n\nQ2. Why must you avoid nicking copper strands when stripping wire insulation?\nA) It changes wire color\nB) Nicked strands reduce current capacity and snap easily under vibration\nC) It increases voltage\nD) It makes stripping slower\nAnswer: B - Damaged strands create hotspots and mechanical failure points."),
+                (3, "Lesson 3: Preventive Maintenance, Troubleshooting Logbooks & Customer Service",
+                 "• Follow the 4-step diagnostic flow: Inspect -> Measure -> Isolate -> Verify.\n• Document repairs clearly in a workshop job card.\n• Communicate repair findings honestly to clients.",
+                 "ARTICULATION & VOCAL RETENTION DRILL:\n1. Diagnostic Mantra: 'Observe first, measure second, replace only what is proven faulty.'\n2. Diction Check: 'pre-VEN-tive MAIN-te-nance', 'di-ag-NOS-tic', 'war-RAN-ty'.",
+                 "Q1. What is the correct first step when troubleshooting a dead appliance?\nA) Replace the motherboard immediately\nB) Visual inspection and checking basic power input/fuse continuity\nC) Shake the device\nD) Bypass the fuse with thick wire\nAnswer: B - Non-invasive visual and power-supply checks solve most faults safely and quickly.\n\nQ2. Why should a technician keep a written job card for every repair?\nA) To slow down work\nB) To track parts used, test readings, and warranty accountability\nC) Only for factories\nD) To avoid testing\nAnswer: B - Job cards build client trust and prevent repeat callbacks."),
+            ],
+        }
+
+        for slug, items in extra_lessons_map.items():
+            course = PedagogicCourse.objects.filter(slug=slug).first()
+            if not course:
+                continue
+            mod = course.modules.order_by("order").first()
+            if not mod:
+                continue
+            for order_num, l_title, l_obj, l_art, l_quiz in items:
+                _, l_created = PedagogicLesson.objects.update_or_create(
+                    module=mod,
+                    order=order_num,
+                    defaults={
+                        "title": l_title,
+                        "estimated_minutes": 25,
+                        "is_free_preview": True,
+                        "learning_objectives": l_obj,
+                        "why_it_matters": "Builds step-by-step classroom mastery aligned with Nigerian school exams and practical life.",
+                        "core_explanation": l_obj.replace("• ", ""),
+                        "step_by_step_guide": "1. Read the Learning Objectives aloud.
+2. Study the Core Explanation carefully.
+3. Complete the Articulation & Oral Retention Drill.
+4. Take the Self-Grading Appraisal Quiz below.",
+                        "real_life_scenario": "Applied directly in Nigerian classroom exercises, homework, and termly examinations.",
+                        "practice_activity": "Complete the read-aloud Articulation drill with a classmate, teacher, or parent and score 100% on the quiz.",
+                        "interactive_activity_hint": l_art,
+                        "checkpoint_questions": l_quiz,
+                    },
+                )
+                if l_created:
+                    created_lessons += 1
+
         self.stdout.write(
             self.style.SUCCESS(
                 f"Seeded School Pedagogy Suite (+{created_courses} new courses, +{created_lessons} new lessons; {PedagogicCourse.objects.count()} total Pedagogy courses)."

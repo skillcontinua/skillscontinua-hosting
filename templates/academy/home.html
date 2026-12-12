@@ -16,7 +16,7 @@
   <div class="p-4 p-md-5 mb-4 rounded-4 text-white shadow" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 60%, #2b4162 100%);">
     <div class="row align-items-center g-4">
       <div class="col-lg-8">
-        <span class="badge {{ meta.badge_class }} mb-2">{{ meta.name }} • 4 Cards • 36 Deep Lessons • 7 Languages</span>
+        <span class="badge {{ meta.badge_class }} mb-2">{% if fw_key == "pedagogy" %}{{ meta.name }} • {{ courses|length }} School & Teacher Tracks • 7 Languages{% else %}{{ meta.name }} • 4 Cards • 36 Deep Lessons • 7 Languages{% endif %}</span>
         <h1 class="display-5 fw-bold mb-3">{{ meta.headline }}</h1>
         <p class="lead text-white-50 mb-4">{{ meta.subtitle }}</p>
         <div class="d-flex flex-wrap gap-2">
@@ -86,6 +86,7 @@
             <button type="button" class="btn btn-outline-primary btn-sm" data-grade-btn="Primary" onclick="setPedagogyFilter('grade', 'Primary', this)">{% trans "Primary (Ages 6–11)" %}</button>
             <button type="button" class="btn btn-outline-success btn-sm" data-grade-btn="Junior_Secondary" onclick="setPedagogyFilter('grade', 'Junior_Secondary', this)">{% trans "JSS 1–3 (Ages 12–14)" %}</button>
             <button type="button" class="btn btn-outline-warning text-dark btn-sm" data-grade-btn="Senior_Secondary" onclick="setPedagogyFilter('grade', 'Senior_Secondary', this)">{% trans "SS 1–3 (Ages 15–18)" %}</button>
+            <button type="button" class="btn btn-outline-info text-dark btn-sm" data-grade-btn="Teacher_Training" onclick="setPedagogyFilter('grade', 'Teacher_Training', this)">{% trans "Teacher Training" %}</button>
           </div>
           <div class="btn-group flex-wrap" role="group" aria-label="Secondary Arm Filter">
             <button type="button" class="btn btn-secondary btn-sm active" data-arm-btn="ALL" onclick="setPedagogyFilter('arm', 'ALL', this)">{% trans "All Arms" %}</button>
@@ -126,17 +127,25 @@
 
   <div class="row g-4">
     {% for course in courses %}
-      <div class="col-md-6" data-grade-card="{{ course.grade_level|default:'Primary' }}" data-arm-text="{{ course.pillar }} {{ course.title }}">
+      <div class="col-md-6" data-grade-card="{% if 'pedagogy-card-' in course.slug %}Teacher_Training{% else %}{{ course.grade_level|default:'Primary' }}{% endif %}" data-arm-text="{{ course.pillar }} {{ course.title }}">
         <div class="card h-100 shadow-sm border-0">
           <div class="card-body p-4 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-dark">{% if course.grade_level %}{{ course.get_grade_level_display }}{% else %}Card {{ course.card_number }} of 4{% endif %}</span>
+            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+              <span class="badge bg-dark">
+                {% if 'pedagogy-card-' in course.slug %}
+                  {% trans "Teacher & HOD Training" %}
+                {% elif course.grade_level %}
+                  {{ course.get_grade_level_display }}
+                {% else %}
+                  Card {{ course.card_number }} of 4
+                {% endif %}
+              </span>
               {% if course.is_free_tier %}
-                <span class="badge bg-success">{% trans "100% Free Foundation (9 Lessons)" %}</span>
+                <span class="badge bg-success">{% trans "100% Free Access" %} ({{ course.total_lessons_count }} {% trans "Lessons" %})</span>
               {% elif course.has_full_access %}
-                <span class="badge bg-primary">{% trans "Pro Unlocked (9 Lessons)" %}</span>
+                <span class="badge bg-primary">{% trans "Pro Unlocked" %} ({{ course.total_lessons_count }} {% trans "Lessons" %})</span>
               {% else %}
-                <span class="badge bg-warning text-dark">{% trans "3 Free Module Previews + Pro" %}</span>
+                <span class="badge bg-warning text-dark">{% trans "Free Preview + Pro" %} ({{ course.total_lessons_count }} {% trans "Lessons" %})</span>
               {% endif %}
             </div>
             <h2 class="h4 fw-bold">{{ course.title }}</h2>
@@ -146,7 +155,7 @@
               <strong>{% trans "Mastery:" %}</strong> {{ course.completed_lessons_count }}/{{ course.total_lessons_count }} {% trans "lessons" %}
             </div>
             <a href="{% url fw_key|add:':course_detail' course.slug %}" class="btn btn-primary fw-bold mt-auto">
-              {% trans "Open 9-Lesson Curriculum & Audio Studio" %}
+              {% trans "Open Curriculum, Articulation & Quiz Studio" %}
             </a>
           </div>
         </div>
