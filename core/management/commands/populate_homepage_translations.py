@@ -499,8 +499,9 @@ class Command(BaseCommand):
                 if prefix.lower() in (m.title or "").lower():
                     for lang, (t_val, s_val) in lang_map.items():
                         setattr(m, f"title_{lang}", t_val)
-                        if hasattr(m, f"summary_{lang}"):
-                            setattr(m, f"summary_{lang}", s_val)
+                        for mfield in ("summary", "description", "caption"):
+                            if hasattr(m, f"{mfield}_{lang}"):
+                                setattr(m, f"{mfield}_{lang}", s_val)
                     m.save()
                     break
 
@@ -607,8 +608,9 @@ class Command(BaseCommand):
                 if prefix.lower() in (off.title or "").lower():
                     for lang, (t_val, p_val, d_val) in lang_map.items():
                         setattr(off, f"title_{lang}", t_val)
-                        if hasattr(off, f"price_label_{lang}"):
-                            setattr(off, f"price_label_{lang}", p_val)
+                        for pfield in ("price_label", "price_display", "subtitle", "tagline", "tier_badge"):
+                            if hasattr(off, f"{pfield}_{lang}"):
+                                setattr(off, f"{pfield}_{lang}", p_val)
                         if hasattr(off, f"description_{lang}"):
                             setattr(off, f"description_{lang}", d_val)
                     off.save()
