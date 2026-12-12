@@ -5,9 +5,9 @@ from pedagogy.models import PedagogicCourse, PedagogicModule, PedagogicLesson
 
 SCHOOL_COURSES = [
     {
-        "slug": "primary-numeracy-logic-quantitative-reasoning",
+        "slug": "primary-numeracy-logic",
         "title": "Primary School Track 1: Foundational Numeracy, Place Value & Quantitative Reasoning",
-        "pillar": "Pedagogy · Primary School (Ages 6–11)",
+        "pillar": "Primary School (Ages 6–11)",
         "grade_level": "Primary",
         "tier": "Foundation",
         "is_free_tier": True,
@@ -57,9 +57,9 @@ SCHOOL_COURSES = [
         ],
     },
     {
-        "slug": "primary-english-phonics-reading-articulation",
+        "slug": "primary-english-articulation",
         "title": "Primary School Track 2: Phonics, Reading Comprehension & Confident Speech (Articulation)",
-        "pillar": "Pedagogy · Primary School (Ages 6–11)",
+        "pillar": "Primary School (Ages 6–11)",
         "grade_level": "Primary",
         "tier": "Foundation",
         "is_free_tier": True,
@@ -93,9 +93,9 @@ SCHOOL_COURSES = [
         ],
     },
     {
-        "slug": "jss-basic-science-electricity-lab-foundations",
+        "slug": "jss-basic-science-lab",
         "title": "Junior Secondary (JSS 1–3) Track 1: Basic Science, Circuits & Everyday Lab Experiments",
-        "pillar": "Pedagogy · Junior Secondary (Ages 12–14)",
+        "pillar": "Junior Secondary (JSS 1–3)",
         "grade_level": "Junior_Secondary",
         "tier": "Foundation",
         "is_free_tier": True,
@@ -130,9 +130,9 @@ SCHOOL_COURSES = [
         ],
     },
     {
-        "slug": "jss-digital-literacy-coding-logic-cyber-safety",
+        "slug": "jss-digital-coding-logic",
         "title": "Junior Secondary (JSS 1–3) Track 2: Digital Literacy, Algorithmic Logic & Online Safety",
-        "pillar": "Pedagogy · Junior Secondary (Ages 12–14)",
+        "pillar": "Junior Secondary (JSS 1–3)",
         "grade_level": "Junior_Secondary",
         "tier": "Pro",
         "is_free_tier": False,
@@ -166,9 +166,9 @@ SCHOOL_COURSES = [
         ],
     },
     {
-        "slug": "sss-applied-physics-solar-electronics-waec-lab",
+        "slug": "sss-applied-physics-solar",
         "title": "Senior Secondary (SS 1–3) Track 1: Applied Physics, Solar Energy & Electronics (WAEC/NECO Lab)",
-        "pillar": "Pedagogy · Senior Secondary (Ages 15–18)",
+        "pillar": "Senior Secondary (SS 1–3)",
         "grade_level": "Senior_Secondary",
         "tier": "Pro",
         "is_free_tier": False,
@@ -202,9 +202,9 @@ SCHOOL_COURSES = [
         ],
     },
     {
-        "slug": "sss-entrepreneurship-financial-literacy-career-readiness",
+        "slug": "sss-entrepreneurship-career",
         "title": "Senior Secondary (SS 1–3) Track 2: Entrepreneurship, Bookkeeping & Career Communication",
-        "pillar": "Pedagogy · Senior Secondary (Ages 15–18)",
+        "pillar": "Senior Secondary (SS 1–3)",
         "grade_level": "Senior_Secondary",
         "tier": "Pro",
         "is_free_tier": False,
