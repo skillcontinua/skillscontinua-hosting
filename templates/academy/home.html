@@ -71,13 +71,44 @@
     </div>
   </div>
 
+  {% if fw_key == 'pedagogy' %}
+  <div class="card border-primary border-2 shadow-sm mb-4">
+    <div class="card-body p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <div>
+          <span class="badge bg-primary mb-1">{% trans "For Private Primary & Secondary Schools" %}</span>
+          <h2 class="h4 fw-bold mb-1">{% trans "NERDC & WAEC/BECE-Aligned Classroom Suite + Infused Articulation & Interactive Quizzes" %}</h2>
+          <p class="text-muted small mb-0">{% trans "Every school track combines 10-step micro-sequenced tutorials, SVG visual diagrams, spoken Articulation retention drills, interactive quizzes, and Parent-Teacher supervision guides." %}</p>
+        </div>
+        <div class="btn-group flex-wrap" role="group" aria-label="Grade Filter">
+          <button type="button" class="btn btn-dark btn-sm active" onclick="filterPedagogyGrade('ALL', this)">{% trans "All Tracks" %}</button>
+          <button type="button" class="btn btn-outline-primary btn-sm" onclick="filterPedagogyGrade('Primary', this)">{% trans "Primary (Ages 6–11)" %}</button>
+          <button type="button" class="btn btn-outline-success btn-sm" onclick="filterPedagogyGrade('Junior_Secondary', this)">{% trans "JSS 1–3 (Ages 12–14)" %}</button>
+          <button type="button" class="btn btn-outline-warning text-dark btn-sm" onclick="filterPedagogyGrade('Senior_Secondary', this)">{% trans "SS 1–3 (Ages 15–18)" %}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  function filterPedagogyGrade(grade, btn) {
+    document.querySelectorAll('[data-grade-card]').forEach(function(el) {
+      el.style.display = (grade === 'ALL' || el.getAttribute('data-grade-card') === grade) ? '' : 'none';
+    });
+    btn.parentElement.querySelectorAll('button').forEach(function(b) {
+      b.classList.remove('active', 'btn-dark');
+    });
+    btn.classList.add('active', 'btn-dark');
+  }
+  </script>
+  {% endif %}
+
   <div class="row g-4">
     {% for course in courses %}
-      <div class="col-md-6">
+      <div class="col-md-6" data-grade-card="{{ course.grade_level|default:'Primary' }}">
         <div class="card h-100 shadow-sm border-0">
           <div class="card-body p-4 d-flex flex-column">
             <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge bg-dark">Card {{ course.card_number }} of 4</span>
+              <span class="badge bg-dark">{% if course.grade_level %}{{ course.get_grade_level_display }}{% else %}Card {{ course.card_number }} of 4{% endif %}</span>
               {% if course.is_free_tier %}
                 <span class="badge bg-success">{% trans "100% Free Foundation (9 Lessons)" %}</span>
               {% elif course.has_full_access %}

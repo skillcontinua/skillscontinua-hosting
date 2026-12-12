@@ -54,6 +54,20 @@
         <h2 class="h5 fw-bold text-primary mt-4">{% trans "Core Explanation" %}</h2>
         <div style="white-space: pre-line;">{{ lesson.core_explanation }}</div>
 
+        {% if lesson.visual_diagram_code %}
+          <div class="my-4 p-3 bg-light rounded-3 border text-center">
+            <div class="small text-uppercase fw-bold text-muted mb-2">{% trans "Visual Concept Diagram" %}</div>
+            <div class="overflow-auto">{{ lesson.visual_diagram_code|safe }}</div>
+          </div>
+        {% endif %}
+
+        {% if course.guardian_guidance_notes %}
+          <div class="alert alert-info border-info mt-4">
+            <div class="fw-bold text-dark mb-1">{% trans "Teacher & Parent Supervision Guide" %}</div>
+            <div class="small text-dark" style="white-space: pre-line;">{{ course.guardian_guidance_notes }}</div>
+          </div>
+        {% endif %}
+
         <h2 class="h5 fw-bold text-primary mt-4">{% trans "Step-by-Step Guide" %}</h2>
         <div style="white-space: pre-line;">{{ lesson.step_by_step_guide }}</div>
 
@@ -73,33 +87,107 @@
         </div>
 
         {% if extra_field_val %}
-          <div class="p-3 bg-primary-subtle rounded border border-primary mt-4">
-            <h2 class="h5 fw-bold text-dark">{{ meta.extra_lesson_label }}</h2>
-            <div style="white-space: pre-line;">{{ extra_field_val }}</div>
+          <div class="card border-primary mt-4 shadow-sm">
+            <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+              <span>{% if fw_key == 'pedagogy' %}{% trans "Articulation & Oral Retention Studio + Classroom Activity" %}{% else %}{{ meta.extra_lesson_label }}{% endif %}</span>
+              <span class="badge bg-warning text-dark">{% trans "Speak & Retain" %}</span>
+            </div>
+            <div class="card-body bg-primary-subtle">
+              <div style="white-space: pre-line;">{{ extra_field_val }}</div>
+            </div>
           </div>
         {% endif %}
 
         {% if lesson.checkpoint_questions %}
-          <div class="card border-info mt-4">
-            <div class="card-header bg-info-subtle fw-bold text-dark">
-              {% trans "Interactive Practical Checkpoint & Self-Test" %}
+          <div class="card border-success border-2 mt-4 shadow-sm" id="sc-interactive-quiz-card">
+            <div class="card-header bg-success text-white fw-bold d-flex justify-content-between align-items-center">
+              <span>{% trans "Interactive Quiz, Quick Test & Mastery Appraisal" %}</span>
+              <span class="badge bg-light text-dark" id="sc-quiz-score-badge">{% trans "Self-Check Ready" %}</span>
             </div>
             <div class="card-body">
-              <div class="mb-3" style="white-space: pre-line;">{{ lesson.checkpoint_questions }}</div>
-              <div class="form-check mb-2">
-                <input class="form-check-input" type="checkbox" id="fwCp1">
-                <label class="form-check-label small" for="fwCp1">
-                  {% trans "I have completed the practical checkpoint questions and verified my understanding." %}
-                </label>
+              <textarea id="sc-raw-checkpoint" class="d-none">{{ lesson.checkpoint_questions }}</textarea>
+              <div id="sc-quiz-container"></div>
+              <div id="sc-quiz-fallback" style="white-space: pre-line;">{{ lesson.checkpoint_questions }}</div>
+              <div class="mt-3 pt-2 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="form-check mb-0">
+                  <input class="form-check-input" type="checkbox" id="fwCp1">
+                  <label class="form-check-label small fw-semibold" for="fwCp1">
+                    {% trans "I have completed the Articulation read-aloud drill and verified my quiz answers." %}
+                  </label>
+                </div>
+                <button type="button" class="btn btn-success btn-sm fw-bold" id="sc-grade-quiz-btn" style="display:none;" onclick="gradeScLessonQuiz()">
+                  {% trans "Check My Appraisal Score" %}
+                </button>
               </div>
-              <div class="form-check">
-                <input class="form-check-input" type="checkbox" id="fwCp2">
-                <label class="form-check-label small" for="fwCp2">
-                  {% trans "I have executed the Hands-On Practice Activity and reviewed all traps." %}
-                </label>
-              </div>
+              <div id="sc-quiz-feedback" class="alert mt-3 mb-0 d-none"></div>
             </div>
           </div>
+          <script>
+          (function() {
+            var raw = (document.getElementById('sc-raw-checkpoint') || {}).value || '';
+            var blocks = raw.split(/\n\s*\n/).map(function(b) { return b.trim(); }).filter(Boolean);
+            var parsed = [];
+            blocks.forEach(function(block) {
+              var lines = block.split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
+              var qLine = lines[0] || '';
+              var opts = lines.filter(function(l) { return /^[A-D][\)\.]\s+/.test(l); });
+              var ansLine = lines.find(function(l) { return /^Answer:/i.test(l); });
+              if (opts.length >= 2 && ansLine) {
+                var correctLetter = ansLine.replace(/^Answer:\s*/i, '').trim().charAt(0).toUpperCase();
+                var explain = ansLine.replace(/^Answer:\s*[A-D][\)\.\-:\s]*/i, '').trim();
+                parsed.push({ q: qLine, opts: opts, correct: correctLetter, explain: explain });
+              }
+            });
+            if (!parsed.length) return;
+            document.getElementById('sc-quiz-fallback').style.display = 'none';
+            document.getElementById('sc-grade-quiz-btn').style.display = 'inline-block';
+            var container = document.getElementById('sc-quiz-container');
+            parsed.forEach(function(item, idx) {
+              var div = document.createElement('div');
+              div.className = 'mb-3 p-3 bg-light rounded border';
+              div.setAttribute('data-q-idx', idx);
+              div.setAttribute('data-correct', item.correct);
+              var h = '<div class="fw-bold text-dark mb-2">' + item.q + '</div>';
+              item.opts.forEach(function(opt) {
+                var letter = opt.charAt(0).toUpperCase();
+                var id = 'sc_q_' + idx + '_' + letter;
+                h += '<div class="form-check mb-1">' +
+                     '<input class="form-check-input" type="radio" name="sc_q_' + idx + '" id="' + id + '" value="' + letter + '">' +
+                     '<label class="form-check-label" for="' + id + '">' + opt + '</label>' +
+                     '</div>';
+              });
+              h += '<div class="small mt-2 fw-semibold d-none sc-q-note"></div>';
+              div.innerHTML = h;
+              container.appendChild(div);
+            });
+            window.gradeScLessonQuiz = function() {
+              var cards = container.querySelectorAll('[data-q-idx]');
+              var score = 0;
+              cards.forEach(function(card, idx) {
+                var correct = card.getAttribute('data-correct');
+                var chosen = card.querySelector('input[type="radio"]:checked');
+                var note = card.querySelector('.sc-q-note');
+                note.classList.remove('d-none', 'text-success', 'text-danger');
+                if (chosen && chosen.value === correct) {
+                  score++;
+                  note.classList.add('text-success');
+                  note.textContent = 'Correct! ' + (parsed[idx].explain || '');
+                } else {
+                  note.classList.add('text-danger');
+                  note.textContent = 'Review: Correct answer is ' + correct + '. ' + (parsed[idx].explain || '');
+                }
+              });
+              var pct = Math.round((score / cards.length) * 100);
+              document.getElementById('sc-quiz-score-badge').textContent = 'Score: ' + score + '/' + cards.length + ' (' + pct + '%)';
+              var fb = document.getElementById('sc-quiz-feedback');
+              fb.classList.remove('d-none', 'alert-success', 'alert-warning');
+              fb.classList.add(pct >= 70 ? 'alert-success' : 'alert-warning');
+              fb.textContent = pct >= 70
+                ? 'Appraisal Passed (' + pct + '%): Strong understanding and retention! Check the box above and mark this lesson complete.'
+                : 'Appraisal Score (' + pct + '%): Review the Articulation read-aloud terms and try again to reach 70%+ mastery.';
+            };
+          })();
+          </script>
         {% endif %}
 
         <div class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
