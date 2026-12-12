@@ -168,7 +168,7 @@ SCHOOL_COURSES = [
     {
         "slug": "sss-applied-physics-solar",
         "title": "Senior Secondary (SS 1–3) Track 1: Applied Physics, Solar Energy & Electronics (WAEC/NECO Lab)",
-        "pillar": "Senior Secondary (SS 1–3)",
+        "pillar": "SS 1–3 · Science Arm",
         "grade_level": "Senior_Secondary",
         "tier": "Pro",
         "is_free_tier": False,
@@ -204,7 +204,7 @@ SCHOOL_COURSES = [
     {
         "slug": "sss-entrepreneurship-career",
         "title": "Senior Secondary (SS 1–3) Track 2: Entrepreneurship, Bookkeeping & Career Communication",
-        "pillar": "Senior Secondary (SS 1–3)",
+        "pillar": "SS 1–3 · Commercial Arm",
         "grade_level": "Senior_Secondary",
         "tier": "Pro",
         "is_free_tier": False,
@@ -232,6 +232,151 @@ SCHOOL_COURSES = [
                         "practice_activity": "Draft a 4-column Cashbook (Date, Description, Cash In, Cash Out) for a hypothetical ₦10,000 school enterprise project.",
                         "interactive_activity_hint": "ARTICULATION & VOCAL RETENTION DRILL:\n1. Executive Diction: 'REV-e-nue is total sales; PROF-it is what remains after all costs are paid.'\n2. 60-Second Pitch Drill: Present your product idea aloud with a 1-second pause between Problem, Solution, and Price.",
                         "checkpoint_questions": "Q1. If a student produces a craft item for ₦600 in materials and sells it for ₦900, what is the unit gross profit?\nA) ₦1,500\nB) ₦600\nC) ₦300\nD) ₦900\nAnswer: C - Gross Profit = Selling Price (₦900) minus Direct Cost (₦600) = ₦300.\n\nQ2. Why must an entrepreneur separate replacement capital from personal spending?\nA) To avoid paying suppliers\nB) So the business can restock inventory continuously without running out of cash\nC) Because cashbooks are optional\nD) To lower product quality\nAnswer: B - Protecting working capital keeps operations sustainable.",
+                    }
+                ],
+            }
+        ],
+    },
+    {
+        "slug": "sss-arts-literature-government-rhetoric",
+        "title": "Senior Secondary (Arts Arm): Literature-in-English, Government & Civic Oratory",
+        "pillar": "SS 1–3 · Arts & Humanities Arm",
+        "grade_level": "Senior_Secondary",
+        "tier": "Foundation",
+        "is_free_tier": True,
+        "is_featured": True,
+        "duration_hours": 15,
+        "description": "Designed for SS 1–3 Arts & Humanities students: WAEC/NECO literary analysis, constitutional government concepts, essay structure, infused Articulation public speaking drills, and self-grading quizzes.",
+        "guardian_guidance_notes": "TEACHER & PARENT SUPERVISION NOTE: Have Arts students deliver their essay thesis statements aloud with calm authority and crisp final consonants before writing full WAEC paragraphs.",
+        "required_tools": "WAEC Literature Text, Constitution Summary Sheet, Debate Cue Cards, Notebook",
+        "modules": [
+            {
+                "title": "Module 1: Literary Devices, Constitutional Pillars & Persuasive Oratory",
+                "order": 1,
+                "lessons": [
+                    {
+                        "title": "Lesson 1: Analyzing Metaphor, Irony & Separation of Powers with Clear Oratory",
+                        "order": 1,
+                        "estimated_minutes": 30,
+                        "is_free_preview": True,
+                        "learning_objectives": "• Distinguish metaphor, dramatic irony, and symbolism in WAEC Literature passages.\n• Explain the three arms of government (Legislature, Executive, Judiciary) clearly.\n• Deliver a 45-second persuasive argument with structured pauses.",
+                        "why_it_matters": "Arts students succeed in Law, Mass Communication, International Relations, and Public Administration when analytical reading is paired with persuasive spoken articulation.",
+                        "core_explanation": "In Literature, dramatic irony occurs when the audience knows a critical truth that a character does not. In Government, the Separation of Powers prevents tyranny by dividing state authority among the Legislature (makes laws), Executive (enforces laws), and Judiciary (interprets laws).",
+                        "visual_diagram_code": '<svg width="340" height="110" viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="18" width="100" height="74" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/><text x="60" y="45" font-size="11" font-weight="bold" text-anchor="middle" fill="#4c1d95">LEGISLATURE</text><text x="60" y="68" font-size="11" text-anchor="middle" fill="#5b21b6">Makes Laws</text><rect x="120" y="18" width="100" height="74" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="2"/><text x="170" y="45" font-size="11" font-weight="bold" text-anchor="middle" fill="#831843">EXECUTIVE</text><text x="170" y="68" font-size="11" text-anchor="middle" fill="#9d174d">Enforces Laws</text><rect x="230" y="18" width="100" height="74" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="280" y="45" font-size="11" font-weight="bold" text-anchor="middle" fill="#78350f">JUDICIARY</text><text x="280" y="68" font-size="11" text-anchor="middle" fill="#92400e">Interprets Laws</text></svg>',
+                        "step_by_step_guide": "1. Identify the literary device or constitutional principle in the prompt.\n2. Quote or cite one concrete textual example.\n3. Explain its effect on the audience or citizen in 2 clear sentences.\n4. Conclude with a concise summary statement.",
+                        "safety_and_traps": "WAEC Arts Trap: Summarizing the plot of a novel instead of analyzing HOW the writer's diction and imagery create meaning.",
+                        "real_life_scenario": "During an inter-school literary and debating competition, structured 3-point arguments win top judges' scores over loud, unstructured speeches.",
+                        "practice_activity": "Write and read aloud a 4-sentence analytical paragraph explaining why an independent Judiciary protects citizens' fundamental human rights.",
+                        "interactive_activity_hint": "ARTICULATION & VOCAL RETENTION DRILL:\n1. Diction & Stress: 'LEG-is-la-ture', 'ex-EC-u-tive', 'ju-DI-ci-ar-y', 'dra-MAT-ic I-ron-y'.\n2. Pacing Check: Speak at 130 words per minute with a full 1-second pause after your thesis sentence.",
+                        "checkpoint_questions": "Q1. Which arm of government is constitutionally responsible for interpreting laws and adjudicating disputes?\nA) The Executive\nB) The Judiciary\nC) The Legislature\nD) The Civil Service\nAnswer: B - The Judiciary interprets laws and resolves constitutional and civil disputes.\n\nQ2. What defines dramatic irony in a stage play?\nA) Two characters fighting\nB) The audience knows a vital fact that the character on stage does not know\nC) A poem with 14 lines\nD) A happy ending\nAnswer: B - Dramatic irony creates tension because the audience possesses knowledge hidden from the character.",
+                    }
+                ],
+            }
+        ],
+    },
+    {
+        "slug": "sss-commercial-accounting-commerce-ledgers",
+        "title": "Senior Secondary (Commercial Arm): Financial Accounting, Commerce & Double-Entry",
+        "pillar": "SS 1–3 · Commercial Arm",
+        "grade_level": "Senior_Secondary",
+        "tier": "Pro",
+        "is_free_tier": False,
+        "is_featured": True,
+        "duration_hours": 16,
+        "description": "Tailored for SS 1–3 Commercial students: WAEC/NECO Financial Accounting double-entry principles, Trial Balance verification, Commerce trade documents, and Articulation drills.",
+        "guardian_guidance_notes": "TEACHER & PARENT SUPERVISION NOTE: Drill the golden rule aloud: 'DEBIT the receiver, CREDIT the giver.' Every transaction has two equal sides.",
+        "required_tools": "Two-Column Ledger Book, Ruler, Calculator, Trial Balance Worksheet",
+        "modules": [
+            {
+                "title": "Module 1: Double-Entry Bookkeeping & Trial Balance Accuracy",
+                "order": 1,
+                "lessons": [
+                    {
+                        "title": "Lesson 1: Mastering Debit & Credit Entries and Balancing Ledger Accounts",
+                        "order": 1,
+                        "estimated_minutes": 30,
+                        "is_free_preview": True,
+                        "learning_objectives": "• Apply double-entry rules to cash and credit transactions accurately.\n• Distinguish Assets, Liabilities, Capital, Revenue, and Expenses.\n• Articulate accounting terms ('DE-bit', 'CRE-dit', 'li-a-BIL-i-ties') with precision.",
+                        "why_it_matters": "Double-entry accounting is the universal language of banking, auditing, corporate finance, and business ownership.",
+                        "core_explanation": "Every financial transaction affects at least two accounts: one account is Debited (Dr) and another is Credited (Cr) by the exact same Naira amount. Assets and Expenses increase on the Debit side; Liabilities, Capital, and Revenue increase on the Credit side.",
+                        "step_by_step_guide": "1. Identify the two accounts involved (e.g., Cash Account and Sales Account).\n2. Determine which account receives value (Debit Cash ₦25,000).\n3. Determine which account gives value (Credit Sales ₦25,000).\n4. Verify Total Debits equal Total Credits.",
+                        "safety_and_traps": "WAEC Accounting Trap: Reversing Debit and Credit entries for Sales Returns (Returns Inwards = Debit) versus Purchases Returns (Returns Outwards = Credit).",
+                        "real_life_scenario": "A school cooperative shop records ₦50,000 cash sales by Debiting Cash and Crediting Sales so its Trial Balance stays in exact equilibrium.",
+                        "practice_activity": "Record 4 transactions (Capital introduced ₦100,000; Rent paid ₦20,000; Goods bought for cash ₦35,000; Cash sales ₦45,000) in T-accounts and extract a Trial Balance.",
+                        "interactive_activity_hint": "ARTICULATION & VOCAL RETENTION DRILL:\n1. Golden Rule Chant: 'Assets and Expenses increase on the DE-bit; Liabilities, Capital, and Income increase on the CRE-dit.'\n2. Diction Check: 're-CEIV-a-bles', 'li-a-BIL-i-ties', 'de-pre-ci-A-tion'.",
+                        "checkpoint_questions": "Q1. A business pays ₦15,000 cash for office stationery. Which double entry is correct?\nA) Debit Cash ₦15,000; Credit Stationery ₦15,000\nB) Debit Stationery Expense ₦15,000; Credit Cash ₦15,000\nC) Debit Capital ₦15,000; Credit Cash ₦15,000\nD) Credit both accounts\nAnswer: B - Stationery Expense increases (Debit) while the Cash asset decreases (Credit).\n\nQ2. What is the primary purpose of a Trial Balance?\nA) To calculate income tax\nB) To check the arithmetical accuracy of double-entry ledger postings\nC) To list staff names\nD) To replace the Balance Sheet\nAnswer: B - A Trial Balance confirms that Total Debits equal Total Credits.",
+                    }
+                ],
+            }
+        ],
+    },
+    {
+        "slug": "sss-technical-drawing-applied-mechanics",
+        "title": "Senior Secondary (Technical Arm): Technical Drawing, Orthographic Projection & Workshop Safety",
+        "pillar": "SS 1–3 · Technical Arm",
+        "grade_level": "Senior_Secondary",
+        "tier": "Pro",
+        "is_free_tier": False,
+        "is_featured": True,
+        "duration_hours": 18,
+        "description": "Built for Technical Colleges and Secondary Technical arms: First & Third Angle Orthographic Projection, isometric sketching, vernier caliper reading, and workshop safety.",
+        "guardian_guidance_notes": "TEACHER & PARENT SUPERVISION NOTE: Emphasize line-weight discipline—construction lines must be faint (2H pencil) while outlines are crisp and dark (HB pencil).",
+        "required_tools": "Drawing Board, Tee-Square, 30°/60° Set Squares, Compass, HB & 2H Pencils, Eraser",
+        "modules": [
+            {
+                "title": "Module 1: Orthographic Projection, Scale & Precision Measurement",
+                "order": 1,
+                "lessons": [
+                    {
+                        "title": "Lesson 1: First-Angle vs. Third-Angle Orthographic Projection & Dimensioning",
+                        "order": 1,
+                        "estimated_minutes": 35,
+                        "is_free_preview": True,
+                        "learning_objectives": "• Project Front Elevation, Plan, and End Elevation accurately.\n• Distinguish First-Angle and Third-Angle projection symbols.\n• Articulate engineering drawing terms ('or-tho-GRAPH-ic', 'el-e-VA-tion', 'i-so-MET-ric').",
+                        "why_it_matters": "Every civil engineer, architect, machinist, and fabricator reads orthographic blueprints before cutting metal, wood, or concrete.",
+                        "core_explanation": "Orthographic projection represents a 3D object using flat 2D views at 90° to each other. In First-Angle projection (standard in WAEC/NABTEB), the Plan sits directly BELOW the Front Elevation.",
+                        "step_by_step_guide": "1. Draw horizontal and vertical XY reference axes with a faint 2H pencil.\n2. Construct the Front Elevation in the upper quadrant.\n3. Project vertical construction lines downward to draw the Plan directly underneath.\n4. Project 45° miter lines to align the End Elevation cleanly.",
+                        "safety_and_traps": "Technical Drawing Trap: Placing the Plan above the Front Elevation while labeling the sheet as First-Angle projection.",
+                        "real_life_scenario": "A metal fabrication workshop in Nnewi or Owerri builds a custom machine guard directly from a 3-view orthographic drawing.",
+                        "practice_activity": "Sketch a stepped L-block in isometric view, then project its Front Elevation and Plan in First-Angle projection with millimeter dimensions.",
+                        "interactive_activity_hint": "ARTICULATION & VOCAL RETENTION DRILL:\n1. Engineering Diction: 'or-tho-GRAPH-ic pro-JEC-tion', 'per-pen-DIC-u-lar', 'di-MEN-sion-ing'.\n2. Oral Recall Rule: 'In First-Angle projection, the Plan goes BELOW the Front Elevation.'",
+                        "checkpoint_questions": "Q1. In First-Angle orthographic projection, where is the Plan positioned relative to the Front Elevation?\nA) Directly above the Front Elevation\nB) Directly below the Front Elevation\nC) Inside the title block\nD) At a 30-degree slant\nAnswer: B - In First-Angle projection, looking from above projects the Plan onto the horizontal plane below the Front Elevation.\n\nQ2. Which pencil grade is best suited for faint construction lines before lining in outlines?\nA) 4B\nB) 2H\nC) 6B\nD) Charcoal\nAnswer: B - Hard leads like 2H produce thin, clean construction lines that erase without smudging.",
+                    }
+                ],
+            }
+        ],
+    },
+    {
+        "slug": "sss-trade-vocational-solar-ict-craft-bridge",
+        "title": "Senior Secondary (Trade & Vocational Arm): Solar Installation, Device Repair & Trade Mastery",
+        "pillar": "SS 1–3 · Trade & Vocational Arm",
+        "grade_level": "Senior_Secondary",
+        "tier": "Foundation",
+        "is_free_tier": True,
+        "is_featured": True,
+        "duration_hours": 18,
+        "description": "Satisfies the NERDC Senior Secondary Trade/Entrepreneurship subject requirement: hands-on electrical/solar safety, smartphone & PC hardware diagnostics, and direct pathway into SkillsContinua Vocational Tier 1–3.",
+        "guardian_guidance_notes": "TEACHER & PARENT SUPERVISION NOTE: Every SS student takes at least one Trade/Entrepreneurship subject for WAEC/NECO. This track gives students tangible diagnostic skills they can demonstrate immediately.",
+        "required_tools": "Digital Multimeter, Insulated Screwdrivers, Safety Goggles, Trade Logbook",
+        "modules": [
+            {
+                "title": "Module 1: Workshop Safety, Multimeter Diagnostics & Trade Readiness",
+                "order": 1,
+                "lessons": [
+                    {
+                        "title": "Lesson 1: Safe Voltage & Continuity Testing with a Digital Multimeter",
+                        "order": 1,
+                        "estimated_minutes": 30,
+                        "is_free_preview": True,
+                        "learning_objectives": "• Select DC Volts (V⎓), AC Volts (V~), and Continuity/Ohms (Ω) safely on a digital multimeter.\n• Test fuses, cables, and 12V batteries without blowing meter fuses.\n• Articulate workshop safety protocols clearly before touching live equipment.",
+                        "why_it_matters": "Whether a student enters Electrical Installation, Solar PV, GSM Phone Repair, or Computer Hardware, safe multimeter testing is the #1 foundational trade skill.",
+                        "core_explanation": "A digital multimeter measures Voltage (parallel across a source), Resistance/Continuity (with power OFF), and Current. Always verify probe placement (Black in COM, Red in VΩmA) before every test.",
+                        "step_by_step_guide": "1. Inspect test leads for cracked insulation.\n2. Insert Black probe into COM and Red probe into VΩmA.\n3. Turn selector dial to DC Volts (20V range) to measure a 12V battery.\n4. Touch Red probe to (+) and Black probe to (-) and read steady voltage.",
+                        "safety_and_traps": "Critical Safety Trap: Never measure Resistance (Ω) or Continuity on a live powered circuit—always disconnect power first.",
+                        "real_life_scenario": "Testing a blown 13A plug fuse with the continuity buzzer identifies an open circuit in 2 seconds without guessing.",
+                        "practice_activity": "Record open-circuit DC voltages of three household cells/batteries (1.5V AA, 9V block, 12V battery) in your Trade Practical Logbook.",
+                        "interactive_activity_hint": "ARTICULATION & VOCAL RETENTION DRILL:\n1. Safety Callout: 'Black in COM, Red in Volts-Ohms; Power OFF before testing Continuity!'\n2. Diction Check: 'con-ti-NU-i-ty', 'in-su-LA-tion', 'di-ag-NOS-tics'.",
+                        "checkpoint_questions": "Q1. Where must the black test lead always be plugged on a digital multimeter?\nA) 10A port\nB) COM (Common) port\nC) VΩmA port\nD) AC outlet\nAnswer: B - The black lead always connects to COM as the reference ground.\n\nQ2. What must you verify before switching a multimeter to Continuity or Resistance (Ω) mode?\nA) That the circuit is completely powered OFF\nB) That the battery is charging\nC) That the probes are wet\nD) That the room is dark\nAnswer: A - Testing resistance on a live voltage source can damage the meter and cause a short.",
                     }
                 ],
             }
