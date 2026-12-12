@@ -125,6 +125,28 @@
   </script>
   {% endif %}
 
+  {% if fw_key == 'pedagogy' %}
+  <div class="alert alert-light border border-primary shadow-sm d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+    <div>
+      <span class="badge bg-primary me-1">{% trans "Partner School Cohort Access" %}</span>
+      <strong class="text-dark">{% trans "Have a School Access Code from your Principal or Bursar?" %}</strong>
+      <div class="small text-muted">{% trans "Enter your school cohort code to unlock all 16 Primary, JSS 1–3, SS 1–3 & Teacher tracks immediately." %}</div>
+    </div>
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'pedagogy:redeem_school_code' %}" class="d-flex gap-2 flex-nowrap" style="min-width: 290px;">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <input type="text" name="cohort_code" class="form-control form-control-sm text-uppercase fw-bold" placeholder="e.g. GRACELAND-2026-8421" required>
+        <button type="submit" class="btn btn-primary btn-sm fw-bold text-nowrap">{% trans "Unlock Access" %}</button>
+      </form>
+    {% else %}
+      <a href="{% url 'account_login' %}?next={{ request.path }}" class="btn btn-outline-primary btn-sm fw-bold text-nowrap">
+        {% trans "Sign In to Redeem School Code" %}
+      </a>
+    {% endif %}
+  </div>
+  {% endif %}
+
   <div class="row g-4">
     {% for course in courses %}
       <div class="col-md-6" data-grade-card="{% if 'pedagogy-card-' in course.slug %}Teacher_Training{% else %}{{ course.grade_level|default:'Primary' }}{% endif %}" data-arm-text="{{ course.pillar }} {{ course.title }}">

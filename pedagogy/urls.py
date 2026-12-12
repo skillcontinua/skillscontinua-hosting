@@ -6,6 +6,7 @@ app_name = "pedagogy"
 urlpatterns = [
     path("", academy_views.framework_home, {"framework_key": "pedagogy"}, name="home"),
     path("pricing/", academy_views.framework_pricing, {"framework_key": "pedagogy"}, name="pricing"),
+    path("redeem-school-code/", academy_views.redeem_school_cohort_code, {"framework_key": "pedagogy"}, name="redeem_school_code"),
     path("checkout/<slug:plan_slug>/", academy_views.framework_checkout, {"framework_key": "pedagogy"}, name="checkout_plan"),
     path("payment/verify/", academy_views.framework_payment_verify, {"framework_key": "pedagogy"}, name="payment_verify"),
     path("verify/<str:certificate_code>/", academy_views.framework_verify_certificate, {"framework_key": "pedagogy"}, name="verify_certificate"),

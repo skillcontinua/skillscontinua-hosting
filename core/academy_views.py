@@ -546,3 +546,46 @@ def framework_certificate_pdf(request, framework_key, certificate_code):
         resp = HttpResponse(txt, content_type="text/plain; charset=utf-8")
         resp["Content-Disposition"] = f'attachment; filename="{cert.certificate_code}-{lang}.txt"'
         return resp
+
+
+@login_required
+@require_POST
+def redeem_school_cohort_code(request, framework_key="pedagogy"):
+    from pedagogy.models import SchoolCohortLicense
+
+    raw_code = (request.POST.get("cohort_code") or "").strip().upper()
+    next_url = request.POST.get("next") or reverse(f"{framework_key}:home")
+
+    if not raw_code:
+        messages.error(request, "Please enter a valid School Cohort Access Code.")
+        return redirect(next_url)
+
+    license_obj = SchoolCohortLicense.objects.filter(cohort_code__iexact=raw_code).first()
+    if not license_obj or not license_obj.is_valid_now():
+        messages.error(request, "Invalid or expired School Cohort Access Code. Please verify with your School Principal or Bursar.")
+        return redirect(next_url)
+
+    already_member = license_obj.redeemed_users.filter(pk=request.user.pk).exists()
+    if not already_member and license_obj.seats_remaining <= 0:
+        messages.error(request, f"All {license_obj.max_seats} student/staff seats on {license_obj.school_name}'s cohort license have been claimed.")
+        return redirect(next_url)
+
+    if not already_member:
+        license_obj.redeemed_users.add(request.user)
+
+    enr, created = FrameworkEnrollment.objects.get_or_create(
+        user=request.user,
+        framework_key="pedagogy",
+        course_slug="",
+        defaults={"status": "active", "payment_reference": f"SCHOOL-COHORT-{license_obj.cohort_code}"},
+    )
+    if enr.status != "active":
+        enr.status = "active"
+        enr.payment_reference = f"SCHOOL-COHORT-{license_obj.cohort_code}"
+        enr.save(update_fields=["status", "payment_reference"])
+
+    messages.success(
+        request,
+        f"Welcome, {license_obj.school_name}! Full institutional access across all 16 Primary, JSS 1–3, SS 1–3 & Teacher tracks is now unlocked."
+    )
+    return redirect(next_url)
