@@ -204,6 +204,79 @@
   </script>
   {% endif %}
 
+  {% if fw_key == 'pedagogy' and school_cohorts %}
+  <div class="card border-success border-2 shadow-sm mb-4" id="sc-proprietor-cohort-dashboard">
+    <div class="card-header bg-success text-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <span class="badge bg-warning text-dark me-2">{% trans "Active School License" %}</span>
+        <strong>{% trans "Proprietor, Principal & Bursar Cohort Telemetry" %}</strong>
+      </div>
+      <span class="small text-white-50">{% trans "Live Student & Faculty Seat Allocation" %}</span>
+    </div>
+    <div class="card-body">
+      {% for lic in school_cohorts %}
+      <div class="{% if not forloop.last %}pb-3 mb-3 border-bottom{% endif %}">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-5">
+            <h3 class="h5 fw-bold mb-1">{{ lic.school_name }}</h3>
+            <div class="small text-muted">{{ lic.tier_name }} • {{ lic.city_state }}</div>
+            {% if lic.expires_on %}
+              <div class="small text-success fw-semibold mt-1">{% trans "Valid Through:" %} {{ lic.expires_on }}</div>
+            {% endif %}
+          </div>
+          <div class="col-lg-4">
+            <div class="p-2 px-3 bg-light border rounded d-flex justify-content-between align-items-center gap-2">
+              <div>
+                <div class="small text-muted text-uppercase fw-bold" style="font-size: 0.7rem;">{% trans "School Cohort Code" %}</div>
+                <code class="fs-6 fw-bold text-primary" id="cohort-code-{{ lic.id }}">{{ lic.cohort_code }}</code>
+              </div>
+              <button type="button"
+                      class="btn btn-sm btn-outline-primary fw-bold text-nowrap"
+                      onclick="copyCohortInvite('{{ lic.school_name|escapejs }}', '{{ lic.cohort_code|escapejs }}', this)">
+                {% trans "Copy WhatsApp Invite" %}
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <div class="d-flex justify-content-between small fw-bold mb-1">
+              <span>{% trans "Seats Claimed" %}</span>
+              <span>{{ lic.seats_used }} / {{ lic.max_seats }} ({{ lic.seats_remaining }} {% trans "left" %})</span>
+            </div>
+            <div class="progress" style="height: 10px;">
+              <div class="progress-bar bg-success"
+                   role="progressbar"
+                   style="width: {% widthratio lic.seats_used lic.max_seats 100 %}%;"
+                   aria-valuenow="{{ lic.seats_used }}"
+                   aria-valuemin="0"
+                   aria-valuemax="{{ lic.max_seats }}"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <script>
+  function copyCohortInvite(schoolName, code, btn) {
+    var msg = "Welcome to " + schoolName + " Digital Academy on SkillsContinua! " +
+              "Sign in at https://skillscontinua.com/pedagogy/pricing/ and enter our School Cohort Access Code: " +
+              code + " to unlock all Primary, JSS 1-3 & SS 1-3 subjects, 7-language audio drills & QR certificates.";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg);
+    }
+    var orig = btn.textContent;
+    btn.textContent = "Copied!";
+    btn.classList.remove("btn-outline-primary");
+    btn.classList.add("btn-success");
+    setTimeout(function() {
+      btn.textContent = orig;
+      btn.classList.remove("btn-success");
+      btn.classList.add("btn-outline-primary");
+    }, 2500);
+  }
+  </script>
+  {% endif %}
+
   {% if fw_key == 'pedagogy' %}
   <div class="alert alert-light border border-primary shadow-sm d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
     <div>

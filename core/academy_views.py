@@ -279,6 +279,15 @@ def framework_pricing(request, framework_key):
         ],
     })
 
+    school_cohorts = []
+    if framework_key == "pedagogy" and request.user.is_authenticated:
+        from pedagogy.models import SchoolCohortLicense
+        school_cohorts = list(
+            SchoolCohortLicense.objects.filter(redeemed_users=request.user, is_active=True)
+            .prefetch_related("redeemed_users")
+            .distinct()
+        )
+
     return render(
         request,
         "academy/pricing.html",
@@ -286,6 +295,7 @@ def framework_pricing(request, framework_key):
             "fw_key": framework_key,
             "meta": meta,
             "plans": plans,
+            "school_cohorts": school_cohorts,
         },
     )
 
