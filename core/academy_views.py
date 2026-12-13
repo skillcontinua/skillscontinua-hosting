@@ -461,6 +461,55 @@ def framework_checkout(request, framework_key, plan_slug):
     return redirect(f"{framework_key}:pricing")
 
 
+def fulfill_framework_enrollment(enr, plan_slug=""):
+    """Idempotently activates a FrameworkEnrollment and provisions SchoolCohortLicense for institutional plans."""
+    enr.activate()
+    if enr.framework_key != "pedagogy":
+        return None
+
+    matched_slug = plan_slug
+    if not matched_slug:
+        for s_slug, cfg in SCHOOL_INSTITUTIONAL_PLANS.items():
+            if (enr.plan_title or "").startswith(cfg["tier_name"]):
+                matched_slug = s_slug
+                break
+
+    if matched_slug not in SCHOOL_INSTITUTIONAL_PLANS:
+        return None
+
+    from datetime import timedelta
+    from django.utils import timezone
+    from pedagogy.models import SchoolCohortLicense
+
+    sch_cfg = SCHOOL_INSTITUTIONAL_PLANS[matched_slug]
+    parts = [p.strip() for p in (enr.plan_title or "").split("|")]
+    sch_name = parts[1] if len(parts) > 1 else "Partner School"
+    sch_city = parts[2] if len(parts) > 2 else "Owerri, Imo State, Nigeria"
+
+    existing = SchoolCohortLicense.objects.filter(
+        school_name=sch_name,
+        tier_name=sch_cfg["tier_name"],
+        redeemed_users=enr.user,
+        is_active=True,
+    ).first()
+    if existing:
+        return existing
+
+    prefix = "".join(ch for ch in sch_name.upper() if ch.isalnum())[:10] or "SCHOOL"
+    code = f"{prefix}-{timezone.localdate().year}-{uuid.uuid4().hex[:4].upper()}"
+    lic = SchoolCohortLicense.objects.create(
+        school_name=sch_name,
+        city_state=sch_city,
+        cohort_code=code,
+        tier_name=sch_cfg["tier_name"],
+        max_seats=sch_cfg["max_seats"],
+        expires_on=timezone.localdate() + timedelta(days=120),
+        is_active=True,
+    )
+    lic.redeemed_users.add(enr.user)
+    return lic
+
+
 def framework_payment_verify(request, framework_key):
     reference = (request.GET.get("reference") or request.GET.get("trxref") or "").strip()
     if not reference:
@@ -482,33 +531,13 @@ def framework_payment_verify(request, framework_key):
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         if data.get("status") and data.get("data", {}).get("status") == "success":
-            enr.activate()
             meta_payload = data.get("data", {}).get("metadata") or {}
             p_slug = meta_payload.get("plan_slug", "")
-            if framework_key == "pedagogy" and p_slug in SCHOOL_INSTITUTIONAL_PLANS:
-                from datetime import timedelta
-                from django.utils import timezone
-                from pedagogy.models import SchoolCohortLicense
-
-                sch_cfg = SCHOOL_INSTITUTIONAL_PLANS[p_slug]
-                parts = [p.strip() for p in enr.plan_title.split("|")]
-                sch_name = parts[1] if len(parts) > 1 else "Partner School"
-                sch_city = parts[2] if len(parts) > 2 else "Owerri, Imo State, Nigeria"
-                prefix = "".join(ch for ch in sch_name.upper() if ch.isalnum())[:10] or "SCHOOL"
-                code = f"{prefix}-{timezone.localdate().year}-{uuid.uuid4().hex[:4].upper()}"
-                lic = SchoolCohortLicense.objects.create(
-                    school_name=sch_name,
-                    city_state=sch_city,
-                    cohort_code=code,
-                    tier_name=sch_cfg["tier_name"],
-                    max_seats=sch_cfg["max_seats"],
-                    expires_on=timezone.localdate() + timedelta(days=120),
-                    is_active=True,
-                )
-                lic.redeemed_users.add(enr.user)
+            lic = fulfill_framework_enrollment(enr, plan_slug=p_slug)
+            if lic:
                 messages.success(
                     request,
-                    f"Institutional License Active for {sch_name}! Share Cohort Access Code {lic.cohort_code} with your {lic.max_seats} students & teachers to unlock all 40 courses immediately."
+                    f"Institutional License Active for {lic.school_name}! Share Cohort Access Code {lic.cohort_code} with your {lic.max_seats} students & teachers to unlock all 40 courses immediately."
                 )
             else:
                 messages.success(request, f"Payment confirmed! {enr.plan_title} is now unlocked.")

@@ -13,4 +13,5 @@ urlpatterns = [
     path("redeem-voucher/", views.redeem_voucher_view, name="redeem_voucher"),
     path("impact/<slug:slug>/", views.partner_impact_telemetry_view, name="partner_impact"),
     path("conversion-telemetry/", views.academy_conversion_telemetry_view, name="conversion_telemetry"),
+    path("conversion-telemetry/export.csv", views.export_conversion_telemetry_csv_view, name="export_conversion_telemetry_csv"),
 ]

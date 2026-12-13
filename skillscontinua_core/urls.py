@@ -3,7 +3,8 @@ from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.generic.base import RedirectView
 from vocational.views import vocational_job_sheet_view
 from articulation.views import paystack_webhook
 
@@ -83,6 +84,7 @@ urlpatterns = [
         name='vocational_media_job_sheet',
     ),
     path('partners/', include('partnerships.urls')),
+    re_path(r'^partnerships/(?P<subpath>.*)$', RedirectView.as_view(url='/partners/%(subpath)s', permanent=True, query_string=True)),
 ]
 
 # Localized/Translated URL patterns for your 7 languages
