@@ -878,20 +878,29 @@ class Command(BaseCommand):
         created_courses = 0
         created_lessons = 0
 
+        valid_course_fields = {f.name for f in PedagogicCourse._meta.fields}
+        valid_module_fields = {f.name for f in PedagogicModule._meta.fields}
+        valid_lesson_fields = {f.name for f in PedagogicLesson._meta.fields}
+
         for idx, item in enumerate(SCHOOL_SUBJECTS, start=1):
+            raw_defaults = {
+                "title": item["title"],
+                "grade_level": item["grade_level"],
+                "pillar": item["pillar"],
+                "estimated_hours": item["hours"],
+                "duration_hours": item["hours"],
+                "hours": item["hours"],
+                "is_free_tier": (idx % 3 == 1),
+                "description": item["desc"],
+                "guardian_guidance_notes": item["guidance"],
+                "tools_used": "NERDC/WAEC/IGCSE Syllabus Maps, SVG Diagrams, 7-Language Audio Studio, Articulation Drills & Self-Grading Quizzes",
+                "recommended_tools": "NERDC/WAEC/IGCSE Syllabus Maps, SVG Diagrams, 7-Language Audio Studio, Articulation Drills & Self-Grading Quizzes",
+                "credential_awarded": f"SkillsContinua Verified Competency: {item['title']}",
+            }
+            course_defaults = {k: v for k, v in raw_defaults.items() if k in valid_course_fields}
             course, c_created = PedagogicCourse.objects.update_or_create(
                 slug=item["slug"],
-                defaults={
-                    "title": item["title"],
-                    "grade_level": item["grade_level"],
-                    "pillar": item["pillar"],
-                    "estimated_hours": item["hours"],
-                    "is_free_tier": (idx % 3 == 1),
-                    "description": item["desc"],
-                    "guardian_guidance_notes": item["guidance"],
-                    "tools_used": "NERDC/WAEC/IGCSE Syllabus Maps, SVG Diagrams, 7-Language Audio Studio, Articulation Drills & Self-Grading Quizzes",
-                    "credential_awarded": f"SkillsContinua Verified Competency: {item['title']}",
-                },
+                defaults=course_defaults,
             )
             if c_created:
                 created_courses += 1
@@ -899,27 +908,35 @@ class Command(BaseCommand):
             # Replace modules cleanly so every subject has its exact 3 syllabus modules & 3 lessons
             course.modules.all().delete()
             for m_order, (m_title, m_topics, m_expl, m_steps, m_art, m_quiz) in enumerate(item["modules"], start=1):
-                mod = PedagogicModule.objects.create(
-                    course=course,
-                    order=m_order,
-                    title=m_title,
-                    description=f"Official Syllabus Topics: {m_topics}",
-                )
-                PedagogicLesson.objects.create(
-                    module=mod,
-                    order=1,
-                    title=f"{m_title} — Core Concepts, Articulation & Exam Mastery",
-                    estimated_minutes=30,
-                    is_free_preview=(m_order == 1),
-                    learning_objectives=f"• Master syllabus topics: {m_topics}.\n• Articulate key examination terms accurately.\n• Solve WAEC/NECO/BECE/IGCSE-style checkpoint questions.",
-                    why_it_matters="Directly aligned with official national and international school examination syllabi.",
-                    core_explanation=m_expl,
-                    step_by_step_guide=m_steps,
-                    real_life_scenario=f"Applied in classroom practicals, termly school exams, and external board papers ({item['pillar']}).",
-                    practice_activity="Complete the Articulation & Oral Retention Drill aloud and achieve 100% on the self-grading appraisal quiz.",
-                    interactive_activity_hint=m_art,
-                    checkpoint_questions=m_quiz,
-                )
+                mod_data = {
+                    k: v for k, v in {
+                        "course": course,
+                        "order": m_order,
+                        "title": m_title,
+                        "description": f"Official Syllabus Topics: {m_topics}",
+                    }.items() if k in valid_module_fields
+                }
+                mod = PedagogicModule.objects.create(**mod_data)
+
+                lesson_data = {
+                    k: v for k, v in {
+                        "module": mod,
+                        "order": 1,
+                        "title": f"{m_title} — Core Concepts, Articulation & Exam Mastery",
+                        "estimated_minutes": 30,
+                        "duration_minutes": 30,
+                        "is_free_preview": (m_order == 1),
+                        "learning_objectives": f"• Master syllabus topics: {m_topics}.\n• Articulate key examination terms accurately.\n• Solve WAEC/NECO/BECE/IGCSE-style checkpoint questions.",
+                        "why_it_matters": "Directly aligned with official national and international school examination syllabi.",
+                        "core_explanation": m_expl,
+                        "step_by_step_guide": m_steps,
+                        "real_life_scenario": f"Applied in classroom practicals, termly school exams, and external board papers ({item['pillar']}).",
+                        "practice_activity": "Complete the Articulation & Oral Retention Drill aloud and achieve 100% on the self-grading appraisal quiz.",
+                        "interactive_activity_hint": m_art,
+                        "checkpoint_questions": m_quiz,
+                    }.items() if k in valid_lesson_fields
+                }
+                PedagogicLesson.objects.create(**lesson_data)
                 created_lessons += 1
 
         total_courses = PedagogicCourse.objects.count()
