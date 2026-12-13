@@ -653,3 +653,90 @@ def sync_priority_curricula_view(request):
         "errors": errors,
         "output": buf.getvalue().splitlines(),
     })
+
+def academy_conversion_telemetry_view(request):
+    from django.contrib.admin.views.decorators import staff_member_required
+    from django.db.models import Count, Sum
+    from core.models import FrameworkCertificate, FrameworkEnrollment, FrameworkLessonProgress
+    from pedagogy.models import SchoolCohortLicense
+
+    if not (request.user.is_authenticated and request.user.is_staff):
+        from django.contrib.auth.views import redirect_to_login
+        return redirect_to_login(request.get_full_path())
+
+    active_enrs = FrameworkEnrollment.objects.filter(status="active")
+    pending_enrs = FrameworkEnrollment.objects.filter(status="pending")
+    paid_enrs = active_enrs.filter(amount_paid__gt=0)
+
+    total_revenue_ngn = paid_enrs.aggregate(total=Sum("amount_paid"))["total"] or 0
+    paid_count = paid_enrs.count()
+    avg_order_ngn = round(float(total_revenue_ngn) / paid_count, 2) if paid_count else 0.0
+
+    # Breakdown by framework
+    framework_rows = []
+    for fw_key, fw_label in [
+        ("pedagogy", "Pedagogy (Primary, JSS & SS)"),
+        ("andragogy", "Andragogy & Business"),
+        ("heutagogy", "Heutagogy & Research"),
+        ("cybergogy", "Cybergogy & Tech"),
+    ]:
+        fw_active = active_enrs.filter(framework_key=fw_key)
+        fw_paid = fw_active.filter(amount_paid__gt=0)
+        fw_rev = fw_paid.aggregate(total=Sum("amount_paid"))["total"] or 0
+        fw_lessons = FrameworkLessonProgress.objects.filter(framework_key=fw_key, completed=True).count()
+        fw_certs = FrameworkCertificate.objects.filter(framework_key=fw_key).count()
+        framework_rows.append({
+            "key": fw_key,
+            "label": fw_label,
+            "active_enrollments": fw_active.count(),
+            "paid_orders": fw_paid.count(),
+            "revenue_ngn": fw_rev,
+            "lessons_completed": fw_lessons,
+            "certificates_issued": fw_certs,
+        })
+
+    # Breakdown by product tier
+    tier_buckets = {
+        "Institutional School Licenses": {"orders": 0, "revenue_ngn": 0},
+        "Exam & Career Bundles": {"orders": 0, "revenue_ngn": 0},
+        "All-Access Mastery Passes": {"orders": 0, "revenue_ngn": 0},
+        "Single-Course Unlocks": {"orders": 0, "revenue_ngn": 0},
+    }
+    for e in paid_enrs:
+        amt = float(e.amount_paid or 0)
+        if amt >= 75000 or "School" in (e.plan_title or ""):
+            bucket = "Institutional School Licenses"
+        elif (e.course_slug or "").startswith("bundle:"):
+            bucket = "Exam & Career Bundles"
+        elif not e.course_slug:
+            bucket = "All-Access Mastery Passes"
+        else:
+            bucket = "Single-Course Unlocks"
+        tier_buckets[bucket]["orders"] += 1
+        tier_buckets[bucket]["revenue_ngn"] += amt
+
+    licenses = list(SchoolCohortLicense.objects.prefetch_related("redeemed_users").order_by("-created_at"))
+    total_school_seats = sum(l.max_seats for l in licenses)
+    claimed_school_seats = sum(l.seats_used for l in licenses)
+
+    recent_orders = list(paid_enrs.select_related("user").order_by("-activated_at", "-created_at")[:15])
+
+    return render(
+        request,
+        "partnerships/conversion_telemetry.html",
+        {
+            "total_revenue_ngn": total_revenue_ngn,
+            "paid_count": paid_count,
+            "active_count": active_enrs.count(),
+            "pending_count": pending_enrs.count(),
+            "avg_order_ngn": avg_order_ngn,
+            "total_lessons_completed": FrameworkLessonProgress.objects.filter(completed=True).count(),
+            "total_certificates": FrameworkCertificate.objects.count(),
+            "framework_rows": framework_rows,
+            "tier_buckets": tier_buckets,
+            "licenses": licenses,
+            "total_school_seats": total_school_seats,
+            "claimed_school_seats": claimed_school_seats,
+            "recent_orders": recent_orders,
+        },
+    )

@@ -99,6 +99,8 @@ def _unlocked_slugs(user, framework_key):
     for e in enrs:
         if not e.course_slug:
             return "ALL"
+        if e.course_slug == f"bundle:{framework_key}":
+            return "ALL"
         if e.course_slug.startswith("bundle:"):
             bundle_grades.add(e.course_slug.split(":", 1)[1])
         else:
@@ -227,8 +229,66 @@ def framework_pricing(request, framework_key):
     meta, Course, Module, Lesson = _get_models(framework_key)
     courses = list(Course.objects.order_by("id"))
     plans = []
+    FRAMEWORK_CAREER_BUNDLES = {
+        "andragogy": [
+            {
+                "slug": "bundle-andragogy-venture",
+                "course_slug": "bundle:andragogy",
+                "badge": "Founder & SME Bundle • Save 50%",
+                "name": "Complete Adult Venture & Business Execution Pass",
+                "tagline": "Unlocks every Andragogy entrepreneurship, pricing, local market execution & cashflow mastery track.",
+                "price_ngn": 19500,
+                "price_usd": "23.00",
+                "is_popular": True,
+                "bullets": [
+                    "Full lifetime access to all Andragogy & Business courses",
+                    "Local Market Application playbooks & startup capital templates",
+                    "7-language MP3 audio narration + downloadable study notes",
+                    "Verifiable PDF/QR Business Competency Certificates",
+                ],
+            },
+        ],
+        "heutagogy": [
+            {
+                "slug": "bundle-heutagogy-capstone",
+                "course_slug": "bundle:heutagogy",
+                "badge": "Executive Research Bundle • Save 50%",
+                "name": "Self-Determined Research & Capstone Leadership Pass",
+                "tagline": "Unlocks all Heutagogy double-loop inquiry, systems thinking, and portfolio capstone courses.",
+                "price_ngn": 21500,
+                "price_usd": "25.00",
+                "is_popular": True,
+                "bullets": [
+                    "Full lifetime access to all Heutagogy research & strategy tracks",
+                    "Self-directed inquiry prompts & capstone deliverable rubrics",
+                    "7-language MP3 audio studio + self-grading appraisals",
+                    "Verifiable PDF/QR Leadership & Research Credentials",
+                ],
+            },
+        ],
+        "cybergogy": [
+            {
+                "slug": "bundle-cybergogy-tech",
+                "course_slug": "bundle:cybergogy",
+                "badge": "Full-Stack AI & Cloud Bundle • Save 50%",
+                "name": "Complete AI, Cloud & Digital Engineering Career Pass",
+                "tagline": "Unlocks all Cybergogy software engineering, AI prompt/code sandboxes, and cloud certification tracks.",
+                "price_ngn": 21500,
+                "price_usd": "25.00",
+                "is_popular": True,
+                "bullets": [
+                    "Full lifetime access to all Cybergogy & Tech tracks",
+                    "Interactive Code & Prompt Engineering Sandboxes",
+                    "Alignment with global cloud, Linux, and security standards",
+                    "Verifiable PDF/QR Technical Engineering Credentials",
+                ],
+            },
+        ],
+    }
     if framework_key == "pedagogy":
         plans.extend(PEDAGOGY_EXAM_BUNDLES)
+    elif framework_key in FRAMEWORK_CAREER_BUNDLES:
+        plans.extend(FRAMEWORK_CAREER_BUNDLES[framework_key])
     for idx, c in enumerate(courses, start=1):
         if c.is_free_tier:
             plans.append({
@@ -334,8 +394,13 @@ def framework_checkout(request, framework_key, plan_slug):
         amount_ngn = sch_cfg["price_ngn"]
         label_school = school_name_param or f"{request.user.get_full_name() or request.user.username} Partner School"
         plan_title = f"{sch_cfg['tier_name']} | {label_school} | {city_state_param}"
-    elif framework_key == "pedagogy" and plan_slug.startswith("bundle-"):
-        bundle_map = {b["slug"]: b for b in PEDAGOGY_EXAM_BUNDLES}
+    elif plan_slug.startswith("bundle-"):
+        all_bundles = list(PEDAGOGY_EXAM_BUNDLES) + [
+            {"slug": "bundle-andragogy-venture", "course_slug": "bundle:andragogy", "price_ngn": 19500, "name": "Complete Adult Venture & Business Execution Pass"},
+            {"slug": "bundle-heutagogy-capstone", "course_slug": "bundle:heutagogy", "price_ngn": 21500, "name": "Self-Determined Research & Capstone Leadership Pass"},
+            {"slug": "bundle-cybergogy-tech", "course_slug": "bundle:cybergogy", "price_ngn": 21500, "name": "Complete AI, Cloud & Digital Engineering Career Pass"},
+        ]
+        bundle_map = {b["slug"]: b for b in all_bundles}
         b_cfg = bundle_map.get(plan_slug)
         if b_cfg:
             course_slug = b_cfg["course_slug"]

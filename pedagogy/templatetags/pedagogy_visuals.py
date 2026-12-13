@@ -118,6 +118,69 @@ def render_subject_diagram(course, lesson):
           <text x="470" y="146" font-size="12" text-anchor="middle" fill="#263238">1st Angle Projection: Plan sits BELOW Front</text>
           <text x="470" y="174" font-size="11" font-weight="bold" text-anchor="middle" fill="#33691e">Show full step-by-step working for full marks</text>
         </svg>"""
+    elif course.__class__.__name__ == "AndragogicCourse" or any(k in slug for k in ["venture", "startup", "agribusiness", "export", "real-estate", "procurement", "sme"]):
+        svg = """
+        <svg viewBox="0 0 640 205" class="w-100 rounded border bg-white p-2" role="img" aria-label="Andragogy Venture Execution and ROI Diagram">
+          <text x="320" y="26" font-size="13" font-weight="bold" text-anchor="middle" fill="#b45309">Andragogy Venture Execution &amp; Local Market ROI Cycle</text>
+          <rect x="24" y="48" width="134" height="86" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="91" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#92400e">1. Market Gap</text>
+          <text x="91" y="102" font-size="10" text-anchor="middle" fill="#78350f">Demand &amp; Pricing</text>
+
+          <rect x="176" y="48" width="134" height="86" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="243" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#075985">2. Lean Capital</text>
+          <text x="243" y="102" font-size="10" text-anchor="middle" fill="#0c4a6e">Sourcing &amp; SOPs</text>
+
+          <rect x="328" y="48" width="134" height="86" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="395" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#166534">3. Cashflow</text>
+          <text x="395" y="102" font-size="10" text-anchor="middle" fill="#14532d">Sales &amp; Margin</text>
+
+          <rect x="480" y="48" width="136" height="86" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+          <text x="548" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#581c87">4. Scale &amp; Audit</text>
+          <text x="548" y="102" font-size="10" text-anchor="middle" fill="#3b0764">Reinvest &amp; Grow</text>
+
+          <text x="320" y="168" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e293b">Rule: Validate customer willingness to pay before scaling inventory or fixed overhead</text>
+        </svg>"""
+    elif course.__class__.__name__ == "HeutagogicCourse" or any(k in slug for k in ["research", "capstone", "policy", "leadership", "systems", "strategy"]):
+        svg = """
+        <svg viewBox="0 0 640 205" class="w-100 rounded border bg-white p-2" role="img" aria-label="Heutagogy Double-Loop Learning Diagram">
+          <text x="320" y="26" font-size="13" font-weight="bold" text-anchor="middle" fill="#991b1b">Heutagogy Double-Loop Learning &amp; Capstone Capability Model</text>
+          <rect x="32" y="50" width="175" height="82" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="119" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#7f1d1d">Autonomous Inquiry</text>
+          <text x="119" y="102" font-size="10" text-anchor="middle" fill="#991b1b">Frame Novel Problem</text>
+
+          <rect x="232" y="50" width="176" height="82" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#854d0e">Double-Loop Reflection</text>
+          <text x="320" y="102" font-size="10" text-anchor="middle" fill="#713f12">Challenge Assumptions</text>
+
+          <rect x="432" y="50" width="176" height="82" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+          <text x="520" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#14532d">Capstone Artifact</text>
+          <text x="520" y="102" font-size="10" text-anchor="middle" fill="#166534">Defensible Portfolio Proof</text>
+
+          <path d="M 520 132 C 520 176, 119 176, 119 132" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="320" y="186" font-size="11" font-weight="bold" text-anchor="middle" fill="#7f1d1d">Self-Determined Capability: Adapt methods when real-world constraints shift</text>
+        </svg>"""
+    elif course.__class__.__name__ == "CybergogicCourse" or any(k in slug for k in ["ai", "cloud", "cyber", "python", "data", "devops", "software", "web"]):
+        svg = """
+        <svg viewBox="0 0 640 205" class="w-100 rounded border bg-white p-2" role="img" aria-label="Cybergogy AI and Cloud Architecture Diagram">
+          <text x="320" y="26" font-size="13" font-weight="bold" text-anchor="middle" fill="#065f46">Cybergogy Digital Engineering &amp; AI Execution Pipeline</text>
+          <rect x="26" y="50" width="134" height="82" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="93" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#065f46">1. Input &amp; Spec</text>
+          <text x="93" y="102" font-size="10" text-anchor="middle" fill="#047857">Schema &amp; Prompt</text>
+
+          <rect x="178" y="50" width="134" height="82" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="245" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e40af">2. Sandbox Lab</text>
+          <text x="245" y="102" font-size="10" text-anchor="middle" fill="#1d4ed8">Code &amp; API Execution</text>
+
+          <rect x="330" y="50" width="134" height="82" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="397" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#991b1b">3. Zero-Trust QA</text>
+          <text x="397" y="102" font-size="10" text-anchor="middle" fill="#b91c1c">Security &amp; Edge Tests</text>
+
+          <rect x="482" y="50" width="134" height="82" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="549" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#5b21b6">4. Production</text>
+          <text x="549" y="102" font-size="10" text-anchor="middle" fill="#6d28d9">Deploy &amp; Telemetry</text>
+
+          <text x="320" y="168" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Verify outputs, sanitize inputs, and version-control every deployment</text>
+        </svg>"""
     else:
         svg = f"""
         <svg viewBox="0 0 640 165" class="w-100 rounded border bg-white p-2" role="img" aria-label="4-Stage Syllabus Mastery Blueprint">

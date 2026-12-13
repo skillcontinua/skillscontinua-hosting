@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Executive Conversion & Revenue Telemetry | SkillsContinua{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 1180px;">
+  <div class="p-4 p-md-5 rounded-4 text-white mb-4 shadow-sm" style="background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <span class="badge bg-warning text-dark mb-2">Executive Revenue &amp; Conversion Telemetry</span>
+        <h1 class="h2 fw-bold mb-1">SkillsContinua Academy Monetization Dashboard</h1>
+        <p class="mb-0 text-white-50">Live Paystack revenue, Exam &amp; Career bundle conversion, Institutional School seat utilization &amp; QR credentials.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'pedagogy:pricing' %}" class="btn btn-light btn-sm fw-bold">Pedagogy Pricing</a>
+        <a href="{% url 'partnerships:hub' %}" class="btn btn-outline-light btn-sm fw-bold">Partnerships Hub</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top KPI Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="small text-muted fw-semibold text-uppercase">Confirmed Revenue</div>
+          <div class="h3 fw-bold text-success mt-1 mb-0">₦{{ total_revenue_ngn|floatformat:0|intcomma }}</div>
+          <div class="small text-muted mt-1">{{ paid_count }} paid transactions</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="small text-muted fw-semibold text-uppercase">Average Order Value</div>
+          <div class="h3 fw-bold text-primary mt-1 mb-0">₦{{ avg_order_ngn|floatformat:0|intcomma }}</div>
+          <div class="small text-muted mt-1">{{ pending_count }} pending checkouts</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="small text-muted fw-semibold text-uppercase">School Cohort Seats</div>
+          <div class="h3 fw-bold text-dark mt-1 mb-0">{{ claimed_school_seats }} / {{ total_school_seats }}</div>
+          <div class="small text-muted mt-1">{{ licenses|length }} active partner schools</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="small text-muted fw-semibold text-uppercase">Mastery &amp; Credentials</div>
+          <div class="h3 fw-bold text-dark mt-1 mb-0">{{ total_certificates }}</div>
+          <div class="small text-muted mt-1">{{ total_lessons_completed }} lessons completed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revenue by Product Tier & Framework Breakdown -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white fw-bold">Revenue Mix by Product Tier</div>
+        <div class="card-body p-0">
+          <table class="table table-hover mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>Product Tier</th>
+                <th class="text-end">Orders</th>
+                <th class="text-end">Revenue (NGN)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for label, stats in tier_buckets.items %}
+              <tr>
+                <td class="fw-semibold">{{ label }}</td>
+                <td class="text-end">{{ stats.orders }}</td>
+                <td class="text-end fw-bold text-success">₦{{ stats.revenue_ngn|floatformat:0|intcomma }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white fw-bold">Performance Across All 4 Pedagogical Pillars</div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 small">
+              <thead class="table-light">
+                <tr>
+                  <th>Framework</th>
+                  <th class="text-end">Active Unlocks</th>
+                  <th class="text-end">Paid</th>
+                  <th class="text-end">Revenue (NGN)</th>
+                  <th class="text-end">Lessons</th>
+                  <th class="text-end">Certs</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in framework_rows %}
+                <tr>
+                  <td class="fw-semibold">{{ row.label }}</td>
+                  <td class="text-end">{{ row.active_enrollments }}</td>
+                  <td class="text-end">{{ row.paid_orders }}</td>
+                  <td class="text-end fw-bold text-success">₦{{ row.revenue_ngn|floatformat:0|intcomma }}</td>
+                  <td class="text-end">{{ row.lessons_completed }}</td>
+                  <td class="text-end">{{ row.certificates_issued }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Institutional School Cohort Licenses -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+      <span>Institutional School Cohort Licenses ({{ licenses|length }})</span>
+      <span class="badge bg-success">{{ claimed_school_seats }} / {{ total_school_seats }} Seats Claimed</span>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0 small">
+          <thead class="table-light">
+            <tr>
+              <th>School / Institution</th>
+              <th>Cohort Code</th>
+              <th>License Tier</th>
+              <th>Seats Used / Max</th>
+              <th>Valid Through</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for lic in licenses %}
+            <tr>
+              <td class="fw-semibold">{{ lic.school_name }}<div class="text-muted">{{ lic.city_state }}</div></td>
+              <td><code>{{ lic.cohort_code }}</code></td>
+              <td>{{ lic.tier_name }}</td>
+              <td><strong>{{ lic.seats_used }}</strong> / {{ lic.max_seats }} ({{ lic.seats_remaining }} left)</td>
+              <td>{{ lic.expires_on|default:"No expiry" }}</td>
+              <td>
+                {% if lic.is_valid_now %}
+                  <span class="badge bg-success">Active</span>
+                {% else %}
+                  <span class="badge bg-secondary">Inactive / Expired</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center text-muted py-3">No institutional school cohort licenses provisioned yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Confirmed Paystack Orders -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-white fw-bold">Recent Confirmed Paystack Unlocks</div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0 small">
+          <thead class="table-light">
+            <tr>
+              <th>Reference</th>
+              <th>Learner / Buyer</th>
+              <th>Framework</th>
+              <th>Plan</th>
+              <th class="text-end">Amount</th>
+              <th>Activated</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ord in recent_orders %}
+            <tr>
+              <td><code>{{ ord.reference }}</code></td>
+              <td>{{ ord.user.get_full_name|default:ord.user.username }}</td>
+              <td class="text-uppercase">{{ ord.framework_key }}</td>
+              <td>{{ ord.plan_title }}</td>
+              <td class="text-end fw-bold text-success">₦{{ ord.amount_paid|floatformat:0|intcomma }}</td>
+              <td>{{ ord.activated_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center text-muted py-3">Confirmed paid enrollments will appear here automatically.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
