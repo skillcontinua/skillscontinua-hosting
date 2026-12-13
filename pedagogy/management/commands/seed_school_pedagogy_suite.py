@@ -849,7 +849,7 @@ SCHOOL_SUBJECTS = [
              "ARTICULATION DRILL: 'pre-VEN-tive MAIN-te-nance', 'war-RAN-ty', 'pro-FES-sion-al-ism'.",
              "Q1. What is the correct sequence for systematic hardware troubleshooting?\nA) Replace parts randomly → Test\nB) Visual Inspection → Measurement → Fault Isolation → Post-Repair Verification\nC) Format drive immediately\nD) Ignore customer symptoms\nAnswer: B - Structured isolation saves time, parts, and customer trust.\n\nQ2. Why should a repair workshop record device serial/IMEI numbers and intake condition on a job card?\nA) To delay repairs\nB) To maintain clear accountability, customer trust, and warranty verification\nC) Only for factories\nD) To avoid testing\nAnswer: B - Job cards protect both the client and the technician."),
         ],
-    },,
+    },
     {
         "slug": "jss-languages-french-nigerian",
         "title": "JSS 1–3 French & Nigerian Languages (Igbo / Hausa / Yoruba — BECE)",
@@ -861,58 +861,19 @@ SCHOOL_SUBJECTS = [
         "modules": [
             ("Module 1: French Phonetics, Greetings, Numbers & Present Tense Verbs", "Nasal Vowels, Salutations, Days/Months & Regular -ER Verbs (Parler, Étudier)",
              "Clear French pronunciation relies on pure vowels, silent final consonants, and liaison between words.",
-             "1. Contrast 'Bonjour' (daytime greeting) with 'Bonsoir' (evening greeting).
-2. Conjugate regular -er verbs: je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent.",
+             "1. Contrast 'Bonjour' (daytime greeting) with 'Bonsoir' (evening greeting).\n2. Conjugate regular -er verbs: je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent.",
              "ARTICULATION DRILL: 'Bon-JOUR, com-MENT al-LEZ-vous? Je par-le fran-ÇAIS et an-GLAIS.'",
-             "Q1. Which French verb form correctly completes: 'Nous ___ le français à l'école'?
-A) parle
-B) parlons
-C) parlez
-D) parlent
-Answer: B - 'Nous' takes the '-ons' ending (parlons).
-
-Q2. What does 'Merci beaucoup' mean in English?
-A) Good morning
-B) Thank you very much
-C) See you tomorrow
-D) Excuse me
-Answer: B - 'Merci beaucoup' translates to 'Thank you very much'."),
+             "Q1. Which French verb form correctly completes: 'Nous ___ le français à l'école'?\nA) parle\nB) parlons\nC) parlez\nD) parlent\nAnswer: B - 'Nous' takes the '-ons' ending (parlons).\n\nQ2. What does 'Merci beaucoup' mean in English?\nA) Good morning\nB) Thank you very much\nC) See you tomorrow\nD) Excuse me\nAnswer: B - 'Merci beaucoup' translates to 'Thank you very much'."),
             ("Module 2: Nigerian Languages — Orthography, Tone Marks & Cultural Greetings", "Standard Alphabet (Abịchị / Boko / Abd), High-Low Tones & Respectful Salutations",
              "Nigerian languages are tonal: pitch height (High, Low, Mid) distinguishes word meanings even when spelling looks identical.",
-             "1. Compare Igbo 'ákwá' (cry), 'àkwà' (bed), 'àkwá' (egg), and 'ákwà' (cloth).
-2. Practice respectful morning/evening greetings in Igbo (Ụtụtụ ọma), Hausa (Ina kwana), and Yoruba (E kaaro).",
+             "1. Compare Igbo 'ákwá' (cry), 'àkwà' (bed), 'àkwá' (egg), and 'ákwà' (cloth).\n2. Practice respectful morning/evening greetings in Igbo (Ụtụtụ ọma), Hausa (Ina kwana), and Yoruba (E kaaro).",
              "ARTICULATION DRILL: Pitch high-low tones cleanly: 'á-kwá (cry) vs à-kwà (bed) vs à-kwá (egg) vs á-kwà (cloth).'",
-             "Q1. Why are tone marks essential in written Igbo and Yoruba?
-A) For decoration only
-B) Because pitch differences change the lexical meaning of identically spelled words
-C) To replace vowels
-D) Only for numbers
-Answer: B - Tonal contrast carries core grammatical and lexical meaning.
-
-Q2. Which greeting means 'Good morning' in Igbo?
-A) Ka chi fo
-B) Ụtụtụ ọma
-C) Ndewo
-D) Daalụ
-Answer: B - 'Ụtụtụ ọma' means 'Good morning'."),
+             "Q1. Why are tone marks essential in written Igbo and Yoruba?\nA) For decoration only\nB) Because pitch differences change the lexical meaning of identically spelled words\nC) To replace vowels\nD) Only for numbers\nAnswer: B - Tonal contrast carries core grammatical and lexical meaning.\n\nQ2. Which greeting means 'Good morning' in Igbo?\nA) Ka chi fo\nB) Ụtụtụ ọma\nC) Ndewo\nD) Daalụ\nAnswer: B - 'Ụtụtụ ọma' means 'Good morning'."),
             ("Module 3: Proverbs (Ilu / Karin Magana / Owe), Idioms & Oral Comprehension", "Wisdom Proverbs, Figurative Storytelling & Bilingual Translation",
              "African proverbs compress community wisdom, ethics, and rhetorical persuasion into memorable imagery.",
-             "1. Translate traditional proverbs literally first, then explain their moral lesson.
-2. Compose short bilingual dialogues introducing family members and school subjects.",
+             "1. Translate traditional proverbs literally first, then explain their moral lesson.\n2. Compose short bilingual dialogues introducing family members and school subjects.",
              "ARTICULATION DRILL: 'Onye aghala nwanne ya — Be your brother's and sister's keeper.'",
-             "Q1. What role do proverbs play in traditional African discourse?
-A) To confuse listeners
-B) To illustrate moral wisdom and resolve disputes persuasively
-C) To replace numbers
-D) To avoid grammar
-Answer: B - Proverbs anchor rhetorical wisdom and cultural ethics.
-
-Q2. When translating between French, English, and Nigerian languages, what should come first?
-A) Word-for-word guessing
-B) Preserving exact intended meaning and cultural register
-C) Dropping verbs
-D) Ignoring punctuation
-Answer: B - Accurate translation conveys meaning and tone naturally."),
+             "Q1. What role do proverbs play in traditional African discourse?\nA) To confuse listeners\nB) To illustrate moral wisdom and resolve disputes persuasively\nC) To replace numbers\nD) To avoid grammar\nAnswer: B - Proverbs anchor rhetorical wisdom and cultural ethics.\n\nQ2. When translating between French, English, and Nigerian languages, what should come first?\nA) Word-for-word guessing\nB) Preserving exact intended meaning and cultural register\nC) Dropping verbs\nD) Ignoring punctuation\nAnswer: B - Accurate translation conveys meaning and tone naturally."),
         ],
     },
     {
@@ -926,61 +887,25 @@ Answer: B - Accurate translation conveys meaning and tone naturally."),
         "modules": [
             ("Module 1: Macronutrients, Micronutrients & Deficiency Diseases", "Carbohydrates, Proteins, Fats, Vitamins (A, B-Complex, C, D) & Minerals (Iron, Iodine, Calcium)",
              "Balanced nutrition supplies energy (carbohydrates/fats), tissue-building amino acids (proteins), and metabolic regulators (vitamins and minerals).",
-             "1. Link deficiency diseases to missing nutrients: Kwashiorkor (protein), Scurvy (Vitamin C), Rickets (Vitamin D/Calcium), Goiter (Iodine), Anemia (Iron).
-2. Compare animal and plant protein sources (soybeans, beans, fish, eggs).",
+             "1. Link deficiency diseases to missing nutrients: Kwashiorkor (protein), Scurvy (Vitamin C), Rickets (Vitamin D/Calcium), Goiter (Iodine), Anemia (Iron).\n2. Compare animal and plant protein sources (soybeans, beans, fish, eggs).",
              "ARTICULATION DRILL: 'kwa-shi-OR-kor', 'car-bo-HY-drates', 'mi-cro-NU-tri-ents'.",
-             "Q1. Which nutrient deficiency causes Goiter (enlargement of the thyroid gland)?
-A) Vitamin C
-B) Iodine
-C) Carbohydrate
-D) Fat
-Answer: B - Iodized salt prevents iodine-deficiency goiter.
-
-Q2. Which food combination provides complementary plant proteins for growing students?
-A) Sugar and oil
-B) Rice and beans (cereal + legume amino acid pairing)
-C) Cassava starch alone
-D) Tea and water
-Answer: B - Combining cereals and legumes supplies complete essential amino acids."),
+             "Q1. Which nutrient deficiency causes Goiter (enlargement of the thyroid gland)?\nA) Vitamin C\nB) Iodine\nC) Carbohydrate\nD) Fat\nAnswer: B - Iodized salt prevents iodine-deficiency goiter.\n\nQ2. Which food combination provides complementary plant proteins for growing students?\nA) Sugar and oil\nB) Rice and beans (cereal + legume amino acid pairing)\nC) Cassava starch alone\nD) Tea and water\nAnswer: B - Combining cereals and legumes supplies complete essential amino acids."),
             ("Module 2: Food Hygiene, Preservation & Moist/Dry Cooking Methods", "Preventing Cross-Contamination, Boiling/Steaming/Baking & Dehydration/Freezing",
              "Food preservation inhibits microbial growth by removing moisture, lowering temperature, or sealing out oxygen.",
-             "1. Separate raw meat boards from ready-to-eat vegetable boards to prevent Salmonella cross-contamination.
-2. Compare nutrient retention in steaming versus prolonged boiling.",
+             "1. Separate raw meat boards from ready-to-eat vegetable boards to prevent Salmonella cross-contamination.\n2. Compare nutrient retention in steaming versus prolonged boiling.",
              "ARTICULATION DRILL: 'pas-teur-i-ZA-tion', 'cross-con-tam-i-NA-tion', 'de-hy-DRA-tion'.",
-             "Q1. Why does steaming retain more water-soluble vitamins (B and C) than boiling?
-A) Steam is colder than ice
-B) Food does not sit submerged in cooking water where vitamins leach out
-C) Steam adds salt
-D) Boiling destroys pans
-Answer: B - Minimal water contact prevents leaching of B and C vitamins.
-
-Q2. How does sun-drying or dehydration preserve grains, fish, and vegetables?
-A) By adding water
-B) By lowering moisture content below the level required for bacteria and mold to grow
-C) By freezing starch
-D) By increasing sugar
-Answer: B - Microorganisms require moisture to multiply."),
+             "Q1. Why does steaming retain more water-soluble vitamins (B and C) than boiling?\nA) Steam is colder than ice\nB) Food does not sit submerged in cooking water where vitamins leach out\nC) Steam adds salt\nD) Boiling destroys pans\nAnswer: B - Minimal water contact prevents leaching of B and C vitamins.\n\nQ2. How does sun-drying or dehydration preserve grains, fish, and vegetables?\nA) By adding water\nB) By lowering moisture content below the level required for bacteria and mold to grow\nC) By freezing starch\nD) By increasing sugar\nAnswer: B - Microorganisms require moisture to multiply."),
             ("Module 3: Meal Planning, Portion Costing & Catering Entrepreneurship", "Menu Design for Vulnerable Groups, Recipe Costing & Profit Margin Pricing",
              "Commercial catering turns culinary skill into sustainable income through portion control, ingredient costing, and hygienic packaging.",
-             "1. Calculate total ingredient cost per batch and divide by yield portions for unit cost.
-2. Apply a target markup to cover fuel, packaging, labor, and net profit.",
+             "1. Calculate total ingredient cost per batch and divide by yield portions for unit cost.\n2. Apply a target markup to cover fuel, packaging, labor, and net profit.",
              "ARTICULATION DRILL: 'por-TION con-TROL', 're-CIPE COST-ing', 'hos-pi-TAL-i-ty'.",
-             "Q1. A batch of 20 meat pies costs ₦6,000 in ingredients, fuel, and packaging. What is the unit production cost per pie?
-A) ₦200
-B) ₦300
-C) ₦400
-D) ₦600
-Answer: B - ₦6,000 ÷ 20 pies = ₦300 per pie.
-
-Q2. Why must pregnant and lactating mothers receive increased iron, folic acid, and protein?
-A) To reduce water intake
-B) To support fetal tissue growth, maternal blood volume expansion, and milk production
-C) To avoid vegetables
-D) Only for flavor
-Answer: B - Maternal and fetal development markedly increase micronutrient and protein demands."),
+             "Q1. A batch of 20 meat pies costs ₦6,000 in ingredients, fuel, and packaging. What is the unit production cost per pie?\nA) ₦200\nB) ₦300\nC) ₦400\nD) ₦600\nAnswer: B - ₦6,000 ÷ 20 pies = ₦300 per pie.\n\nQ2. Why must pregnant and lactating mothers receive increased iron, folic acid, and protein?\nA) To reduce water intake\nB) To support fetal tissue growth, maternal blood volume expansion, and milk production\nC) To avoid vegetables\nD) Only for flavor\nAnswer: B - Maternal and fetal development markedly increase micronutrient and protein demands."),
         ],
     },
 ]
+
+
+class Command(BaseCommand):
     help = "Seeds the complete 34-subject NERDC / WAEC / NECO / IGCSE School Curriculum Suite across Primary, JSS 1-3, and SS 1-3."
 
     @transaction.atomic
