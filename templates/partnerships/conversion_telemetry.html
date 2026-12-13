@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% load humanize %}
 
 {% block title %}Executive Conversion & Revenue Telemetry | SkillsContinua{% endblock %}
 
@@ -25,7 +24,7 @@
       <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
           <div class="small text-muted fw-semibold text-uppercase">Confirmed Revenue</div>
-          <div class="h3 fw-bold text-success mt-1 mb-0">₦{{ total_revenue_ngn|floatformat:0|intcomma }}</div>
+          <div class="h3 fw-bold text-success mt-1 mb-0">₦{{ total_revenue_display }}</div>
           <div class="small text-muted mt-1">{{ paid_count }} paid transactions</div>
         </div>
       </div>
@@ -34,7 +33,7 @@
       <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
           <div class="small text-muted fw-semibold text-uppercase">Average Order Value</div>
-          <div class="h3 fw-bold text-primary mt-1 mb-0">₦{{ avg_order_ngn|floatformat:0|intcomma }}</div>
+          <div class="h3 fw-bold text-primary mt-1 mb-0">₦{{ avg_order_display }}</div>
           <div class="small text-muted mt-1">{{ pending_count }} pending checkouts</div>
         </div>
       </div>
@@ -74,11 +73,11 @@
               </tr>
             </thead>
             <tbody>
-              {% for label, stats in tier_buckets.items %}
+              {% for row in tier_rows %}
               <tr>
-                <td class="fw-semibold">{{ label }}</td>
-                <td class="text-end">{{ stats.orders }}</td>
-                <td class="text-end fw-bold text-success">₦{{ stats.revenue_ngn|floatformat:0|intcomma }}</td>
+                <td class="fw-semibold">{{ row.label }}</td>
+                <td class="text-end">{{ row.orders }}</td>
+                <td class="text-end fw-bold text-success">₦{{ row.revenue_display }}</td>
               </tr>
               {% endfor %}
             </tbody>
@@ -109,7 +108,7 @@
                   <td class="fw-semibold">{{ row.label }}</td>
                   <td class="text-end">{{ row.active_enrollments }}</td>
                   <td class="text-end">{{ row.paid_orders }}</td>
-                  <td class="text-end fw-bold text-success">₦{{ row.revenue_ngn|floatformat:0|intcomma }}</td>
+                  <td class="text-end fw-bold text-success">₦{{ row.revenue_display }}</td>
                   <td class="text-end">{{ row.lessons_completed }}</td>
                   <td class="text-end">{{ row.certificates_issued }}</td>
                 </tr>
@@ -186,10 +185,10 @@
             {% for ord in recent_orders %}
             <tr>
               <td><code>{{ ord.reference }}</code></td>
-              <td>{{ ord.user.get_full_name|default:ord.user.username }}</td>
+              <td>{{ ord.buyer }}</td>
               <td class="text-uppercase">{{ ord.framework_key }}</td>
               <td>{{ ord.plan_title }}</td>
-              <td class="text-end fw-bold text-success">₦{{ ord.amount_paid|floatformat:0|intcomma }}</td>
+              <td class="text-end fw-bold text-success">₦{{ ord.amount_display }}</td>
               <td>{{ ord.activated_at|date:"Y-m-d H:i" }}</td>
             </tr>
             {% empty %}
