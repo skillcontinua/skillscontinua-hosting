@@ -1,6 +1,5 @@
 {% extends "base.html" %}
-{% load pedagogy_visuals %}
-{% load i18n %}
+{% load i18n pedagogy_visuals %}
 
 {% block content %}
 {% get_current_language as CURRENT_LANGUAGE %}
@@ -55,12 +54,16 @@
         <h2 class="h5 fw-bold text-primary mt-4">{% trans "Core Explanation" %}</h2>
         <div style="white-space: pre-line;">{{ lesson.core_explanation }}</div>
 
-        {% if lesson.visual_diagram_code %}
-          <div class="my-4 p-3 bg-light rounded-3 border text-center">
-            <div class="small text-uppercase fw-bold text-muted mb-2">{% trans "Visual Concept Diagram" %}</div>
-            <div class="overflow-auto">{{ lesson.visual_diagram_code|safe }}</div>
+        <div class="my-4 p-3 bg-light rounded-3 border text-center">
+          <div class="small text-uppercase fw-bold text-muted mb-2">{% trans "Visual Concept Map & Exam Formula Diagram" %}</div>
+          <div class="overflow-auto">
+            {% if lesson.visual_diagram_code %}
+              {{ lesson.visual_diagram_code|safe }}
+            {% else %}
+              {% render_subject_diagram course lesson %}
+            {% endif %}
           </div>
-        {% endif %}
+        </div>
 
         {% if course.guardian_guidance_notes %}
           <div class="alert alert-info border-info mt-4">
@@ -191,6 +194,19 @@
           </script>
         {% endif %}
 
+        {% if lesson.is_free_preview and not course.is_free_tier %}
+          <div class="alert alert-primary mt-4 d-flex flex-wrap justify-content-between align-items-center gap-2 shadow-sm">
+            <div>
+              <strong>{% trans "Enjoying this Free Preview?" %}</strong>
+              <span class="small d-block">{% trans "Unlock all syllabus modules, 7-language native audio drills, and your verifiable Competency Certificate." %}</span>
+            </div>
+            <div class="d-flex gap-2">
+              <a href="{% url fw_key|add:':checkout_plan' 'card-'|add:course.slug %}" class="btn btn-primary btn-sm fw-bold">{% trans "Unlock Full Course" %}</a>
+              <a href="{% url fw_key|add:':pricing' %}" class="btn btn-outline-primary btn-sm fw-bold">{% trans "Compare Plans" %}</a>
+            </div>
+          </div>
+        {% endif %}
+
         <div class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
           {% if user.is_authenticated %}
             <form method="post" action="{% url fw_key|add:':mark_lesson_complete' course.slug lesson.id %}">
@@ -231,77 +247,4 @@
     </div>
   {% endif %}
 </div>
-
-<!-- Subject Concept SVG Diagram & Interactive Self-Grading Checkpoint Appraisal -->
-<div class="card shadow-sm border-0 my-4">
-  <div class="card-header bg-light fw-bold">
-    Visual Concept Map &amp; Exam Formula Diagram
-  </div>
-  <div class="card-body">
-    {% render_subject_diagram course lesson %}
-  </div>
-</div>
-
-{% with quiz_items=lesson.checkpoint_questions|parse_checkpoint_quiz %}
-{% if quiz_items %}
-<div class="card shadow-sm border-primary my-4" id="interactive-checkpoint-quiz">
-  <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-    <span class="fw-bold">Interactive Self-Grading Checkpoint Appraisal</span>
-    <span class="badge bg-light text-primary" id="quiz-score-badge">0 / {{ quiz_items|length }} Answered</span>
-  </div>
-  <div class="card-body">
-    {% for item in quiz_items %}
-    <div class="mb-4 pb-3 border-bottom quiz-question-card" data-correct="{{ item.answer }}">
-      <p class="fw-bold mb-2">{{ item.question }}</p>
-      <div class="d-grid gap-2">
-        {% for opt in item.options %}
-        <button type="button"
-                class="btn btn-outline-secondary text-start quiz-opt-btn"
-                data-letter="{{ opt.letter }}"
-                onclick="gradeCheckpointOption(this)">
-          <strong>{{ opt.letter }})</strong> {{ opt.text }}
-        </button>
-        {% endfor %}
-      </div>
-      <div class="alert mt-2 d-none quiz-feedback" role="alert">
-        <strong>Answer: {{ item.answer }}</strong> — {{ item.explanation }}
-      </div>
-    </div>
-    {% endfor %}
-    <div class="alert alert-info mb-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span><strong>Ready for full syllabus mastery &amp; certification?</strong> Unlock all modules, 7-language audio drills &amp; your Verified Competency Certificate.</span>
-      <a href="../" class="btn btn-sm btn-primary fw-bold">View Full Course &amp; Enroll</a>
-    </div>
-  </div>
-</div>
-<script>
-function gradeCheckpointOption(btn) {
-  const card = btn.closest('.quiz-question-card');
-  const correct = card.getAttribute('data-correct');
-  const chosen = btn.getAttribute('data-letter');
-  const buttons = card.querySelectorAll('.quiz-opt-btn');
-  buttons.forEach(b => {
-    b.disabled = true;
-    const l = b.getAttribute('data-letter');
-    b.classList.remove('btn-outline-secondary');
-    if (l === correct) {
-      b.classList.add('btn-success');
-    } else if (l === chosen) {
-      b.classList.add('btn-danger');
-    } else {
-      b.classList.add('btn-outline-secondary');
-    }
-  });
-  const fb = card.querySelector('.quiz-feedback');
-  fb.classList.remove('d-none');
-  fb.classList.add(chosen === correct ? 'alert-success' : 'alert-warning');
-  const answered = document.querySelectorAll('.quiz-question-card .quiz-feedback:not(.d-none)').length;
-  const total = document.querySelectorAll('.quiz-question-card').length;
-  const badge = document.getElementById('quiz-score-badge');
-  if (badge) badge.textContent = answered + ' / ' + total + ' Answered';
-}
-</script>
-{% endif %}
-{% endwith %}
-
 {% endblock %}
