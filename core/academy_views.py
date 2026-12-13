@@ -95,10 +95,19 @@ def _unlocked_slugs(user, framework_key):
         return "ALL"
     enrs = FrameworkEnrollment.objects.filter(user=user, framework_key=framework_key, status="active")
     unlocked = set()
+    bundle_grades = set()
     for e in enrs:
         if not e.course_slug:
             return "ALL"
-        unlocked.add(e.course_slug)
+        if e.course_slug.startswith("bundle:"):
+            bundle_grades.add(e.course_slug.split(":", 1)[1])
+        else:
+            unlocked.add(e.course_slug)
+    if bundle_grades:
+        _, Course, _, _ = _get_models(framework_key)
+        unlocked.update(
+            Course.objects.filter(grade_level__in=bundle_grades).values_list("slug", flat=True)
+        )
     return unlocked
 
 
@@ -141,10 +150,85 @@ def framework_home(request, framework_key):
     )
 
 
+PEDAGOGY_EXAM_BUNDLES = [
+    {
+        "slug": "bundle-primary",
+        "course_slug": "bundle:Primary",
+        "badge": "Primary 1–6 Bundle • Save 55%",
+        "name": "Primary Foundation Complete Pass (All Primary Subjects)",
+        "tagline": "Unlocks every Primary Numeracy, English Literacy, Basic Science & Civic module + 7-language native audio.",
+        "price_ngn": 12000,
+        "price_usd": "14.00",
+        "is_popular": False,
+        "bullets": [
+            "Full access to all Primary 1–6 NERDC-aligned subjects",
+            "Phonics, Articulation Drills & 7-Language MP3 Audio Studio",
+            "Parent & Home-School Supervision Guides",
+            "Verifiable QR Competency Certificates for every subject",
+        ],
+    },
+    {
+        "slug": "bundle-jss",
+        "course_slug": "bundle:Junior_Secondary",
+        "badge": "BECE Exam Bundle • Save 65%",
+        "name": "JSS 1–3 BECE All-Subjects Pass (All 7 JSS Tracks)",
+        "tagline": "Complete Junior Secondary preparation for BECE across Maths, English, Basic Science & Tech, Business, CCA & Languages.",
+        "price_ngn": 16500,
+        "price_usd": "19.00",
+        "is_popular": False,
+        "bullets": [
+            "Unlocks all 7 JSS 1–3 BECE subject tracks (21 full modules)",
+            "Interactive SVG Diagrams & Self-Grading Checkpoint Quizzes",
+            "7-Language MP3 Audio Studio + Oral Diction Drills",
+            "Verifiable QR Competency Certificates across all JSS subjects",
+        ],
+    },
+    {
+        "slug": "bundle-sss",
+        "course_slug": "bundle:Senior_Secondary",
+        "badge": "Best Value • WAEC / NECO / JAMB Pass",
+        "name": "SS 1–3 WAEC / NECO / JAMB Complete Exam Pass (All Arms)",
+        "tagline": "Unlocks all Senior Secondary Core, Science, Arts, Commercial, Technical & Trade/Vocational subjects in one pass.",
+        "price_ngn": 21500,
+        "price_usd": "25.00",
+        "is_popular": True,
+        "bullets": [
+            "Unlocks every SS 1–3 subject across Science, Arts, Commercial, Technical & Trade",
+            "WAEC/NECO/IGCSE worked solutions, formulas & SVG concept maps",
+            "Self-grading exam checkpoint quizzes & oral articulation drills",
+            "Verifiable PDF/QR Competency Certificates for university & career portfolios",
+        ],
+    },
+]
+
+SCHOOL_INSTITUTIONAL_PLANS = {
+    "school-starter-30": {
+        "tier_name": "Starter School Class Pass (Up to 30 Students + 5 Teachers)",
+        "max_seats": 35,
+        "price_ngn": 75000,
+        "price_usd": "50.00",
+    },
+    "school-campus-100": {
+        "tier_name": "Standard School Campus License (Up to 100 Students + All HODs)",
+        "max_seats": 115,
+        "price_ngn": 195000,
+        "price_usd": "130.00",
+    },
+    "school-unlimited-250": {
+        "tier_name": "Full Academy Unlimited License (250+ Students + Unlimited Staff)",
+        "max_seats": 300,
+        "price_ngn": 390000,
+        "price_usd": "260.00",
+    },
+}
+
+
 def framework_pricing(request, framework_key):
     meta, Course, Module, Lesson = _get_models(framework_key)
     courses = list(Course.objects.order_by("id"))
     plans = []
+    if framework_key == "pedagogy":
+        plans.extend(PEDAGOGY_EXAM_BUNDLES)
     for idx, c in enumerate(courses, start=1):
         if c.is_free_tier:
             plans.append({
@@ -231,7 +315,23 @@ def framework_checkout(request, framework_key, plan_slug):
         messages.success(request, f"Activated: {c.title}")
         return redirect(f"{framework_key}:course_detail", slug=c.slug)
 
-    if plan_slug.startswith("card-"):
+    school_name_param = (request.GET.get("school_name") or "").strip()[:180]
+    city_state_param = (request.GET.get("city_state") or "Owerri, Imo State, Nigeria").strip()[:140]
+
+    if framework_key == "pedagogy" and plan_slug in SCHOOL_INSTITUTIONAL_PLANS:
+        sch_cfg = SCHOOL_INSTITUTIONAL_PLANS[plan_slug]
+        course_slug = ""
+        amount_ngn = sch_cfg["price_ngn"]
+        label_school = school_name_param or f"{request.user.get_full_name() or request.user.username} Partner School"
+        plan_title = f"{sch_cfg['tier_name']} | {label_school} | {city_state_param}"
+    elif framework_key == "pedagogy" and plan_slug.startswith("bundle-"):
+        bundle_map = {b["slug"]: b for b in PEDAGOGY_EXAM_BUNDLES}
+        b_cfg = bundle_map.get(plan_slug)
+        if b_cfg:
+            course_slug = b_cfg["course_slug"]
+            amount_ngn = b_cfg["price_ngn"]
+            plan_title = b_cfg["name"]
+    elif plan_slug.startswith("card-"):
         c_slug = plan_slug[5:]
         c = get_object_or_404(Course, slug=c_slug)
         course_slug = c.slug
@@ -308,7 +408,35 @@ def framework_payment_verify(request, framework_key):
             data = json.loads(resp.read().decode("utf-8"))
         if data.get("status") and data.get("data", {}).get("status") == "success":
             enr.activate()
-            messages.success(request, f"Payment confirmed! {enr.plan_title} is now unlocked.")
+            meta_payload = data.get("data", {}).get("metadata") or {}
+            p_slug = meta_payload.get("plan_slug", "")
+            if framework_key == "pedagogy" and p_slug in SCHOOL_INSTITUTIONAL_PLANS:
+                from datetime import timedelta
+                from django.utils import timezone
+                from pedagogy.models import SchoolCohortLicense
+
+                sch_cfg = SCHOOL_INSTITUTIONAL_PLANS[p_slug]
+                parts = [p.strip() for p in enr.plan_title.split("|")]
+                sch_name = parts[1] if len(parts) > 1 else "Partner School"
+                sch_city = parts[2] if len(parts) > 2 else "Owerri, Imo State, Nigeria"
+                prefix = "".join(ch for ch in sch_name.upper() if ch.isalnum())[:10] or "SCHOOL"
+                code = f"{prefix}-{timezone.localdate().year}-{uuid.uuid4().hex[:4].upper()}"
+                lic = SchoolCohortLicense.objects.create(
+                    school_name=sch_name,
+                    city_state=sch_city,
+                    cohort_code=code,
+                    tier_name=sch_cfg["tier_name"],
+                    max_seats=sch_cfg["max_seats"],
+                    expires_on=timezone.localdate() + timedelta(days=120),
+                    is_active=True,
+                )
+                lic.redeemed_users.add(enr.user)
+                messages.success(
+                    request,
+                    f"Institutional License Active for {sch_name}! Share Cohort Access Code {lic.cohort_code} with your {lic.max_seats} students & teachers to unlock all 40 courses immediately."
+                )
+            else:
+                messages.success(request, f"Payment confirmed! {enr.plan_title} is now unlocked.")
             return redirect(f"{framework_key}:home")
 
     messages.warning(request, "Payment verification is still pending. Refresh shortly.")

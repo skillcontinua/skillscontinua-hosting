@@ -101,9 +101,9 @@
           <div class="col-md-3">
             <label class="form-label small fw-semibold" for="scSchoolTierSelect">{% trans "Selected Termly License" %}</label>
             <select class="form-select form-select-sm" id="scSchoolTierSelect">
-              <option value="Starter School Class Pass (Up to 30 Students + 5 Teachers)|75000|50">Starter Class Pass — ₦75,000</option>
-              <option value="Standard School Campus License (Up to 100 Students + All HODs)|195000|130" selected>Campus License — ₦195,000</option>
-              <option value="Full Academy Unlimited License (250+ Students + Unlimited Staff)|390000|260">Full Academy Unlimited — ₦390,000</option>
+              <option value="Starter School Class Pass (Up to 30 Students + 5 Teachers)|75000|50|school-starter-30">Starter Class Pass — ₦75,000</option>
+              <option value="Standard School Campus License (Up to 100 Students + All HODs)|195000|130|school-campus-100" selected>Campus License — ₦195,000</option>
+              <option value="Full Academy Unlimited License (250+ Students + Unlimited Staff)|390000|260|school-unlimited-250">Full Academy Unlimited — ₦390,000</option>
             </select>
           </div>
           <div class="col-md-2 d-grid">
@@ -159,7 +159,7 @@
               <button type="button" class="btn btn-outline-dark btn-sm fw-bold" onclick="window.print()">
                 {% trans "Print / Save PDF Invoice" %}
               </button>
-              <a href="{% url fw_key|add:':checkout_plan' 'all-access-pedagogy' %}" class="btn btn-success btn-sm fw-bold">
+              <a id="scSchoolActivateLink" href="{% url fw_key|add:':checkout_plan' 'school-campus-100' %}" class="btn btn-success btn-sm fw-bold">
                 {% trans "Activate Online Now" %}
               </a>
             </div>
@@ -171,7 +171,12 @@
   <script>
   function selectSchoolTier(label, ngn, usd) {
     var sel = document.getElementById('scSchoolTierSelect');
-    sel.value = label + '|' + ngn + '|' + usd;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value.indexOf(label + '|') === 0) {
+        sel.selectedIndex = i;
+        break;
+      }
+    }
     renderSchoolProForma();
     document.getElementById('sc-school-invoice-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -182,6 +187,7 @@
     var label = parts[0] || 'Standard School Campus License';
     var ngn = Number(parts[1] || 195000).toLocaleString();
     var usd = parts[2] || '130';
+    var tierSlug = parts[3] || 'school-campus-100';
     var refCode = 'SC-SCH-' + Math.floor(100000 + Math.random() * 900000);
     document.getElementById('scInvRef').textContent = 'REF: ' + refCode;
     document.getElementById('scInvSchool').textContent = school;
@@ -189,6 +195,10 @@
     document.getElementById('scInvDesc').textContent = label + ' — Full Platform Access';
     document.getElementById('scInvNgn').textContent = '₦' + ngn;
     document.getElementById('scInvUsd').textContent = '$' + usd + ' USD';
+    var actLink = document.getElementById('scSchoolActivateLink');
+    if (actLink) {
+      actLink.href = '/pedagogy/checkout/' + tierSlug + '/?school_name=' + encodeURIComponent(school) + '&city_state=' + encodeURIComponent(city);
+    }
     document.getElementById('sc-proforma-preview').classList.remove('d-none');
   }
   </script>
@@ -222,7 +232,9 @@
         <div class="card h-100 shadow-sm {% if plan.is_popular %}border-primary border-2{% endif %}">
           <div class="card-body d-flex flex-column p-4">
             <div class="mb-2">
-              {% if plan.is_popular %}
+              {% if plan.badge %}
+                <span class="badge {% if plan.is_popular %}bg-primary{% else %}bg-warning text-dark{% endif %}">{{ plan.badge }}</span>
+              {% elif plan.is_popular %}
                 <span class="badge bg-primary">{% trans "Most Popular • Save 45%" %}</span>
               {% elif plan.price_ngn == 0 %}
                 <span class="badge bg-success">{% trans "Free Forever" %}</span>
