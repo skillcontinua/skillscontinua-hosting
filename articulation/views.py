@@ -614,11 +614,9 @@ def paystack_webhook(request):
                 enr.activate()
             else:
                 from core.models import FrameworkEnrollment
-                from core.academy_views import fulfill_framework_enrollment
                 fw_enr = FrameworkEnrollment.objects.filter(reference=ref).first()
                 if fw_enr:
-                    meta_payload = event.get("data", {}).get("metadata") or {}
-                    fulfill_framework_enrollment(fw_enr, plan_slug=meta_payload.get("plan_slug", ""))
+                    fw_enr.activate()
     except Exception:
         pass
     return HttpResponse(status=200)

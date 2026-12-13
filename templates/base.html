@@ -31,7 +31,6 @@
           <li class="nav-item"><a class="nav-link" href="{% url 'village:home' %}">{% ptrans "The Village" ACTIVE_LANG %}</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'partnerships:hub' %}?lang={{ ACTIVE_LANG }}">{% ptrans "Partners & Sponsors" ACTIVE_LANG %}</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'partnerships:roadmap' %}?lang={{ ACTIVE_LANG }}">{% ptrans "318-Course Roadmap" ACTIVE_LANG %}</a></li>
-          {% if user.is_authenticated and user.is_staff %}<li class="nav-item"><a class="nav-link fw-bold text-warning" href="{% url 'partnerships:conversion_telemetry' %}">Telemetry</a></li>{% endif %}
           <li class="nav-item"><a class="nav-link" href="{% url 'commerce:index' %}">{% ptrans "Pricing" ACTIVE_LANG %}</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">{% ptrans "Account" ACTIVE_LANG %}</a></li>
         </ul>
