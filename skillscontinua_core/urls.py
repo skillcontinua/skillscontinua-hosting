@@ -7,6 +7,7 @@ from django.urls import include, path, re_path
 from django.views.generic.base import RedirectView
 from vocational.views import vocational_job_sheet_view
 from articulation.views import paystack_webhook
+from skillscontinua_core.seo import robots_txt_view, sitemap_xml_view
 
 # Non-translated global endpoints (Admin panel, language switcher, and job sheet media)
 
@@ -70,6 +71,8 @@ def manifest_webmanifest(request):
 urlpatterns = [
     path("sw.js", service_worker_js, name="service_worker_js"),
     path("manifest.webmanifest", manifest_webmanifest, name="manifest_webmanifest"),
+    path("sitemap.xml", sitemap_xml_view, name="sitemap_xml"),
+    path("robots.txt", robots_txt_view, name="robots_txt"),
     path('admin/', admin.site.urls),
     path('i18n/', include('django.conf.urls.i18n')),
     path('articulation/webhook/paystack/', paystack_webhook, name='global_articulation_paystack_webhook'),
