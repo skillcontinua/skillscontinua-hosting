@@ -136,19 +136,26 @@ def html_sitemap_view(request):
         {"name": "Heutagogy — Self-Determined Mastery & R&D", "url": _safe_reverse("heutagogy:home") or "/heutagogy/", "desc": "Autonomous inquiry, capstone innovation, and mastery portfolios."},
         {"name": "Cybergogy — Digital & Remote Lab Fluency", "url": _safe_reverse("cybergogy:home") or "/cybergogy/", "desc": "Interactive online/offline digital literacy, cloud tools, and cyber hygiene."},
     ]
-    categories = TradeCategory.objects.prefetch_related("courses").all().order_by("name")
-    uncategorized_courses = TradeCourse.objects.filter(category__isnull=True).order_by("title")
+    all_trade_courses = list(TradeCourse.objects.select_related("category").all().order_by("title"))
+    cat_map = {}
+    uncategorized_courses = []
+    for c in all_trade_courses:
+        if c.category_id:
+            cat_map.setdefault(c.category_id, {"category": c.category, "courses": []})["courses"].append(c)
+        else:
+            uncategorized_courses.append(c)
+    category_groups = sorted(cat_map.values(), key=lambda g: g["category"].name)
     articulation_courses = ArticulationCourse.objects.all().order_by("title")
     training_hubs = TrainingHub.objects.all().order_by("name")
 
     context = {
         "active_lang": active_lang,
         "frameworks": frameworks,
-        "categories": categories,
+        "category_groups": category_groups,
         "uncategorized_courses": uncategorized_courses,
         "articulation_courses": articulation_courses,
         "training_hubs": training_hubs,
-        "total_courses": TradeCourse.objects.count() + articulation_courses.count(),
+        "total_courses": len(all_trade_courses) + articulation_courses.count(),
     }
     return render(request, "core/sitemap.html", context)
 

@@ -90,12 +90,12 @@
   <div class="card border-0 shadow-sm mb-4 sc-sitemap-section">
     <div class="card-header bg-dark text-white fw-bold">{% trans "4. Vocational & Technical Trade Courses by Category" %}</div>
     <div class="card-body">
-      {% for cat in categories %}
-        {% if cat.courses.all %}
+      {% for grp in category_groups %}
+        {% if grp.courses %}
           <div class="mb-4 sc-sitemap-category">
-            <h2 class="h5 fw-bold text-primary border-bottom pb-2 mb-3">{{ cat.name }} ({{ cat.courses.count }})</h2>
+            <h2 class="h5 fw-bold text-primary border-bottom pb-2 mb-3">{{ grp.category.name }} ({{ grp.courses|length }})</h2>
             <div class="row g-2">
-              {% for course in cat.courses.all %}
+              {% for course in grp.courses %}
                 <div class="col-md-6 col-lg-4 sc-sitemap-item">
                   <a href="{% url 'vocational:course_detail' course.slug %}" class="text-decoration-none d-flex justify-content-between align-items-center p-2 rounded border bg-white h-100">
                     <span class="small fw-semibold text-dark">{{ course.title }}</span>
