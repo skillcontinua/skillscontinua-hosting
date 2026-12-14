@@ -88,7 +88,7 @@
 
   <!-- Vocational Courses by Trade Category -->
   <div class="card border-0 shadow-sm mb-4 sc-sitemap-section">
-    <div class="card-header bg-dark text-white fw-bold">{% trans "4. Vocational & Technical Trade Courses by Category" %}</div>
+    <div class="card-header bg-dark text-white fw-bold">{% trans "{% if articulation_courses %}4{% else %}3{% endif %}. Vocational & Technical Trade Courses by Category" %}</div>
     <div class="card-body">
       {% for grp in category_groups %}
         {% if grp.courses %}

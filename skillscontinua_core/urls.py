@@ -68,7 +68,15 @@ def manifest_webmanifest(request):
         "description": "Offline-capable multilingual vocational training, Windows digital literacy, and self-employment platform."
     }, content_type='application/manifest+json; charset=utf-8')
 
+def google_site_verification_view(request, token):
+    filename = f"google{token}.html"
+    return HttpResponse(
+        f"google-site-verification: {filename}",
+        content_type="text/html; charset=utf-8",
+    )
+
 urlpatterns = [
+    re_path(r'^google(?P<token>[a-f0-9]{16})\.html$', google_site_verification_view, name='google_site_verification'),
     path("sw.js", service_worker_js, name="service_worker_js"),
     path("manifest.webmanifest", manifest_webmanifest, name="manifest_webmanifest"),
     path("sitemap.xml", sitemap_xml_view, name="sitemap_xml"),
