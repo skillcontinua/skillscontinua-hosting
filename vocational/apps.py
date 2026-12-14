@@ -30,6 +30,7 @@ def _run_idempotent_seeders():
         call_command("seed_small_engine_generator")
         call_command("enforce_course_native_standards")
         call_command("populate_partnerships_translations")
+        call_command("enrich_glossaries")
     except Exception as exc:
         import traceback
         print(f"[SEED_ERROR] {exc}", file=sys.stderr, flush=True)
