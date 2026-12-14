@@ -223,3 +223,29 @@ class FrameworkCertificate(models.Model):
             prefix = self.framework_key[:3].upper()
             self.certificate_code = f"SC-{prefix}-{uuid.uuid4().hex[:10].upper()}"
         super().save(*args, **kwargs)
+
+
+class VisitorFeedback(models.Model):
+    FEEDBACK_TYPE_CHOICES = [
+        ("opinion", "Opinion / General Impression"),
+        ("criticism", "Constructive Criticism / Issue"),
+        ("curriculum", "Course / Glossary Suggestion"),
+        ("partnership", "Institutional / Partner Input"),
+    ]
+
+    feedback_type = models.CharField(max_length=25, choices=FEEDBACK_TYPE_CHOICES, default="opinion")
+    visitor_name = models.CharField(max_length=120, blank=True)
+    visitor_email = models.EmailField(blank=True)
+    page_path = models.CharField(max_length=500, blank=True)
+    page_title = models.CharField(max_length=255, blank=True)
+    language_code = models.CharField(max_length=10, default="en")
+    rating = models.PositiveSmallIntegerField(default=5)
+    message = models.TextField()
+    is_reviewed = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"[{self.get_feedback_type_display()}] {self.visitor_name or 'Anonymous'} ({self.page_path or '/'})"

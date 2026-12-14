@@ -22,6 +22,7 @@ LOCALIZED_ROUTE_NAMES = [
 STATIC_GLOBAL_PATHS = [
     ("/partners/", "0.9", "weekly"),
     ("/partners/roadmap/", "0.8", "weekly"),
+    ("/sitemap/", "0.8", "weekly"),
 ]
 
 
@@ -119,3 +120,74 @@ def robots_txt_view(request):
         f"Sitemap: {BASE_URL}/sitemap.xml",
     ]
     return HttpResponse(NL.join(lines) + NL, content_type="text/plain; charset=utf-8")
+
+
+def html_sitemap_view(request):
+    from django.shortcuts import render
+    from django.utils.translation import get_language
+    from vocational.models import TradeCategory, TradeCourse
+    from articulation.models import ArticulationCourse
+    from partnerships.models import TrainingHub
+
+    active_lang = get_language() or "en"
+    frameworks = [
+        {"name": "Pedagogy — Foundational & School Readiness", "url": _safe_reverse("pedagogy:home") or "/pedagogy/", "desc": "Structured K-12 & foundational skill pathways with cohort voucher support."},
+        {"name": "Andragogy — Adult & Workforce Reskilling", "url": _safe_reverse("andragogy:home") or "/andragogy/", "desc": "Practical self-directed vocational upskilling for adult learners and tradespeople."},
+        {"name": "Heutagogy — Self-Determined Mastery & R&D", "url": _safe_reverse("heutagogy:home") or "/heutagogy/", "desc": "Autonomous inquiry, capstone innovation, and mastery portfolios."},
+        {"name": "Cybergogy — Digital & Remote Lab Fluency", "url": _safe_reverse("cybergogy:home") or "/cybergogy/", "desc": "Interactive online/offline digital literacy, cloud tools, and cyber hygiene."},
+    ]
+    categories = TradeCategory.objects.prefetch_related("courses").all().order_by("name")
+    uncategorized_courses = TradeCourse.objects.filter(category__isnull=True).order_by("title")
+    articulation_courses = ArticulationCourse.objects.all().order_by("title")
+    training_hubs = TrainingHub.objects.all().order_by("name")
+
+    context = {
+        "active_lang": active_lang,
+        "frameworks": frameworks,
+        "categories": categories,
+        "uncategorized_courses": uncategorized_courses,
+        "articulation_courses": articulation_courses,
+        "training_hubs": training_hubs,
+        "total_courses": TradeCourse.objects.count() + articulation_courses.count(),
+    }
+    return render(request, "core/sitemap.html", context)
+
+
+def submit_visitor_feedback_view(request):
+    from django.contrib import messages
+    from django.shortcuts import redirect
+    from django.utils.translation import get_language
+    from core.models import VisitorFeedback
+
+    next_url = request.POST.get("next") or request.META.get("HTTP_REFERER") or "/"
+    if not next_url.startswith("/"):
+        next_url = "/"
+
+    if request.method == "POST":
+        msg = (request.POST.get("message") or "").strip()
+        if len(msg) < 3:
+            messages.error(request, "Please enter a brief comment, suggestion, or critique before submitting.")
+            return redirect(next_url)
+
+        fb_type = request.POST.get("feedback_type") or "opinion"
+        valid_types = {c[0] for c in VisitorFeedback.FEEDBACK_TYPE_CHOICES}
+        if fb_type not in valid_types:
+            fb_type = "opinion"
+
+        try:
+            rating = max(1, min(5, int(request.POST.get("rating") or 5)))
+        except ValueError:
+            rating = 5
+
+        VisitorFeedback.objects.create(
+            feedback_type=fb_type,
+            visitor_name=(request.POST.get("visitor_name") or "").strip()[:120],
+            visitor_email=(request.POST.get("visitor_email") or "").strip()[:254],
+            page_path=(request.POST.get("page_path") or next_url)[:500],
+            page_title=(request.POST.get("page_title") or "")[:255],
+            language_code=(request.POST.get("language_code") or get_language() or "en")[:10],
+            rating=rating,
+            message=msg[:4000],
+        )
+        messages.success(request, "Thank you! Your feedback and input have been recorded for curriculum and platform review.")
+    return redirect(next_url)

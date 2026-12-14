@@ -265,7 +265,10 @@
     <!-- Trade Glossary -->
     {% if course.glossary_terms.all %}
         <div class="card border-0 shadow-sm p-4 mb-4">
-            <h2 class="h4 fw-bold mb-2">{% trans "Trade Reference Glossary & Field Acronyms" %}</h2>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <h2 class="h4 fw-bold mb-0">{% trans "Trade Reference Glossary & Field Acronyms" %} ({{ course.glossary_terms.count }})</h2>
+                <input type="search" id="sc-glossary-search" class="form-control form-control-sm" style="max-width: 280px;" placeholder="{% trans 'Filter glossary terms...' %}">
+            </div>
             {% if course.course_glossary_overview %}
                 <p class="text-muted small mb-3">{{ course.course_glossary_overview }}</p>
             {% endif %}
@@ -293,5 +296,29 @@
             </div>
         </div>
     {% endif %}
+    <!-- Inline Visitor Opinion & Curriculum Critique Box -->
+    <div class="card border-0 shadow-sm p-4 mb-4 bg-white">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h3 class="h5 fw-bold mb-1">{% trans "Course Review, Glossary Requests & Visitor Input" %}</h3>
+                <p class="text-muted small mb-0">{% trans "Spot a missing technical term, local trade synonym, or area for improvement in this course? Share your critique or suggestion directly with our curriculum team." %}</p>
+            </div>
+            <button type="button" class="btn btn-outline-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#scVisitorFeedbackModal">
+                {% trans "Leave Course Opinion / Critique" %}
+            </button>
+        </div>
+    </div>
 </div>
+<script>
+(function() {
+  var inp = document.getElementById("sc-glossary-search");
+  if (!inp) return;
+  inp.addEventListener("input", function() {
+    var q = (inp.value || "").toLowerCase().trim();
+    document.querySelectorAll("table tbody tr").forEach(function(row) {
+      row.style.display = (!q || (row.textContent || "").toLowerCase().indexOf(q) !== -1) ? "" : "none";
+    });
+  });
+})();
+</script>
 {% endblock %}

@@ -89,11 +89,97 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="bg-dark text-white-50 py-4 mt-5">
-    <div class="container text-center">
-      <p class="mb-0">{% ptrans "© 2026 SkillsContinua. Built for scalable global impact." ACTIVE_LANG %}</p>
+  <footer class="bg-dark text-white-50 py-4 mt-5 border-top border-secondary">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <div class="d-flex flex-wrap gap-3 small">
+          <a href="{% url 'core:home' %}" class="text-white-50 text-decoration-none">{% ptrans "Home" ACTIVE_LANG %}</a>
+          <a href="{% url 'vocational:course_list' %}" class="text-white-50 text-decoration-none">{% ptrans "Vocational Courses" ACTIVE_LANG %}</a>
+          <a href="{% url 'articulation:home' %}" class="text-white-50 text-decoration-none">{% ptrans "Articulation" ACTIVE_LANG %}</a>
+          <a href="{% url 'village:home' %}" class="text-white-50 text-decoration-none">{% ptrans "The Village" ACTIVE_LANG %}</a>
+          <a href="{% url 'partnerships:hub' %}?lang={{ ACTIVE_LANG }}" class="text-white-50 text-decoration-none">{% ptrans "Partners & Sponsors" ACTIVE_LANG %}</a>
+          <a href="{% url 'html_sitemap' %}" class="text-info fw-semibold text-decoration-none">{% ptrans "Visual Sitemap & Directory" ACTIVE_LANG %}</a>
+          <a href="/sitemap.xml" class="text-white-50 text-decoration-none">XML Sitemap</a>
+        </div>
+        <button type="button" class="btn btn-outline-info btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#scVisitorFeedbackModal">
+          {% ptrans "Share Opinion, Criticism or Input" ACTIVE_LANG %}
+        </button>
+      </div>
+      <p class="mb-0 text-center small">{% ptrans "© 2026 SkillsContinua. Built for scalable global impact." ACTIVE_LANG %}</p>
     </div>
   </footer>
+
+  <!-- Visitor Opinion, Criticism & Input Modal (Available on Every Page) -->
+  <div class="modal fade" id="scVisitorFeedbackModal" tabindex="-1" aria-labelledby="scVisitorFeedbackLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <form method="post" action="{% url 'submit_visitor_feedback' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <input type="hidden" name="page_path" value="{{ request.path }}">
+          <input type="hidden" name="page_title" id="sc-feedback-page-title" value="">
+          <input type="hidden" name="language_code" value="{{ ACTIVE_LANG }}">
+          <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title fw-bold" id="scVisitorFeedbackLabel">{% ptrans "Visitor Opinions, Criticism & Curriculum Input" ACTIVE_LANG %}</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p class="small text-muted mb-3">
+              {% ptrans "We welcome candid criticism, usability feedback, glossary additions, and institutional suggestions for this page." ACTIVE_LANG %}
+            </p>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-7">
+                <label class="form-label small fw-semibold">{% ptrans "Input Category" ACTIVE_LANG %}</label>
+                <select name="feedback_type" class="form-select form-select-sm">
+                  <option value="opinion">{% ptrans "Opinion / General Impression" ACTIVE_LANG %}</option>
+                  <option value="criticism">{% ptrans "Constructive Criticism / Issue" ACTIVE_LANG %}</option>
+                  <option value="curriculum">{% ptrans "Course / Glossary Suggestion" ACTIVE_LANG %}</option>
+                  <option value="partnership">{% ptrans "Institutional / Partner Input" ACTIVE_LANG %}</option>
+                </select>
+              </div>
+              <div class="col-sm-5">
+                <label class="form-label small fw-semibold">{% ptrans "Page Clarity (1–5)" ACTIVE_LANG %}</label>
+                <select name="rating" class="form-select form-select-sm">
+                  <option value="5">5 — Excellent</option>
+                  <option value="4">4 — Good</option>
+                  <option value="3">3 — Fair</option>
+                  <option value="2">2 — Needs Improvement</option>
+                  <option value="1">1 — Critical Issue</option>
+                </select>
+              </div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label small fw-semibold">{% ptrans "Your Name (Optional)" ACTIVE_LANG %}</label>
+                <input type="text" name="visitor_name" class="form-control form-control-sm" placeholder="{% ptrans 'Learner, Reviewer, or Partner' ACTIVE_LANG %}">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label small fw-semibold">{% ptrans "Email / WhatsApp (Optional)" ACTIVE_LANG %}</label>
+                <input type="text" name="visitor_email" class="form-control form-control-sm" placeholder="name@organization.org">
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">{% ptrans "Your Opinion, Criticism, or Suggestion *" ACTIVE_LANG %}</label>
+              <textarea name="message" rows="4" class="form-control" required placeholder="{% ptrans 'Tell us what worked well, what needs fixing, or what terms/topics we should add...' ACTIVE_LANG %}"></textarea>
+            </div>
+            <div class="small text-muted">
+              {% ptrans "Page recorded:" ACTIVE_LANG %} <code>{{ request.path }}</code>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">{% ptrans "Cancel" ACTIVE_LANG %}</button>
+            <button type="submit" class="btn btn-primary btn-sm fw-bold">{% ptrans "Submit Input" ACTIVE_LANG %}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var t = document.getElementById("sc-feedback-page-title");
+      if (t) t.value = document.title || "";
+    });
+  </script>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>

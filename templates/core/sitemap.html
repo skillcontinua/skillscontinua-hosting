@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% load i18n partnership_i18n %}
+{% block title %}{% trans "Site Directory & Visual Sitemap" %} — SkillsContinua{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="bg-dark text-white rounded-4 p-4 p-md-5 mb-4 shadow-sm">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <span class="badge bg-primary mb-2">{% trans "Visitor Navigation & Accessibility Directory" %}</span>
+        <h1 class="h2 fw-bold mb-2">{% trans "SkillsContinua Visual Sitemap & Course Directory" %}</h1>
+        <p class="text-white-50 mb-0">
+          {% trans "Browse every learning framework, vocational trade, articulation track, community forum, and institutional partner hub across 7 languages." %}
+        </p>
+      </div>
+      <div class="text-md-end">
+        <div class="h3 fw-bold text-info mb-0">{{ total_courses }}</div>
+        <small class="text-white-50">{% trans "Indexed Courses & Pathways" %}</small>
+      </div>
+    </div>
+    <div class="mt-4">
+      <input type="search" id="sc-sitemap-filter" class="form-control form-control-lg" placeholder="{% trans 'Filter courses, trades, hubs, or sections by keyword...' %}" aria-label="Filter sitemap">
+    </div>
+  </div>
+
+  <!-- Core Hubs & Institutional Portals -->
+  <div class="row g-4 mb-4 sc-sitemap-section">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-primary text-white fw-bold">{% trans "1. Learning Frameworks (4-Pillar Architecture)" %}</div>
+        <div class="list-group list-group-flush">
+          {% for fw in frameworks %}
+            <a href="{{ fw.url }}" class="list-group-item list-group-item-action py-3 sc-sitemap-item">
+              <div class="fw-bold text-primary">{{ fw.name }}</div>
+              <small class="text-muted">{{ fw.desc }}</small>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-dark text-white fw-bold">{% trans "2. Community, Assessment & Institutional Partner Hubs" %}</div>
+        <div class="list-group list-group-flush">
+          <a href="{% url 'vocational:course_list' %}" class="list-group-item list-group-item-action sc-sitemap-item">
+            <strong>{% trans "Vocational & TVET Course Catalog" %}</strong> — <span class="text-muted small">{% trans "All Tier 1–3 hands-on technical courses & glossaries" %}</span>
+          </a>
+          <a href="{% url 'vocational:career_pathway' %}" class="list-group-item list-group-item-action sc-sitemap-item">
+            <strong>{% trans "Career & Self-Employment Pathways" %}</strong> — <span class="text-muted small">{% trans "Step-by-step progression from foundation to enterprise" %}</span>
+          </a>
+          <a href="{% url 'articulation:home' %}" class="list-group-item list-group-item-action sc-sitemap-item">
+            <strong>{% trans "Articulation & Professional Mastery" %}</strong> — <span class="text-muted small">{% trans "Credentialed articulation courses & certificate verification" %}</span>
+          </a>
+          <a href="{% url 'village:home' %}" class="list-group-item list-group-item-action sc-sitemap-item">
+            <strong>{% trans "The Village — Community, Blog & Discussion Forum" %}</strong> — <span class="text-muted small">{% trans "Peer discussions, media streams, and practitioner stories" %}</span>
+          </a>
+          <a href="{% url 'partnerships:hub' %}?lang={{ ACTIVE_LANG }}" class="list-group-item list-group-item-action sc-sitemap-item">
+            <strong>{% trans "Partners, Donors & OEM Sponsors Hub" %}</strong> — <span class="text-muted small">{% trans "Institutional cohort sponsorship, training hubs & vouchers" %}</span>
+          </a>
+          <a href="{% url 'partnerships:roadmap' %}?lang={{ ACTIVE_LANG }}" class="list-group-item list-group-item-action sc-sitemap-item">
+            <strong>{% trans "318-Course Global Curriculum Roadmap" %}</strong> — <span class="text-muted small">{% trans "Full prospectus, equipment specs & OEM sponsorship slots" %}</span>
+          </a>
+          <a href="{% url 'assessments:verify_lookup' %}" class="list-group-item list-group-item-action sc-sitemap-item">
+            <strong>{% trans "Public Certificate & Credential Verification" %}</strong> — <span class="text-muted small">{% trans "Verify SkillsContinua graduate certificates by code" %}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Articulation Courses -->
+  {% if articulation_courses %}
+  <div class="card border-0 shadow-sm mb-4 sc-sitemap-section">
+    <div class="card-header bg-secondary text-white fw-bold">{% trans "3. Articulation & Credentialed Courses" %} ({{ articulation_courses.count }})</div>
+    <div class="card-body">
+      <div class="row g-2">
+        {% for course in articulation_courses %}
+          <div class="col-md-6 col-lg-4 sc-sitemap-item">
+            <a href="{% url 'articulation:course_detail' course.slug %}" class="text-decoration-none d-block p-2 rounded border bg-white h-100">
+              <span class="fw-semibold text-dark">{{ course.title }}</span>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Vocational Courses by Trade Category -->
+  <div class="card border-0 shadow-sm mb-4 sc-sitemap-section">
+    <div class="card-header bg-dark text-white fw-bold">{% trans "4. Vocational & Technical Trade Courses by Category" %}</div>
+    <div class="card-body">
+      {% for cat in categories %}
+        {% if cat.courses.all %}
+          <div class="mb-4 sc-sitemap-category">
+            <h2 class="h5 fw-bold text-primary border-bottom pb-2 mb-3">{{ cat.name }} ({{ cat.courses.count }})</h2>
+            <div class="row g-2">
+              {% for course in cat.courses.all %}
+                <div class="col-md-6 col-lg-4 sc-sitemap-item">
+                  <a href="{% url 'vocational:course_detail' course.slug %}" class="text-decoration-none d-flex justify-content-between align-items-center p-2 rounded border bg-white h-100">
+                    <span class="small fw-semibold text-dark">{{ course.title }}</span>
+                    <span class="badge bg-light text-dark border ms-2">{{ course.tier }}</span>
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      {% if uncategorized_courses %}
+        <div class="mb-2 sc-sitemap-category">
+          <h2 class="h5 fw-bold text-primary border-bottom pb-2 mb-3">{% trans "Additional Technical & Enterprise Courses" %}</h2>
+          <div class="row g-2">
+            {% for course in uncategorized_courses %}
+              <div class="col-md-6 col-lg-4 sc-sitemap-item">
+                <a href="{% url 'vocational:course_detail' course.slug %}" class="text-decoration-none d-block p-2 rounded border bg-white h-100">
+                  <span class="small fw-semibold text-dark">{{ course.title }}</span>
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Physical Pilot Training Hubs -->
+  {% if training_hubs %}
+  <div class="card border-0 shadow-sm mb-4 sc-sitemap-section">
+    <div class="card-header bg-success text-white fw-bold">{% trans "5. Accredited Training & Pilot Hubs" %}</div>
+    <div class="card-body">
+      <div class="row g-3">
+        {% for hub in training_hubs %}
+          <div class="col-md-6 sc-sitemap-item">
+            <div class="p-3 border rounded bg-white h-100">
+              <div class="fw-bold">{{ hub.name }}</div>
+              <div class="small text-muted">{{ hub.city }}, {{ hub.state_or_region }}, {{ hub.country }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+(function() {
+  var input = document.getElementById("sc-sitemap-filter");
+  if (!input) return;
+  input.addEventListener("input", function() {
+    var q = (input.value || "").toLowerCase().trim();
+    document.querySelectorAll(".sc-sitemap-item").forEach(function(el) {
+      var text = (el.textContent || "").toLowerCase();
+      el.style.display = (!q || text.indexOf(q) !== -1) ? "" : "none";
+    });
+  });
+})();
+</script>
+{% endblock %}
